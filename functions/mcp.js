@@ -51,9 +51,14 @@ const fold = (s) => String(s || "").toLocaleLowerCase("az").replace(/[əışçğ
 const slug = (s) => fold(s).replace(/ /g, "-");
 const enName = (u) => String(u.name_en || "").replace(/\s*-\s*total$/i, "").replace(/\s+(city|district|region)$/i, "").trim();
 const enFull = (u) => (u.kind === "şəhər" ? enName(u) : `${enName(u)} District`);
-const unitPage = (u, lang) => `${SITE}/${lang}/${lang === "az" ? slug(u.name) : slug(enName(u))}/`;
-const regionPage = (s, lang) => (s.fips === "01" ? `${SITE}/${lang}/${lang === "az" ? "baki" : "baku"}/`
-  : `${SITE}/${lang}/${lang === "az" ? "iqtisadi-rayon" : "region"}/${slug(lang === "az" ? s.name : s.name_en)}/`);
+// Pages in four languages (pipeline/build_pages.py): AZ and TR slugs come from the official name, EN and ZH from the
+// English one; Bakı's economic region is Bakı's city page.
+const AZ_SLUG = { az: true, tr: true, en: false, zh: false };
+const REGION_DIR = { az: "iqtisadi-rayon", en: "region", tr: "ekonomik-bolge", zh: "region" };
+const unitPage = (u, lang) => `${SITE}/${lang}/${AZ_SLUG[lang] ? slug(u.name) : slug(enName(u))}/`;
+const regionPage = (s, lang) => (s.fips === "01" ? `${SITE}/${lang}/${AZ_SLUG[lang] ? "baki" : "baku"}/`
+  : `${SITE}/${lang}/${REGION_DIR[lang]}/${slug(AZ_SLUG[lang] ? s.name : s.name_en)}/`);
+const allPages = (fn, o) => Object.fromEntries(["en", "az", "tr", "zh"].map((l) => [l, fn(o, l)]));
 const mapLink = (u) => `${SITE}/#${u.kind === "şəhər" ? "city" : "unit"}=${u.code}`;
 
 const IND = {
@@ -99,7 +104,7 @@ function unitRecord(d, u) {
       ...(e.income != null && e.pc === false ? ["No per-person figures: DSK's population here is the one it attributes to the district."] : []),
     ],
     coordinates: u.center_ll ? { lat: u.center_ll[1], lon: u.center_ll[0] } : null,
-    pages: { en: unitPage(u, "en"), az: unitPage(u, "az"), map: mapLink(u) },
+    pages: { ...allPages(unitPage, u), map: mapLink(u) },
     dates: { population: d.date, economy: e.year || null },
   };
 }
@@ -113,7 +118,7 @@ function regionRecord(d, s) {
   return {
     code: s.fips, kind: "economic_region", name_az: s.full, name_en: `${s.name_en} economic region`,
     units: (s.units || []).map((c) => d.byCode.get(c)).filter(Boolean).map((u) => ({ code: u.code, name_en: enFull(u), name_az: u.full })),
-    figures: fig, pages: { en: regionPage(s, "en"), az: regionPage(s, "az"), map: `${SITE}/#state=${s.fips}` },
+    figures: fig, pages: { ...allPages(regionPage, s), map: `${SITE}/#state=${s.fips}` },
   };
 }
 

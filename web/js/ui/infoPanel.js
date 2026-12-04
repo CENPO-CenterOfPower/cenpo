@@ -1,6 +1,7 @@
 // Shared building blocks for the city and state panels (both render into #city-panel).
 import { compact, dollars, esc, int, money, pct, yieldValue } from "../format.js";
 import { icon, glyph } from "./icon.js";
+import { t } from "../i18n.js";
 
 // Industry → a "district" glyph: SVG icons i-<key> from icons.js; these emoji are only the fallback.
 export const DISTRICT_ICON = {
@@ -106,19 +107,19 @@ export const popLine = (o, extra = "") =>
 export function showPanel(spec) {
   const panel = panelEl();
   panel.dataset.kind = spec.kind;
-  panel.setAttribute("aria-label", `${spec.kindLabel || (spec.kind === "state" ? "İqtisadi rayon" : "Şəhər")}: ${spec.title}`);
+  panel.setAttribute("aria-label", `${spec.kindLabel || (spec.kind === "state" ? t("İqtisadi rayon") : t("Şəhər"))}: ${spec.title}`);
   panel.innerHTML = `
     <div class="sheet-grip" aria-hidden="true"></div>
     <div class="cp-head">
       <div class="stripe" style="background:${spec.stripe}"></div>
-      <button class="icon-btn cp-close" aria-label="Paneli bağla (Esc)" title="Bağla (Esc)">${icon("close", "✕", { size: 13 })}</button>
-      <div class="cp-kind">${esc(spec.kindLabel || (spec.kind === "state" ? "İqtisadi rayon" : "Şəhər"))}</div>
+      <button class="icon-btn cp-close" aria-label="${esc(t("Paneli bağla (Esc)"))}" title="${esc(t("Bağla (Esc)"))}">${icon("close", "✕", { size: 13 })}</button>
+      <div class="cp-kind">${esc(spec.kindLabel || (spec.kind === "state" ? t("İqtisadi rayon") : t("Şəhər")))}</div>
       <h2 class="cp-name">${spec.titleHtml ?? esc(spec.title)}</h2>
       ${spec.sub ? `<div class="cp-full">${spec.sub}</div>` : ""}
       ${spec.headExtra || ""}
     </div>
     ${spec.sections.filter(Boolean).map((s) => `<section class="cp-section"><h3>${s.title}</h3>${s.html}</section>`).join("")}
-    <div class="cp-foot">${spec.foot || ""} <a href="#" data-pedia>Mənbələr ›</a></div>`;
+    <div class="cp-foot">${spec.foot || ""} <a href="#" data-pedia>${esc(t("Mənbələr"))} ›</a></div>`;
   panel.hidden = false;
   panel.scrollTop = 0;
   panel.classList.remove("dragging-sheet");

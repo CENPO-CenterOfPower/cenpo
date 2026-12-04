@@ -30,7 +30,16 @@ a:hover { text-decoration: underline; }
 .top nav { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: 14px; margin-left: auto; align-items: center; }
 .top nav a { color: var(--ink); opacity: .86; }
 .top nav a:hover { opacity: 1; }
-.top nav .lang { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.top nav .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.top nav .langs a { padding: 2px 9px; opacity: .72; }
+.top nav .langs a + a { border-left: 1px solid var(--line); }
+.top nav .langs a[aria-current] { background: rgba(4, 100, 221, .42); opacity: 1; }
+/* Chinese pages: Noto Sans SC (Google Fonts, loaded only there) after the Latin brand faces */
+html:lang(zh) {
+  --serif: "Montserrat", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+html:lang(zh) h1, html:lang(zh) h2 { letter-spacing: 0; }
 
 .crumbs { font-size: 13px; color: var(--dim); margin: 18px 0 0; }
 .crumbs a { color: var(--dim); }

@@ -19,6 +19,7 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
+import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -51,6 +52,7 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
+  localizeDocument();
   // Canvas text (banners, labels) needs the web fonts; wait for them briefly so the first frame is not re-set later.
   // Load every face the canvas uses, with the Azerbaijani letters (Ə, İ, ı, Ş, Ğ… live in the latin-ext subset, which
   // the DOM alone may not have requested yet), so canvas labels never fall back to another font.
@@ -60,12 +62,14 @@ async function main() {
       '500 14px "IBM Plex Sans"', '600 14px "IBM Plex Sans"', 'italic 500 14px "IBM Plex Sans"'];
     await Promise.race([Promise.all(specs.map((f) => document.fonts.load(f, AZ))), new Promise((r) => setTimeout(r, 3000))]);
   } catch { /* fonts are optional */ }
-  const [world, cities, nation, lenses, sources, resources, statesData, unitsData] = await Promise.all([
+  const [world, cities, nation, lenses, sources, resources, statesData, unitsData, i18nData] = await Promise.all([
     loadJSON("world"), loadJSON("cities"), loadJSON("nation"),
     loadJSON("lenses", true), loadJSON("sources", true), Promise.resolve(null) /* no resources layer for Azerbaijan */, loadJSON("states", true),
-    loadJSON("units", true),
+    loadJSON("units", true), LANG === "az" ? null : loadJSON(`i18n/${LANG}`, true),
   ]);
   const lensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
+  // Place names, lens and source texts in the map's language (data/i18n/<lang>.json), before anything reads them.
+  localizeData({ world, cities, nation, lensFile, sources, states: Array.isArray(statesData) ? statesData : null, units: unitsData }, i18nData);
   const w = prepareWorld(world, cities, { resources });
   // CenPo: per-unit data (DSK) for tooltips and panels. units.json lists the drawn units in world.json counties order,
   // then the units the prototype outlines cannot draw (Ağdərə).
@@ -561,14 +565,14 @@ async function main() {
     announceEl.textContent = "";
     setTimeout(() => (announceEl.textContent = text), 30);
   };
-  const stateName = (idx) => states?.[idx]?.full || states?.[idx]?.name || w.raw.states[idx]?.name || "İqtisadi rayon";
+  const stateName = (idx) => states?.[idx]?.full || states?.[idx]?.name || w.raw.states[idx]?.name || t("İqtisadi rayon");
   const unitName = (k) => w.cp.byCounty[k]?.full || w.raw.counties[k]?.name || "";
 
   function describeCanvas() {
-    const parts = ["Azərbaycanın altıbucaqlı xəritəsi", state.lens ? `${state.lens.name} qatı ilə` : "relyef görünüşü"];
-    if (state.selectedCity) parts.push(`${state.selectedCity.full || state.selectedCity.name} seçilib`);
-    else if (state.selectedUnit != null) parts.push(`${unitName(state.selectedUnit)} seçilib`);
-    else if (state.selectedState != null) parts.push(`${stateName(state.selectedState)} seçilib`);
+    const parts = [t("Azərbaycanın altıbucaqlı xəritəsi"), state.lens ? t("{name} qatı ilə", { name: state.lens.name }) : t("relyef görünüşü")];
+    if (state.selectedCity) parts.push(t("{name} seçilib", { name: state.selectedCity.full || state.selectedCity.name }));
+    else if (state.selectedUnit != null) parts.push(t("{name} seçilib", { name: unitName(state.selectedUnit) }));
+    else if (state.selectedState != null) parts.push(t("{name} seçilib", { name: stateName(state.selectedState) }));
     canvas.setAttribute("aria-label", parts.join(", "));
   }
 
@@ -623,7 +627,7 @@ async function main() {
     state.highlight = k >= 0 ? unitHighlight(k) : null;
     app.panels.city(city, panelCtx());
     if (fly && city.cell != null) focusCity(city);
-    announce(`${city.full || city.name} seçildi.`);
+    announce(t("{name} seçildi.", { name: city.full || city.name }));
     afterSelect();
   }
 
@@ -635,7 +639,7 @@ async function main() {
     state.highlight = state.selectedUnit != null ? unitHighlight(state.selectedUnit) : null;
     app.panels.state(idx, { ...panelCtx(), extra });
     if (fly) focusState(idx);
-    announce(`${state.selectedUnit != null ? unitName(state.selectedUnit) : stateName(idx)} seçildi.`);
+    announce(t("{name} seçildi.", { name: state.selectedUnit != null ? unitName(state.selectedUnit) : stateName(idx) }));
     afterSelect();
   }
 
@@ -646,7 +650,7 @@ async function main() {
     state.selectedUnit = null;
     state.highlight = null;
     app.panels.close();
-    if (had) announce("Seçim bağlandı.");
+    if (had) announce(t("Seçim bağlandı."));
     afterSelect();
   }
 
@@ -739,12 +743,24 @@ async function main() {
     if (b) b.innerHTML = html;
     return b;
   };
-  setBtn("btn-share", `${icon("share", "🔗", { size: 15 })}<span class="lbl">Paylaş</span>`);
+  setBtn("btn-share", `${icon("share", "🔗", { size: 15 })}<span class="lbl">${t("Paylaş")}</span>`);
   setBtn("btn-help", icon("help", "?", { size: 15 }));
-  setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">Mənbələr</span>`);
+  setBtn("btn-pedia", `${icon("pedia", "📖", { size: 16 })}<span class="lbl">${t("Mənbələr")}</span>`);
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "🔍", { size: 14 });
-  document.querySelector(".search-kbd")?.setAttribute("title", "Axtarış üçün / və ya Ctrl K");
+  document.querySelector(".search-kbd")?.setAttribute("title", t("Axtarış üçün / və ya Ctrl K"));
+  // Static pages in the map's language, and the language picker (a change reloads the map with ?lang=, same view).
+  const pagesBtn = document.getElementById("btn-pages");
+  if (pagesBtn) pagesBtn.href = PAGES_INDEX[LANG];
+  const langSel = document.getElementById("lang-select");
+  if (langSel) {
+    langSel.innerHTML = LANGS.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}" title="${LANG_NAME[l]}"${l === LANG ? " selected" : ""}>${LANG_LABEL[l]}</option>`).join("");
+    langSel.value = LANG;
+    langSel.onchange = () => {
+      url.flush?.();
+      setLang(langSel.value);
+    };
+  }
 
   const search = initSearch({
     cities,
@@ -857,12 +873,12 @@ async function main() {
   const shareInfo = () => ({
     renderMap: renderShareMap,
     lens: state.lens,
-    formatValue: (lens, t) => formatLensValue(lens, lensValueAt(lens, t)),
+    formatValue: (lens, p) => formatLensValue(lens, lensValueAt(lens, p)),
     selection: state.selectedCity ? { kind: "city", name: state.selectedCity.name }
       : state.selectedState != null ? { kind: "state", name: stateName(state.selectedState) } : null,
     // the caption names the boundary source once the outlines are official (nation.json cenpo.boundaries)
     credit: nation.cenpo?.boundaries?.official
-      ? `Mənbə: DSK · ${nation.cenpo.boundaries.short || "rəsmi sərhədlər"} · NASA/GEBCO · ETOPO1 · GeoNames` : null,
+      ? `${t("Mənbə")}: DSK · ${nation.cenpo.boundaries.short || t("rəsmi sərhədlər")} · NASA/GEBCO · ETOPO1 · GeoNames` : null,
   });
   const AZ_ASCII = { ə: "e", ı: "i", ş: "s", ç: "c", ğ: "g", ö: "o", ü: "u" };
   const slug = (s) => String(s).toLocaleLowerCase("az").replace(/[əışçğöü]/g, (c) => AZ_ASCII[c]).normalize("NFD")
@@ -925,7 +941,7 @@ async function main() {
       const on = !document.body.classList.contains("minimap-on");
       document.body.classList.toggle("minimap-on", on);
       mmBtn.setAttribute("aria-pressed", String(on));
-      mmBtn.setAttribute("aria-label", on ? "Kiçik xəritəni gizlət" : "Kiçik xəritəni göstər");
+      mmBtn.setAttribute("aria-label", on ? t("Kiçik xəritəni gizlət") : t("Kiçik xəritəni göstər"));
       minimap.draw();
     };
   }
@@ -1365,5 +1381,5 @@ main().catch((err) => {
   const el = document.getElementById("loading");
   if (!el) return;
   el.classList.add("error");
-  el.textContent = `Xəritə datası yüklənmədi (${err.message}). Səhifəni yeniləyin.`;
+  el.textContent = t("Xəritə datası yüklənmədi ({err}). Səhifəni yeniləyin.", { err: err.message });
 });

@@ -22,6 +22,7 @@ import { css, luminance, shade } from "../color.js";
 import { drawIcon, hasIcon } from "../icons.js";
 import { compact, popShort } from "../ext/cityView/fmt.js"; // format.js plus a 1000K → 1.0M roll-over fix
 import { isCapital } from "../world.js";
+import { UPPER } from "../i18n.js";
 import { cityIsDot } from "./art/city.js";
 
 // CenPo: Montserrat names, IBM Plex Sans figures.
@@ -118,8 +119,8 @@ function smallCapRuns(name) {
   const runs = [];
   for (const ch of name) {
     const last = runs[runs.length - 1];
-    const up = ch.toLocaleUpperCase("az"); // Azerbaijani: i → İ, ı → I
-    const letter = ch.toLocaleLowerCase("az") !== up;
+    const up = ch.toLocaleUpperCase(UPPER); // Azerbaijani and Turkish: i → İ, ı → I
+    const letter = ch.toLocaleLowerCase(UPPER) !== up;
     // spaces and punctuation stay with the run they follow, so a run boundary never falls on a space
     const big = letter ? ch === up : last ? last.big : true;
     if (last && last.big === big) last.t += big ? ch : up;

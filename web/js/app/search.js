@@ -1,12 +1,15 @@
 // Top-bar search over cities, rayons and economic regions: prefix matches first, then word-prefix, then substring;
 // ties by population. Azerbaijani letters fold to Latin (Şəki → seki) and common English spellings match too
-// (Shaki, Ganja, Khachmaz), so either keyboard finds a place.
+// (Shaki, Ganja, Khachmaz), so either keyboard finds a place; in every language both the shown and the official
+// Azerbaijani names match (Chinese characters are kept: 巴库).
 import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
+import { t } from "../i18n.js";
 
 const FOLD = { ə: "e", ı: "i", ş: "s", ç: "c", ğ: "g", ö: "o", ü: "u" };
 const norm = (s) => String(s || "").toLocaleLowerCase("az").replace(/[əışçğöü]/g, (c) => FOLD[c]).normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
+const alt = (o) => [o.full, o.name_en, o.name_az, o.full_az].map(norm).join(" ");
 const MAX = 8;
 
 /**
@@ -18,24 +21,24 @@ export function initSearch(opts) {
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
   // The full placeholder only fits the wide search box; narrower ones say just "Search".
   const narrow = matchMedia("(max-width: 1120px)");
-  const setPlaceholder = () => (input.placeholder = narrow.matches ? "Axtar" : "Axtar: şəhər, rayon…");
+  const setPlaceholder = () => (input.placeholder = narrow.matches ? t("Axtar") : t("Axtar: şəhər, rayon…"));
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
 
   const entries = [];
   const regionName = opts.regionName || (() => "");
   for (const c of opts.cities || []) {
-    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full) + " " + norm(c.name_en || ""), pop: c.population || 0,
-      sub: `Şəhər · ${regionName(c.region)}`, label: c.name });
+    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: alt(c), pop: c.population || 0,
+      sub: `${t("Şəhər")} · ${regionName(c.region)}`, label: c.name });
   }
   for (const u of opts.units || []) {
-    entries.push({ kind: "unit", code: u.code, name: u.name, n: norm(u.name), full: norm(u.full) + " " + norm(u.name_en || ""), pop: u.population || 0,
-      sub: `Rayon · ${regionName(u.region)}`, label: u.full || u.name });
+    entries.push({ kind: "unit", code: u.code, name: u.name, n: norm(u.name), full: alt(u), pop: u.population || 0,
+      sub: `${t("Rayon")} · ${regionName(u.region)}`, label: u.full || u.name });
   }
   (opts.states || []).forEach((s, index) => {
     if (!s) return;
-    entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: norm(s.full || "") + " " + norm(s.abbr), abbr: norm(s.abbr || ""),
-      pop: s.population || 0, sub: "İqtisadi rayon", label: s.full || s.name });
+    entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: alt(s) + " " + norm(s.abbr), abbr: norm(s.abbr || ""),
+      pop: s.population || 0, sub: t("İqtisadi rayon"), label: s.full || s.name });
   });
 
   let results = [];
@@ -73,7 +76,7 @@ export function initSearch(opts) {
 
   function render() {
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">“${esc(input.value.trim())}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı</div>` : "";
+      box.innerHTML = input.value.trim() ? `<div class="sr-empty">${esc(t("“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı", { q: input.value.trim() }))}</div>` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");

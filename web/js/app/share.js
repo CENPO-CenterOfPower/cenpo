@@ -1,10 +1,11 @@
 // Share popover: copy a link to the current view, or download a 1600×900 PNG of it with a caption strip.
 import { drawIcon, hasIcon } from "../icons.js";
 import { icon } from "../ui/icon.js";
+import { t } from "../i18n.js";
 
 // The address printed on shared images. Set it to the published site (e.g. "example.com/us-atlas"); when left
 // empty, the page's own host and path are used, except on a local dev server, where SITE_FALLBACK is printed.
-export const SITE_URL = "CenPo · prototip";
+export const SITE_URL = "cenpo.com";
 const SITE_FALLBACK = "usaciv";
 
 export function siteLabel() {
@@ -25,7 +26,7 @@ export const IMG_H = 900;
 export const CAPTION_H = 118;
 const SERIF = '"Montserrat", "IBM Plex Sans", system-ui, sans-serif';
 const SANS = '"IBM Plex Sans", system-ui, -apple-system, sans-serif';
-const CREDIT = "Mənbə: DSK · Natural Earth · NASA/GEBCO · ETOPO1 · GeoNames";
+const CREDIT = () => `${t("Mənbə")}: DSK · Natural Earth · NASA/GEBCO · ETOPO1 · GeoNames`;
 // The CenPo lockup for the caption (white wordmark, Xəzər mark), loaded once.
 const LOGO = typeof Image === "function" ? Object.assign(new Image(), { src: "img/cenpo-lockup-dark.svg" }) : null;
 
@@ -103,20 +104,22 @@ export function composeImage(info, { height = IMG_H } = {}) {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#eef2fa";
   ctx.font = `600 22px ${SERIF}`;
-  ctx.fillText("Azərbaycan", lx, cy + 34);
+  const country = t("Azərbaycan");
+  ctx.fillText(country, lx, cy + 34);
+  const cw = ctx.measureText(country).width;
   ctx.fillStyle = "#9aa3b5";
   ctx.font = `400 15px ${SANS}`;
-  ctx.fillText("açıq data xəritəsi", lx + 140, cy + 34);
+  ctx.fillText(t("açıq data xəritəsi"), lx + Math.max(140, cw + 12), cy + 34);
 
   // Layer + legend ramp
   const mx = 560;
   const lens = info.lens;
   ctx.fillStyle = "#9aa3b5";
   ctx.font = `500 13px ${SANS}`;
-  ctx.fillText("Qat", mx, cy - 30);
+  ctx.fillText(t("Qat"), mx, cy - 30);
   ctx.fillStyle = "#eef2fa";
   ctx.font = `700 24px ${SERIF}`;
-  ctx.fillText(lens ? lens.name : "Relyef", mx, cy - 4);
+  ctx.fillText(lens ? lens.name : t("Relyef"), mx, cy - 4);
   if (lens?.ramp?.length) {
     const rx = mx, ry = cy + 10, rw = 360, rh = 10;
     const rg = ctx.createLinearGradient(rx, 0, rx + rw, 0);
@@ -133,7 +136,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   } else {
     ctx.font = `400 15px ${SANS}`;
     ctx.fillStyle = "#9aa3b5";
-    ctx.fillText("Relyef, Xəzər, çaylar, iqtisadi rayonlar", mx, cy + 22);
+    ctx.fillText(t("Relyef, Xəzər, çaylar, iqtisadi rayonlar"), mx, cy + 22);
   }
 
   // Selection, credits, site
@@ -143,14 +146,14 @@ export function composeImage(info, { height = IMG_H } = {}) {
   if (sel?.name) {
     ctx.font = `500 13px ${SANS}`;
     ctx.fillStyle = "#9aa3b5";
-    ctx.fillText(sel.kind === "state" ? "Seçilmiş ərazi" : "Seçilmiş şəhər", rx, cy - 30);
+    ctx.fillText(sel.kind === "state" ? t("Seçilmiş ərazi") : t("Seçilmiş şəhər"), rx, cy - 30);
     ctx.font = `700 24px ${SERIF}`;
     ctx.fillStyle = "#eef2fa";
     ctx.fillText(fit(ctx, sel.name, 460), rx, cy - 6);
   }
   ctx.font = `400 13px ${SANS}`;
   ctx.fillStyle = "#9aa3b5";
-  ctx.fillText(info.credit || CREDIT, rx, cy + 20);
+  ctx.fillText(info.credit || CREDIT(), rx, cy + 20);
   ctx.font = `600 15px ${SERIF}`;
   ctx.fillStyle = "#65a1fe";
   ctx.fillText(siteLabel(), rx, cy + 42);
@@ -187,11 +190,11 @@ export function initShare(opts) {
   let restore = null;
 
   pop.innerHTML = `
-    <div class="sp-title">Bu görünüşü paylaş</div>
-    <button class="sp-item" data-act="copy">${icon("share", "🔗", { size: 16 })}<span>Keçidi köçür</span></button>
-    <button class="sp-item" data-act="image">${icon("terrain", "🖼️", { size: 16 })}<span>Şəkli yüklə <span class="muted">1600×900 PNG</span></span></button>
+    <div class="sp-title">${t("Bu görünüşü paylaş")}</div>
+    <button class="sp-item" data-act="copy">${icon("share", "🔗", { size: 16 })}<span>${t("Keçidi köçür")}</span></button>
+    <button class="sp-item" data-act="image">${icon("terrain", "🖼️", { size: 16 })}<span>${t("Şəkli yüklə")} <span class="muted">1600×900 PNG</span></span></button>
     <div class="sp-status" role="status" aria-live="polite"></div>
-    <input class="sp-url" type="text" readonly hidden aria-label="Bu görünüşün keçidi">`;
+    <input class="sp-url" type="text" readonly hidden aria-label="${t("Bu görünüşün keçidi")}">`;
   const status = pop.querySelector(".sp-status");
   const urlBox = pop.querySelector(".sp-url");
 
@@ -229,17 +232,17 @@ export function initShare(opts) {
       opts.beforeCopy?.();
       const link = location.href;
       if (await copyText(link)) {
-        status.textContent = "Keçid köçürüldü";
-        opts.onToast?.("Keçid köçürüldü");
+        status.textContent = t("Keçid köçürüldü");
+        opts.onToast?.(t("Keçid köçürüldü"));
       } else {
-        status.textContent = "Bu keçidi köçürün:";
+        status.textContent = t("Bu keçidi köçürün:");
         urlBox.hidden = false;
         urlBox.value = link;
         urlBox.focus();
         urlBox.select();
       }
     } else if (b.dataset.act === "image") {
-      status.textContent = "Xəritə çəkilir…";
+      status.textContent = t("Xəritə çəkilir…");
       await new Promise((r) => setTimeout(r, 30)); // let the status paint
       try {
         const cv = composeImage(opts.getInfo());
@@ -252,10 +255,10 @@ export function initShare(opts) {
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        status.textContent = `Saved ${a.download}`;
+        status.textContent = t("Yükləndi: {f}", { f: a.download });
       } catch (err) {
         console.warn(err);
-        status.textContent = "Bu brauzerdə şəkil yaradılmadı.";
+        status.textContent = t("Bu brauzerdə şəkil yaradılmadı.");
       }
     }
   });

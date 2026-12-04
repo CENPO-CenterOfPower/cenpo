@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开放数据、API 与 MCP 服务器：阿塞拜疆官方统计 · CenPo</title>
+<meta name="description" content="CenPo 全部数字的 CSV 和 JSON 下载、面向 AI 智能体的 MCP 服务器、附 SHA-256的数据来源以及方法说明。">
+<link rel="canonical" href="https://cenpo.com/zh/data/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/aciq-data/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/data/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/acik-veri/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/data/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/data/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="开放数据、API 与 MCP 服务器：阿塞拜疆官方统计 · CenPo">
+<meta property="og:description" content="CenPo 全部数字的 CSV 和 JSON 下载、面向 AI 智能体的 MCP 服务器、附 SHA-256的数据来源以及方法说明。">
+<meta property="og:url" content="https://cenpo.com/zh/data/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://cenpo.com/en/data/#dataset", "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions", "alternateName": ["Azərbaycanın şəhər və rayonları üzrə rəsmi statistika", "Azerbaycan'ın şehir ve rayonlarına ait resmî istatistikler", "阿塞拜疆城市、区和经济区官方统计"], "description": "Population (1 January 2026, 2019 census), area, density, average monthly nominal wage and unemployment rate (2025), population income, retail trade turnover and fixed-capital investment (2025 totals; per-person values are CenPo estimates) and relief for Azerbaijan's 75 cities and districts and 14 economic regions. Source: State Statistical Committee of the Republic of Azerbaijan (DSK) and official boundaries from opendata.az.", "url": "https://cenpo.com/en/data/", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "inLanguage": ["az", "en", "tr", "zh-Hans"], "creator": {"@type": "Organization", "name": "CenPo", "url": "https://cenpo.com/"}, "keywords": ["Azerbaijan", "statistics", "population", "wages", "unemployment", "districts", "rayon", "open data"], "spatialCoverage": {"@type": "Place", "name": "Azerbaijan"}, "temporalCoverage": "2015/2026", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-units.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-regions.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://cenpo.com/data/units.json"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=zh" aria-label="CenPo: 地图"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=zh">地图</a><a href="/zh/">城市与区</a><a href="/zh/ranking/population/">排名</a><a href="/zh/facts/">你知道吗？</a><a href="/zh/data/">开放数据</a>
+    <span class="langs" role="group" aria-label="语言"><a href="/az/aciq-data/" hreflang="az" lang="az" title="Azərbaycanca">AZ</a><a href="/en/data/" hreflang="en" lang="en" title="English">EN</a><a href="/tr/acik-veri/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/zh/data/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文" aria-current="true">中文</a></span>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/?lang=zh">CenPo</a> › <span aria-current="page">开放数据</span></nav>
+<header class="hero"><p class="kicker">开放数据</p><h1>开放数据、API 与 MCP 服务器</h1>
+<p class="lede">地图上的每个数字都在下列文件中。CenPo 的文字与计算采用 CC BY 4.0；DSK 数据为 CC0并适用 DSK 条款；边界数据为 CC BY。</p></header>
+<section><h2>下载</h2><ul class="src">
+<li><a href="/data/cenpo-units.csv">cenpo-units.csv</a> · 75个城市和区，全部指标，名称及四种语言的页面链接</li>
+<li><a href="/data/cenpo-regions.csv">cenpo-regions.csv</a> · 14个经济区</li>
+<li><a href="/data/units.json">units.json</a>, <a href="/data/states.json">states.json</a>, <a href="/data/nation.json">nation.json</a>, <a href="/data/sources.json">sources.json</a> · 地图自身的 JSON 文件（开放 CORS）</li>
+<li><a href="https://github.com/CENPO-CenterOfPower/cenpo-data">cenpo-data</a> · 原始数据，以提交记录和 SHA-256固定</li></ul></section>
+<section><h2>面向 AI 智能体的 MCP 服务器</h2>
+<p>Claude、ChatGPT 等智能体可以直接查询官方统计：<code>https://cenpo.com/mcp</code>（Streamable HTTP，无需密钥）。工具：<code>search_places</code>、<code>get_place</code>、<code>rank</code>、<code>list_indicators</code>。</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre></section>
+<section><h2>方法</h2><p>官方数据直接取自 DSK（阿塞拜疆共和国国家统计委员会）的表格，未作改动。收入、零售贸易和投资的人均数字为 CenPo 的计算：DSK 的2025年总数 ÷ DSK 截至2026年1月1日的人口；收入再除以12（按月）。DSK 开放数据中没有按城市和区划分的人均数字。在 Karabakh 和 East Zangezur 经济区的12个单位，DSK 的人口数是归属于该区的人口，因此不计算人均数字。纳希切万自治共和国的8个单位显示该共和国的总数。</p>
+<p>详情: <a href="https://github.com/CENPO-CenterOfPower/cenpo/blob/main/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p></section>
+<section><h2>引用</h2><pre>CenPo (2026). 阿塞拜疆开放数据地图集. https://cenpo.com. 数据：阿塞拜疆共和国国家统计委员会。</pre></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · 阿塞拜疆开放数据地图集 · 通往阿塞拜疆的开放之门</p>
+  <p>CenPo 的文字与计算以 CC BY 4.0许可开放；DSK 数据适用 CC0及 DSK 条款，边界数据为 CC BY。代码开源（MIT）。 <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/zh/data/">开放数据</a></p>
+  <p class="dim">本页于2026年12月4日根据地图数据生成。</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

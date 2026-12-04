@@ -15,7 +15,7 @@ Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDadd
 - Custom domains: `cenpo.com` və `www.cenpo.com`, hər ikisi **Active**, SSL Cloudflare-dən (04.12.2026). Köhnə A qeydi (Hetzner, CENPO LLC saytı) əvəz olunub. Bu iki qeydi DNS-də əl ilə dəyişmək olmaz, Custom domains bölməsindən idarə olunur.
 - `web/_headers`: təhlükəsizlik başlıqları və `/data/*` üçün açıq CORS (başqa saytlar JSON-u birbaşa oxuya bilsin).
 - `functions/mcp.js` (repo kökündə): Pages Functions, yalnız `/mcp` marşrutu. Statik fayllar Function-dan keçmir; Free planda gündə 100 000 sorğu limiti yalnız `/mcp`-yə aiddir.
-- Statik səhifələr (`web/az/`, `web/en/`), paylaşım şəkilləri (`web/og/`), `sitemap.xml`, `robots.txt`, `llms.txt` `pipeline/build_pages.py` və `pipeline/og_cards.mjs` ilə yaradılır və commit olunur; build əmri yenə boşdur.
+- Statik səhifələr (`web/az/`, `web/en/`, `web/tr/`, `web/zh/`), paylaşım şəkilləri (`web/og/`), `sitemap.xml`, `robots.txt`, `llms.txt` `pipeline/build_pages.py`, `pipeline/og_cards.mjs` və `pipeline/posters.mjs` ilə, xəritənin tərcümələri (`web/js/i18n/`, `web/data/i18n/`) `pipeline/build_i18n.py` ilə yaradılır və commit olunur; build əmri yenə boşdur.
 
 ## 3. DNS
 

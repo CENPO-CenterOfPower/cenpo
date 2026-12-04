@@ -1,0 +1,538 @@
+"""The map app in English, Turkish and Chinese: interface strings and data texts.
+
+Writes
+  web/js/i18n/<lang>.js      interface strings (pipeline/i18n_ui.py), keyed by the Azerbaijani text
+  web/data/i18n/<lang>.json  place names, lens and source descriptions, notes, terrain tables, page paths
+
+The data texts are rebuilt from web/data/*.json with the same numbers as the Azerbaijani ones (build_rest.py writes
+those); the script rebuilds the Azerbaijani lens texts too and stops if they differ, so a change in build_rest.py cannot
+leave the translations saying something else. Source descriptions are translated by hand: if an Azerbaijani one
+changes, the script names it.
+
+    python3 -I pipeline/build_i18n.py web       (after build_rest.py and build_pages.py)
+
+Place names follow build_pages.py: official Azerbaijani names in AZ and TR, the official English romanisation in EN
+and ZH, 巴库 for Bakı in ZH.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_pages as P  # noqa: E402  (names, paths, number formats; reads the same web/data)
+import i18n_keys  # noqa: E402
+from i18n_ui import UI  # noqa: E402
+
+WEB = P.WEB
+DATA = P.DATA
+LANGS = ("en", "tr", "zh")
+LENSES = json.loads((DATA / "lenses.json").read_text(encoding="utf-8"))
+SRC = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+SRC = SRC["sources"] if isinstance(SRC, dict) else SRC
+WORLD = P.WORLD
+NAT = P.NAT
+EY = P.EY
+DSK_DATE = P.DSK_DATE
+BY_NAME = {u["name"]: u for u in P.UNITS}
+
+
+def fmt_int_az(v):  # build_rest.py's fmt_int: "4 589"
+    return f"{v:,}".replace(",", " ")
+
+
+def n(v, lang):
+    return fmt_int_az(v) if lang == "az" else P.num(v, lang)
+
+
+def names(codes, lang):
+    sep = {"az": ", ", "en": ", ", "tr": ", ", "zh": "、"}[lang]
+    return sep.join(P.uname(P.BY_CODE[c], lang) for c in codes)
+
+
+def date(d, lang):
+    return P.date_l(d, lang)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# lenses: the Azerbaijani texts of build_rest.py, rebuilt from the data, and their translations
+
+PC_EXCLUDED = [u["code"] for u in P.UNITS if (u.get("econ") or {}).get("pc") is False]
+_order = ["AZ-XA", "AZ-AGM", "CP-AGD", "AZ-FUZ", "AZ-XCI", "AZ-XVD", "AZ-SUS"]  # build_rest.py's order, then East Zangezur
+PC_EXCLUDED = [c for c in _order if c in PC_EXCLUDED] + [c for c in PC_EXCLUDED if c not in _order]
+
+NMR = {
+    "az": "Naxçıvan Muxtar Respublikasının 8 şəhər və rayonu üçün DSK yalnız ümumi rəqəm verir: onlar bu rəqəmlə eyni rəngdədir.",
+    "en": "For the 8 cities and districts of the Nakhchivan Autonomous Republic DSK gives only the total: they share its colour.",
+    "tr": "Naxçıvan Özerk Cumhuriyeti'nin 8 şehir ve rayonu için DSK yalnızca toplam rakamı verir: hepsi bu rakamın rengindedir.",
+    "zh": "纳希切万自治共和国的8个城市和区，DSK 只公布总数：它们都以该数值的颜色显示。",
+}
+
+
+def pc_note(lang):
+    k, nm = len(PC_EXCLUDED), names(PC_EXCLUDED, lang)
+    return {
+        "az": f" Qarabağ və Şərqi Zəngəzurun {k} vahidində ({nm}) adambaşına rəqəm hesablanmır: DSK-nın əhali rəqəmi orada rayona "
+              "aid edilən əhalidir və faktiki yaşayanların sayından çox fərqlənə bilər.",
+        "en": f" In the {k} units of Karabakh and East Zangezur ({nm}) no per-person figure is computed: DSK's population there is "
+              "the one attributed to the district and may be far from the number of residents.",
+        "tr": f" Qarabağ ve Şərqi Zəngəzur'un {k} biriminde ({nm}) kişi başına rakam hesaplanmaz: DSK'nın oradaki nüfus rakamı "
+              "rayona atfedilen nüfustur ve fiilen yaşayanların sayısından çok farklı olabilir.",
+        "zh": f"在 Karabakh 和 East Zangezur 的{k}个单位（{nm}），不计算人均数字：DSK 在那里的人口数是归属于该区的人口，"
+              "可能与实际居民人数相差很大。",
+    }[lang]
+
+
+def above(key, hi):
+    """Units over the top of the colour range, highest first (build_rest.py's order: units.json, by value)."""
+    vals = [(u["code"], (u.get("econ") or {}).get(key)) for u in P.UNITS]
+    return [c for c, v in sorted(vals, key=lambda kv: -(kv[1] or 0)) if v is not None and v > hi]
+
+
+def lens_texts(lens, lang):
+    lid, (lo, hi) = lens["id"], lens["domain"]
+    d = date(DSK_DATE, lang)
+    ne = NAT.get("econ") or {}
+    if lid == "density":
+        return {
+            "az": dict(name="Əhali sıxlığı", unit="nəfər/km²",
+                       description=f"Hər şəhər və rayon üzrə 1 km²-ə düşən əhali, {d} vəziyyətinə. Rəqəm DSK-nındır (əhali ÷ ərazi); bir inzibati vahidin bütün altıbucaqlıları eyni rəngdədir. Rənglər altıbucaqlıların 2–98 faizil aralığını əhatə edir, kənar qiymətlər son rənglə çəkilir.",
+                       note="Qarabağ və Şərqi Zəngəzurda rəqəm rayona aid edilən əhalidir."),
+            "en": dict(name="Population density", unit="people/km²",
+                       description=f"People per km² in each city and district on {d}. The figure is DSK's (population ÷ area); all hexagons of an administrative unit share its colour. The colours span the 2nd–98th percentile of hexagons; values beyond are drawn in the end colours.",
+                       note="In Karabakh and East Zangezur the figure is the population attributed to the district."),
+            "tr": dict(name="Nüfus yoğunluğu", unit="kişi/km²",
+                       description=f"Her şehir ve rayonda kilometrekare başına düşen nüfus, {d} itibarıyla. Rakam DSK'nındır (nüfus ÷ yüzölçümü); bir idari birimin tüm altıgenleri aynı renktedir. Renkler altıgenlerin %2–98 yüzdelik aralığını kapsar; dışında kalan değerler uç renklerle çizilir.",
+                       note="Qarabağ ve Şərqi Zəngəzur'da rakam, rayona atfedilen nüfustur."),
+            "zh": dict(name="人口密度", unit="人/km²",
+                       description=f"截至{d}，各城市和区每平方公里的人口。数字来自 DSK（人口 ÷ 面积）；同一行政单位的所有六边形颜色相同。颜色覆盖六边形数值的第2至98百分位，超出范围的值以两端的颜色绘制。",
+                       note="在 Karabakh 和 East Zangezur，数字为归属于该区的人口。"),
+        }[lang]
+    if lid == "change":
+        return {
+            "az": dict(name="Əhali dəyişikliyi", unit="%, 2019 → 2026",
+                       description=f"2019-cu il siyahıyaalması ilə {d} arasında əhalinin dəyişməsi, faizlə. Hər iki rəqəm DSK-nındır. Şkala −10% ilə +10% arasıdır; ortadakı boz rəng dəyişikliyin olmamasıdır.",
+                       note="Ağdam, Ağdərə, Kəlbəcər və Tərtər birlikdə hesablanır: 2019-cu il rəqəmləri 2023-cü il sərhəd dəyişikliyindən əvvəlkidir. Qarabağ və Şərqi Zəngəzurda rəqəmlər rayona aid edilən əhalidir."),
+            "en": dict(name="Population change", unit="%, 2019 → 2026",
+                       description=f"Change in population between the 2019 census and {d}, in percent. Both figures are DSK's. The scale runs from −10% to +10%; the grey in the middle means no change.",
+                       note="Aghdam, Aghdara, Kalbajar and Tartar are computed together: the 2019 figures predate the 2023 boundary change. In Karabakh and East Zangezur the figures are the population attributed to the district."),
+            "tr": dict(name="Nüfus değişimi", unit="%, 2019 → 2026",
+                       description=f"2019 nüfus sayımı ile {d} arasındaki nüfus değişimi, yüzde olarak. İki rakam da DSK'nındır. Ölçek −%10 ile +%10 arasındadır; ortadaki gri, değişim olmadığını gösterir.",
+                       note="Ağdam, Ağdərə, Kəlbəcər ve Tərtər birlikte hesaplanır: 2019 rakamları 2023 sınır değişikliğinden öncesine aittir. Qarabağ ve Şərqi Zəngəzur'da rakamlar rayona atfedilen nüfustur."),
+            "zh": dict(name="人口变化", unit="%, 2019 → 2026",
+                       description=f"2019年人口普查至{d}之间的人口变化（百分比）。两个数字均来自 DSK。色标范围为−10%至+10%；中间的灰色表示没有变化。",
+                       note="Aghdam、Aghdara、Kalbajar 和 Tartar 合并计算：2019年的数字早于2023年的边界调整。在 Karabakh 和 East Zangezur，数字为归属于该区的人口。"),
+        }[lang]
+    if lid == "wage":
+        nat = n(round(ne["wage"]), lang)
+        ab = names(above("wage", hi), lang)
+        rng = f"{n(int(lo), lang)}–{n(int(hi), lang)} ₼"
+        return {
+            "az": dict(name="Orta aylıq əmək haqqı", unit=f"₼, {EY}",
+                       description=f"Muzdla işləyənlərin orta aylıq nominal əmək haqqı, {EY}, manatla. Rəqəm DSK-nındır (açıq data, cədvəl DT_AB_080); ölkə üzrə {nat} ₼. Bir inzibati vahidin bütün altıbucaqlıları eyni rəngdədir. Rənglər şəhər və rayonların 5–95 faizil aralığını ({rng}) əhatə edir; daha yüksək olanlar ({ab}) son rənglə çəkilir.",
+                       note=NMR["az"] + " Xankəndi və Ağdərə üçün rəqəmlər 2024-cü ildən başlayır."),
+            "en": dict(name="Average monthly wage", unit=f"₼, {EY}",
+                       description=f"Average monthly nominal wage of employees, {EY}, in manat. The figure is DSK's (open data, table DT_AB_080); national: {nat} ₼. All hexagons of an administrative unit share its colour. The colours span the 5th–95th percentile of cities and districts ({rng}); higher ones ({ab}) are drawn in the end colour.",
+                       note=NMR["en"] + " For Khankandi and Aghdara the figures start in 2024."),
+            "tr": dict(name="Ortalama aylık ücret", unit=f"₼, {EY}",
+                       description=f"Ücretli çalışanların ortalama aylık nominal ücreti, {EY}, manat olarak. Rakam DSK'nındır (açık veri, tablo DT_AB_080); ülke geneli {nat} ₼. Bir idari birimin tüm altıgenleri aynı renktedir. Renkler şehir ve rayonların %5–95 yüzdelik aralığını ({rng}) kapsar; daha yüksek olanlar ({ab}) uç renkle çizilir.",
+                       note=NMR["tr"] + " Xankəndi ve Ağdərə için rakamlar 2024'ten başlar."),
+            "zh": dict(name="月均工资", unit=f"₼, {EY}年",
+                       description=f"受雇人员的月均名义工资，{EY}年，单位为马纳特。数字来自 DSK（开放数据，表 DT_AB_080）；全国为{nat} ₼。同一行政单位的所有六边形颜色相同。颜色覆盖各城市和区的第5至95百分位（{rng}）；更高的（{ab}）以最末端的颜色绘制。",
+                       note=NMR["zh"] + "Khankandi 和 Aghdara 的数字从2024年开始。"),
+        }[lang]
+    if lid == "unemployment":
+        nu = ne["unemployment"]
+        nat = {"az": f"{nu:.1f}".replace(".", ",") + "%", "en": f"{nu:.1f}%", "tr": "%" + f"{nu:.1f}".replace(".", ","), "zh": f"{nu:.1f}%"}[lang]
+        return {
+            "az": dict(name="İşsizlik səviyyəsi", unit=f"%, {EY}",
+                       description=f"İşçi qüvvəsində işsizlərin payı, {EY}, faizlə. Rəqəm DSK-nındır (açıq data, cədvəl DT_AB_076). Ortadakı boz rəng ölkə üzrə səviyyədir ({nat}): mavi rənglər ondan aşağı, narıncı rənglər yuxarıdır. Şkala ±3 faiz bəndidir.",
+                       note=NMR["az"] + " Xankəndi və Ağdərə üçün DSK işsizlik rəqəmi vermir."),
+            "en": dict(name="Unemployment rate", unit=f"%, {EY}",
+                       description=f"Share of the unemployed in the labour force, {EY}, in percent. The figure is DSK's (open data, table DT_AB_076). The grey in the middle is the national level ({nat}): blue below it, orange above. The scale spans ±3 percentage points.",
+                       note=NMR["en"] + " DSK gives no unemployment figure for Khankandi and Aghdara."),
+            "tr": dict(name="İşsizlik oranı", unit=f"%, {EY}",
+                       description=f"İşsizlerin işgücü içindeki payı, {EY}, yüzde olarak. Rakam DSK'nındır (açık veri, tablo DT_AB_076). Ortadaki gri ülke genelindeki düzeydir ({nat}): maviler bunun altında, turuncular üstündedir. Ölçek ±3 yüzde puandır.",
+                       note=NMR["tr"] + " DSK, Xankəndi ve Ağdərə için işsizlik rakamı vermez."),
+            "zh": dict(name="失业率", unit=f"%, {EY}年",
+                       description=f"失业人员占劳动力的比例，{EY}年，百分比。数字来自 DSK（开放数据，表 DT_AB_076）。中间的灰色为全国水平（{nat}）：蓝色低于全国，橙色高于全国。色标范围为±3个百分点。",
+                       note=NMR["zh"] + "DSK 未公布 Khankandi 和 Aghdara 的失业率。"),
+        }[lang]
+    if lid in ("income", "trade", "investment"):
+        nat_v = ne.get(lid + "_pc")
+        over = above(lid + "_pc", hi)
+        rng = f"{n(round(lo), lang)}–{n(round(hi), lang)} ₼"
+        per12 = lid == "income"
+        T = {
+            "income": {"az": ("Adambaşına gəlir", "ayda", "Əhalinin gəlirləri adambaşına, ayda", "DSK-nın gəlirlər cəmi (açıq data, cədvəl DT_BA_362)", ""),
+                       "en": ("Income per person", "a month", "Population income per person, a month", "DSK's income total (open data, table DT_BA_362)", ""),
+                       "tr": ("Kişi başına gelir", "aylık", "Nüfusun gelirleri kişi başına, aylık", "DSK'nın gelir toplamı (açık veri, tablo DT_BA_362)", ""),
+                       "zh": ("人均收入", "每月", "居民人均收入（每月）", "DSK 的收入总额（开放数据，表 DT_BA_362）", "")},
+            "trade": {"az": ("Adambaşına pərakəndə ticarət", "ildə", "Pərakəndə ticarət dövriyyəsi adambaşına", "DSK-nın dövriyyə cəmi (açıq data, cədvəl DT_BG_025)", ""),
+                      "en": ("Retail trade per person", "a year", "Retail trade turnover per person", "DSK's turnover total (open data, table DT_BG_025)", ""),
+                      "tr": ("Kişi başına perakende ticaret", "yıllık", "Perakende ticaret hacmi kişi başına", "DSK'nın ticaret hacmi toplamı (açık veri, tablo DT_BG_025)", ""),
+                      "zh": ("人均零售额", "每年", "人均零售贸易额", "DSK 的零售贸易总额（开放数据，表 DT_BG_025）", "")},
+            "investment": {"az": ("Adambaşına investisiya", "ildə", "Əsas kapitala yönəldilmiş investisiyalar adambaşına",
+                                  "DSK-nın investisiya cəmi (açıq data, hər ərazi üçün ayrıca cədvəl, DT_BE_039–118)",
+                                  " Bir böyük layihə kiçik rayonun rəqəmini bir neçə dəfə artırır, ona görə rəqəm ildən-ilə kəskin dəyişir; şkala loqarifmikdir."),
+                           "en": ("Investment per person", "a year", "Fixed-capital investment per person",
+                                  "DSK's investment total (open data, a separate table for each area, DT_BE_039–118)",
+                                  " One large project can multiply a small district's figure, so it swings sharply from year to year; the scale is logarithmic."),
+                           "tr": ("Kişi başına yatırım", "yıllık", "Sabit sermayeye yapılan yatırımlar kişi başına",
+                                  "DSK'nın yatırım toplamı (açık veri, her bölge için ayrı tablo, DT_BE_039–118)",
+                                  " Tek bir büyük proje küçük bir rayonun rakamını birkaç kat artırabilir, bu yüzden rakam yıldan yıla sert değişir; ölçek logaritmiktir."),
+                           "zh": ("人均投资", "每年", "人均固定资产投资",
+                                  "DSK 的投资总额（开放数据，每个地区一张表，DT_BE_039–118）",
+                                  "一个大型项目就能让小区的数字成倍增长，因此数字逐年大幅波动；色标为对数刻度。")},
+        }[lid][lang]
+        name, per, head, method, extra = T
+        ov = names(over, lang)
+        if lang == "az":
+            desc = (f"{head}, {EY}, manatla. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({d})" + (" ÷ 12" if per12 else "")
+                    + "; DSK-nın açıq datasında şəhər və rayonlar üzrə adambaşına rəqəm yoxdur."
+                    + (f" Ölkə üzrə {n(round(nat_v), lang)} ₼." if nat_v else "") + extra
+                    + f" Rənglər şəhər və rayonların 5–95 faizil aralığını ({rng}) əhatə edir"
+                    + (f"; daha yüksək olanlar ({ov}) son rənglə çəkilir." if over else "."))
+            unit = f"₼ {per}, {EY}"
+        elif lang == "en":
+            desc = (f"{head}, {EY}, in manat. A CenPo calculation: {method} ÷ DSK's population ({d})" + (" ÷ 12" if per12 else "")
+                    + "; DSK's open data has no per-person figures by city and district."
+                    + (f" National: {n(round(nat_v), lang)} ₼." if nat_v else "") + extra
+                    + f" The colours span the 5th–95th percentile of cities and districts ({rng})"
+                    + (f"; higher ones ({ov}) are drawn in the end colour." if over else "."))
+            unit = f"₼ {per}, {EY}"
+        elif lang == "tr":
+            desc = (f"{head}, {EY}, manat olarak. CenPo hesaplamasıdır: {method} ÷ DSK'nın nüfusu ({d})" + (" ÷ 12" if per12 else "")
+                    + "; DSK'nın açık verisinde şehir ve rayon bazında kişi başına rakam yoktur."
+                    + (f" Ülke geneli {n(round(nat_v), lang)} ₼." if nat_v else "") + extra
+                    + f" Renkler şehir ve rayonların %5–95 yüzdelik aralığını ({rng}) kapsar"
+                    + (f"; daha yüksek olanlar ({ov}) uç renkle çizilir." if over else "."))
+            unit = f"₼ {per}, {EY}"
+        else:
+            desc = (f"{head}，{EY}年，单位为马纳特。CenPo 的计算：{method} ÷ DSK 的人口（{d}）" + (" ÷ 12" if per12 else "")
+                    + "；DSK 开放数据中没有按城市和区划分的人均数字。"
+                    + (f"全国为{n(round(nat_v), lang)} ₼。" if nat_v else "") + extra
+                    + f"颜色覆盖各城市和区的第5至95百分位（{rng}）"
+                    + (f"；更高的（{ov}）以最末端的颜色绘制。" if over else "。"))
+            unit = f"₼/{per[1:] if per.startswith('每') else per}, {EY}年"
+        return dict(name=name, unit=unit, description=desc, note=NMR[lang] + pc_note(lang))
+    if lid == "elev":
+        return {
+            "az": dict(name="Hündürlük", unit="m",
+                       description="Altıbucaqlının orta hündürlüyü, dəniz səviyyəsindən metrlə. NASA Visible Earth (GEBCO_08, 1′) üzrə hər altıbucaqlıda 81 nöqtə ölçülür; dəniz səviyyəsinə yaxın düzənliklər ETOPO1 (10′) ilə dəqiqləşdirilir. Şkala −28 m ilə 3 000 m arasıdır; daha yüksək altıbucaqlılar son rənglə çəkilir.",
+                       note="Təxmini: 1′ (≈1,5–1,9 km) şəbəkə, 8 bitlik mənbə (pillə ≈ 25 m)."),
+            "en": dict(name="Elevation", unit="m",
+                       description="Mean elevation of the hexagon above sea level, in metres. 81 points are sampled in each hexagon on NASA Visible Earth (GEBCO_08, 1′); lowlands near sea level are refined with ETOPO1 (10′). The scale runs from −28 m to 3,000 m; higher hexagons are drawn in the end colour.",
+                       note="Estimate: 1′ (≈1.5–1.9 km) grid, 8-bit source (step ≈ 25 m)."),
+            "tr": dict(name="Rakım", unit="m",
+                       description="Altıgenin deniz seviyesinden ortalama yüksekliği, metre olarak. NASA Visible Earth (GEBCO_08, 1′) üzerinde her altıgende 81 nokta ölçülür; deniz seviyesine yakın ovalar ETOPO1 (10′) ile iyileştirilir. Ölçek −28 m ile 3.000 m arasındadır; daha yüksek altıgenler uç renkle çizilir.",
+                       note="Tahmin: 1′ (≈1,5–1,9 km) ızgara, 8 bitlik kaynak (adım ≈ 25 m)."),
+            "zh": dict(name="海拔", unit="m",
+                       description="六边形的平均海拔（米）。在 NASA Visible Earth（GEBCO_08，1′）上每个六边形取81个点；接近海平面的低地用 ETOPO1（10′）细化。色标范围为−28米至3,000米；更高的六边形以最末端的颜色绘制。",
+                       note="估算：1′（约1.5–1.9公里）网格，8位数据源（步长约25米）。"),
+        }[lang]
+    raise SystemExit(f"build_i18n.py: no texts for lens {lid!r}; add them")
+
+
+GROUPS = {"people": ("Population", "Nüfus", "人口"), "prosperity": ("Economy", "Ekonomi", "经济"), "land": ("Land", "Arazi", "地形")}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# terrain tables (world.json), by id; rivers by name
+
+TABLES = {
+    "water": {0: (("Land", None), ("Kara", None), ("陆地", None)),
+              1: (("Sea", "Caspian Sea: away from the shore and deeper than 200 m (ETOPO1, measured from the sea surface)."),
+                  ("Deniz", "Hazar Denizi: kıyıdan uzak ve 200 m'den derin (ETOPO1, deniz yüzeyinden hesaplanır)."),
+                  ("海", "里海：远离海岸且深于200米（ETOPO1，从海面起算）。")),
+              2: (("Coastal water", "Caspian water next to land or shallower than 200 m."),
+                  ("Kıyı suyu", "Karaya bitişik veya 200 m'den sığ Hazar suyu."),
+                  ("近岸水域", "与陆地相邻或浅于200米的里海水域。")),
+              3: (("Lake, reservoir", "More than 7 of the hexagon's points lie inside a Natural Earth lake outline."),
+                  ("Göl, baraj gölü", "Altıgenin 7'den fazla noktası Natural Earth göl sınırının içindedir."),
+                  ("湖泊、水库", "六边形的7个以上取样点位于 Natural Earth 湖泊轮廓内。"))},
+    "relief": {0: (("Plain", "Ruggedness (standard deviation of elevation over the hexagon and its 6 neighbours) is under 75 m."),
+                   ("Ova", "Engebelilik (altıgen ve 6 komşusu üzerinden yüksekliğin standart sapması) 75 m'den azdır."),
+                   ("平原", "起伏度（六边形及其6个相邻六边形的海拔标准差）小于75米。")),
+               1: (("Hills", "Ruggedness ≥ 75 m, or mean elevation ≥ 500 m and ruggedness ≥ 35 m."),
+                   ("Tepelik", "Engebelilik ≥ 75 m ya da ortalama yükseklik ≥ 500 m ve engebelilik ≥ 35 m."),
+                   ("丘陵", "起伏度 ≥ 75米，或平均海拔 ≥ 500米且起伏度 ≥ 35米。")),
+               2: (("Mountains", "Ruggedness ≥ 180 m or mean elevation ≥ 1,700 m."),
+                   ("Dağ", "Engebelilik ≥ 180 m ya da ortalama yükseklik ≥ 1.700 m."),
+                   ("山地", "起伏度 ≥ 180米或平均海拔 ≥ 1,700米。")),
+               3: (("High mountains", "Mean elevation ≥ 2,700 m (alpine belt)."),
+                   ("Yüksek dağ", "Ortalama yükseklik ≥ 2.700 m (alpin kuşak)."),
+                   ("高山", "平均海拔 ≥ 2,700米（高山带）。"))},
+    "cover": {0: (("No data", "This prototype has no land-cover data; land is coloured by elevation."),
+                  ("Veri yok", "Bu prototipte arazi örtüsü verisi yoktur; arazi yüksekliğe göre renklendirilir."),
+                  ("无数据", "本原型没有土地覆盖数据；地面按海拔着色。")),
+              9: (("Urban area", "≥ 30% of the hexagon's land points lie inside a Natural Earth urban-area outline."),
+                  ("Kentsel alan", "Altıgenin kara noktalarının en az %30'u Natural Earth kentsel alan sınırının içindedir."),
+                  ("城市区域", "六边形陆地取样点中至少30%位于 Natural Earth 城市区域轮廓内。"))},
+}
+TABLE_NOTES = {
+    "water": ("The coastline comes from the official boundaries, lakes from Natural Earth 1:10m outlines. The Caspian's depth is from ETOPO1 (10′).",
+              "Kıyı çizgisi resmî sınırlardan, göller Natural Earth 1:10m sınırlarından alınmıştır. Hazar'ın derinliği ETOPO1 (10′) verisine göredir.",
+              "海岸线来自官方边界，湖泊来自 Natural Earth 1:10m 轮廓。里海深度依据 ETOPO1（10′）。"),
+    "relief": ("Elevation is from NASA Visible Earth (GEBCO_08, 1′, 8-bit): each step ≈ 25.1 m. Lowlands near sea level are refined with ETOPO1 (10′); the lowest value is −28 m. 81 points are sampled in each hexagon.",
+               "Yükseklik NASA Visible Earth (GEBCO_08, 1′, 8 bit) verisine göredir: her adım ≈ 25,1 m. Deniz seviyesine yakın ovalar ETOPO1 (10′) ile iyileştirilmiştir; en düşük değer −28 m'dir. Her altıgende 81 nokta ölçülür.",
+               "海拔依据 NASA Visible Earth（GEBCO_08，1′，8位）：每级约25.1米。接近海平面的低地用 ETOPO1（10′）细化；最低值为−28米。每个六边形取81个点。"),
+    "cover": ("Land cover (forest, cropland, pasture) is not part of this prototype.",
+              "Arazi örtüsü (orman, tarım alanı, mera) bu prototipe dahil değildir.",
+              "土地覆盖（森林、耕地、牧场）不在本原型之内。"),
+}
+RIVERS = {"Kür": ("Kura", "Kura", "库拉河"), "Araz": ("Aras", "Aras", "阿拉斯河"), "Bərgüşad": ("Bargushad", "Bərgüşad", "Bargushad"),
+          "Qabırrı": ("Gabirri", "Qabırrı", "Gabirri"), "Qanıx": ("Ganikh", "Qanıx", "Ganikh"), "Tərtər": ("Tartar", "Tərtər", "Tartar")}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# sources (sources.json), by hand; az_check is the Azerbaijani description they translate (stale → a warning)
+
+DSK_PUB = ("State Statistical Committee of the Republic of Azerbaijan", "Azerbaycan Cumhuriyeti Devlet İstatistik Komitesi",
+           "阿塞拜疆共和国国家统计委员会")
+ETSN_PUB = ("Ministry of Ecology and Natural Resources of the Republic of Azerbaijan", "Azerbaycan Cumhuriyeti Ekoloji ve Doğal Kaynaklar Bakanlığı",
+            "阿塞拜疆共和国生态与自然资源部")
+PD = ("Public domain", "Kamu malı", "公有领域")
+USED = {  # Azerbaijani "used for" labels
+    "Əhali": ("Population", "Nüfus", "人口"), "Ərazi": ("Area", "Yüzölçümü", "面积"),
+    "Əhali sıxlığı": ("Population density", "Nüfus yoğunluğu", "人口密度"), "Əhali dəyişikliyi": ("Population change", "Nüfus değişimi", "人口变化"),
+    "İqtisadi rayonlar": ("Economic regions", "Ekonomik bölgeler", "经济区"),
+    "Orta aylıq əmək haqqı": ("Average monthly wage", "Ortalama aylık ücret", "月均工资"),
+    "İşsizlik səviyyəsi": ("Unemployment rate", "İşsizlik oranı", "失业率"),
+    "Adambaşına gəlir": ("Income per person", "Kişi başına gelir", "人均收入"),
+    "Adambaşına pərakəndə ticarət": ("Retail trade per person", "Kişi başına perakende ticaret", "人均零售额"),
+    "Adambaşına investisiya": ("Investment per person", "Kişi başına yatırım", "人均投资"),
+    "Panellərdə İqtisadiyyat": ("Economy in the panels", "Panellerde Ekonomi", "面板中的经济"),
+    "Sərhədlər": ("Boundaries", "Sınırlar", "边界"), "Sahil xətti": ("Coastline", "Kıyı çizgisi", "海岸线"),
+    "Rayon mərkəzləri": ("District centres", "Rayon merkezleri", "区中心"),
+    "Qonşu ölkələr": ("Neighbouring countries", "Komşu ülkeler", "邻国"), "Göllər": ("Lakes", "Göller", "湖泊"),
+    "Çaylar": ("Rivers", "Nehirler", "河流"), "Şəhər əraziləri": ("Urban areas", "Kentsel alanlar", "城市区域"),
+    "Sahil və göllər": ("Coast and lakes", "Kıyı ve göller", "海岸与湖泊"),
+    "Relyef": ("Relief", "Rölyef", "地形"), "Hündürlük": ("Elevation", "Rakım", "海拔"),
+    "Xəzərin dərinliyi": ("Caspian depth", "Hazar'ın derinliği", "里海深度"), "Aran düzənlikləri": ("Aran lowlands", "Aran ovaları", "Aran 低地"),
+    "Şəhərlərin yeri": ("City locations", "Şehirlerin konumu", "城市位置"), "Xəritə mühərriki": ("Map engine", "Harita motoru", "地图引擎"),
+}
+
+
+def source_texts(s, i):
+    """(title, publisher, license, vintage, description) in language i (0 en, 1 tr, 2 zh), or None for an unknown id."""
+    L = ("en", "tr", "zh")[i]
+    d26 = date(DSK_DATE, L)
+    sid, desc = s["id"], s.get("description", "")
+    if sid == "dsk":
+        return (("Area, population and density (by economic region and administrative-territorial unit), table 2.4",
+                 "Yüzölçümü, nüfus ve nüfus yoğunluğu (ekonomik bölgeler ve idari-bölgesel birimler bazında), tablo 2.4",
+                 "面积、人口与人口密度（按经济区和行政区划单位），表2.4")[i], DSK_PUB[i],
+                ("DSK terms of use", "DSK kullanım koşulları", "DSK 使用条款")[i],
+                (f"{d26}; 2019 census", f"{d26}; 2019 nüfus sayımı", f"{d26}；2019年人口普查")[i],
+                ("Area of every city and district (including the Caspian islands), population at the 2019 census and at the start of 2026, and population density. All population figures in the panels and the Population density and Population change layers come from this table. In the districts of Karabakh and East Zangezur the figure is the population DSK attributes to the district.",
+                 "Her şehir ve rayonun yüzölçümü (Hazar'daki adalar dahil), 2019 nüfus sayımına ve 2026 başına göre nüfusu ve nüfus yoğunluğu. Panellerdeki tüm nüfus rakamları ile Nüfus yoğunluğu ve Nüfus değişimi katmanları bu tablodan gelir. Qarabağ ve Şərqi Zəngəzur rayonlarında rakam, DSK'nın o rayona atfettiği nüfustur.",
+                 "每个城市和区的面积（含里海岛屿）、2019年普查和2026年初的人口以及人口密度。面板中的全部人口数字以及“人口密度”和“人口变化”图层均来自此表。在 Karabakh 和 East Zangezur 的各区，数字为 DSK 归属于该区的人口。")[i])
+    if sid == "decree_2021":
+        return (("Presidential Decree on the new division of economic regions in the Republic of Azerbaijan",
+                 "Azerbaycan Cumhuriyeti'nde ekonomik bölgelerin yeni bölünüşü hakkında Cumhurbaşkanlığı Kararnamesi",
+                 "关于阿塞拜疆共和国经济区新划分的总统令")[i],
+                ("President of the Republic of Azerbaijan", "Azerbaycan Cumhuriyeti Cumhurbaşkanı", "阿塞拜疆共和国总统")[i],
+                ("Official document", "Resmî belge", "官方文件")[i], date("07.07.2021", L),
+                ("The 14 economic regions and the cities and districts in them. The map's division follows item 1 of this decree; Aghdara District, re-established in 2023, is in the Karabakh economic region in DSK's table.",
+                 "14 ekonomik bölge ve bunlara bağlı şehir ve rayonlar. Haritadaki bölünüş bu Kararnamenin 1. maddesine uygundur; 2023'te yeniden kurulan Ağdərə rayonu DSK tablosunda Qarabağ ekonomik bölgesindedir.",
+                 "14个经济区及其所辖城市和区。地图的划分依据该总统令第1条；2023年恢复设立的 Aghdara 区在 DSK 表中属于 Karabakh 经济区。")[i])
+    if sid == "dsk_open_data":
+        m = re.match(r"(\d{4})–(\d{4});", s.get("vintage", ""))
+        y0, y1 = (m.group(1), m.group(2)) if m else ("2015", str(EY))
+        return (("DSK open data: wages, unemployment, population income, retail trade, investment (by economic region and administrative-territorial unit)",
+                 "DSK açık verisi: ücretler, işsizlik, nüfusun gelirleri, perakende ticaret, yatırımlar (ekonomik bölgeler ve idari-bölgesel birimler bazında)",
+                 "DSK 开放数据：工资、失业、居民收入、零售贸易、投资（按经济区和行政区划单位）")[i], DSK_PUB[i], s.get("license", ""),
+                (f"{y0}–{y1}; downloaded {date('04.12.2026', L)}", f"{y0}–{y1}; {date('04.12.2026', L)} tarihinde indirildi",
+                 f"{y0}–{y1}；{date('04.12.2026', L)}下载")[i],
+                ("From DSK's open data API: DT_AB_080 — average monthly nominal wage by economic region and administrative-territorial unit, manat (2015–2025); DT_AB_076 — unemployment rate of the population by economic region and administrative-territorial unit, percent (2015–2025); DT_BA_362 — population income by economic region and administrative-territorial unit, thousand manat (2015–2025 used); DT_BG_025 — retail trade turnover by economic region and administrative-territorial unit, thousand manat (2015–2025 used); DT_BE_039…DT_BE_118 — fixed-capital investment and the value of construction work by area, 80 tables; item used 002001: investment, thousand manat (2016–2025). The API's JSON answer is converted to CSV with the numbers unchanged: one row per DSK item (name and a value per year); for investment one row from each area's table. The Nakhchivan Autonomous Republic is given only as a total.",
+                 "DSK'nın açık veri API'sinden: DT_AB_080 — ekonomik bölgeler ve idari-bölgesel birimler bazında ortalama aylık nominal ücret, manat (2015–2025); DT_AB_076 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun işsizlik oranı, yüzde (2015–2025); DT_BA_362 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun gelirleri, bin manat (2015–2025 alındı); DT_BG_025 — ekonomik bölgeler ve idari-bölgesel birimler bazında perakende ticaret hacmi, bin manat (2015–2025 alındı); DT_BE_039…DT_BE_118 — bölgelere göre sabit sermaye yatırımları ve inşaat işlerinin değeri, 80 tablo; alınan kalem 002001: yatırımlar, bin manat (2016–2025). API'nin JSON yanıtı rakamlar değiştirilmeden CSV'ye dönüştürüldü: her DSK kalemi bir satırdır (ad ve yıllara göre değer); yatırım için her bölgenin tablosundan bir satır. Naxçıvan Özerk Cumhuriyeti yalnızca toplam rakamla verilir.",
+                 "来自 DSK 开放数据 API：DT_AB_080 — 按经济区和行政区划单位的月均名义工资，马纳特（2015–2025）；DT_AB_076 — 按经济区和行政区划单位的人口失业率，百分比（2015–2025）；DT_BA_362 — 按经济区和行政区划单位的居民收入，千马纳特（采用2015–2025）；DT_BG_025 — 按经济区和行政区划单位的零售贸易额，千马纳特（采用2015–2025）；DT_BE_039…DT_BE_118 — 按地区的固定资产投资和建筑工程价值，共80张表；采用项目002001：投资，千马纳特（2016–2025）。API 的 JSON 响应已转换为 CSV，数字未作改动：每个 DSK 项目一行（名称及各年数值）；投资取每个地区表中的一行。纳希切万自治共和国只有总数。")[i])
+    if sid == "cenpo_per_capita":
+        note = pc_note(L).strip()
+        return (("Income, retail trade and investment per person (CenPo calculation)", "Kişi başına gelir, perakende ticaret ve yatırım (CenPo hesaplaması)",
+                 "人均收入、零售贸易和投资（CenPo 计算）")[i], "CenPo", "CC BY 4.0",
+                (f"{EY}; population {d26}", f"{EY}; nüfus {d26}", f"{EY}年；人口{d26}")[i],
+                (f"DSK's open data has no per-person figures by city and district, so CenPo computes them from two official figures: DSK's annual total ({EY}; population income, retail trade turnover, fixed-capital investment) ÷ DSK's population on {d26}; income is divided by 12 (monthly), the others are yearly. DSK divides its per-person figures by the year's average population; the difference from the end-of-year population is usually under 1%. The Nakhchivan AR's units show the AR's figure. {note} No per-person figure is given for these two economic regions either.",
+                 f"DSK'nın açık verisinde şehir ve rayon bazında kişi başına rakam yoktur; bu yüzden CenPo bunu iki resmî rakamdan hesaplar: DSK'nın yıllık toplamı ({EY}; nüfusun gelirleri, perakende ticaret hacmi, sabit sermaye yatırımları) ÷ DSK'nın {d26} tarihli nüfusu; gelir 12'ye bölünür (aylık), diğerleri yıllıktır. DSK kişi başına rakamları yılın ortalama nüfusuna böler; yıl sonu nüfusuyla fark genellikle %1'den azdır. Naxçıvan Özerk Cumhuriyeti'nin birimleri cumhuriyetin rakamını gösterir. {note} Bu iki ekonomik bölge için de kişi başına rakam verilmez.",
+                 f"DSK 开放数据中没有按城市和区划分的人均数字，因此 CenPo 用两个官方数字计算：DSK 的年度总数（{EY}年；居民收入、零售贸易额、固定资产投资）÷ DSK 截至{d26}的人口；收入再除以12（按月），其余按年。DSK 的人均数字按全年平均人口计算；与年末人口的差异通常小于1%。纳希切万自治共和国的各单位显示该共和国的数字。{note}这两个经济区也不提供人均数字。")[i])
+    if sid == "official_boundaries":
+        m = re.search(r"(\d+) vahiddə xəritədəki sahə DSK rəqəmindən 10%-dən çox fərqlənir: (.+?)\. Bu, iki", desc)
+        diffs = ""
+        if m:
+            items = []
+            for part in m.group(2).split(", "):
+                nm, v = part.rsplit(" ", 1)
+                u = BY_NAME.get(nm)
+                sign, num_ = v[0], float(v[1:].rstrip("%").replace(",", "."))
+                pv = P.num(num_, L, 1)
+                items.append(f"{P.uname(u, L) if u else nm} {sign}{'%' + pv if L == 'tr' else pv + '%'}")
+            sep = "、" if L == "zh" else ", "
+            k = m.group(1)
+            diffs = (f" In {k} units the area on the map differs from DSK's figure by more than 10%: {sep.join(items)}. This is a difference between two official sources; the panels show DSK's figure.",
+                     f" {k} birimde haritadaki alan DSK rakamından %10'dan fazla farklıdır: {sep.join(items)}. Bu, iki resmî kaynak arasındaki farktır; panellerde DSK'nın rakamı gösterilir.",
+                     f"有{k}个单位的地图面积与 DSK 数字相差超过10%：{sep.join(items)}。这是两个官方来源之间的差异；面板中显示 DSK 的数字。")[i]
+        return (("Districts of Azerbaijan (Geodesy and Cartography Agency)", "Azerbaycan'ın rayonları (Jeodezi ve Kartografya Ajansı)",
+                 "阿塞拜疆各区（大地测量与制图局）")[i], ETSN_PUB[i], s.get("license", ""), date(s.get("vintage") or "", L),
+                ("Boundaries of cities and districts, the country outline and the coastline. Each unit's area is checked automatically against DSK's official area (ingest_official.py).",
+                 "Şehir ve rayon sınırları, ülke sınırı ve kıyı çizgisi. Her birimin alanı DSK'nın resmî yüzölçümü rakamıyla otomatik olarak karşılaştırılır (ingest_official.py).",
+                 "城市和区的边界、国界轮廓和海岸线。每个单位的面积都自动与 DSK 的官方面积核对（ingest_official.py）。")[i] + diffs)
+    if sid == "etsn_places":
+        m = re.match(r"([\d\s]+) yaşayış məntəqəsi \(([\d\s]+) şəhər, ([\d\s]+) qəsəbə, ([\d\s]+) kənd\)", desc)
+        c = [int(re.sub(r"\D", "", x)) for x in m.groups()] if m else [0, 0, 0, 0]
+        cn = re.search(r"Xəritədə hələlik (.+?) rayonunun mərkəzi", desc)
+        centres = [x.strip() for x in cn.group(1).split(",")] if cn else []
+        cnames = ("、" if L == "zh" else ", ").join(P.uname(BY_NAME[x], L) if x in BY_NAME else x for x in centres)
+        f = [P.num(x, L) for x in c]
+        return (("Cities and administrative-territorial units of Azerbaijan (Geodesy and Cartography Agency)",
+                 "Azerbaycan'ın şehirleri ve idari-bölgesel birimleri (Jeodezi ve Kartografya Ajansı)",
+                 "阿塞拜疆的城市和行政区划单位（大地测量与制图局）")[i], ETSN_PUB[i], s.get("license", ""), date(s.get("vintage") or "", L),
+                (f"{f[0]} settlements ({f[1]} cities, {f[2]} urban-type settlements, {f[3]} villages) with their official names. On the map, for now, the centre of {cnames} District comes from this list (it is not in GeoNames).",
+                 f"{f[0]} yerleşim yeri ({f[1]} şehir, {f[2]} kasaba, {f[3]} köy) resmî adlarıyla. Haritada şimdilik {cnames} rayonunun merkezi bu listeden alınmıştır (GeoNames'te yoktur).",
+                 f"{f[0]}个居民点（{f[1]}个城市、{f[2]}个镇、{f[3]}个村），附官方名称。目前地图上 {cnames} 区的中心取自此列表（GeoNames 中没有）。")[i])
+    if sid == "natural_earth":
+        return (("Natural Earth 1:10m: countries, administrative units, lakes, rivers, urban areas", "Natural Earth 1:10m: ülkeler, idari birimler, göller, nehirler, kentsel alanlar",
+                 "Natural Earth 1:10m：国家、行政单位、湖泊、河流、城市区域")[i], "Natural Earth", PD[i], s.get("vintage", ""),
+                ("Neighbouring countries, lakes, rivers and urban areas. The boundaries are from the official source.",
+                 "Komşu ülkeler, göller, nehirler ve kentsel alanlar. Sınırlar resmî kaynaktandır.",
+                 "邻国、湖泊、河流和城市区域。边界来自官方来源。")[i] if "Sərhədlər rəsmi mənbədəndir" in desc else
+                ("Country and district outlines, coastline, lakes, rivers and urban areas. For the prototype, not official boundary data. Natural Earth's old names are replaced with the official names here. Aghdara District, re-established in 2023, is not in these outlines.",
+                 "Ülke ve rayon sınırları, kıyı çizgisi, göller, nehirler ve kentsel alanlar. Prototip içindir, resmî sınır verisi değildir. Natural Earth'ün eski adları burada resmî adlarla değiştirilmiştir. 2023'te yeniden kurulan Ağdərə rayonu bu sınırlarda yoktur.",
+                 "国家和区的轮廓、海岸线、湖泊、河流和城市区域。仅用于原型，并非官方边界数据。Natural Earth 的旧名称在此已替换为官方名称。2023年恢复设立的 Aghdara 区不在这些轮廓中。")[i])
+    if sid == "nasa_gebco":
+        return (("NASA Visible Earth: Topography (based on GEBCO_08, 21600×10800)", "NASA Visible Earth: Topografya (GEBCO_08 tabanlı, 21600×10800)",
+                 "NASA Visible Earth：地形（基于 GEBCO_08，21600×10800）")[i], s.get("publisher", ""), PD[i], s.get("vintage", ""),
+                ("Land elevation on a 1′ grid as an 8-bit image (0 = sea level, 255 = 6,400 m). The step size was checked against ETOPO1 (24.4–24.9 m).",
+                 "Kara yüksekliği 1′ ızgarada, 8 bitlik görüntü olarak (0 = deniz seviyesi, 255 = 6.400 m). Adım büyüklüğü ETOPO1 ile doğrulandı (24,4–24,9 m).",
+                 "1′网格的陆地海拔，8位图像（0 = 海平面，255 = 6,400米）。步长已用 ETOPO1 核对（24.4–24.9米）。")[i])
+    if sid == "etopo1":
+        return (("ETOPO1 (ice surface), 10′ grid", "ETOPO1 (buz yüzeyi), 10′ ızgara", "ETOPO1（冰面），10′网格")[i], s.get("publisher", ""), PD[i],
+                ("2009 (10′ version 2021)", "2009 (10′ sürümü 2021)", "2009（10′版本2021）")[i],
+                ("Depth of the Caspian and refinement of the lowlands near sea level.", "Hazar'ın derinliği ve deniz seviyesine yakın ovaların iyileştirilmesi.",
+                 "里海深度及接近海平面低地的细化。")[i])
+    if sid == "geonames":
+        return (("GeoNames: coordinates of city and district centres", "GeoNames: şehir ve rayon merkezlerinin koordinatları", "GeoNames：城市和区中心的坐标")[i],
+                "GeoNames", "CC BY 4.0", s.get("vintage", ""),
+                ("Location of city and district centres. Names follow the official Azerbaijani names.",
+                 "Şehir ve rayon merkezlerinin konumu. Adlar resmî Azerbaycanca adlarıyla yazılmıştır.",
+                 "城市和区中心的位置。名称以官方阿塞拜疆语名称为准。")[i])
+    if sid == "usaciv":
+        return (("usaciv: map engine", "usaciv: harita motoru", "usaciv：地图引擎")[i], "Andrej Karpathy", "MIT", s.get("vintage", ""),
+                ("Drawing of the hexagon map, the camera, the layers and the panels are adapted from this open-source engine.",
+                 "Altıgen haritanın çizimi, kamera, katmanlar ve paneller bu açık kaynaklı motordan uyarlanmıştır.",
+                 "六边形地图的绘制、镜头、图层和面板均改编自这一开源引擎。")[i])
+    return None
+
+
+# the Azerbaijani descriptions the hand translations above were made from (a change → warning)
+SOURCE_AZ_SEEN = {
+    "dsk": "Hər şəhər və rayonun ərazisi (Xəzərdəki adalar daxil), 2019-cu il siyahıyaalmasına və 2026-cı ilin əvvəlinə əhalisi",
+    "decree_2021": "14 iqtisadi rayon və onlara daxil olan şəhər və rayonlar.",
+    "dsk_open_data": "DSK-nın açıq data API-sindən: DT_AB_080",
+    "cenpo_per_capita": "DSK-nın açıq datasında şəhər və rayonlar üzrə adambaşına rəqəm yoxdur",
+    "official_boundaries": "Şəhər və rayonların sərhədləri, ölkə konturu və sahil xətti.",
+    "etsn_places": "yaşayış məntəqəsi",
+    "natural_earth": "Qonşu ölkələr, göllər, çaylar və şəhər əraziləri.",
+    "nasa_gebco": "Qurunun hündürlüyü 1′ şəbəkədə",
+    "etopo1": "Xəzərin dərinliyi və dəniz səviyyəsinə yaxın düzənliklərin dəqiqləşdirilməsi.",
+    "geonames": "Şəhər və rayon mərkəzlərinin yeri.",
+    "usaciv": "Altıbucaqlı xəritənin çəkilməsi",
+}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+
+def check_lenses():
+    """The rebuilt Azerbaijani lens texts must equal lenses.json, or the translations would say something else."""
+    bad = []
+    for lens in LENSES["lenses"]:
+        az = lens_texts(lens, "az")
+        for k in ("name", "unit", "description", "note"):
+            if az[k] != lens.get(k):
+                bad.append(f"{lens['id']}.{k}:\n  lenses.json: {lens.get(k)!r}\n  rebuilt:     {az[k]!r}")
+    if bad:
+        raise SystemExit("build_i18n.py: lens texts differ from lenses.json (update lens_texts):\n" + "\n".join(bad))
+
+
+def check_ui(web):
+    have = {r[0] for r in UI}
+    missing = [k for k in i18n_keys.keys(web) if k not in have]
+    if missing:
+        raise SystemExit("build_i18n.py: no translation for:\n" + "\n".join(json.dumps(k, ensure_ascii=False) for k in missing))
+    for r in UI:
+        for x in r[1:]:
+            if set(re.findall(r"\{\w+\}", r[0])) != set(re.findall(r"\{\w+\}", x)):
+                raise SystemExit(f"build_i18n.py: placeholders differ: {r[0]!r} → {x!r}")
+
+
+def data_file(lang):
+    i = LANGS.index(lang)
+    out = {"lang": lang, "names": {"units": {}, "regions": {}, "baku": {}, "rivers": {}}, "notes": {}, "tables": {}, "lenses": {},
+           "groups": {}, "sources": {}, "pages": {"units": {}, "regions": {}}}
+    for u in P.UNITS:
+        out["names"]["units"][u["code"]] = {"name": P.uname(u, lang), "full": P.ufull(u, lang)}
+        out["pages"]["units"][u["code"]] = P.unit_path(u["code"], lang)
+        for nt in u.get("notes") or []:
+            out["notes"][nt] = P.note_text(nt, lang)
+    for s in P.STATES:
+        out["names"]["regions"][s["fips"]] = {"name": P.rname(s, lang), "full": P.rfull(s, lang)}
+        out["pages"]["regions"][s["fips"]] = P.region_path(s["fips"], lang)
+        for nt in s.get("notes") or []:
+            out["notes"][nt] = P.note_text(nt, lang)
+    for b in P.U.get("baku_districts") or []:
+        out["names"]["baku"][b["name"]] = b["name"] if lang == "tr" else re.sub(r"\s+district$", "", b["name_en"], flags=re.I)
+    for az, tr3 in RIVERS.items():
+        out["names"]["rivers"][az] = tr3[i]
+    for kind, rows in TABLES.items():
+        out["tables"][kind] = {str(k): {"name": v[i][0], **({"rule": v[i][1]} if v[i][1] else {})} for k, v in rows.items()}
+    out["tables"]["notes"] = {k: v[i] for k, v in TABLE_NOTES.items()}
+    for lens in LENSES["lenses"]:
+        out["lenses"][lens["id"]] = lens_texts(lens, lang)
+    for g in LENSES.get("groups") or []:
+        out["groups"][g["id"]] = GROUPS.get(g["id"], (g["name"],) * 3)[i]
+    vint = LENSES.get("vintage", "")
+    out["vintage"] = re.sub(r"\d\d\.\d\d\.\d{4}", lambda m: date(m.group(0), lang), vint).replace(", ", "，" if lang == "zh" else ", ")
+    for s in SRC:
+        tx = source_texts(s, i)
+        if not tx:
+            print(f"  warning: source {s['id']!r} has no {lang} text")
+            continue
+        title, pub, lic, vin, desc = tx
+        out["sources"][s["id"]] = {"title": title, "publisher": pub, "license": lic, "vintage": vin, "description": desc,
+                                   "used_for": [USED.get(x, (x,) * 3)[i] for x in s.get("used_for") or []]}
+    b = P.BOUND
+    if b:
+        out["boundaries"] = {"publisher": ETSN_PUB[i], "short": ("Ministry of Ecology and Natural Resources", "Ekoloji ve Doğal Kaynaklar Bakanlığı",
+                                                                "生态与自然资源部")[i], "date": date(b.get("date") or "", lang)}
+    out["date"] = date(DSK_DATE, lang)
+    return out
+
+
+def ui_file(lang):
+    i = ("en", "tr", "zh").index(lang) + 1
+    d = {r[0]: r[i] for r in UI}
+    body = json.dumps(d, ensure_ascii=False, indent=1)
+    return (f"// CenPo map interface, {P.LANG_NAME[lang]}: Azerbaijani source text → translation.\n"
+            f"// Generated by pipeline/build_i18n.py from pipeline/i18n_ui.py; edit the table there, not this file.\n"
+            f"export default {body};\n")
+
+
+def main():
+    check_lenses()
+    check_ui(WEB)
+    for s in SRC:
+        seen = SOURCE_AZ_SEEN.get(s["id"])
+        if seen and seen not in s.get("description", ""):
+            print(f"  warning: the Azerbaijani description of source {s['id']!r} changed; check its translations")
+    (WEB / "js" / "i18n").mkdir(exist_ok=True)
+    (DATA / "i18n").mkdir(exist_ok=True)
+    for lang in LANGS:
+        (WEB / "js" / "i18n" / f"{lang}.js").write_text(ui_file(lang), encoding="utf-8")
+        (DATA / "i18n" / f"{lang}.json").write_text(json.dumps(data_file(lang), ensure_ascii=False, separators=(",", ":")) + "\n",
+                                                    encoding="utf-8")
+    print(f"i18n: {len(UI)} interface strings, data texts for {', '.join(LANGS)}")
+
+
+if __name__ == "__main__":
+    main()
