@@ -12,8 +12,8 @@ Status: **prototip**. Sərhədlər hələ rəsmi deyil (Natural Earth); etibarl�
 |---|---|
 | `web/` | Statik sayt (Cloudflare Pages bu qovluğu yayımlayır, build yoxdur). `web/data/` emal olunmuş data, açıq JSON. |
 | `pipeline/` | Datanı xam mənbələrdən quran Python skriptləri və testlər |
-| `data/manifest.json` | Xam faylların siyahısı: mənbə, lisenziya, ölçü, sha256, release-dəki asset adı |
-| `data_raw/` | Xam fayllar (gitdə yalnız DSK cədvəli; qalanı `fetch_raw.py` ilə `raw-v1` release-indən) |
+| `data/manifest.json` | Xam faylların siyahısı: mənbə, lisenziya, ölçü, sha256 |
+| `data_raw/` | Xam fayllar (gitdə yalnız DSK cədvəli; qalanı `fetch_raw.py` ilə [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-sundan) |
 | `docs/` | Yerləşdirmə (`deploy.md`) və DNS (`dns.md`) |
 
 ## Saytı lokal işə salmaq
@@ -58,7 +58,7 @@ python3 pipeline/tests/test_official.py data_raw --build
 ## Yerləşdirmə və saxlama
 
 - Kod və emal olunmuş data: bu repo (GitHub). `main` branch-ı Cloudflare Pages-ə avtomatik yayımlanır.
-- Xam data: bu repo-nun [`raw-v1` release-i](https://github.com/CENPO-CenterOfPower/cenpo/releases/tag/raw-v1) (12 fayl, 137 MB). Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` istənilən güzgünü qəbul edir.
+- Xam data: ayrıca [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-su (12 fayl, 137 MB), manifest konkret commit-ə bağlıdır. Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` eyni quruluşlu istənilən güzgünü qəbul edir.
 - Ətraflı: `docs/deploy.md`.
 
 ## Lisenziya

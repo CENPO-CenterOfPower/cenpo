@@ -1,6 +1,6 @@
 # Data mənbələri və lisenziyalar
 
-Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar bu repo-nun [`raw-v1` release-ində](https://github.com/CENPO-CenterOfPower/cenpo/releases/tag/raw-v1) saxlanılır, `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. Git tarixçəsində yalnız DSK cədvəli (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
+Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar ayrıca [CENPO-CenterOfPower/cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-sunda dəyişdirilmədən saxlanılır, `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. Bu repo-da yalnız DSK cədvəli (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
 
 | Mənbə | Nə üçün | Lisenziya | Versiya |
 |---|---|---|---|

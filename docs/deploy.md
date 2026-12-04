@@ -1,12 +1,13 @@
-# Yerləşdirmə: GitHub → Cloudflare Pages, xam data → GitHub Releases
+# Yerləşdirmə: GitHub → Cloudflare Pages, xam data → cenpo-data repo-su
 
-Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDaddy-də qeydiyyatda qalır), kod və emal olunmuş data açıq GitHub repo-sunda, xam data həmin repo-nun release-ində (bölmə 4). Cloudflare: WESA-nın mövcud hesabı (Kanan.atakisiyev@wesa.az); CenPo orada ayrıca Pages layihəsi və ayrıca zona kimidir. CenPo sonra ayrıca hesaba keçərsə, zona və layihə bu repo-dan yenidən qurulur.
+Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDaddy-də qeydiyyatda qalır), kod və emal olunmuş data açıq GitHub repo-sunda, xam data ayrıca `cenpo-data` repo-sunda (bölmə 4). Cloudflare: WESA-nın mövcud hesabı (Kanan.atakisiyev@wesa.az); CenPo orada ayrıca Pages layihəsi və ayrıca zona kimidir. CenPo sonra ayrıca hesaba keçərsə, zona və layihə bu repo-dan yenidən qurulur.
 
 ## 1. GitHub
 
 - Təşkilat `CENPO-CenterOfPower` (Free plan), repo `cenpo`, **public**: https://github.com/CENPO-CenterOfPower/cenpo
 - `main` = canlı sayt; hər dəyişiklik ayrıca branch və pull request ilə.
-- Quraşdırılmış GitHub tətbiqləri (yalnız `cenpo` repo-su): Claude (kod yükləmək üçün), Cloudflare Workers and Pages (deploy üçün).
+- Data repo `cenpo-data` (**public**): xam fayllar, bölmə 4.
+- Quraşdırılmış GitHub tətbiqləri: Claude (`cenpo` və `cenpo-data`, kod və data yükləmək üçün), Cloudflare Workers and Pages (yalnız `cenpo`, deploy üçün).
 
 ## 2. Cloudflare Pages
 
@@ -19,18 +20,20 @@ Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDadd
 - Zona `cenpo.com`, Free plan, **Active** (04.12.2026). Nameserverlər: `byron.ns.cloudflare.com`, `teresa.ns.cloudflare.com` (GoDaddy-də 04.12.2026-da dəyişdirilib).
 - Qeydlərin tam siyahısı və poçt qaydaları: `docs/dns.md`.
 
-## 4. Xam data: GitHub Releases
+## 4. Xam data: ayrıca repo `cenpo-data`
 
-Qərar (04.12.2026, Kanan): R2 WESA hesabında aktiv deyil, aktiv etmək isə hesabdakı WESA kartını R2 abunəsinə bağlayır. Ona görə xam fayllar indilik repo-nun release-indədir.
+Qərar (04.12.2026, Kanan): R2 WESA hesabında aktiv deyil, aktiv etmək isə hesabdakı WESA kartını R2 abunəsinə bağlayır. GitHub release-i bu iş sessiyasından yaratmaq mümkün olmadı. Ona görə xam fayllar ayrıca public repo-dadır.
 
-- Release `raw-v1`: 12 fayl, 137 MB. Asset adları və sha256 `data/manifest.json`-dadır; `pipeline/fetch_raw.py` onları endirib yoxlayır.
-- Yeni xam fayl və ya yeni versiya: yeni release (`raw-v2`), manifest-də `base_url` və hash-lər yenilənir. Köhnə release silinmir, köhnə commit-lər öz datası ilə qurulmağa davam edir.
-- Hədd: hər asset 2 GB-dan kiçik olmalıdır; endirmə pulsuzdur.
+- Repo: https://github.com/CENPO-CenterOfPower/cenpo-data. Fayllar `data_raw/` ilə eyni yolla, dəyişdirilmədən saxlanılır (`.gitattributes`: `* -text`). `SHA256SUMS` və mənbə cədvəli oradadır.
+- `data/manifest.json`-da `base_url` = `https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/<commit>`. Versiya commit-ə bağlanır; `fetch_raw.py` `<base_url>/<path>` endirir və sha256-ı yoxlayır.
+- v1: commit `53976a3` (04.12.2026), 12 fayl, 137 MB.
+- Yeni xam fayl və ya yeni versiya: `cenpo-data`-ya commit, sonra burada manifest-də `base_url` (yeni commit) və hash-lər yenilənir. Tarixçə yenidən yazılmır.
+- Hədd: GitHub-da hər fayl 100 MB-dan kiçik olmalıdır (50 MB-dan böyük faylda xəbərdarlıq verir).
 
 ### R2 (sonra, data böyüyəndə)
 
 - R2-ni aktiv etmək ödəniş qərarıdır (hesabdakı kart abunəyə bağlanır), onu Kanan verir.
-- Bucket `cenpo-data` → Custom domain `data.cenpo.com` (açıq oxuma). Fayllar eyni asset adları ilə yüklənir, manifest-də yalnız `base_url` dəyişir.
+- Bucket `cenpo-data` → Custom domain `data.cenpo.com` (açıq oxuma). Fayllar eyni yollarla yüklənir, manifest-də yalnız `base_url` dəyişir.
 - Pulsuz hədd: ayda 10 GB saxlama, 1 mln A və 10 mln B əməliyyatı; çıxış trafiki pulsuzdur.
 
 ## Yoxlama
@@ -38,4 +41,4 @@ Qərar (04.12.2026, Kanan): R2 WESA hesabında aktiv deyil, aktiv etmək isə he
 - [x] `https://cenpo.com` və `https://www.cenpo.com` xəritəni açır, SSL keçərlidir (04.12.2026).
 - [ ] `https://cenpo.com/data/world.json` cavabında `access-control-allow-origin: *` var.
 - [x] `drive.cenpo.com` əvvəlki kimi işləyir. [ ] cenpo.com poçtu göndərir və qəbul edir.
-- [ ] `python3 pipeline/fetch_raw.py` bütün faylları `raw-v1` release-indən endirir və hash-ləri keçir.
+- [x] `python3 pipeline/fetch_raw.py` bütün faylları `cenpo-data`-dan endirir və hash-ləri keçir (04.12.2026, 12/12).
