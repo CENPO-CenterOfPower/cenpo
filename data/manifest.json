@@ -1,7 +1,7 @@
 {
  "name": "CenPo raw inputs",
- "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v3 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
- "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/bf866ed053fbfe6acd893d8d941ba89441fba0bc",
+ "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v4 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
+ "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/066587afc3f232932e54e84a4d6ca774b9dec112",
  "files": [
   {
    "path": "ne/ne_10m_admin_0_countries.geojson",
@@ -145,6 +145,42 @@
    "license": "CC0 (opendata.az)",
    "version": "2015–2025",
    "note": "API-nin JSON cavabının CSV forması: hər DSK bəndi üçün bir sətir, rəqəmlər dəyişməyib",
+   "retrieved": "2026-12-04",
+   "in_git": true
+  },
+  {
+   "path": "dsk/api/DT_BA_362.csv",
+   "bytes": 9685,
+   "sha256": "1be948900a0e0a5330a4a26fe7d0737ae28f4a806de186b03623aa2b720c2b0c",
+   "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi, açıq data API, cədvəl DT_BA_362 (əhalinin gəlirləri, min manat)",
+   "homepage": "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_BA_362&lang=az",
+   "license": "CC0 (opendata.az)",
+   "version": "2015–2025",
+   "note": "API-nin JSON cavabının CSV forması, yalnız 2015–2025 illəri (API 2003-dən verir); rəqəmlər dəyişməyib",
+   "retrieved": "2026-12-04",
+   "in_git": true
+  },
+  {
+   "path": "dsk/api/DT_BG_025.csv",
+   "bytes": 8455,
+   "sha256": "da0824c69cb4edef648b1c597a7db0193bbeeb1e70a592ceb1099d0f140e932d",
+   "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi, açıq data API, cədvəl DT_BG_025 (pərakəndə ticarət dövriyyəsi, min manat)",
+   "homepage": "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_BG_025&lang=az",
+   "license": "CC0 (opendata.az)",
+   "version": "2015–2025",
+   "note": "API-nin JSON cavabının CSV forması, yalnız 2015–2025 illəri (API 1991-dən verir); rəqəmlər dəyişməyib",
+   "retrieved": "2026-12-04",
+   "in_git": true
+  },
+  {
+   "path": "dsk/api/DT_BE_039-118_002001.csv",
+   "bytes": 9261,
+   "sha256": "33f0161bc35db3291e82eba9f5c6d7f827232a13b5614c05331e843a3929e2f6",
+   "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi, açıq data API, cədvəllər DT_BE_039–DT_BE_118 (ərazilər üzrə əsas kapitala investisiyalar)",
+   "homepage": "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_BE_039&lang=az",
+   "license": "CC0 (opendata.az)",
+   "version": "2016–2025",
+   "note": "80 cədvəlin hər birindən bənd 002001 (əsas kapitala yönəldilmiş investisiyalar, min manat), bir sətir; rəqəmlər dəyişməyib",
    "retrieved": "2026-12-04",
    "in_git": true
   },

@@ -1,5 +1,5 @@
 // CenPo panel building blocks: official figures (DSK), relief summary (estimate), notes and source lines.
-import { esc, int, dec, signedPct, compact } from "../format.js";
+import { esc, int, dec, signedPct, compact, money } from "../format.js";
 
 export const TAG = {
   official: `<span class="cp-tag cp-tag-official" title="Dövlət Statistika Komitəsinin rəsmi rəqəmi">Rəsmi</span>`,
@@ -23,16 +23,34 @@ export function figs(o, { accent = true } = {}) {
   </div>`;
 }
 
-/** Wage and unemployment from DSK's open data (o.econ, written by build_rest.py from data_raw/dsk/api). */
+// Totals DSK gives (thousand manat) and CenPo's per-capita figures beside them: [key, label, per].
+const ECON_TOTALS = [
+  ["income", "Əhalinin gəlirləri", "ayda"],
+  ["trade", "Pərakəndə ticarət", "ildə"],
+  ["investment", "İnvestisiya", "ildə"],
+];
+
+/** Wage, unemployment, income, retail trade and investment from DSK's open data (o.econ, written by build_rest.py
+ * from data_raw/dsk/api). Totals are DSK's; the per-capita column is CenPo's (total ÷ DSK population). */
 export function econ(o) {
   const e = o?.econ;
   if (!e || (e.wage == null && e.unemployment == null)) return `<p class="muted">Bu vahid üçün DSK-nın əmək haqqı və işsizlik rəqəmi yoxdur.</p>`;
   const since = e.wage_first != null && e.wage_first_year < e.year ? `aylıq · ${e.wage_first_year}-də ${int(e.wage_first)} ₼` : "aylıq";
+  const rows = ECON_TOTALS.filter(([k]) => k in e);
+  const table = rows.length
+    ? `<table class="cp-table" style="margin-top:8px"><thead><tr><th>${e.year}</th><th class="n">${e.scope === "nmr" ? "MR cəmi" : "Cəmi"} (DSK)</th><th class="n">Adambaşına (CenPo)</th></tr></thead><tbody>
+      ${rows.map(([k, label, per]) => `<tr><td>${label}</td><td class="n">${money(e[k] == null ? null : e[k] * 1000)}</td><td class="n">${e[k + "_pc"] == null ? "–" : `${int(e[k + "_pc"])} ₼ <span class="muted">${per}</span>`}</td></tr>`).join("")}
+      </tbody></table>`
+    : "";
+  const pcLines = rows.length
+    ? `${e.pc ? "" : notes(["Adambaşına rəqəm hesablanmır: DSK-nın əhali rəqəmi burada rayona aid edilən əhalidir və faktiki yaşayanların sayından çox fərqlənə bilər."])}
+      <div class="cp-src">${TAG.estimate} Adambaşına: CenPo hesablaması, DSK-nın cəmi ÷ DSK-nın əhalisi (01.01.2026); gəlir ayda, ticarət və investisiya ildə.</div>`
+    : "";
   return `<div class="cp-figs" style="grid-template-columns:1fr 1fr">
     <div class="cp-fig"><div class="l" title="Orta aylıq nominal əmək haqqı, ${e.year}">Orta əmək haqqı, ${e.year}</div><div class="v">${e.wage == null ? "–" : int(e.wage)}<small>₼</small></div><div class="d">${esc(since)}</div></div>
     <div class="cp-fig"><div class="l">İşsizlik səviyyəsi, ${e.year}</div><div class="v">${e.unemployment == null ? "–" : dec(e.unemployment, 1)}<small>%</small></div><div class="d">${e.unemployment == null ? "DSK rəqəm vermir" : "işçi qüvvəsində"}</div></div>
-  </div>${e.scope === "nmr" ? notes(["Naxçıvan Muxtar Respublikası üzrə ümumi rəqəm: DSK bu göstəriciləri onun şəhər və rayonları üzrə ayrıca vermir."]) : ""}
-  <div class="cp-src">${TAG.official} Mənbə: <a href="https://opendata.az/" target="_blank" rel="noopener">DSK açıq data</a> · cədvəllər DT_AB_080, DT_AB_076 · nominal əmək haqqı, manatla.</div>`;
+  </div>${table}${e.scope === "nmr" ? notes(["Naxçıvan Muxtar Respublikası üzrə ümumi rəqəm: DSK bu göstəriciləri onun şəhər və rayonları üzrə ayrıca vermir."]) : ""}
+  <div class="cp-src">${TAG.official} Mənbə: <a href="https://opendata.az/" target="_blank" rel="noopener">DSK açıq data</a> · cədvəllər DT_AB_080, DT_AB_076${rows.length ? ", DT_BA_362, DT_BG_025, DT_BE_039–118" : ""} · nominal, manatla.</div>${pcLines}`;
 }
 
 /** Relief summary from the hexes (estimate: 1′ DEM). */

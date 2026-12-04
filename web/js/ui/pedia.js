@@ -1,6 +1,6 @@
 // The Almanac: what every number means and exactly where it comes from.
 import { resolveTables } from "../terrain.js";
-import { esc } from "../format.js";
+import { esc, dec } from "../format.js";
 import { parseHex, luminance } from "../color.js";
 import { icon, glyph } from "./icon.js";
 
@@ -23,7 +23,8 @@ export function initPedia(data) {
 
   const tagOf = (t) => (t === "official" ? `<span class="cp-tag cp-tag-official">Rəsmi</span>` : t === "estimate" ? `<span class="cp-tag cp-tag-estimate">Təxmin</span>`
     : t === "open" ? `<span class="cp-tag cp-tag-open">Açıq data</span>` : "");
-  const num = (v) => (v == null ? "–" : String(v).replace(".", ","));
+  // 1 800, 3 000 (digits grouped like everywhere else); fractions and strings as they are, with a decimal comma
+  const num = (v) => (v == null ? "–" : Number.isInteger(v) && Math.abs(v) >= 1000 ? dec(v, 0) : String(v).replace(".", ","));
   const bnd = data.nation?.cenpo?.boundaries || {}; // which outlines the map is drawn from (build_rest.py)
   const official = !!bnd.official;
   const pages = {
