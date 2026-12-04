@@ -35,6 +35,19 @@ owner, county, elev, water, relief = world["owner"], world["county"], world["ele
 EXTRA_UNITS = [("CP-AGD", "Ağdərə", "rayon", "06")]
 CODES = iw.get("unit_codes") or [u[0] for u in UNITS]  # world.json county index → unit code
 BOUNDARY = iw.get("boundaries")  # official boundary source, or None (Natural Earth)
+PLACES = iw.get("etsn_places")  # the official settlement list, when a centre was taken from it
+fmt_int = lambda v: f"{v:,}".replace(",", " ")  # noqa: E731  4 589
+
+
+def area_diff_text(b):
+    """Units whose official outline and DSK's area differ by more than 10 %: two official sources, both shown."""
+    diffs = sorted((b or {}).get("area_differences") or [], key=lambda d: -abs(d["diff_pct"]))
+    if not diffs:
+        return ""
+    pct = lambda v: ("+" if v > 0 else "−") + f"{abs(v):.1f}".replace(".", ",") + "%"  # noqa: E731
+    return (f" {len(diffs)} vahiddə xəritədəki sahə DSK rəqəmindən 10%-dən çox fərqlənir: "
+            + ", ".join(f"{d['name']} {pct(d['diff_pct'])}" for d in diffs)
+            + ". Bu, iki rəsmi mənbə arasındakı fərqdir; panellərdə DSK-nın rəqəmi göstərilir.")
 AGD_DRAWN = "CP-AGD" in CODES
 CHANGE_GROUP = ["AZ-AGM", "AZ-KAL", "AZ-TAR", "CP-AGD"]  # their 2019 census figures predate the 2023 change
 OLD_OUTLINE_GROUP = [] if AGD_DRAWN else CHANGE_GROUP     # density is grouped only while Ağdərə cannot be drawn
@@ -251,14 +264,25 @@ sources = [
      "description": "14 iqtisadi rayon və onlara daxil olan şəhər və rayonlar. Xəritədəki bölgü bu Fərmanın 1-ci bəndinə uyğundur; 2023-cü ildə bərpa olunmuş Ağdərə rayonu DSK cədvəlində Qarabağ iqtisadi rayonundadır.",
      "used_for": ["İqtisadi rayonlar"], "tag": "official", "files": []},
     *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
-        "publisher": BOUNDARY.get("publisher"), "homepage": None,
+        "publisher": BOUNDARY.get("publisher"), "homepage": BOUNDARY.get("url"),
         "license": BOUNDARY.get("license") or "Təchizatçı ilə razılaşdırılmış şərtlər",
         "vintage": BOUNDARY.get("date") or BOUNDARY.get("ingested"),
         "description": "Şəhər və rayonların sərhədləri, ölkə konturu və sahil xətti. Hər vahidin sahəsi DSK-nın rəsmi ərazi "
-                       "rəqəmi ilə avtomatik tutuşdurulub (ingest_official.py).",
+                       "rəqəmi ilə avtomatik tutuşdurulub (ingest_official.py)." + area_diff_text(BOUNDARY),
         "used_for": ["Sərhədlər", "Sahil xətti"], "tag": "official",
         "files": [{"file": BOUNDARY.get("file"), "sha256": BOUNDARY.get("sha256"), "retrieved": BOUNDARY.get("ingested")}]}]
       if BOUNDARY else []),
+    *([{"id": "etsn_places", "title": "Azərbaycanın şəhərləri və inzibati ərazi vahidləri (Geodeziya və Kartoqrafiya Agentliyi)",
+        "publisher": "Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi",
+        "homepage": "https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-seherleri-ve-inzibati-erazi-vahidleri",
+        "license": "CC BY (opendata.az)", "vintage": "22.07.2025",
+        "description": (f"{fmt_int(sum(PLACES['counts'].values()))} yaşayış məntəqəsi ({fmt_int(PLACES['counts'].get('şəhər', 0))} şəhər, "
+                        f"{fmt_int(PLACES['counts'].get('qəsəbə', 0))} qəsəbə, {fmt_int(PLACES['counts'].get('kənd', 0))} kənd) "
+                        "rəsmi adları ilə. Xəritədə hələlik ")
+                       + ", ".join(PLACES["centres"]) + " rayonunun mərkəzi bu siyahıdandır (GeoNames-də yoxdur).",
+        "used_for": ["Rayon mərkəzləri"], "tag": "official",
+        "files": [{"file": PLACES["file"], "sha256": PLACES["sha256"], "retrieved": "2026-12-04"}]}]
+      if PLACES else []),
     {"id": "natural_earth", "title": "Natural Earth 1:10m: ölkələr, inzibati vahidlər, göllər, çaylar, şəhər əraziləri",
      "publisher": "Natural Earth", "homepage": "https://www.naturalearthdata.com/", "license": "İctimai mülkiyyət",
      "vintage": "v5.1",

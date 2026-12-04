@@ -12,6 +12,9 @@ the 75-unit path. Everything goes to a temporary directory; web/data is never to
   C  GeoJSON, English names, three faults (Qax dropped, Qəbələ moved 6 km north, Ağsu and Kürdəmir names swapped)
   D  GeoJSON with x and y swapped       → location FAIL with the hint
   E  A zipped                           → same as A
+  F  B with Bakı as its 12 districts, cut into strips west → east → merged into Bakı, Qaradağ included
+  G  B with --agency (the state mapping agency's file) → area differences with DSK are WARN, nothing FAILs;
+     C with --agency still FAILs (coverage, topology and centre errors are not area differences)
 --build also runs build_world.py and build_rest.py on B (about a minute) and checks Ağdərə is drawn.
 """
 from __future__ import annotations
@@ -223,6 +226,36 @@ def main():
             zf.write(p, p.name)
     code, rep_e = ingest(z, raw, tmp / "E_out")
     assert len(rep_e["units"]) == 74 and fails(rep_e) == a_fail
+
+    # F: Bakı as its 12 districts (strips west → east; the westmost, Qaradağ, lies far from the city centre)
+    baku = unary_union([g for u in units_b if u["code"] == "AZ-BA" for g, _ in u["parts"]])
+    x0, y0, x1, y1 = baku.bounds
+    names = ["Qaradağ", "Binəqədi", "Yasamal", "Nəsimi", "Səbail", "Nərimanov", "Nizami", "Xətai", "Sabunçu",
+             "Suraxanı", "Xəzər", "Pirallahı"]
+    step = (x1 - x0) / len(names)
+    strips = [(f"{n} rayonu", "rayon", baku.intersection(shapely.box(x0 + i * step, y0 - 1, x0 + (i + 1) * step, y1 + 1)))
+              for i, n in enumerate(names)]
+    recs_f = [r for r in az_records(units_b) if not r[0].startswith("Bakı")] + [s for s in strips if not s[2].is_empty]
+    code, rep_f = ingest(write_geojson(tmp / "F.geojson", recs_f), raw, tmp / "F_out")
+    assert not any(c["subject"] == "Tanınmayan obyektlər" for c in rep_f["checks"]), rep_f["checks"]
+    gj_f = json.load(open(tmp / "F_out" / "units_official.geojson", encoding="utf-8"))
+    ba = next(f for f in gj_f["features"] if f["properties"]["code"] == "AZ-BA")
+    assert len(ba["properties"]["parts"]) == len([s for s in strips if not s[2].is_empty]), ba["properties"]["parts"]
+    assert (tmp / "F_out" / "baku_districts_official.geojson").exists()
+    print("  F: Bakı from", len(ba["properties"]["parts"]), "districts")
+
+    # G: the state mapping agency's file
+    code, rep_g = ingest(shp_b, raw, tmp / "G_out", "--agency")
+    assert code == 0, fails(rep_g)
+    src_g = json.load(open(tmp / "G_out" / "units_official.geojson", encoding="utf-8"))["source"]
+    assert src_g["agency"] is True and src_g["area_differences"], src_g
+    assert all(u["area_status"] != "FAIL" for u in rep_g["units"])
+    assert {d["code"] for d in src_g["area_differences"]} == {u["code"] for u in rep_g["units"] if u["area_note"]}
+    code, rep_h = ingest(write_geojson(tmp / "C.geojson", recs_c), raw, tmp / "H_out", "--agency")
+    f_h = fails(rep_h)
+    assert code == 1 and ("Əhatə", "Qax (AZ-QAX)", "Faylda tapılmadı.") in f_h
+    assert any(s == "Topologiya" for s, _, _ in f_h) and any(s == "Vahid" for s, _, _ in f_h), f_h
+    print("  G: --agency passes B with", len(src_g["area_differences"]), "area differences; C still FAILs:", len(f_h))
 
     if build:
         web = tmp / "site" / "web" / "data"

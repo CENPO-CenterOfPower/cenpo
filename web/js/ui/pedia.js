@@ -39,7 +39,7 @@ export function initPedia(data) {
       <h4>Necə qurulub</h4>
       <p>Azərbaycan bərabər sahəli Albers proyeksiyasında ${data.world.grid.cols}×${data.world.grid.rows} altıbucaqlıya bölünüb;
       hər altıbucaqlının küncdən küncə eni ${num(data.world.grid.radius * 2)} km, sahəsi təxminən ${num((2.598 * data.world.grid.radius ** 2).toFixed(1))} km²-dir.
-      Hər altıbucaqlı mərkəzindəki rayona və iqtisadi rayona aiddir; çox kiçik şəhərlər (Naftalan) mərkəzlərinin altındakı
+      Hər altıbucaqlı mərkəzindəki rayona və iqtisadi rayona aiddir; çox kiçik şəhərlər (Naftalan, Xankəndi) mərkəzlərinin altındakı
       altıbucaqlını alır. Relyef hər altıbucaqlının içindəki 81 hündürlük nöqtəsindən hesablanır.</p>
       <p><b>Şəhərlər</b> DSK-nın ayrıca inzibati vahid kimi göstərdiyi şəhərlərdir: Bakı, Sumqayıt, Gəncə, Mingəçevir,
       Naxçıvan, Şirvan, Naftalan və Xankəndi. Onların rəqəmləri şəhərin tabeliyindəki qəsəbələrlə birlikdədir.</p>

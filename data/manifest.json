@@ -1,7 +1,7 @@
 {
  "name": "CenPo raw inputs",
- "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v1 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
- "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/53976a3751eb663598839baa6f85dcb4077bbdd0",
+ "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v2 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
+ "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/46bce93c9ee2647051c111f47c055a4f281f6bfb",
  "files": [
   {
    "path": "ne/ne_10m_admin_0_countries.geojson",
@@ -132,6 +132,28 @@
    "homepage": "https://www.geoboundaries.org/",
    "license": "CC BY-SA 3.0",
    "version": "build 2023-12-12; sınaq üçün, saytda istifadə olunmur",
+   "retrieved": "2026-12-04",
+   "in_git": false
+  },
+  {
+   "path": "etsn/azrbaycan_rayonlar.geojson",
+   "bytes": 10351577,
+   "sha256": "06619bc81bab33ead870c8ef76c7945fa85046f4dcbb5f879a448cec5eb986ee",
+   "publisher": "Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi, Geodeziya və Kartoqrafiya Agentliyi",
+   "homepage": "https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-rayonlari",
+   "license": "CC BY",
+   "version": "22.07.2025; Azərbaycanın rayonları: 86 poliqon (74 vahid və Bakının 12 rayonu), opendata.az",
+   "retrieved": "2026-12-04",
+   "in_git": false
+  },
+  {
+   "path": "etsn/azrbaycann_hrlri_v_inzibati_razi_vahidlri.geojson",
+   "bytes": 1960985,
+   "sha256": "c45f680977dbe1dab44137aaec3f9ba4759990bf7be68fb35493c089c1916926",
+   "publisher": "Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi, Geodeziya və Kartoqrafiya Agentliyi",
+   "homepage": "https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-seherleri-ve-inzibati-erazi-vahidleri",
+   "license": "CC BY",
+   "version": "22.07.2025; Azərbaycanın şəhərləri və inzibati ərazi vahidləri: 4 589 yaşayış məntəqəsi, opendata.az",
    "retrieved": "2026-12-04",
    "in_git": false
   }

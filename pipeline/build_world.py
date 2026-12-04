@@ -17,6 +17,7 @@ Azerbaijani projection is written into world.json `projection` so the browser ca
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -194,13 +195,33 @@ def gn_find(name):
     return float(hits[0]["lng"]), float(hits[0]["lat"])
 
 
+# Official settlement list (ETSN, opendata.az, CC BY): gives the centre GeoNames lacks (Ağdərə)
+ETSN_PLACES = RAW / "etsn" / "azrbaycann_hrlri_v_inzibati_razi_vahidlri.geojson"
+
+
+def etsn_city(name):
+    if not ETSN_PLACES.exists():
+        return None
+    feats = json.load(open(ETSN_PLACES, encoding="utf-8"))["features"]
+    hits = [f for f in feats if f["properties"].get("TYPE_AZ") == "şəhər"
+            and (f["properties"].get("NAME_AZ") or "").casefold() == name.casefold()]
+    return tuple(hits[0]["geometry"]["coordinates"][:2]) if len(hits) == 1 else None
+
+
 centers_ll = []
+etsn_centres = []  # units whose centre is the ETSN settlement list's city (credited under Mənbələr)
 for u, g in zip(DRAWN, unit_geom_ll):
     if u[5]:
         centers_ll.append(gn_find(u[5]))
-    else:  # no GeoNames centre (Ağdərə): a point inside the polygon, until the official settlement list gives one
-        p = g.representative_point()
-        centers_ll.append((p.x, p.y))
+    else:  # no GeoNames centre (Ağdərə): the official settlement list's city, else a point inside the polygon
+        c = etsn_city(u[1])
+        if c and g.contains(Point(*c)):
+            centers_ll.append(c)
+            etsn_centres.append(u[1])
+            print(f"  centre of {u[1]} from the ETSN settlement list: {c[1]:.4f}, {c[0]:.4f}")
+        else:
+            p = g.representative_point()
+            centers_ll.append((p.x, p.y))
 bad = []
 for (code, nm, *_), g, (lo, la) in zip(DRAWN, unit_geom_ll, centers_ll):
     if not g.buffer(0.03).contains(Point(lo, la)):
@@ -232,8 +253,8 @@ cx = SQRT3 * HEX_R * (col + 0.5 * (row & 1))
 cy = 1.5 * HEX_R * row
 
 # projected geometries
-AZE_m = P.geom(AZE)
-units_m = [P.geom(g) for g in unit_geom_ll]
+AZE_m = P.geom(AZE).buffer(0)  # projecting a detailed official outline can leave tiny self-intersections
+units_m = [P.geom(g).buffer(0) for g in unit_geom_ll]
 neigh_m = {k: P.geom(v) for k, v in neighbours.items()}
 lakes_m = unary_union([P.geom(g) for g in lakes_ll]) if lakes_ll else Polygon()
 urban_m = unary_union([P.geom(g) for g in urban_ll]) if urban_ll else Polygon()
@@ -241,7 +262,7 @@ foreign_m = unary_union(list(neigh_m.values()))
 if BOUNDARIES:
     # Land Natural Earth gives Azerbaijan but the official outline does not, next to a neighbour: the neighbour's
     # land (Natural Earth's border was off). Slivers along the Caspian coast stay sea.
-    extra = P.geom(AZE_NE).difference(AZE_m).intersection(foreign_m.buffer(10))
+    extra = P.geom(AZE_NE).buffer(0).difference(AZE_m).intersection(foreign_m.buffer(10))
     foreign_m = unary_union([foreign_m, extra])
 for g in [AZE_m, lakes_m, urban_m, foreign_m, *units_m]:
     prepare(g)
@@ -565,8 +586,14 @@ interim = {
     "centers": {u[0]: [round(float(c), 2) for c in P.fwd(*centers_ll[k])] for k, u in enumerate(DRAWN)},
     "centers_ll": {u[0]: [round(c, 5) for c in centers_ll[k]] for k, u in enumerate(DRAWN)},
     "region_label": region_label,
-    "boundaries": ({k: BOUNDARY_SOURCE.get(k) for k in ("publisher", "title", "date", "license", "file", "sha256", "ingested")}
+    "boundaries": ({k: BOUNDARY_SOURCE.get(k) for k in ("publisher", "title", "date", "license", "url", "file", "sha256",
+                                                        "ingested", "agency", "area_differences")}
                    if BOUNDARIES else None),
+    "etsn_places": ({"file": ETSN_PLACES.name, "sha256": hashlib.sha256(ETSN_PLACES.read_bytes()).hexdigest(),
+                     "centres": etsn_centres,
+                     "counts": Counter(f["properties"].get("TYPE_AZ") for f in
+                                       json.load(open(ETSN_PLACES, encoding="utf-8"))["features"])}
+                    if etsn_centres else None),
 }
 json.dump(interim, open(INTERIM / "_world.json", "w", encoding="utf-8"), ensure_ascii=False)
 # per-unit outlines in map km (for labels and the Almanac); simplified

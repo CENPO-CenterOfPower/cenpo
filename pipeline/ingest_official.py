@@ -315,6 +315,10 @@ def main(argv=None):
     ap.add_argument("--title", default="İnzibati-ərazi vahidlərinin sərhədləri")
     ap.add_argument("--date", default=None, help="the data's own date (as the provider states it)")
     ap.add_argument("--license", default=None, help="terms of use as agreed with the provider")
+    ap.add_argument("--url", default=None, help="the provider's page for the file")
+    ap.add_argument("--agency", action="store_true",
+                    help="the file comes from the state mapping agency: its areas differing from DSK's table is a "
+                         "difference between two official sources, reported as WARN, not a FAIL that blocks the map")
     a = ap.parse_args(argv)
     out = a.out or (a.raw / "official")
     out.mkdir(parents=True, exist_ok=True)
@@ -369,12 +373,16 @@ def main(argv=None):
             code, how = idx.unit(name)
         if code is None and how != "üst səviyyə":
             parents = idx.district_parents(name)
-            rp = g.representative_point()
-            near = [p for p in parents if p in centres and
-                    GEOD.inv(centres[p][0], centres[p][1], rp.x, rp.y)[2] / 1000 <= SUBUNIT_RADIUS_KM]
-            if len(near) == 1:
-                districts.append((near[0], name, g))
-                parts.setdefault(near[0], []).append((g, name, "district"))
+            if len(parents) == 1:  # the name is a district of one city only (Qaradağ reaches 60 km from Bakı's centre)
+                pick = next(iter(parents))
+            else:                  # Nizami is in Bakı and in Gəncə: the city whose centre is near decides
+                rp = g.representative_point()
+                near = [p for p in parents if p in centres and
+                        GEOD.inv(centres[p][0], centres[p][1], rp.x, rp.y)[2] / 1000 <= SUBUNIT_RADIUS_KM]
+                pick = near[0] if len(near) == 1 else None
+            if pick:
+                districts.append((pick, name, g))
+                parts.setdefault(pick, []).append((g, name, "district"))
                 continue
         if code is None:
             (skipped if how == "üst səviyyə" else unmatched).append(label)
@@ -445,6 +453,9 @@ def main(argv=None):
         a_geo = km2_geodesic(g)
         a_dsk = (dsk["units"].get(code) or {}).get("area_km2")
         st, d = area_status(a_geo, a_dsk) if a_dsk else (INFO, 0.0)
+        area_note = None
+        if a.agency and st == FAIL:
+            st, area_note = WARN, "iki rəsmi mənbə arasında fərq"
         c_st, c_txt = INFO, "GeoNames-də mərkəz yoxdur"
         if code in centres:
             lo, la = centres[code]
@@ -463,7 +474,7 @@ def main(argv=None):
                     c_txt = f"{where}öz vahidindən {fmt_num(dist, 1)} km aralı" + (": adlar qarışıb?" if c_st == FAIL else "")
         rows.append({"code": code, "name": nm, "kind": kind, "region": reg, "area_km2": round(a_geo, 1),
                      "area_km2_dsk": a_dsk, "diff_km2": round(d, 1), "diff_pct": round(100 * d / a_dsk, 1) if a_dsk else None,
-                     "area_status": st, "centre_status": c_st, "centre": c_txt,
+                     "area_status": st, "area_note": area_note, "centre_status": c_st, "centre": c_txt,
                      "status": max((st, c_st), key=RANK.get)})
 
     # topology: overlaps and holes (equal-area km)
@@ -496,8 +507,15 @@ def main(argv=None):
     tot = sum(r["area_km2"] for r in rows)
     ref = dsk["nation"]["area_km2"]
     dpct = 100 * (tot - ref) / ref
-    check("Cəm", "Ölkə sahəsi", PASS if abs(dpct) <= 1 else WARN if abs(dpct) <= 3 else FAIL,
+    tot_st = PASS if abs(dpct) <= 1 else WARN if abs(dpct) <= 3 else FAIL
+    if a.agency and tot_st == FAIL and not missing:
+        tot_st = WARN
+    check("Cəm", "Ölkə sahəsi", tot_st,
           f"{fmt_num(tot)} km², DSK {fmt_num(ref)} km² ({fmt_pct(dpct)})." + ("" if not missing else " Tapılmayan vahidlər cəmə daxil deyil."))
+    if a.agency:
+        check("Mənbə", "Rəsmi xəritə qurumu", INFO,
+              "Fayl dövlətin xəritə qurumundandır: DSK cədvəli ilə sahə fərqi iki rəsmi mənbə arasındakı fərq kimi WARN "
+              "göstərilir və xəritəni dayandırmır. Əhatə, yer, mərkəz və topologiya xətaları yenə FAIL-dır.")
     reg_rows = []
     for fips, short, *_ in REGIONS:
         mem = [u for u in ALL if u[3] == fips]
@@ -517,7 +535,11 @@ def main(argv=None):
     today = dt.date.today().isoformat()
     source = {"file": a.input.name, "sha256": sha, "crs": crs_label, "crs_origin": crs_origin, "name_field": name_field,
               "code_field": code_field, "encoding": enc, "features": len(recs), "ingested": today,
-              "publisher": a.publisher, "title": a.title, "date": a.date, "license": a.license,
+              "publisher": a.publisher, "title": a.title, "date": a.date, "license": a.license, "url": a.url,
+              "agency": a.agency,
+              # units whose area differs from DSK's by more than the FAIL margin (kept for the map's Sources text)
+              "area_differences": [{"code": r["code"], "name": r["name"], "diff_pct": r["diff_pct"]}
+                                   for r in rows if r["area_note"]],
               "checks": {"fail": n_fail, "warn": n_warn, "pass_units": n_pass}}
     feats = []
     for r in rows:
@@ -561,8 +583,9 @@ def write_md(path: Path, rep):
           "| Kod | Ad | Sahə, km² | DSK, km² | Fərq | Sahə | Mərkəz | Nəticə |", "| --- | --- | ---: | ---: | ---: | --- | --- | --- |"]
     for r in sorted(rep["units"], key=lambda r: (-RANK[r["status"]], r["code"])):
         diff = "–" if r["diff_pct"] is None else f"{fmt_num(r['diff_km2'], 1)} km² ({fmt_pct(r['diff_pct'])})"
+        area = r["area_status"] + (f" ({r['area_note']})" if r.get("area_note") else "")
         L.append(f"| {r['code']} | {r['name']} | {fmt_num(r['area_km2'], 1)} | {fmt_num(r['area_km2_dsk'] or 0)} | {diff} | "
-                 f"{r['area_status']} | {r['centre_status']}: {r['centre']} | {r['status']} |")
+                 f"{area} | {r['centre_status']}: {r['centre']} | {r['status']} |")
     if rep["regions"]:
         L += ["", "## İqtisadi rayonlar", "", "| İqtisadi rayon | Sahə, km² | DSK, km² | Fərq | Nəticə |", "| --- | ---: | ---: | ---: | --- |"]
         for r in rep["regions"]:

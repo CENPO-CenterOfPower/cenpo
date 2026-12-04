@@ -4,7 +4,7 @@
 
 *The open door to Azerbaijan: an open data atlas of Azerbaijan. Code MIT; data under their sources' licenses.*
 
-Status: **prototip**. Sərhədlər hələ rəsmi deyil (Natural Earth); etibarlı mənbə tapılanda avtomatik yoxlanılıb əvəz olunacaq.
+Status: **prototip**. Sərhədlər rəsmidir: Ekologiya və Təbii Sərvətlər Nazirliyinin Geodeziya və Kartoqrafiya Agentliyi, opendata.az (CC BY), 22.07.2025.
 
 ## Quruluş
 
@@ -30,13 +30,17 @@ python3 -m http.server 8765
 pip install -r pipeline/requirements.txt
 python3 pipeline/fetch_raw.py
 python3 pipeline/build_population.py data_raw/dsk/2_4en.xls data_raw/dsk/dsk_units.json
-python3 pipeline/build_world.py data_raw web/data
+python3 pipeline/ingest_official.py data_raw/etsn/azrbaycan_rayonlar.geojson data_raw --name-field Name_AZ --agency \
+  --publisher "Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi" \
+  --title "Azərbaycanın rayonları (Geodeziya və Kartoqrafiya Agentliyi)" --date "22.07.2025" --license "CC BY (opendata.az)" \
+  --url "https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-rayonlari"
+python3 pipeline/build_world.py data_raw web/data --boundaries data_raw/official/units_official.geojson
 python3 pipeline/build_rest.py web/data data_raw/dsk/dsk_units.json
 ```
 
 Yoxlamalar: hər vahidin mərkəzi (GeoNames) öz konturunun içində; DSK-da 75 vahidin cəmi ölkə rəqəminə (10 262 400) bərabər.
 
-## Etibarlı sərhədləri qoşmaq
+## Rəsmi sərhədlər
 
 ```
 python3 pipeline/ingest_official.py <fayl: .zip | .shp | .geojson> data_raw --publisher "<mənbə>" --date "<tarix>" --license "<şərtlər>"
@@ -45,9 +49,9 @@ python3 pipeline/build_world.py data_raw web/data --boundaries data_raw/official
 python3 pipeline/build_rest.py web/data data_raw/dsk/dsk_units.json
 ```
 
-`ingest_official.py` istənilən koordinat sistemini və ad sahəsini tanıyır, obyektləri DSK-nın 75 vahidinə uyğunlaşdırır və yoxlayır: əhatə, yer, sahə (DSK ilə: PASS ≤ max(3%, 6 km²), FAIL > max(10%, 15 km²)), mərkəz, üst-üstə düşmə, boşluqlar, ölkə cəmi. FAIL olan fayl xəritəyə buraxılmır. Rəsmi sərhədlə Ağdərə ayrıca çəkilir, sayt mətnləri və Mənbələr özü dəyişir.
+`ingest_official.py` istənilən koordinat sistemini və ad sahəsini tanıyır, obyektləri DSK-nın 75 vahidinə uyğunlaşdırır və yoxlayır: əhatə, yer, sahə (DSK ilə: PASS ≤ max(3%, 6 km²), FAIL > max(10%, 15 km²)), mərkəz, üst-üstə düşmə, boşluqlar, ölkə cəmi. FAIL olan fayl xəritəyə buraxılmır. `--agency`: fayl dövlətin xəritə qurumundandır, DSK ilə sahə fərqi iki rəsmi mənbə arasındakı fərq kimi WARN olur (Mənbələrdə göstərilir); əhatə, yer, mərkəz və topologiya xətaları yenə FAIL-dır. Rəsmi sərhədlə Ağdərə ayrıca çəkilir, sayt mətnləri və Mənbələr özü dəyişir.
 
-İndiki vəziyyət (04.12.2026): Natural Earth konturlarında 74 vahidin 16-sı DSK sahəsinə 3% daxilində uyğundur, 30-u 10%-dən çox fərqlənir. geoBoundaries ADM2 (Wikipedia əsaslı): 28-i 3% daxilində, 21-i 10%-dən çox; hər ikisində Ağdərə yoxdur.
+Vəziyyət (04.12.2026): xəritə ETSN-in faylındandır (opendata.az, 22.07.2025): 75 / 75 vahid, Ağdərə daxil; 54-ü DSK sahəsinə 3% daxilində uyğundur, 6-sı 10%-dən çox fərqlənir (Lənkəran −23%, Gəncə +17%, Salyan +15%, Şamaxı −12%, Xızı +11%, Mingəçevir −11%); üst-üstə düşmə və boşluq yoxdur; ölkə cəmi −0,4%. Müqayisə üçün: Natural Earth 16 / 74 (3% daxilində), geoBoundaries ADM2 28 / 74, hər ikisində Ağdərə yoxdur.
 
 Testlər (fixture-lər Natural Earth-dən qurulur, rəsmi data deyil):
 
@@ -58,7 +62,7 @@ python3 pipeline/tests/test_official.py data_raw --build
 ## Yerləşdirmə və saxlama
 
 - Kod və emal olunmuş data: bu repo (GitHub). `main` branch-ı Cloudflare Pages-ə avtomatik yayımlanır.
-- Xam data: ayrıca [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-su (12 fayl, 137 MB), manifest konkret commit-ə bağlıdır. Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` eyni quruluşlu istənilən güzgünü qəbul edir.
+- Xam data: ayrıca [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-su (14 fayl, 149 MB), manifest konkret commit-ə bağlıdır. Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` eyni quruluşlu istənilən güzgünü qəbul edir.
 - Ətraflı: `docs/deploy.md`.
 
 ## Lisenziya
