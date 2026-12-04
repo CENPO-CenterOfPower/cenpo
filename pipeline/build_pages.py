@@ -6,6 +6,7 @@ generated from web/data/*.json, so the pages say exactly what the map says, with
 
     python3 -I pipeline/build_pages.py web      # pages, CSVs, sitemap, robots, llms.txt, build/og-cards.json
     node pipeline/og_cards.mjs web              # share images listed in build/og-cards.json (Playwright)
+    node pipeline/posters.mjs web               # /az/ and /en/ previews (og/<lang>/landing.jpg) and map posters
 
 The map app keeps "/"; pages live under /az/ and /en/.
 """
@@ -1033,7 +1034,7 @@ def index_page(lang, fact_items):
          "logo": SITE + "/img/cenpo-appicon-512.png", "sameAs": ["https://github.com/CENPO-CenterOfPower"]},
         {"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": title, "inLanguage": lang, "description": desc},
     ]}
-    write(path, page(lang, path, alt, title, desc, body, jsonld=jsonld, crumbs=None))
+    write(path, page(lang, path, alt, title, desc, body, og_image=f"{SITE}/og/{lang}/landing.jpg", jsonld=jsonld, crumbs=None))
 
 
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
