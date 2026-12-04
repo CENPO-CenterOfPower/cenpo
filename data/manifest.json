@@ -1,7 +1,7 @@
 {
  "name": "CenPo raw inputs",
- "description": "Pipeline-in xam girişləri. Fayllar Cloudflare R2-də (data.cenpo.com) r2_key ilə saxlanılır; sha256 hər yükləmədə yoxlanılır.",
- "base_url": "https://data.cenpo.com",
+ "description": "Pipeline-in xam girişləri. Fayllar repo-nun GitHub release-ində (raw-v1) asset adı ilə saxlanılır; sha256 hər yükləmədə yoxlanılır.",
+ "base_url": "https://github.com/CENPO-CenterOfPower/cenpo/releases/download/raw-v1",
  "files": [
   {
    "path": "ne/ne_10m_admin_0_countries.geojson",
@@ -12,7 +12,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1, nvkelso/natural-earth-vector geojson/",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_admin_0_countries.geojson",
+   "asset": "ne_10m_admin_0_countries.geojson",
    "in_git": false
   },
   {
@@ -24,7 +24,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_admin_1_states_provinces.geojson",
+   "asset": "ne_10m_admin_1_states_provinces.geojson",
    "in_git": false
   },
   {
@@ -36,7 +36,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_lakes.geojson",
+   "asset": "ne_10m_lakes.geojson",
    "in_git": false
   },
   {
@@ -48,7 +48,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_lakes_europe.geojson",
+   "asset": "ne_10m_lakes_europe.geojson",
    "in_git": false
   },
   {
@@ -60,7 +60,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_rivers_lake_centerlines.geojson",
+   "asset": "ne_10m_rivers_lake_centerlines.geojson",
    "in_git": false
   },
   {
@@ -72,7 +72,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_rivers_europe.geojson",
+   "asset": "ne_10m_rivers_europe.geojson",
    "in_git": false
   },
   {
@@ -84,7 +84,7 @@
    "license": "İctimai mülkiyyət",
    "version": "v5.1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/ne/ne_10m_urban_areas.geojson",
+   "asset": "ne_10m_urban_areas.geojson",
    "in_git": false
   },
   {
@@ -96,7 +96,7 @@
    "license": "İctimai mülkiyyət",
    "version": "2008",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/nasa/gebco_08_rev_elev_21600x10800.png",
+   "asset": "gebco_08_rev_elev_21600x10800.png",
    "in_git": false
   },
   {
@@ -108,7 +108,7 @@
    "license": "İctimai mülkiyyət",
    "version": "release v1",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/etopo10/earth-topography-10arcmin.nc",
+   "asset": "earth-topography-10arcmin.nc",
    "in_git": false
   },
   {
@@ -120,7 +120,7 @@
    "license": "CC BY 4.0",
    "version": "2025",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/geonames/package/cities.json",
+   "asset": "cities.json",
    "in_git": false
   },
   {
@@ -132,7 +132,7 @@
    "license": "DSK-nın istifadə şərtləri",
    "version": "01.01.2026",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/dsk/2_4en.xls",
+   "asset": "2_4en.xls",
    "in_git": true
   },
   {
@@ -144,7 +144,7 @@
    "license": "CC BY-SA 3.0",
    "version": "build 2023-12-12; sınaq üçün, saytda istifadə olunmur",
    "retrieved": "2026-12-04",
-   "r2_key": "raw/gb/AZE-ADM2.geojson",
+   "asset": "AZE-ADM2.geojson",
    "in_git": false
   }
  ]

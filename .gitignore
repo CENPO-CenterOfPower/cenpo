@@ -1,4 +1,4 @@
-# raw inputs live on Cloudflare R2 (data/manifest.json); only DSK's small official table is kept in git
+# raw inputs live in the GitHub release raw-v1 (data/manifest.json); only DSK's small official table is kept in git
 data_raw/*
 !data_raw/dsk/
 data_raw/official/

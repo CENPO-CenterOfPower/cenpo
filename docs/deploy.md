@@ -1,6 +1,6 @@
-# Yerləşdirmə: GitHub → Cloudflare Pages, data → Cloudflare R2
+# Yerləşdirmə: GitHub → Cloudflare Pages, xam data → GitHub Releases
 
-Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDaddy-də qeydiyyatda qalır), kod və emal olunmuş data açıq GitHub repo-sunda, xam data R2-də (`data.cenpo.com`). Cloudflare: WESA-nın mövcud hesabı (Kanan.atakisiyev@wesa.az); CenPo orada ayrıca Pages layihəsi və ayrıca zona kimidir. CenPo sonra ayrıca hesaba keçərsə, zona və layihə bu repo-dan yenidən qurulur.
+Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDaddy-də qeydiyyatda qalır), kod və emal olunmuş data açıq GitHub repo-sunda, xam data həmin repo-nun release-ində (bölmə 4). Cloudflare: WESA-nın mövcud hesabı (Kanan.atakisiyev@wesa.az); CenPo orada ayrıca Pages layihəsi və ayrıca zona kimidir. CenPo sonra ayrıca hesaba keçərsə, zona və layihə bu repo-dan yenidən qurulur.
 
 ## 1. GitHub
 
@@ -19,10 +19,18 @@ Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDadd
 - Zona `cenpo.com`, Free plan, **Active** (04.12.2026). Nameserverlər: `byron.ns.cloudflare.com`, `teresa.ns.cloudflare.com` (GoDaddy-də 04.12.2026-da dəyişdirilib).
 - Qeydlərin tam siyahısı və poçt qaydaları: `docs/dns.md`.
 
-## 4. Cloudflare R2
+## 4. Xam data: GitHub Releases
 
-- R2 → bucket `cenpo-data` → Settings → Custom domain `data.cenpo.com` (açıq oxuma).
-- API token: yalnız bu bucket üçün **Object Read & Write**, qısa müddətli. Xam faylları (`data/manifest.json`, ~137 MB) bu token ilə yükləmək olar; açar heç vaxt repo-ya yazılmır.
+Qərar (04.12.2026, Kanan): R2 WESA hesabında aktiv deyil, aktiv etmək isə hesabdakı WESA kartını R2 abunəsinə bağlayır. Ona görə xam fayllar indilik repo-nun release-indədir.
+
+- Release `raw-v1`: 12 fayl, 137 MB. Asset adları və sha256 `data/manifest.json`-dadır; `pipeline/fetch_raw.py` onları endirib yoxlayır.
+- Yeni xam fayl və ya yeni versiya: yeni release (`raw-v2`), manifest-də `base_url` və hash-lər yenilənir. Köhnə release silinmir, köhnə commit-lər öz datası ilə qurulmağa davam edir.
+- Hədd: hər asset 2 GB-dan kiçik olmalıdır; endirmə pulsuzdur.
+
+### R2 (sonra, data böyüyəndə)
+
+- R2-ni aktiv etmək ödəniş qərarıdır (hesabdakı kart abunəyə bağlanır), onu Kanan verir.
+- Bucket `cenpo-data` → Custom domain `data.cenpo.com` (açıq oxuma). Fayllar eyni asset adları ilə yüklənir, manifest-də yalnız `base_url` dəyişir.
 - Pulsuz hədd: ayda 10 GB saxlama, 1 mln A və 10 mln B əməliyyatı; çıxış trafiki pulsuzdur.
 
 ## Yoxlama
@@ -30,4 +38,4 @@ Qərar (04.12.2026): sayt Cloudflare Pages-də, DNS Cloudflare-də (domen GoDadd
 - [x] `https://cenpo.com` və `https://www.cenpo.com` xəritəni açır, SSL keçərlidir (04.12.2026).
 - [ ] `https://cenpo.com/data/world.json` cavabında `access-control-allow-origin: *` var.
 - [x] `drive.cenpo.com` əvvəlki kimi işləyir. [ ] cenpo.com poçtu göndərir və qəbul edir.
-- [ ] `python3 pipeline/fetch_raw.py` bütün faylları `data.cenpo.com`-dan endirir və hash-ləri keçir (R2 qurulandan sonra).
+- [ ] `python3 pipeline/fetch_raw.py` bütün faylları `raw-v1` release-indən endirir və hash-ləri keçir.

@@ -1,6 +1,6 @@
 # Data mənbələri və lisenziyalar
 
-Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar Cloudflare R2-də (`https://data.cenpo.com/raw/...`) saxlanılır, `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. GitHub-da yalnız DSK cədvəli (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
+Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar bu repo-nun [`raw-v1` release-ində](https://github.com/CENPO-CenterOfPower/cenpo/releases/tag/raw-v1) saxlanılır, `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. Git tarixçəsində yalnız DSK cədvəli (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
 
 | Mənbə | Nə üçün | Lisenziya | Versiya |
 |---|---|---|---|

@@ -2,8 +2,9 @@
 
 usage: python3 pipeline/fetch_raw.py [--base URL] [--only ne,nasa]
 
-  --base  where the files are served (default: the manifest's base_url, CenPo's mirror on Cloudflare R2,
-          https://data.cenpo.com); each file is fetched from <base>/<r2_key>
+  --base  where the files are served (default: the manifest's base_url, the repo's GitHub release raw-v1,
+          https://github.com/CENPO-CenterOfPower/cenpo/releases/download/raw-v1); each file is fetched from
+          <base>/<asset>, so any mirror that serves the same asset names works
   --only  comma-separated top folders to fetch (ne, nasa, etopo10, geonames, dsk, gb)
 
 Files already in data_raw/ with the right hash are skipped. A download whose hash differs from the manifest is
@@ -44,7 +45,7 @@ def main() -> int:
         if dest.exists() and sha256(dest) == f["sha256"]:
             print(f"ok    {f['path']}")
             continue
-        url = f"{a.base.rstrip('/')}/{f['r2_key']}"
+        url = f"{a.base.rstrip('/')}/{f['asset']}"
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(dest.suffix + ".part")
         print(f"get   {f['path']} ({f['bytes'] / 1e6:.1f} MB) ← {url}")
