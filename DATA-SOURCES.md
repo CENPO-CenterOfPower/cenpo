@@ -1,10 +1,11 @@
 # Data mənbələri və lisenziyalar
 
-Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar ayrıca [CENPO-CenterOfPower/cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-sunda dəyişdirilmədən saxlanılır, `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. Bu repo-da yalnız DSK cədvəli (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
+Hər fayl `data/manifest.json`-da sha256 ilə qeyd olunub. Xam fayllar ayrıca [CENPO-CenterOfPower/cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-sunda dəyişdirilmədən saxlanılır (DSK API cədvəlləri API-nin JSON cavabının CSV formasıdır, rəqəmlər dəyişməyib), `pipeline/fetch_raw.py` onları endirib hash-i yoxlayır. Bu repo-da yalnız DSK cədvəlləri (kiçik, rəsmi) və emal olunmuş sayt datası (`web/data/`) saxlanılır.
 
 | Mənbə | Nə üçün | Lisenziya | Versiya |
 |---|---|---|---|
 | Azərbaycan Respublikasının Dövlət Statistika Komitəsi, cədvəl 2.4 ([stat.gov.az](https://www.stat.gov.az/source/demoqraphy/ap/)) | Əhali, ərazi, sıxlıq (75 vahid, Bakının 12 rayonu) | DSK-nın istifadə şərtləri, mənbə göstərilməklə | 01.01.2026; 2019 siyahıyaalması |
+| Həmin komitə, açıq data API: cədvəl [DT_AB_080](https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AB_080&lang=az) (orta aylıq nominal əmək haqqı) və [DT_AB_076](https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AB_076&lang=az) (işsizlik səviyyəsi), [opendata.az](https://opendata.az/) | Əmək haqqı və işsizlik qatları və panelləri: 67 şəhər və rayon öz rəqəmi ilə, Naxçıvan MR-in 8 vahidi ümumi rəqəmlə, 14 iqtisadi rayon | CC0 | 2015–2025 |
 | Prezidentin 07.07.2021 tarixli Fərmanı ([taxes.gov.az](https://www.taxes.gov.az/az/post/1447)) | 14 iqtisadi rayon və tərkibi | Rəsmi sənəd | 2021 |
 | Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi, Geodeziya və Kartoqrafiya Agentliyi: [Azərbaycanın rayonları](https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-rayonlari) (opendata.az) | Şəhər və rayonların sərhədləri, ölkə konturu, sahil xətti | CC BY | 22.07.2025 |
 | Həmin agentlik: [Azərbaycanın şəhərləri və inzibati ərazi vahidləri](https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-seherleri-ve-inzibati-erazi-vahidleri) (opendata.az) | 4 589 yaşayış məntəqəsi; hələlik Ağdərə rayonunun mərkəzi | CC BY | 22.07.2025 |

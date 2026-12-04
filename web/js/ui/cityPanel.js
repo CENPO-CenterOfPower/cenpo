@@ -2,7 +2,7 @@
 import { esc, int, dec } from "../format.js";
 import { isCapital } from "../world.js";
 import { showPanel, hidePanel } from "./infoPanel.js";
-import { figs, relief, notes, dskSource, bordersFoot } from "./cpPanel.js";
+import { figs, econ, relief, notes, dskSource, bordersFoot } from "./cpPanel.js";
 
 /**
  * ctx: {w, nation, states, onClose, onPedia, onState(stateIndex), onUnit(code)}
@@ -33,6 +33,7 @@ export function openCityPanel(city, ctx) {
     sub: ri >= 0 ? `<div class="chips"><button class="chip" data-state="${ri}" title="${esc(regionFull)}">${esc(regionFull)} ›</button></div>` : "",
     sections: [
       { title: "Əhali və ərazi", html: `${figs(u)}${notes(u.notes)}${dskSource(date)}` },
+      { title: "İqtisadiyyat", html: econ(u) },
       districts && { title: "Bakının şəhər rayonları", html: districts },
       { title: "Relyef", html: relief(u.relief) },
     ],

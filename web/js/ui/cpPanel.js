@@ -23,6 +23,18 @@ export function figs(o, { accent = true } = {}) {
   </div>`;
 }
 
+/** Wage and unemployment from DSK's open data (o.econ, written by build_rest.py from data_raw/dsk/api). */
+export function econ(o) {
+  const e = o?.econ;
+  if (!e || (e.wage == null && e.unemployment == null)) return `<p class="muted">Bu vahid üçün DSK-nın əmək haqqı və işsizlik rəqəmi yoxdur.</p>`;
+  const since = e.wage_first != null && e.wage_first_year < e.year ? `aylıq · ${e.wage_first_year}-də ${int(e.wage_first)} ₼` : "aylıq";
+  return `<div class="cp-figs" style="grid-template-columns:1fr 1fr">
+    <div class="cp-fig"><div class="l" title="Orta aylıq nominal əmək haqqı, ${e.year}">Orta əmək haqqı, ${e.year}</div><div class="v">${e.wage == null ? "–" : int(e.wage)}<small>₼</small></div><div class="d">${esc(since)}</div></div>
+    <div class="cp-fig"><div class="l">İşsizlik səviyyəsi, ${e.year}</div><div class="v">${e.unemployment == null ? "–" : dec(e.unemployment, 1)}<small>%</small></div><div class="d">${e.unemployment == null ? "DSK rəqəm vermir" : "işçi qüvvəsində"}</div></div>
+  </div>${e.scope === "nmr" ? notes(["Naxçıvan Muxtar Respublikası üzrə ümumi rəqəm: DSK bu göstəriciləri onun şəhər və rayonları üzrə ayrıca vermir."]) : ""}
+  <div class="cp-src">${TAG.official} Mənbə: <a href="https://opendata.az/" target="_blank" rel="noopener">DSK açıq data</a> · cədvəllər DT_AB_080, DT_AB_076 · nominal əmək haqqı, manatla.</div>`;
+}
+
 /** Relief summary from the hexes (estimate: 1′ DEM). */
 export function relief(r) {
   if (!r) return `<p class="muted">Bu vahid xəritədə çəkilməyib.</p>`;
