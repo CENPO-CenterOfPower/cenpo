@@ -1,0 +1,11 @@
+# raw inputs live on Cloudflare R2 (data/manifest.json); only DSK's small official table is kept in git
+data_raw/*
+!data_raw/dsk/
+data_raw/official/
+interim/
+__pycache__/
+*.pyc
+*.part
+.DS_Store
+.env
+.dev.vars

@@ -1,0 +1,293 @@
+"""CenPo prototype — nation.json, states.json, cities.json, units.json, lenses.json, sources.json.
+
+usage: python3 -I build_rest.py <web/data dir> [dsk_units.json]
+
+dsk_units.json comes from build_population.py (DSK table 2.4: territory, population at the beginning of 2026 and at
+the 2019 census, density). Without it every population is null and the population lenses are left out.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from units import REGIONS, UNITS  # noqa: E402
+
+DATA = Path(sys.argv[1])
+INTERIM = DATA.parent.parent / "interim"
+dsk = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 else None
+
+world = json.load(open(DATA / "world.json", encoding="utf-8"))
+iw = json.load(open(INTERIM / "_world.json", encoding="utf-8"))
+cols, rows, R = iw["cols"], iw["rows"], iw["R"]
+N = cols * rows
+SQRT3 = math.sqrt(3)
+cx = lambda i: SQRT3 * R * ((i % cols) + 0.5 * ((i // cols) & 1))  # noqa: E731
+cy = lambda i: 1.5 * R * (i // cols)  # noqa: E731
+owner, county, elev, water, relief = world["owner"], world["county"], world["elev"], world["water"], world["relief"]
+
+# Ağdərə rayonu (re-established in 2023 from parts of Ağdam, Kəlbəcər and Tərtər) is in DSK's table. The Natural Earth
+# outlines cannot draw it: its territory sits inside those three, so population lenses then treat the four as one
+# group (like for like on the same ground). Official boundaries (build_world.py --boundaries) draw it, and the group
+# goes away.
+EXTRA_UNITS = [("CP-AGD", "Ağdərə", "rayon", "06")]
+CODES = iw.get("unit_codes") or [u[0] for u in UNITS]  # world.json county index → unit code
+BOUNDARY = iw.get("boundaries")  # official boundary source, or None (Natural Earth)
+AGD_DRAWN = "CP-AGD" in CODES
+CHANGE_GROUP = ["AZ-AGM", "AZ-KAL", "AZ-TAR", "CP-AGD"]  # their 2019 census figures predate the 2023 change
+OLD_OUTLINE_GROUP = [] if AGD_DRAWN else CHANGE_GROUP     # density is grouped only while Ağdərə cannot be drawn
+FORMERLY_OCCUPIED_REGIONS = {"06", "13"}  # Qarabağ, Şərqi Zəngəzur (attribution note on population figures)
+ALL_UNITS = [(u[0], u[1], u[2], u[3]) for u in UNITS] + EXTRA_UNITS
+
+unit_cells = {u[0]: [] for u in ALL_UNITS}
+for i in range(N):
+    if county[i] >= 0 and water[i] == 0:
+        unit_cells[CODES[county[i]]].append(i)
+
+D = dsk["units"] if dsk else {}
+DSK_DATE = dsk["date"] if dsk else None
+pop = {c: D[c]["population"] for c in D}
+pop19 = {c: D[c]["population_2019"] for c in D}
+area = {c: D[c]["area_km2"] for c in D}
+dens = {c: D[c]["density"] for c in D}
+
+
+def relief_summary(cells):
+    land = [i for i in cells if water[i] == 0]
+    if not land:
+        return None
+    el = [elev[i] for i in land]
+    mount = sum(1 for i in land if relief[i] >= 2) / len(land)
+    return {"elev_mean": round(sum(el) / len(el)), "elev_min": min(el), "elev_max": max(world["elev_max"][i] for i in land),
+            "mountain_share": round(mount, 3), "cells": len(land)}
+
+
+def change(code_list):
+    p26 = [pop.get(c) for c in code_list]
+    p19 = [pop19.get(c) for c in code_list]
+    a = sum(v for v in p26 if v is not None)
+    b = sum(v for v in p19 if v is not None)
+    if not b or any(v is None for v in p26):
+        return None
+    return round(a / b - 1, 4)
+
+
+group_density = None
+group_change = None
+if dsk and OLD_OUTLINE_GROUP:
+    gp = sum(pop[c] for c in OLD_OUTLINE_GROUP)
+    ga = sum(area[c] for c in OLD_OUTLINE_GROUP)
+    group_density = round(gp / ga, 1)
+if dsk:
+    group_change = change(CHANGE_GROUP)  # Ağdərə had no 2019 figure: its people were in the other three then
+
+# --- units.json -----------------------------------------------------------------------------------------------------
+units = []
+for code, nm, kind, reg in ALL_UNITS:
+    cells = unit_cells.get(code, [])
+    note = []
+    if code in OLD_OUTLINE_GROUP:
+        note.append("Ağdərə rayonu 2023-cü ildə bərpa olunub; xəritədəki kontur köhnədir. Sıxlıq və dəyişiklik linzaları Ağdam, Ağdərə, Kəlbəcər və Tərtəri birlikdə göstərir.")
+    elif code in CHANGE_GROUP:
+        note.append("Ağdərə rayonu 2023-cü ildə bərpa olunub, 2019-cu il rəqəmləri köhnə sərhədlərlədir. Dəyişiklik Ağdam, Ağdərə, Kəlbəcər və Tərtər üçün birlikdə hesablanır.")
+    if reg in FORMERLY_OCCUPIED_REGIONS:
+        note.append("Əhali rəqəmi DSK-nın bu rayona aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər.")
+    units.append({
+        "code": code, "name": nm, "kind": kind, "full": nm + (" şəhəri" if kind == "şəhər" else " rayonu"), "region": reg,
+        "name_en": D.get(code, {}).get("name_en"),
+        "population": pop.get(code), "population_2019": pop19.get(code), "area_km2": area.get(code), "density": dens.get(code),
+        "change": change([code]) if code not in CHANGE_GROUP else None,
+        "relief": relief_summary(cells), "cells": len(cells), "drawn": bool(cells),
+        "center": iw["centers"].get(code), "center_ll": iw["centers_ll"].get(code), "notes": note,
+    })
+baku = dsk.get("baku_districts") if dsk else None
+json.dump({"vintage": dsk["vintage"] if dsk else None, "date": DSK_DATE, "census": dsk["census"] if dsk else None,
+           "group": {"units": OLD_OUTLINE_GROUP, "density": group_density, "change_units": CHANGE_GROUP, "change": group_change},
+           "units": units, "baku_districts": baku},
+          open(DATA / "units.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+U = {u["code"]: u for u in units}
+
+# --- states.json: the 14 economic regions ---------------------------------------------------------------------------
+states = []
+for k, (fips, short, full, en, abbr) in enumerate(REGIONS):
+    members = [u for u in ALL_UNITS if u[3] == fips]
+    p = [pop.get(u[0]) for u in members]
+    p9 = [pop19.get(u[0]) for u in members]
+    a = [area.get(u[0]) for u in members]
+    rp = sum(p) if dsk and all(v is not None for v in p) else None
+    ra = round(sum(a), 1) if dsk and all(v is not None for v in a) else None
+    r19 = sum(v for v in p9 if v is not None) if dsk else None
+    cells = [i for u in members for i in unit_cells.get(u[0], [])]
+    states.append({
+        "fips": fips, "abbr": abbr, "name": short, "full": full, "name_en": en,
+        "units": [u[0] for u in members],
+        "population": rp, "population_2019": r19, "area_km2": ra, "density": round(rp / ra, 1) if rp and ra else None,
+        "change": round(rp / r19 - 1, 4) if rp and r19 else None,
+        "relief": relief_summary(cells), "notes": (["Əhali rəqəmləri DSK-nın bu rayonlara aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər."] if fips in FORMERLY_OCCUPIED_REGIONS else []),
+        "yields": None, "jobs": None, "ranks": {}, "label": iw["region_label"][k], "land": None, "energy": None,
+    })
+# ranks by population (1 = largest)
+order = sorted(range(len(states)), key=lambda k: -(states[k]["population"] or 0))
+for r_, k in enumerate(order, 1):
+    states[k]["ranks"] = {"population": r_ if states[k]["population"] else None}
+json.dump(states, open(DATA / "states.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# --- cities.json: cities DSK reports as their own units ---------------------------------------------------------------
+cities = []
+for code, nm, kind, reg in ALL_UNITS:
+    if kind != "şəhər":
+        continue
+    x, y = iw["centers"][code]
+    cells = unit_cells[code]
+    best = min(cells, key=lambda i: (cx(i) - x) ** 2 + (cy(i) - y) ** 2) if cells else None
+    regi = next(k for k, r in enumerate(REGIONS) if r[0] == reg)
+    cities.append({
+        "id": code, "name": nm, "full": f"{nm} şəhəri", "states": [REGIONS[regi][4]], "region": reg,
+        "name_en": D.get(code, {}).get("name_en"),
+        "metro": False, "capital": code == "AZ-BA", "x": round(x, 1), "y": round(y, 1), "cell": best,
+        "population": pop.get(code), "population_2019": pop19.get(code), "area_km2": area.get(code), "density": dens.get(code),
+        "change": change([code]),
+        "yields": {}, "jobs": {}, "employed": None, "median_income": None, "median_rent": None, "home_value": None,
+        "unemployment": None, "rent_burden": None, "gdp": None, "gdp_year": None,
+        "growth": change([code]), "growth_years": [2019, 2026] if dsk else None,
+        "counties": [code], "footprint": sorted(cells), "pop_series": None, "ranks": {}, "peers": [],
+        "relief": relief_summary(cells),
+    })
+cities.sort(key=lambda c: -(c["population"] or 0))
+for r_, c in enumerate(cities, 1):
+    c["ranks"] = {"population": r_ if c["population"] else None}
+json.dump(cities, open(DATA / "cities.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# --- nation.json ------------------------------------------------------------------------------------------------------
+nat = dsk["nation"] if dsk else {}
+nation = {
+    "vintage": dsk["vintage"] if dsk else "Prototip", "year": 2026, "gdp_vintage": None,
+    "nation": {"population": nat.get("population"), "population_2019": nat.get("population_2019"),
+               "area_km2": nat.get("area_km2"), "density": nat.get("density"),
+               "yields": {}, "jobs": {}, "growth": None, "growth_years": None},
+    "yields": [], "industries": {}, "gdp_industries": {},
+    "cenpo": {
+        "regions": len(REGIONS), "units": len(ALL_UNITS), "cities": sum(1 for u in ALL_UNITS if u[2] == "şəhər"),
+        "rayons": sum(1 for u in ALL_UNITS if u[2] == "rayon"), "dsk_date": DSK_DATE, "census": dsk["census"] if dsk else None,
+        "relief": relief_summary([i for i in range(N) if owner[i] >= 0]),
+        "built": "04.12.2026",
+        # which outlines the map is drawn from: the UI says "official" only when this says so
+        "boundaries": ({"official": True, "publisher": BOUNDARY.get("publisher"), "date": BOUNDARY.get("date"),
+                        "short": (BOUNDARY.get("publisher") or "").replace("Azərbaycan Respublikasının ", "") or None}
+                       if BOUNDARY else {"official": False, "publisher": "Natural Earth", "date": None, "short": "Natural Earth"}),
+    },
+}
+json.dump(nation, open(DATA / "nation.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# --- lenses.json --------------------------------------------------------------------------------------------------------
+# Dark map: quantity on the Od ramp, more = lighter (od-900 → od-200; "tünd fonda Od-200…Od-700" for steps).
+OD_DARK = ["#682408", "#8d2f04", "#b23c00", "#d74b01", "#f55d1a", "#fe8052", "#fea384", "#ffc5b1"]
+# Diverging on the dark map: Xəzər (decline) ↔ dark grey ↔ Od (growth), lightness rising away from the middle.
+DIV_DARK = ["#91bcfe", "#3a83f0", "#0b44a0", "#2c3548", "#8d2f04", "#f55d1a", "#fea384"]
+
+
+def pct(vals, q):
+    v = sorted(x for x in vals if x is not None)
+    if not v:
+        return None
+    return v[min(len(v) - 1, max(0, int(round(q * (len(v) - 1)))))]
+
+
+lenses = []
+if dsk:
+    dv, cv = [None] * N, [None] * N
+    for i in range(N):
+        if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
+            code = CODES[county[i]]
+            dv[i] = group_density if code in OLD_OUTLINE_GROUP else dens.get(code)
+            cv[i] = group_change if code in CHANGE_GROUP else change([code])
+    lo, hi = pct(dv, 0.02), pct(dv, 0.98)
+    lenses.append({
+        "id": "density", "group": "people", "name": "Əhali sıxlığı", "icon": "l-people", "emoji": "👥",
+        "unit": "nəfər/km²", "format": "int", "scale": "log", "domain": [round(lo, 1), round(hi, 1)], "ramp": OD_DARK,
+        "higher_is": "neutral", "source": "dsk", "tag": "official",
+        "description": f"Hər şəhər və rayon üzrə 1 km²-ə düşən əhali, {DSK_DATE} vəziyyətinə. Rəqəm DSK-nındır (əhali ÷ ərazi); bir inzibati vahidin bütün altıbucaqlıları eyni rəngdədir. Rənglər altıbucaqlıların 2–98 faizil aralığını əhatə edir, kənar qiymətlər son rənglə çəkilir.",
+        "note": ("" if AGD_DRAWN else "Ağdam, Ağdərə, Kəlbəcər və Tərtər birlikdə göstərilir: Ağdərə rayonunun sərhədi xəritədə hələ yoxdur. ")
+                + "Qarabağ və Şərqi Zəngəzurda rəqəm rayona aid edilən əhalidir.",
+        "values": dv,
+    })
+    lenses.append({
+        "id": "change", "group": "people", "name": "Əhali dəyişikliyi", "icon": "l-growth", "emoji": "📈",
+        "unit": "%, 2019 → 2026", "format": "pct", "scale": "linear", "domain": [-0.1, 0.1], "ramp": DIV_DARK,
+        "higher_is": "neutral", "source": "dsk", "tag": "official",
+        "description": f"2019-cu il siyahıyaalması ilə {DSK_DATE} arasında əhalinin dəyişməsi, faizlə. Hər iki rəqəm DSK-nındır. Şkala −10% ilə +10% arasıdır; ortadakı boz rəng dəyişikliyin olmamasıdır.",
+        "note": "Ağdam, Ağdərə, Kəlbəcər və Tərtər birlikdə hesablanır: 2019-cu il rəqəmləri 2023-cü il sərhəd dəyişikliyindən əvvəlkidir. "
+                "Qarabağ və Şərqi Zəngəzurda rəqəmlər rayona aid edilən əhalidir.",
+        "values": cv,
+    })
+ev = [elev[i] if (owner[i] >= 0 and water[i] == 0) else None for i in range(N)]
+lenses.append({
+    "id": "elev", "group": "land", "name": "Hündürlük", "icon": "l-elev", "emoji": "⛰️", "unit": "m",
+    "format": "int", "scale": "linear", "domain": [-28, 3000], "ramp": OD_DARK, "higher_is": "neutral",
+    "source": "nasa_gebco", "tag": "open",
+    "description": "Altıbucaqlının orta hündürlüyü, dəniz səviyyəsindən metrlə. NASA Visible Earth (GEBCO_08, 1′) üzrə hər altıbucaqlıda 81 nöqtə ölçülür; dəniz səviyyəsinə yaxın düzənliklər ETOPO1 (10′) ilə dəqiqləşdirilir. Şkala −28 m ilə 3 000 m arasıdır; daha yüksək altıbucaqlılar son rənglə çəkilir.",
+    "note": "Təxmini: 1′ (≈1,5–1,9 km) şəbəkə, 8 bitlik mənbə (pillə ≈ 25 m).",
+    "values": ev,
+})
+groups = [{"id": "people", "name": "Əhali"}, {"id": "land", "name": "Torpaq"}]
+json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
+          open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+# --- sources.json ---------------------------------------------------------------------------------------------------------
+sources = [
+    {"id": "dsk", "title": "Ərazi, əhalinin sayı və sıxlığı (iqtisadi rayonlar və inzibati ərazi vahidləri üzrə), cədvəl 2.4",
+     "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi", "homepage": "https://www.stat.gov.az/source/demoqraphy/ap/",
+     "license": "DSK-nın istifadə şərtləri", "vintage": f"{DSK_DATE}; 2019-cu il siyahıyaalması" if dsk else "gözlənilir",
+     "description": ("Hər şəhər və rayonun ərazisi (Xəzərdəki adalar daxil), 2019-cu il siyahıyaalmasına və 2026-cı ilin əvvəlinə əhalisi, əhali sıxlığı. "
+                     "Panellərdəki bütün əhali rəqəmləri, Əhali sıxlığı və Əhali dəyişikliyi linzaları bu cədvəldəndir. "
+                     "Qarabağ və Şərqi Zəngəzur rayonlarında rəqəm DSK-nın həmin rayona aid etdiyi əhalidir.") if dsk else "Bu cədvəl hələ əlavə edilməyib.",
+     "used_for": ["Əhali", "Ərazi", "Əhali sıxlığı", "Əhali dəyişikliyi"], "tag": "official",
+     "files": [{"file": "2_4en.xls", "url": "https://www.stat.gov.az/source/demoqraphy/ap/en/2_4en.xls", "retrieved": "2026-12-04"}] if dsk else []},
+    {"id": "decree_2021", "title": "Azərbaycan Respublikasında iqtisadi rayonların yeni bölgüsü haqqında Fərman",
+     "publisher": "Azərbaycan Respublikasının Prezidenti", "homepage": "https://www.taxes.gov.az/az/post/1447",
+     "license": "Rəsmi sənəd", "vintage": "07.07.2021",
+     "description": "14 iqtisadi rayon və onlara daxil olan şəhər və rayonlar. Xəritədəki bölgü bu Fərmanın 1-ci bəndinə uyğundur; 2023-cü ildə bərpa olunmuş Ağdərə rayonu DSK cədvəlində Qarabağ iqtisadi rayonundadır.",
+     "used_for": ["İqtisadi rayonlar"], "tag": "official", "files": []},
+    *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
+        "publisher": BOUNDARY.get("publisher"), "homepage": None,
+        "license": BOUNDARY.get("license") or "Təchizatçı ilə razılaşdırılmış şərtlər",
+        "vintage": BOUNDARY.get("date") or BOUNDARY.get("ingested"),
+        "description": "Şəhər və rayonların sərhədləri, ölkə konturu və sahil xətti. Hər vahidin sahəsi DSK-nın rəsmi ərazi "
+                       "rəqəmi ilə avtomatik tutuşdurulub (ingest_official.py).",
+        "used_for": ["Sərhədlər", "Sahil xətti"], "tag": "official",
+        "files": [{"file": BOUNDARY.get("file"), "sha256": BOUNDARY.get("sha256"), "retrieved": BOUNDARY.get("ingested")}]}]
+      if BOUNDARY else []),
+    {"id": "natural_earth", "title": "Natural Earth 1:10m: ölkələr, inzibati vahidlər, göllər, çaylar, şəhər əraziləri",
+     "publisher": "Natural Earth", "homepage": "https://www.naturalearthdata.com/", "license": "İctimai mülkiyyət",
+     "vintage": "v5.1",
+     "description": ("Qonşu ölkələr, göllər, çaylar və şəhər əraziləri. Sərhədlər rəsmi mənbədəndir." if BOUNDARY else
+                     "Ölkə və rayon konturları, sahil xətti, göllər, çaylar və şəhər əraziləri. Prototip üçündür, rəsmi sərhəd datası deyil. "
+                     "Natural Earth-in adları köhnədir və burada rəsmi adlarla əvəz olunub. 2023-cü ildə bərpa olunmuş Ağdərə rayonu bu konturlarda yoxdur."),
+     "used_for": (["Qonşu ölkələr", "Göllər", "Çaylar", "Şəhər əraziləri"] if BOUNDARY else
+                  ["Sərhədlər", "Sahil və göllər", "Çaylar", "Şəhər əraziləri"]), "tag": "open", "files": []},
+    {"id": "nasa_gebco", "title": "NASA Visible Earth: Topography (GEBCO_08 əsasında, 21600×10800)",
+     "publisher": "NASA Earth Observatory · GEBCO", "homepage": "https://visibleearth.nasa.gov/", "license": "İctimai mülkiyyət",
+     "vintage": "2008",
+     "description": "Qurunun hündürlüyü 1′ şəbəkədə, 8 bitlik şəkil kimi (0 = dəniz səviyyəsi, 255 = 6 400 m). Pillə ölçüsü ETOPO1 ilə yoxlanılıb (24,4–24,9 m).",
+     "used_for": ["Relyef", "Hündürlük"], "tag": "open", "files": []},
+    {"id": "etopo1", "title": "ETOPO1 (buz səthi), 10′ şəbəkə",
+     "publisher": "NOAA NCEI · Fatiando a Terra", "homepage": "https://doi.org/10.7289/V5C8276M", "license": "İctimai mülkiyyət",
+     "vintage": "2009 (10′ versiya 2021)",
+     "description": "Xəzərin dərinliyi və dəniz səviyyəsinə yaxın düzənliklərin dəqiqləşdirilməsi.",
+     "used_for": ["Xəzərin dərinliyi", "Aran düzənlikləri"], "tag": "open", "files": []},
+    {"id": "geonames", "title": "GeoNames: şəhər və rayon mərkəzlərinin koordinatları", "publisher": "GeoNames",
+     "homepage": "https://www.geonames.org/", "license": "CC BY 4.0", "vintage": "2025",
+     "description": "Şəhər və rayon mərkəzlərinin yeri. Adlar rəsmi Azərbaycan adları ilə yazılıb.",
+     "used_for": ["Şəhərlərin yeri"], "tag": "open", "files": []},
+    {"id": "usaciv", "title": "usaciv: xəritə mühərriki", "publisher": "Andrej Karpathy",
+     "homepage": "https://github.com/karpathy/usaciv", "license": "MIT", "vintage": "2026",
+     "description": "Altıbucaqlı xəritənin çəkilməsi, kamera, linzalar və panellər bu açıq mənbəli mühərrikdən uyğunlaşdırılıb.",
+     "used_for": ["Xəritə mühərriki"], "tag": "open", "files": []},
+]
+json.dump(sources, open(DATA / "sources.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("states", len(states), "units", len(units), "cities", [(c["name"], c["population"]) for c in cities])
+print("lenses", [(l["id"], l.get("domain")) for l in lenses])
+print("group density", group_density, "group change", group_change)
+print("nation", nation["nation"]["population"], nation["nation"]["area_km2"])

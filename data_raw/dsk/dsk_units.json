@@ -1,0 +1,811 @@
+{
+ "vintage": "DSK, 01.01.2026",
+ "date": "01.01.2026",
+ "census": "2019",
+ "source": "https://www.stat.gov.az/source/demoqraphy/ap/en/2_4en.xls",
+ "table": "2.4. Territories, number and density of population by economic regions and administrative territorial units of the Republic of Azerbaijan",
+ "nation": {
+  "name_en": "Republic of Azerbaijan",
+  "area_km2": 86600.0,
+  "population_2019": 9951400,
+  "population": 10262400,
+  "density": 118.5
+ },
+ "regions": [
+  {
+   "name_en": "Nakhchivan economic region - total",
+   "area_km2": 5500.0,
+   "population_2019": 458900,
+   "population": 472400,
+   "density": 85.9
+  },
+  {
+   "name_en": "Absheron-Khizi economic region - total",
+   "area_km2": 3900.0,
+   "population_2019": 866800,
+   "population": 880200,
+   "density": 225.7
+  },
+  {
+   "name_en": "Daghlig Shirvan economic region - total",
+   "area_km2": 6130.0,
+   "population_2019": 309400,
+   "population": 324500,
+   "density": 52.9
+  },
+  {
+   "name_en": "Ganja-Dashkasan economic region - total",
+   "area_km2": 5270.0,
+   "population_2019": 586300,
+   "population": 600400,
+   "density": 113.9
+  },
+  {
+   "name_en": "Karabakh economic region-total",
+   "area_km2": 9990.0,
+   "population_2019": 713000,
+   "population": 751100,
+   "density": 75.2
+  },
+  {
+   "name_en": "Gazakh-Tovuz economic region - total",
+   "area_km2": 7030.0,
+   "population_2019": 658100,
+   "population": 683000,
+   "density": 97.2
+  },
+  {
+   "name_en": "Guba-Khachmaz economic region - total",
+   "area_km2": 6960.0,
+   "population_2019": 530800,
+   "population": 552800,
+   "density": 79.4
+  },
+  {
+   "name_en": "Lankaran-Astara economic region - total",
+   "area_km2": 6070.0,
+   "population_2019": 907500,
+   "population": 949300,
+   "density": 156.4
+  },
+  {
+   "name_en": "Central Aran economic region - total",
+   "area_km2": 6690.0,
+   "population_2019": 700900,
+   "population": 727600,
+   "density": 108.8
+  },
+  {
+   "name_en": "Mil-Mughan economic region - total",
+   "area_km2": 5670.0,
+   "population_2019": 505300,
+   "population": 530500,
+   "density": 93.6
+  },
+  {
+   "name_en": "Shaki-Zaqatala economic region - total",
+   "area_km2": 8840.0,
+   "population_2019": 611200,
+   "population": 630900,
+   "density": 71.4
+  },
+  {
+   "name_en": "Eastern Zangazur economic region - total",
+   "area_km2": 6340.0,
+   "population_2019": 293300,
+   "population": 303700,
+   "density": 47.9
+  },
+  {
+   "name_en": "Shirvan-Salyan economic region - total",
+   "area_km2": 6080.0,
+   "population_2019": 479500,
+   "population": 499800,
+   "density": 82.2
+  }
+ ],
+ "units": {
+  "AZ-BA": {
+   "name_en": "Baku city - total",
+   "area_km2": 2100.0,
+   "population_2019": 2330400,
+   "population": 2356200,
+   "density": 1122.0,
+   "region_en": "Baku"
+  },
+  "AZ-NV": {
+   "name_en": "Nakhchivan city",
+   "area_km2": 190.0,
+   "population_2019": 94400,
+   "population": 98100,
+   "density": 516.3,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-BAB": {
+   "name_en": "Babak district",
+   "area_km2": 830.0,
+   "population_2019": 76000,
+   "population": 78400,
+   "density": 94.5,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-CUL": {
+   "name_en": "Julfa district",
+   "area_km2": 930.0,
+   "population_2019": 47000,
+   "population": 48300,
+   "density": 51.9,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-KAN": {
+   "name_en": "Kangarli district",
+   "area_km2": 700.0,
+   "population_2019": 32700,
+   "population": 34000,
+   "density": 48.6,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-ORD": {
+   "name_en": "Ordubad district",
+   "area_km2": 980.0,
+   "population_2019": 50200,
+   "population": 50900,
+   "density": 51.9,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-SAD": {
+   "name_en": "Sadarak district",
+   "area_km2": 220.0,
+   "population_2019": 16000,
+   "population": 23400,
+   "density": 106.4,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-SAH": {
+   "name_en": "Shahbuz district",
+   "area_km2": 840.0,
+   "population_2019": 25200,
+   "population": 25300,
+   "density": 30.1,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-SAR": {
+   "name_en": "Sharur district",
+   "area_km2": 810.0,
+   "population_2019": 117400,
+   "population": 114000,
+   "density": 140.7,
+   "region_en": "Nakhchivan economic region - total"
+  },
+  "AZ-SM": {
+   "name_en": "Sumgayit city",
+   "area_km2": 120.0,
+   "population_2019": 422600,
+   "population": 428200,
+   "density": 3568.3,
+   "region_en": "Absheron-Khizi economic region - total"
+  },
+  "AZ-ABS": {
+   "name_en": "Absheron district",
+   "area_km2": 2110.0,
+   "population_2019": 428000,
+   "population": 435200,
+   "density": 206.3,
+   "region_en": "Absheron-Khizi economic region - total"
+  },
+  "AZ-XIZ": {
+   "name_en": "Khizi district",
+   "area_km2": 1670.0,
+   "population_2019": 16200,
+   "population": 16800,
+   "density": 10.1,
+   "region_en": "Absheron-Khizi economic region - total"
+  },
+  "AZ-AGU": {
+   "name_en": "Aghsu district",
+   "area_km2": 1020.0,
+   "population_2019": 78000,
+   "population": 81500,
+   "density": 79.9,
+   "region_en": "Daghlig Shirvan economic region - total"
+  },
+  "AZ-ISM": {
+   "name_en": "Ismayilli district",
+   "area_km2": 2070.0,
+   "population_2019": 85100,
+   "population": 87900,
+   "density": 42.5,
+   "region_en": "Daghlig Shirvan economic region - total"
+  },
+  "AZ-QOB": {
+   "name_en": "Gobustan district",
+   "area_km2": 1370.0,
+   "population_2019": 44500,
+   "population": 47900,
+   "density": 35.0,
+   "region_en": "Daghlig Shirvan economic region - total"
+  },
+  "AZ-SMI": {
+   "name_en": "Shamakhi district",
+   "area_km2": 1670.0,
+   "population_2019": 101800,
+   "population": 107200,
+   "density": 64.2,
+   "region_en": "Daghlig Shirvan economic region - total"
+  },
+  "AZ-GA": {
+   "name_en": "Ganja city",
+   "area_km2": 110.0,
+   "population_2019": 328800,
+   "population": 331100,
+   "density": 3010.0,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-NA": {
+   "name_en": "Naftalan city",
+   "area_km2": 40.0,
+   "population_2019": 8500,
+   "population": 8600,
+   "density": 215.0,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-DAS": {
+   "name_en": "Dashkasan district",
+   "area_km2": 1050.0,
+   "population_2019": 32900,
+   "population": 33400,
+   "density": 31.8,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-GOR": {
+   "name_en": "Goranboy district",
+   "area_km2": 1700.0,
+   "population_2019": 95900,
+   "population": 102800,
+   "density": 60.5,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-GYG": {
+   "name_en": "Goygol district",
+   "area_km2": 920.0,
+   "population_2019": 63200,
+   "population": 65400,
+   "density": 71.1,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-SMX": {
+   "name_en": "Samukh district",
+   "area_km2": 1450.0,
+   "population_2019": 57000,
+   "population": 59100,
+   "density": 40.8,
+   "region_en": "Ganja-Dashkasan economic region - total"
+  },
+  "AZ-XA": {
+   "name_en": "Khankandi city",
+   "area_km2": 10.0,
+   "population_2019": 4300,
+   "population": 4400,
+   "density": 440.0,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-AGC": {
+   "name_en": "Aghjabadi district",
+   "area_km2": 1760.0,
+   "population_2019": 132300,
+   "population": 137600,
+   "density": 78.2,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-AGM": {
+   "name_en": "Aghdam district",
+   "area_km2": 1090.0,
+   "population_2019": 174800,
+   "population": 176400,
+   "density": 161.8,
+   "region_en": "Karabakh economic region-total"
+  },
+  "CP-AGD": {
+   "name_en": "Aghdara district",
+   "area_km2": 1660.0,
+   "population_2019": null,
+   "population": 12200,
+   "density": 7.3,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-BAR": {
+   "name_en": "Barda district",
+   "area_km2": 950.0,
+   "population_2019": 153100,
+   "population": 158600,
+   "density": 166.9,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-FUZ": {
+   "name_en": "Fuzuli district",
+   "area_km2": 1380.0,
+   "population_2019": 127400,
+   "population": 132200,
+   "density": 95.8,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-XCI": {
+   "name_en": "Khojaly district",
+   "area_km2": 930.0,
+   "population_2019": 11000,
+   "population": 15700,
+   "density": 16.9,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-XVD": {
+   "name_en": "Khojavand district",
+   "area_km2": 1510.0,
+   "population_2019": 9200,
+   "population": 12500,
+   "density": 8.3,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-SUS": {
+   "name_en": "Shusha district",
+   "area_km2": 290.0,
+   "population_2019": 21900,
+   "population": 25300,
+   "density": 87.2,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-TAR": {
+   "name_en": "Tartar district",
+   "area_km2": 410.0,
+   "population_2019": 79000,
+   "population": 76200,
+   "density": 185.9,
+   "region_en": "Karabakh economic region-total"
+  },
+  "AZ-AGA": {
+   "name_en": "Aghstafa region",
+   "area_km2": 1500.0,
+   "population_2019": 84700,
+   "population": 87000,
+   "density": 58.0,
+   "region_en": "Gazakh-Tovuz economic region - total"
+  },
+  "AZ-GAD": {
+   "name_en": "Gadabay region",
+   "area_km2": 1230.0,
+   "population_2019": 95600,
+   "population": 101400,
+   "density": 82.4,
+   "region_en": "Gazakh-Tovuz economic region - total"
+  },
+  "AZ-QAZ": {
+   "name_en": "Gazakh region",
+   "area_km2": 700.0,
+   "population_2019": 94300,
+   "population": 96700,
+   "density": 138.1,
+   "region_en": "Gazakh-Tovuz economic region - total"
+  },
+  "AZ-SKR": {
+   "name_en": "Shamkir region",
+   "area_km2": 1660.0,
+   "population_2019": 211600,
+   "population": 219100,
+   "density": 132.0,
+   "region_en": "Gazakh-Tovuz economic region - total"
+  },
+  "AZ-TOV": {
+   "name_en": "Tovuz region",
+   "area_km2": 1940.0,
+   "population_2019": 171900,
+   "population": 178800,
+   "density": 92.2,
+   "region_en": "Gazakh-Tovuz economic region - total"
+  },
+  "AZ-XAC": {
+   "name_en": "Khachmaz district",
+   "area_km2": 1060.0,
+   "population_2019": 169200,
+   "population": 176100,
+   "density": 166.1,
+   "region_en": "Guba-Khachmaz economic region - total"
+  },
+  "AZ-QBA": {
+   "name_en": "Guba district",
+   "area_km2": 2610.0,
+   "population_2019": 164700,
+   "population": 172200,
+   "density": 66.0,
+   "region_en": "Guba-Khachmaz economic region - total"
+  },
+  "AZ-QUS": {
+   "name_en": "Gusar district",
+   "area_km2": 1500.0,
+   "population_2019": 99500,
+   "population": 103200,
+   "density": 68.8,
+   "region_en": "Guba-Khachmaz economic region - total"
+  },
+  "AZ-SIY": {
+   "name_en": "Siyazan district",
+   "area_km2": 700.0,
+   "population_2019": 40600,
+   "population": 42200,
+   "density": 60.3,
+   "region_en": "Guba-Khachmaz economic region - total"
+  },
+  "AZ-SBN": {
+   "name_en": "Shabran district",
+   "area_km2": 1090.0,
+   "population_2019": 56800,
+   "population": 59100,
+   "density": 54.2,
+   "region_en": "Guba-Khachmaz economic region - total"
+  },
+  "AZ-AST": {
+   "name_en": "Astara district",
+   "area_km2": 620.0,
+   "population_2019": 107900,
+   "population": 113600,
+   "density": 183.2,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-CAL": {
+   "name_en": "Jalilabad district",
+   "area_km2": 1440.0,
+   "population_2019": 207000,
+   "population": 221100,
+   "density": 153.5,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-LER": {
+   "name_en": "Lerik district",
+   "area_km2": 1080.0,
+   "population_2019": 82400,
+   "population": 87400,
+   "density": 80.9,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-LAN": {
+   "name_en": "Lankaran district",
+   "area_km2": 1540.0,
+   "population_2019": 223700,
+   "population": 228600,
+   "density": 148.4,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-MAS": {
+   "name_en": "Masalli district",
+   "area_km2": 720.0,
+   "population_2019": 221100,
+   "population": 228700,
+   "density": 317.6,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-YAR": {
+   "name_en": "Yardimli district",
+   "area_km2": 670.0,
+   "population_2019": 65400,
+   "population": 69900,
+   "density": 104.3,
+   "region_en": "Lankaran-Astara economic region - total"
+  },
+  "AZ-MI": {
+   "name_en": "Mingachevir city",
+   "area_km2": 140.0,
+   "population_2019": 101200,
+   "population": 103300,
+   "density": 737.9,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-AGS": {
+   "name_en": "Aghdash district",
+   "area_km2": 1020.0,
+   "population_2019": 103700,
+   "population": 108100,
+   "density": 106.0,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-GOY": {
+   "name_en": "Goychay district",
+   "area_km2": 740.0,
+   "population_2019": 115300,
+   "population": 119700,
+   "density": 161.8,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-KUR": {
+   "name_en": "Kurdamir district",
+   "area_km2": 1630.0,
+   "population_2019": 114700,
+   "population": 119900,
+   "density": 73.6,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-UCA": {
+   "name_en": "Ujar district",
+   "area_km2": 830.0,
+   "population_2019": 82600,
+   "population": 85900,
+   "density": 103.5,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-YEV": {
+   "name_en": "Yevlakh district",
+   "area_km2": 1470.0,
+   "population_2019": 125600,
+   "population": 130600,
+   "density": 88.8,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-ZAR": {
+   "name_en": "Zardab district",
+   "area_km2": 860.0,
+   "population_2019": 57800,
+   "population": 60100,
+   "density": 69.9,
+   "region_en": "Central Aran economic region - total"
+  },
+  "AZ-BEY": {
+   "name_en": "Beylagan district",
+   "area_km2": 1130.0,
+   "population_2019": 98000,
+   "population": 102600,
+   "density": 90.8,
+   "region_en": "Mil-Mughan economic region - total"
+  },
+  "AZ-IMI": {
+   "name_en": "Imishli district",
+   "area_km2": 1890.0,
+   "population_2019": 127600,
+   "population": 133000,
+   "density": 70.4,
+   "region_en": "Mil-Mughan economic region - total"
+  },
+  "AZ-SAT": {
+   "name_en": "Saatli district",
+   "area_km2": 1180.0,
+   "population_2019": 106500,
+   "population": 111800,
+   "density": 94.7,
+   "region_en": "Mil-Mughan economic region - total"
+  },
+  "AZ-SAB": {
+   "name_en": "Sabirabad district",
+   "area_km2": 1470.0,
+   "population_2019": 173200,
+   "population": 183100,
+   "density": 124.6,
+   "region_en": "Mil-Mughan economic region - total"
+  },
+  "AZ-BAL": {
+   "name_en": "Balakan district",
+   "area_km2": 940.0,
+   "population_2019": 97600,
+   "population": 101300,
+   "density": 107.8,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-QAX": {
+   "name_en": "Gakh district",
+   "area_km2": 1490.0,
+   "population_2019": 57300,
+   "population": 58500,
+   "density": 39.3,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-QAB": {
+   "name_en": "Gabala district",
+   "area_km2": 1550.0,
+   "population_2019": 105300,
+   "population": 110100,
+   "density": 71.0,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-OGU": {
+   "name_en": "Oghuz district",
+   "area_km2": 1080.0,
+   "population_2019": 43200,
+   "population": 44900,
+   "density": 41.6,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-SAK": {
+   "name_en": "Shaki district",
+   "area_km2": 2430.0,
+   "population_2019": 180500,
+   "population": 185200,
+   "density": 76.2,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-ZAQ": {
+   "name_en": "Zagatala district",
+   "area_km2": 1350.0,
+   "population_2019": 127300,
+   "population": 130900,
+   "density": 97.0,
+   "region_en": "Shaki-Zaqatala economic region - total"
+  },
+  "AZ-CAB": {
+   "name_en": "Jabrayil district",
+   "area_km2": 1040.0,
+   "population_2019": 71200,
+   "population": 73800,
+   "density": 71.0,
+   "region_en": "Eastern Zangazur economic region - total"
+  },
+  "AZ-KAL": {
+   "name_en": "Kalbajar district",
+   "area_km2": 1970.0,
+   "population_2019": 71100,
+   "population": 72800,
+   "density": 37.0,
+   "region_en": "Eastern Zangazur economic region - total"
+  },
+  "AZ-QBI": {
+   "name_en": "Gubadli district",
+   "area_km2": 800.0,
+   "population_2019": 36100,
+   "population": 37400,
+   "density": 46.7,
+   "region_en": "Eastern Zangazur economic region - total"
+  },
+  "AZ-LAC": {
+   "name_en": "Lachin district",
+   "area_km2": 1830.0,
+   "population_2019": 73000,
+   "population": 76700,
+   "density": 41.9,
+   "region_en": "Eastern Zangazur economic region - total"
+  },
+  "AZ-ZAN": {
+   "name_en": "Zangilan district",
+   "area_km2": 700.0,
+   "population_2019": 41900,
+   "population": 43000,
+   "density": 61.4,
+   "region_en": "Eastern Zangazur economic region - total"
+  },
+  "AZ-SR": {
+   "name_en": "Shirvan city",
+   "area_km2": 70.0,
+   "population_2019": 83500,
+   "population": 86000,
+   "density": 1228.6,
+   "region_en": "Shirvan-Salyan economic region - total"
+  },
+  "AZ-BIL": {
+   "name_en": "Bilasuvar district",
+   "area_km2": 1360.0,
+   "population_2019": 102000,
+   "population": 108200,
+   "density": 79.6,
+   "region_en": "Shirvan-Salyan economic region - total"
+  },
+  "AZ-HAC": {
+   "name_en": "Hajigabul district",
+   "area_km2": 1600.0,
+   "population_2019": 73300,
+   "population": 76800,
+   "density": 48.0,
+   "region_en": "Shirvan-Salyan economic region - total"
+  },
+  "AZ-NEF": {
+   "name_en": "Neftchala district",
+   "area_km2": 1450.0,
+   "population_2019": 85200,
+   "population": 87900,
+   "density": 60.6,
+   "region_en": "Shirvan-Salyan economic region - total"
+  },
+  "AZ-SAL": {
+   "name_en": "Salyan district",
+   "area_km2": 1600.0,
+   "population_2019": 135500,
+   "population": 140900,
+   "density": 88.1,
+   "region_en": "Shirvan-Salyan economic region - total"
+  }
+ },
+ "baku_districts": [
+  {
+   "name": "Binəqədi",
+   "name_en": "Binagadi district",
+   "area_km2": 130.0,
+   "population_2019": 304300,
+   "population": 309200,
+   "density": 2378.5
+  },
+  {
+   "name": "Xətai",
+   "name_en": "Khatai district",
+   "area_km2": 30.0,
+   "population_2019": 271000,
+   "population": 277800,
+   "density": 9260.0
+  },
+  {
+   "name": "Xəzər",
+   "name_en": "Khazar district",
+   "area_km2": 370.0,
+   "population_2019": 202500,
+   "population": 206600,
+   "density": 558.4
+  },
+  {
+   "name": "Qaradağ",
+   "name_en": "Garadagh district",
+   "area_km2": 1080.0,
+   "population_2019": 112700,
+   "population": 118400,
+   "density": 109.6
+  },
+  {
+   "name": "Nərimanov",
+   "name_en": "Narimanov district",
+   "area_km2": 20.0,
+   "population_2019": 178600,
+   "population": 181500,
+   "density": 9075.0
+  },
+  {
+   "name": "Nəsimi",
+   "name_en": "Nasimi district",
+   "area_km2": 10.0,
+   "population_2019": 217400,
+   "population": 219700,
+   "density": 21970.0
+  },
+  {
+   "name": "Nizami",
+   "name_en": "Nizami district",
+   "area_km2": 20.0,
+   "population_2019": 182900,
+   "population": 186200,
+   "density": 9310.0
+  },
+  {
+   "name": "Pirallahı",
+   "name_en": "Pirallahi district",
+   "area_km2": 30.0,
+   "population_2019": 18500,
+   "population": 18800,
+   "density": 626.7
+  },
+  {
+   "name": "Sabunçu",
+   "name_en": "Sabunchu district",
+   "area_km2": 240.0,
+   "population_2019": 345400,
+   "population": 331800,
+   "density": 1382.5
+  },
+  {
+   "name": "Səbail",
+   "name_en": "Sabail district",
+   "area_km2": 30.0,
+   "population_2019": 100800,
+   "population": 102100,
+   "density": 3403.3
+  },
+  {
+   "name": "Suraxanı",
+   "name_en": "Surakhani district",
+   "area_km2": 120.0,
+   "population_2019": 204800,
+   "population": 209400,
+   "density": 1745.0
+  },
+  {
+   "name": "Yasamal",
+   "name_en": "Yasamal district",
+   "area_km2": 20.0,
+   "population_2019": 191500,
+   "population": 194700,
+   "density": 9735.0
+  }
+ ],
+ "notes": [
+  "Territory includes the areas of islands in the Caspian Sea.",
+  "2019 census: with the exception of the population living in the occupied territories during the census."
+ ]
+}

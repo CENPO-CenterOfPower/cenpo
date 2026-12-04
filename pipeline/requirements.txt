@@ -1,0 +1,7 @@
+numpy
+shapely>=2.0
+h5py
+Pillow
+xlrd
+pyshp
+pyproj

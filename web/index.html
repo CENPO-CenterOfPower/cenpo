@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CenPo · Azərbaycan xəritəsi</title>
+  <meta name="description" content="Azərbaycanın açıq data xəritəsi: relyef, Xəzər, çaylar, iqtisadi rayonlar və DSK-nın rəsmi əhali statistikası bir altıbucaqlı xəritədə. Prototip.">
+  <meta name="theme-color" content="#010928">
+  <link rel="icon" type="image/svg+xml" href="img/cenpo-favicon.svg">
+  <link rel="apple-touch-icon" href="img/cenpo-appicon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CenPo">
+  <meta property="og:title" content="CenPo · Azərbaycan xəritəsi">
+  <meta property="og:description" content="Azərbaycanın açıq data xəritəsi: relyef, su, iqtisadi rayonlar və rəsmi statistika. Prototip.">
+  <meta property="og:url" content="https://cenpo.com/">
+  <meta property="og:locale" content="az_AZ">
+  <meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="CenPo: Azərbaycanın altıbucaqlı relyef xəritəsi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://cenpo.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <a class="brand" href="#" title="CenPo · Azərbaycan" aria-label="CenPo, Azərbaycan xəritəsinin əvvəlinə qayıt">
+      <img class="brand-logo" src="img/cenpo-lockup-dark.svg" alt="CenPo" width="94" height="26">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-text">Azərbaycan</span>
+    </a>
+    <div id="yields" class="yields" aria-label="Ölkə üzrə əsas rəqəmlər"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Axtar…" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Şəhər, rayon və iqtisadi rayon axtar (/ və ya Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Bu görünüşü paylaş" title="Paylaş: keçidi köçür və ya şəkil yüklə"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Klaviatura və siçan" title="Kömək (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Mənbələri aç" title="Hər rəqəmin mənası və mənbəyi"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="Azərbaycanın altıbucaqlı xəritəsi"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Ətraflı"></aside>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Qat seç"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Qatın legendi"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Xəritə qatları">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resurslar (R)" title="Resursları göstər və ya gizlət (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Kiçik xəritə: keçmək üçün klikləyin" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Kiçik xəritəni göstər"></button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Axtarış nəticələri" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Paylaş" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Hesabat" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Mənbələr">
+      <button class="close icon-btn" data-close aria-label="Mənbələri bağla">✕</button>
+      <nav id="pedia-nav" aria-label="Mənbələr səhifələri"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">Xəritə hazırlanır…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
