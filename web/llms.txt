@@ -1,0 +1,110 @@
+# CenPo: open data atlas of Azerbaijan
+
+> Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK) and official boundaries, on a hexagon map. Population 10,262,400 (01.01.2026); average monthly nominal wage 1103.2 AZN and unemployment 5.2% (2025). Every figure has a source, date and licence; CenPo's own calculations are marked as estimates. Text CC BY 4.0, DSK data CC0.
+
+## Pages
+- [Cities and districts (English)](https://cenpo.com/en/): national figures, all 75 units and 14 economic regions
+- [Şəhər və rayonlar (Azərbaycanca)](https://cenpo.com/az/)
+- [Facts](https://cenpo.com/en/facts/): sourced one-line facts
+- [Rankings](https://cenpo.com/en/ranking/population/): population, density, change, wages, unemployment, income, trade, investment, elevation
+- [Open data, API and MCP](https://cenpo.com/en/data/): downloads, method, citation
+- [Interactive map](https://cenpo.com/)
+
+## Data
+- [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ and EN names, page URLs
+- [cenpo-regions.csv](https://cenpo.com/data/cenpo-regions.csv)
+- [units.json](https://cenpo.com/data/units.json), [sources.json](https://cenpo.com/data/sources.json)
+- [Raw inputs with SHA-256](https://github.com/CENPO-CenterOfPower/cenpo-data)
+
+## For AI agents
+- MCP server (Streamable HTTP, no key): https://cenpo.com/mcp — tools: search_places, get_place, rank, list_indicators
+
+## Facts
+- Baku is home to 23% of Azerbaijan's population but 62% of its population income (2025) and 61% of its retail trade.
+- The most densely populated city is Sumgayit: 3,568 people per km².
+- In 2025 the highest average monthly wage was in Khankandi: 1,555 AZN (national: 1,103 AZN).
+- Azerbaijan's average monthly nominal wage rose from 467 AZN in 2015 to 1,103 AZN in 2025: ×2.4 (nominal, not adjusted for inflation).
+- In 2025 the lowest unemployment rate was in Beylagan: 2.7% (national: 5.2%).
+- The largest unit by area is Guba District: 2,610 km².
+- The unit with the highest mean elevation is Kalbajar District: about 2,256 m.
+- Population income comes to about 730 AZN per person a month nationally (2025); in Baku 1,968 AZN.
+- In 2025 the most fixed-capital investment per person went to Khizi District: 23,349 AZN; one large project can multiply a small district's figure.
+- Of Baku's 12 city districts, Sabunchu has the most people: 331,800.
+
+## Districts
+
+- [Baku](https://cenpo.com/en/baku/): population 2,356,200, wage 1383.4 AZN
+- [Absheron District](https://cenpo.com/en/absheron/): population 435,200, wage 802.4 AZN
+- [Sumgayit](https://cenpo.com/en/sumgayit/): population 428,200, wage 934.4 AZN
+- [Ganja](https://cenpo.com/en/ganja/): population 331,100, wage 761.3 AZN
+- [Masalli District](https://cenpo.com/en/masalli/): population 228,700, wage 649.5 AZN
+- [Lankaran District](https://cenpo.com/en/lankaran/): population 228,600, wage 702.7 AZN
+- [Jalilabad District](https://cenpo.com/en/jalilabad/): population 221,100, wage 715.4 AZN
+- [Shamkir District](https://cenpo.com/en/shamkir/): population 219,100, wage 728.6 AZN
+- [Shaki District](https://cenpo.com/en/shaki/): population 185,200, wage 699.4 AZN
+- [Sabirabad District](https://cenpo.com/en/sabirabad/): population 183,100, wage 654.2 AZN
+- [Tovuz District](https://cenpo.com/en/tovuz/): population 178,800, wage 671.2 AZN
+- [Aghdam District](https://cenpo.com/en/aghdam/): population 176,400, wage 740.5 AZN
+- [Khachmaz District](https://cenpo.com/en/khachmaz/): population 176,100, wage 712.7 AZN
+- [Guba District](https://cenpo.com/en/guba/): population 172,200, wage 719.8 AZN
+- [Barda District](https://cenpo.com/en/barda/): population 158,600, wage 689.9 AZN
+- [Salyan District](https://cenpo.com/en/salyan/): population 140,900, wage 775.9 AZN
+- [Aghjabadi District](https://cenpo.com/en/aghjabadi/): population 137,600, wage 654.3 AZN
+- [Imishli District](https://cenpo.com/en/imishli/): population 133,000, wage 731.1 AZN
+- [Fuzuli District](https://cenpo.com/en/fuzuli/): population 132,200, wage 708.6 AZN
+- [Zagatala District](https://cenpo.com/en/zagatala/): population 130,900, wage 671.3 AZN
+- [Yevlakh District](https://cenpo.com/en/yevlakh/): population 130,600, wage 692.4 AZN
+- [Kurdamir District](https://cenpo.com/en/kurdamir/): population 119,900, wage 725.7 AZN
+- [Goychay District](https://cenpo.com/en/goychay/): population 119,700, wage 656.4 AZN
+- [Sharur District](https://cenpo.com/en/sharur/): population 114,000, wage 822.3 AZN
+- [Astara District](https://cenpo.com/en/astara/): population 113,600, wage 715.9 AZN
+- [Saatli District](https://cenpo.com/en/saatli/): population 111,800, wage 656.1 AZN
+- [Gabala District](https://cenpo.com/en/gabala/): population 110,100, wage 791.3 AZN
+- [Bilasuvar District](https://cenpo.com/en/bilasuvar/): population 108,200, wage 720.2 AZN
+- [Aghdash District](https://cenpo.com/en/aghdash/): population 108,100, wage 636.9 AZN
+- [Shamakhi District](https://cenpo.com/en/shamakhi/): population 107,200, wage 745.4 AZN
+- [Mingachevir](https://cenpo.com/en/mingachevir/): population 103,300, wage 722.4 AZN
+- [Gusar District](https://cenpo.com/en/gusar/): population 103,200, wage 725.1 AZN
+- [Goranboy District](https://cenpo.com/en/goranboy/): population 102,800, wage 695.6 AZN
+- [Beylagan District](https://cenpo.com/en/beylagan/): population 102,600, wage 659.7 AZN
+- [Gadabay District](https://cenpo.com/en/gadabay/): population 101,400, wage 939.2 AZN
+- [Balakan District](https://cenpo.com/en/balakan/): population 101,300, wage 620.4 AZN
+- [Nakhchivan](https://cenpo.com/en/nakhchivan/): population 98,100, wage 822.3 AZN
+- [Gazakh District](https://cenpo.com/en/gazakh/): population 96,700, wage 776.3 AZN
+- [Ismayilli District](https://cenpo.com/en/ismayilli/): population 87,900, wage 658.1 AZN
+- [Neftchala District](https://cenpo.com/en/neftchala/): population 87,900, wage 701.7 AZN
+- [Lerik District](https://cenpo.com/en/lerik/): population 87,400, wage 661.6 AZN
+- [Aghstafa District](https://cenpo.com/en/aghstafa/): population 87,000, wage 636.2 AZN
+- [Shirvan](https://cenpo.com/en/shirvan/): population 86,000, wage 907.9 AZN
+- [Ujar District](https://cenpo.com/en/ujar/): population 85,900, wage 673.5 AZN
+- [Aghsu District](https://cenpo.com/en/aghsu/): population 81,500, wage 716.6 AZN
+- [Babak District](https://cenpo.com/en/babak/): population 78,400, wage 822.3 AZN
+- [Hajigabul District](https://cenpo.com/en/hajigabul/): population 76,800, wage 727.1 AZN
+- [Lachin District](https://cenpo.com/en/lachin/): population 76,700, wage 751.1 AZN
+- [Tartar District](https://cenpo.com/en/tartar/): population 76,200, wage 651.6 AZN
+- [Jabrayil District](https://cenpo.com/en/jabrayil/): population 73,800, wage 805.7 AZN
+- [Kalbajar District](https://cenpo.com/en/kalbajar/): population 72,800, wage 739.4 AZN
+- [Yardimli District](https://cenpo.com/en/yardimli/): population 69,900, wage 656.2 AZN
+- [Goygol District](https://cenpo.com/en/goygol/): population 65,400, wage 732.6 AZN
+- [Zardab District](https://cenpo.com/en/zardab/): population 60,100, wage 668.2 AZN
+- [Samukh District](https://cenpo.com/en/samukh/): population 59,100, wage 682.7 AZN
+- [Shabran District](https://cenpo.com/en/shabran/): population 59,100, wage 696.8 AZN
+- [Gakh District](https://cenpo.com/en/gakh/): population 58,500, wage 581.0 AZN
+- [Ordubad District](https://cenpo.com/en/ordubad/): population 50,900, wage 822.3 AZN
+- [Julfa District](https://cenpo.com/en/julfa/): population 48,300, wage 822.3 AZN
+- [Gobustan District](https://cenpo.com/en/gobustan/): population 47,900, wage 695.0 AZN
+- [Oghuz District](https://cenpo.com/en/oghuz/): population 44,900, wage 656.9 AZN
+- [Zangilan District](https://cenpo.com/en/zangilan/): population 43,000, wage 1008.8 AZN
+- [Siyazan District](https://cenpo.com/en/siyazan/): population 42,200, wage 814.6 AZN
+- [Gubadli District](https://cenpo.com/en/gubadli/): population 37,400, wage 876.7 AZN
+- [Kangarli District](https://cenpo.com/en/kangarli/): population 34,000, wage 822.3 AZN
+- [Dashkasan District](https://cenpo.com/en/dashkasan/): population 33,400, wage 1255.0 AZN
+- [Shahbuz District](https://cenpo.com/en/shahbuz/): population 25,300, wage 822.3 AZN
+- [Shusha District](https://cenpo.com/en/shusha/): population 25,300, wage 979.2 AZN
+- [Sadarak District](https://cenpo.com/en/sadarak/): population 23,400, wage 822.3 AZN
+- [Khizi District](https://cenpo.com/en/khizi/): population 16,800, wage 628.5 AZN
+- [Khojaly District](https://cenpo.com/en/khojaly/): population 15,700, wage 989.9 AZN
+- [Khojavand District](https://cenpo.com/en/khojavand/): population 12,500, wage 724.0 AZN
+- [Aghdara District](https://cenpo.com/en/aghdara/): population 12,200, wage 886.7 AZN
+- [Naftalan](https://cenpo.com/en/naftalan/): population 8,600, wage 668.5 AZN
+- [Khankandi](https://cenpo.com/en/khankandi/): population 4,400, wage 1554.7 AZN

@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 .env
 .dev.vars
+
+# generated: share-card manifest, template and fonts for pipeline/og_cards.mjs
+build/

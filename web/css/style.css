@@ -662,3 +662,14 @@ button.chip:hover { border-color: #3a83f0; background: #10224f; }
 #pedia-body a { color: #65a1fe; }
 
 #topbar { top: env(safe-area-inset-top, 0px); }
+
+/* CenPo: link from a panel to the place's static page (pipeline/build_pages.py) */
+.cp-page { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--gold-bright); text-decoration: none; }
+.cp-page:hover { text-decoration: underline; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+/* CenPo: the Rayonlar and EN links need room on laptop widths too; the yields row gives way first, as below 1000 px. */
+@media (min-width: 701px) {
+  .yields { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .yields::-webkit-scrollbar { display: none; }
+  .yields.clipped { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
+}

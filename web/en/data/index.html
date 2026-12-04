@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open data, API and MCP server: official statistics of Azerbaijan · CenPo</title>
+<meta name="description" content="All of CenPo&#x27;s figures as CSV and JSON, an MCP server for AI agents, sources with SHA-256, and the method.">
+<link rel="canonical" href="https://cenpo.com/en/data/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/data/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/aciq-data/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/data/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="Open data, API and MCP server: official statistics of Azerbaijan · CenPo">
+<meta property="og:description" content="All of CenPo&#x27;s figures as CSV and JSON, an MCP server for AI agents, sources with SHA-256, and the method.">
+<meta property="og:url" content="https://cenpo.com/en/data/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://cenpo.com/en/data/#dataset", "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions", "alternateName": "Azərbaycanın şəhər və rayonları üzrə rəsmi statistika", "description": "Population (1 January 2026, 2019 census), area, density, average monthly nominal wage and unemployment rate (2025), population income, retail trade turnover and fixed-capital investment (2025 totals; per-person values are CenPo estimates) and relief for Azerbaijan's 75 cities and districts and 14 economic regions. Source: State Statistical Committee of the Republic of Azerbaijan (DSK) and official boundaries from opendata.az.", "url": "https://cenpo.com/en/data/", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "CenPo", "url": "https://cenpo.com/"}, "keywords": ["Azerbaijan", "statistics", "population", "wages", "unemployment", "districts", "rayon", "open data"], "spatialCoverage": {"@type": "Place", "name": "Azerbaijan"}, "temporalCoverage": "2015/2026", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-units.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-regions.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://cenpo.com/data/units.json"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="CenPo: Map"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/">Map</a><a href="/en/">Cities and districts</a><a href="/en/ranking/population/">Rankings</a><a href="/en/facts/">Facts</a><a href="/en/data/">Open data</a>
+    <a class="lang" href="/az/aciq-data/" hreflang="az" lang="az">Azərbaycanca</a>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">CenPo</a> › <span aria-current="page">Open data</span></nav>
+<header class="hero"><p class="kicker">Open data</p><h1>Open data, API and MCP server</h1>
+<p class="lede">Every number on the map is in the files below. CenPo's texts and calculations are CC BY 4.0; DSK data CC0 and DSK terms; boundaries CC BY.</p></header>
+<section><h2>Downloads</h2><ul class="src">
+<li><a href="/data/cenpo-units.csv">cenpo-units.csv</a> · 75 cities and districts, all indicators, Azerbaijani and English names</li>
+<li><a href="/data/cenpo-regions.csv">cenpo-regions.csv</a> · 14 economic regions</li>
+<li><a href="/data/units.json">units.json</a>, <a href="/data/states.json">states.json</a>, <a href="/data/nation.json">nation.json</a>, <a href="/data/sources.json">sources.json</a> · the map's own JSON (CORS open)</li>
+<li><a href="https://github.com/CENPO-CenterOfPower/cenpo-data">cenpo-data</a> · raw inputs, pinned by commit and SHA-256</li></ul></section>
+<section><h2>MCP server for AI agents</h2>
+<p>Claude, ChatGPT and other agents can query the official statistics directly: <code>https://cenpo.com/mcp</code> (Streamable HTTP, no key). Tools: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre></section>
+<section><h2>Method</h2><p>Official figures are taken unchanged from DSK's tables (State Statistical Committee of the Republic of Azerbaijan).
+Per-person figures for income, retail trade and investment are CenPo's calculation: DSK's total for 2025 ÷ DSK's population on 01/01/2026;
+income is divided by 12 (monthly). DSK's open data has no per-person figures by city and district. No per-person figure is computed for the 12 units
+of Karabakh and East Zangezur where DSK's population is the one it attributes to the district. The Nakhchivan Autonomous Republic's 8 units show the republic's totals.</p>
+<p>Details: <a href="https://github.com/CENPO-CenterOfPower/cenpo/blob/main/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p></section>
+<section><h2>Cite</h2><pre>CenPo (2026). Open data atlas of Azerbaijan. https://cenpo.com. Data: State Statistical Committee of the Republic of Azerbaijan.</pre></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · Open data atlas of Azerbaijan · The open door to Azerbaijan</p>
+  <p>CenPo&#x27;s texts and calculations are open under CC BY 4.0; DSK data under CC0 and DSK terms, boundaries under CC BY. The code is open source (MIT). <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/en/data/">Open data</a></p>
+  <p class="dim">Page generated on 04.12.2026 from the map&#x27;s data.</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

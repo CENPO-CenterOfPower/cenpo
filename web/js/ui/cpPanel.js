@@ -75,6 +75,18 @@ export function bordersFoot(nation) {
   return `${TAG.open} Sərhədlər prototip üçündür (Natural Earth), rəsmi deyil.`;
 }
 
+// Static pages written by pipeline/build_pages.py: /az/<slug>/ for a city or rayon, /az/iqtisadi-rayon/<slug>/ for an
+// economic region (Bakı is both and keeps its city page). Slugs fold Azerbaijani letters like the build does.
+const FOLD = { ə: "e", ı: "i", ş: "s", ç: "c", ğ: "g", ö: "o", ü: "u" };
+export const slug = (s) => String(s || "").toLocaleLowerCase("az").replace(/[əışçğöü]/g, (c) => FOLD[c]).normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export function pageLink(kind, o) {
+  if (!o?.name) return "";
+  const href = kind === "region" ? (o.fips === "01" ? "/az/baki/" : `/az/iqtisadi-rayon/${slug(o.name)}/`) : `/az/${slug(o.name)}/`;
+  return `<a class="cp-page" href="${href}">Səhifəsi: bütün rəqəmlər və mənbələr →</a>`;
+}
+
 export const notes = (list) => (list && list.length ? list.map((t) => `<div class="cp-note">${esc(t)}</div>`).join("") : "");
 
 export function dskSource(date) {

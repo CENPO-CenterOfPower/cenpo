@@ -42,6 +42,21 @@ Yoxlamalar: hər vahidin mərkəzi (GeoNames) öz konturunun içində; DSK-da 75
 
 `build_rest.py` İqtisadiyyat qatlarını `data_raw/dsk/api/` cədvəllərindən (DSK açıq data API: DT_AB_080 əmək haqqı, DT_AB_076 işsizlik, DT_BA_362 əhalinin gəlirləri, DT_BG_025 pərakəndə ticarət, DT_BE_039–118 investisiyalar) `pipeline/dsk_econ.py` ilə qurur: DSK-nın hər bəndi vahidə və ya iqtisadi rayona adla uyğunlaşdırılır, uyğunlaşmayan bənd qalmır. Naxçıvan MR-in 8 vahidi DSK-da ayrıca yoxdur, onlar MR-in ümumi rəqəmini göstərir və bu, qatda və paneldə yazılır. Gəlir, ticarət və investisiya qatları adambaşınadır (CenPo hesablaması, "Təxmin": DSK-nın cəmi ÷ DSK-nın 01.01.2026 əhalisi); Qarabağ və Şərqi Zəngəzurun 12 vahidində adambaşına rəqəm hesablanmır, çünki əhali rəqəmi orada rayona aid edilən əhalidir. Panellərdə DSK-nın cəmləri "Rəsmi" kimi ayrıca sütundadır.
 
+## Statik səhifələr, paylaşım şəkilləri və MCP
+
+Xəritə JavaScript ilə çəkilir; axtarış sistemləri və AI botları (onların çoxu JavaScript işlətmir) üçün eyni data statik HTML kimi də yazılır:
+
+```
+python3 -I pipeline/build_pages.py web
+npm i --prefix build @fontsource/montserrat@5.1.0 @fontsource/ibm-plex-sans@5.1.0   # brend şriftləri, bir dəfə
+node pipeline/og_cards.mjs web
+```
+
+- `build_pages.py` `web/data/*.json`-dan yazır: hər şəhər və rayon (75) və iqtisadi rayon (13; Bakı şəhər səhifəsindədir) üçün AZ (`/az/<ad>/`) və EN (`/en/<name>/`) səhifə, indekslər, 9 sıralama, faktlar (`/az/bilirdinizmi/`, `/en/facts/`), açıq data səhifəsi, `web/data/cenpo-units.csv` və `cenpo-regions.csv`, `sitemap.xml` (hreflang ilə), `robots.txt` (Content-Signal: search, ai-input, ai-train açıqdır), `llms.txt`. Rəqəmlər xəritədəki ilə eynidir, "Rəsmi" və "Təxmin" etiketləri saxlanılır; hər səhifədə schema.org JSON-LD var.
+- `og_cards.mjs` hər səhifə və fakt üçün 1200×630 paylaşım şəkli çəkir (`web/og/`, Playwright).
+- `functions/mcp.js`: `https://cenpo.com/mcp`, AI agentlər üçün MCP serveri (Cloudflare Pages Function, Streamable HTTP, açarsız, yalnız oxuma). Alətlər: `search_places`, `get_place`, `rank`, `list_indicators`. Qoşmaq: `claude mcp add --transport http cenpo https://cenpo.com/mcp`.
+- Xəritədə `#unit=AZ-SAK` rayonu açır; panellərdən statik səhifəyə keçid var.
+
 ## Rəsmi sərhədlər
 
 ```

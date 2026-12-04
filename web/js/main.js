@@ -685,6 +685,7 @@ async function main() {
     busy: () => cam.moving && !cam.flight && !held.size,
     read() {
       const sel = state.selectedCity ? { city: state.selectedCity.id }
+        : state.selectedUnit != null && w.raw.counties[state.selectedUnit] ? { unit: w.raw.counties[state.selectedUnit].geoid }
         : state.selectedState != null ? {
           state: stateHashRef && stateHashRef.idx === state.selectedState ? stateHashRef.raw : w.raw.states[state.selectedState]?.fips,
         } : {};
@@ -701,10 +702,14 @@ async function main() {
       if (lens !== state.lens || state.band) setLens(lens);
       if (lens) dock.remember(lens.id);
       const city = p.city ? cities.find((c) => c.id === p.city) : null;
-      const sIdx = p.state ? stateFromHash(p.state) : -1;
+      // #unit= opens a rayon (or a city, by its code) the way search does; static pages link here
+      const unitK = !city && p.unit ? w.raw.counties.findIndex((c) => c.geoid === p.unit) : -1;
+      const sIdx = !city && unitK < 0 && p.state ? stateFromHash(p.state) : -1;
       stateHashRef = sIdx >= 0 ? { idx: sIdx, raw: p.state } : null;
       if (city) {
         if (city !== state.selectedCity) selectCity(city, { fly: !p.at });
+      } else if (unitK >= 0) {
+        if (unitK !== state.selectedUnit) selectUnit(p.unit, { fly: !p.at });
       } else if (sIdx >= 0) {
         if (sIdx !== state.selectedState) selectState(sIdx, { fly: !p.at });
       } else if (state.selectedCity || state.selectedState != null) clearSelection();
@@ -719,7 +724,7 @@ async function main() {
           cam.clamp();
         } else cam.flyTo(x, y, s, 650);
         userMoved = true;
-      } else if (!initial && !city && sIdx < 0) {
+      } else if (!initial && !city && unitK < 0 && sIdx < 0) {
         const h = homeView();
         cam.flyTo(h.x, h.y, h.s, 650);
         userMoved = false;
