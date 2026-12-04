@@ -20,12 +20,23 @@
   <meta property="og:image:alt" content="CenPo: Azərbaycanın altıbucaqlı relyef xəritəsi">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://cenpo.com/">
+  <link rel="alternate" hreflang="az" href="https://cenpo.com/">
+  <link rel="alternate" hreflang="en" href="https://cenpo.com/en/">
+  <link rel="alternate" type="text/csv" title="CenPo: cities and districts" href="https://cenpo.com/data/cenpo-units.csv">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <noscript>
+    <div style="padding:24px;max-width:760px;font:16px/1.6 sans-serif;color:#eef2fa">
+      <h1>CenPo: Azərbaycanın açıq data atlası</h1>
+      <p>Dövlət Statistika Komitəsinin rəsmi rəqəmləri və rəsmi sərhədlər bir altıbucaqlı xəritədə: əhali, sıxlıq, əmək haqqı, işsizlik, gəlir, ticarət, investisiya. Xəritə JavaScript tələb edir; bütün rəqəmlər mətn kimi də var:</p>
+      <p><a href="/az/">Şəhər və rayonlar</a> · <a href="/az/bilirdinizmi/">Bilirdinizmi?</a> · <a href="/az/aciq-data/">Açıq data</a></p>
+      <p lang="en">CenPo is the open data atlas of Azerbaijan: official statistics of its 75 cities and districts and 14 economic regions. <a href="/en/">English pages</a> · <a href="/en/data/">Open data, API and MCP</a> · <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </noscript>
   <header id="topbar">
     <a class="brand" href="#" title="CenPo · Azərbaycan" aria-label="CenPo, Azərbaycan xəritəsinin əvvəlinə qayıt">
       <img class="brand-logo" src="img/cenpo-lockup-dark.svg" alt="CenPo" width="94" height="26">
@@ -45,6 +56,8 @@
       <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Bu görünüşü paylaş" title="Paylaş: keçidi köçür və ya şəkil yüklə"></button>
       <button id="btn-help" class="btn btn-icon" aria-label="Klaviatura və siçan" title="Kömək (?)"></button>
       <button id="btn-pedia" class="btn" aria-label="Mənbələri aç" title="Hər rəqəmin mənası və mənbəyi"></button>
+      <a id="btn-pages" class="btn" href="/az/" title="Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data">Rayonlar</a>
+      <a id="btn-en" class="btn" href="/en/" hreflang="en" lang="en" title="CenPo in English">EN</a>
     </div>
   </header>
 

@@ -1,4 +1,6 @@
+# CenPo welcomes search engines, AI assistants and AI training: the content is open (CC BY 4.0; data CC0/CC BY).
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://cenpo.com/sitemap.xml

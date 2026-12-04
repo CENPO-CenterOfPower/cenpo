@@ -1,0 +1,318 @@
+// CenPo MCP server: https://cenpo.com/mcp (Cloudflare Pages Function, Streamable HTTP, stateless, read-only, no key).
+// AI agents can look up Azerbaijan's official statistics (State Statistical Committee, DSK) for its 75 cities and
+// districts and 14 economic regions: the same JSON the map uses (/data/*.json), with sources and the official/estimate
+// distinction kept.
+//
+//   claude mcp add --transport http cenpo https://cenpo.com/mcp
+//
+// Protocol: JSON-RPC 2.0 over HTTP POST; initialize, ping, tools/list, tools/call. GET returns 405 (no SSE stream).
+
+const SITE = "https://cenpo.com";
+const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.0.0" };
+const INSTRUCTIONS =
+  "Official statistics of Azerbaijan's 75 cities and districts (rayonlar) and 14 economic regions from the State Statistical " +
+  "Committee (DSK): population (1 Jan 2026, 2019 census), area, density, average monthly nominal wage and unemployment (2025), " +
+  "population income, retail trade and fixed-capital investment totals (2025). Values tagged 'estimate' are CenPo calculations " +
+  "(per-person figures, relief); everything else is DSK's official figure. Cite the source and CenPo page given in each result. " +
+  "Start with search_places or get_place; use rank for top/bottom lists and list_indicators for definitions.";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+  "Access-Control-Allow-Headers": "content-type, accept, mcp-session-id, mcp-protocol-version, authorization",
+  "Access-Control-Expose-Headers": "mcp-session-id",
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// data
+
+let DATA = null;
+
+async function load(ctx) {
+  if (DATA) return DATA;
+  const get = async (p) => {
+    const r = await ctx.env.ASSETS.fetch(new Request(new URL(p, ctx.request.url)));
+    if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`);
+    return r.json();
+  };
+  const [units, states, nation, sources] = await Promise.all([
+    get("/data/units.json"), get("/data/states.json"), get("/data/nation.json"), get("/data/sources.json"),
+  ]);
+  DATA = { units: units.units, date: units.date, states, nation: nation.nation, sources: Array.isArray(sources) ? sources : sources.sources };
+  DATA.byCode = new Map(DATA.units.map((u) => [u.code, u]));
+  DATA.byFips = new Map(DATA.states.map((s) => [s.fips, s]));
+  return DATA;
+}
+
+const FOLD = { ə: "e", ı: "i", ş: "s", ç: "c", ğ: "g", ö: "o", ü: "u" };
+const fold = (s) => String(s || "").toLocaleLowerCase("az").replace(/[əışçğöü]/g, (c) => FOLD[c]).normalize("NFD")
+  .replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const slug = (s) => fold(s).replace(/ /g, "-");
+const enName = (u) => String(u.name_en || "").replace(/\s*-\s*total$/i, "").replace(/\s+(city|district|region)$/i, "").trim();
+const enFull = (u) => (u.kind === "şəhər" ? enName(u) : `${enName(u)} District`);
+const unitPage = (u, lang) => `${SITE}/${lang}/${lang === "az" ? slug(u.name) : slug(enName(u))}/`;
+const regionPage = (s, lang) => (s.fips === "01" ? `${SITE}/${lang}/${lang === "az" ? "baki" : "baku"}/`
+  : `${SITE}/${lang}/${lang === "az" ? "iqtisadi-rayon" : "region"}/${slug(lang === "az" ? s.name : s.name_en)}/`);
+const mapLink = (u) => `${SITE}/#${u.kind === "şəhər" ? "city" : "unit"}=${u.code}`;
+
+const IND = {
+  population: { get: (o) => o.population, label: "Population (1 Jan 2026)", unit: "people", tag: "official", source: "DSK table 2.4" },
+  population_2019: { get: (o) => o.population_2019, label: "Population, 2019 census", unit: "people", tag: "official", source: "DSK, 2019 census" },
+  area_km2: { get: (o) => o.area_km2, label: "Area", unit: "km²", tag: "official", source: "DSK table 2.4" },
+  density: { get: (o) => o.density, label: "Population density", unit: "people per km²", tag: "official", source: "DSK table 2.4" },
+  change: { get: (o) => o.change, label: "Population change 2019→2026", unit: "fraction (0.026 = +2.6%)", tag: "official", source: "DSK" },
+  wage: { get: (o) => o.econ?.wage, label: "Average monthly nominal wage, 2025", unit: "AZN", tag: "official", source: "DSK open data DT_AB_080" },
+  unemployment: { get: (o) => o.econ?.unemployment, label: "Unemployment rate, 2025", unit: "%", tag: "official", source: "DSK open data DT_AB_076" },
+  income_total: { get: (o) => o.econ?.income, label: "Population income, 2025 total", unit: "thousand AZN", tag: "official", source: "DSK open data DT_BA_362" },
+  income_per_person: { get: (o) => o.econ?.income_pc, label: "Income per person per month, 2025", unit: "AZN", tag: "estimate",
+    source: "CenPo: DT_BA_362 ÷ population (1 Jan 2026) ÷ 12" },
+  retail_trade_total: { get: (o) => o.econ?.trade, label: "Retail trade turnover, 2025 total", unit: "thousand AZN", tag: "official", source: "DSK open data DT_BG_025" },
+  retail_trade_per_person: { get: (o) => o.econ?.trade_pc, label: "Retail trade per person, 2025", unit: "AZN per year", tag: "estimate",
+    source: "CenPo: DT_BG_025 ÷ population (1 Jan 2026)" },
+  investment_total: { get: (o) => o.econ?.investment, label: "Fixed-capital investment, 2025 total", unit: "thousand AZN", tag: "official", source: "DSK open data DT_BE_039–118" },
+  investment_per_person: { get: (o) => o.econ?.investment_pc, label: "Fixed-capital investment per person, 2025", unit: "AZN per year", tag: "estimate",
+    source: "CenPo: DT_BE_039–118 ÷ population (1 Jan 2026)" },
+  elevation_mean: { get: (o) => o.relief?.elev_mean, label: "Mean elevation", unit: "m", tag: "estimate", source: "NASA/GEBCO 1′, ETOPO1 (hexagon mean)" },
+};
+
+const NOTES_EN = {
+  "Əhali rəqəmi DSK-nın bu rayona aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər.":
+    "The population figure is the population DSK attributes to this district; the number of residents may differ.",
+};
+
+function unitRecord(d, u) {
+  const s = d.byFips.get(u.region);
+  const e = u.econ || {};
+  const fig = {};
+  for (const [k, def] of Object.entries(IND)) {
+    const v = def.get(u);
+    if (v != null) fig[k] = { value: v, unit: def.unit, tag: def.tag, source: def.source };
+  }
+  return {
+    code: u.code, kind: u.kind === "şəhər" ? "city" : "district", name_az: u.full, name_en: enFull(u),
+    economic_region: { code: u.region, name_az: s?.full, name_en: s ? `${s.name_en} economic region` : null },
+    figures: fig,
+    notes: [
+      ...(u.notes || []).map((n) => NOTES_EN[n] || n),
+      ...(e.scope === "nmr" ? ["Economic figures are totals for the Nakhchivan Autonomous Republic: DSK does not publish them by city or district."] : []),
+      ...(e.income != null && e.pc === false ? ["No per-person figures: DSK's population here is the one it attributes to the district."] : []),
+    ],
+    coordinates: u.center_ll ? { lat: u.center_ll[1], lon: u.center_ll[0] } : null,
+    pages: { en: unitPage(u, "en"), az: unitPage(u, "az"), map: mapLink(u) },
+    dates: { population: d.date, economy: e.year || null },
+  };
+}
+
+function regionRecord(d, s) {
+  const fig = {};
+  for (const [k, def] of Object.entries(IND)) {
+    const v = def.get(s);
+    if (v != null) fig[k] = { value: v, unit: def.unit, tag: def.tag, source: def.source };
+  }
+  return {
+    code: s.fips, kind: "economic_region", name_az: s.full, name_en: `${s.name_en} economic region`,
+    units: (s.units || []).map((c) => d.byCode.get(c)).filter(Boolean).map((u) => ({ code: u.code, name_en: enFull(u), name_az: u.full })),
+    figures: fig, pages: { en: regionPage(s, "en"), az: regionPage(s, "az"), map: `${SITE}/#state=${s.fips}` },
+  };
+}
+
+// Other common English spellings (DSK's own English names are matched anyway)
+const ALIASES = { "AZ-SAK": ["Sheki"], "AZ-SM": ["Sumgait", "Sumqait"], "AZ-LAN": ["Lenkoran", "Lenkeran"], "AZ-NV": ["Nakhichevan", "Naxcivan"],
+  "AZ-MI": ["Mingechevir", "Mingachevir"], "AZ-XA": ["Khankendi"], "AZ-QAB": ["Qabala"], "AZ-QBA": ["Kuba"],
+  "AZ-GA": ["Gandja", "Gyandzha"], "AZ-QAZ": ["Qazakh", "Kazakh"], "AZ-ZAQ": ["Zakatala"], "AZ-SR": ["Shirvan"] };
+
+function candidates(d) {
+  const out = [];
+  for (const u of d.units) out.push({ kind: "unit", obj: u, keys: [u.code, u.name, u.full, enName(u), enFull(u), u.name_en, ...(ALIASES[u.code] || [])].map(fold) });
+  for (const s of d.states) out.push({ kind: "region", obj: s, keys: [s.fips, s.name, s.full, s.name_en, `${s.name_en} economic region`].map(fold) });
+  return out;
+}
+
+function find(d, q, limit = 10) {
+  const f = fold(q).replace(/\b(rayonu|seheri|iqtisadi rayonu|district|city|economic region|region|azerbaijan)\b/g, "").trim() || fold(q);
+  if (!f) return [];
+  const scored = [];
+  for (const c of candidates(d)) {
+    let best = 99;
+    for (const k of c.keys) {
+      if (!k) continue;
+      if (k === f) best = Math.min(best, 0);
+      else if (k.startsWith(f)) best = Math.min(best, 1);
+      else if ((" " + k).includes(" " + f)) best = Math.min(best, 2);
+      else if (k.includes(f)) best = Math.min(best, 3);
+    }
+    if (best < 99) scored.push([best, c]);
+  }
+  scored.sort((a, b) => a[0] - b[0] || (b[1].obj.population || 0) - (a[1].obj.population || 0));
+  return scored.slice(0, limit).map(([, c]) => c);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// tools
+
+const TOOLS = [
+  {
+    name: "search_places",
+    title: "Find a city, district or economic region",
+    description: "Search Azerbaijan's 75 cities/districts and 14 economic regions by name in Azerbaijani or English (e.g. 'Şəki', 'Shaki', 'Ganja', 'Karabakh'). Returns codes, names, population and page URLs.",
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "Place name or code" } }, required: ["query"] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "get_place",
+    title: "All figures for a place",
+    description: "All official figures (and labelled CenPo estimates) for one city/district or economic region: population 2026 and 2019, area, density, change, 2025 wage, unemployment, income, retail trade and investment, relief, notes, sources and CenPo page URLs. Accepts a code (AZ-SAK, '12') or a name.",
+    inputSchema: { type: "object", properties: { place: { type: "string", description: "Code or name, Azerbaijani or English" } }, required: ["place"] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "rank",
+    title: "Rank cities and districts by an indicator",
+    description: "Rank the 75 cities and districts (optionally within one economic region) by an indicator, highest first by default. Indicators: " + Object.keys(IND).join(", ") + ".",
+    inputSchema: {
+      type: "object",
+      properties: {
+        indicator: { type: "string", enum: Object.keys(IND) },
+        order: { type: "string", enum: ["desc", "asc"], default: "desc" },
+        limit: { type: "integer", minimum: 1, maximum: 75, default: 10 },
+        region: { type: "string", description: "Optional economic region code or name" },
+      },
+      required: ["indicator"],
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "list_indicators",
+    title: "Indicators, definitions and sources",
+    description: "Definitions, units, official/estimate tags and source tables of every indicator, the national totals, and the data sources with licences.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+];
+
+function result(obj) {
+  return { content: [{ type: "text", text: JSON.stringify(obj, null, 1) }], structuredContent: obj };
+}
+const toolError = (msg) => ({ content: [{ type: "text", text: msg }], isError: true });
+
+async function callTool(ctx, name, args = {}) {
+  const d = await load(ctx);
+  if (name === "search_places") {
+    const q = String(args.query || "").slice(0, 100);
+    const hits = find(d, q, 10).map((c) => c.kind === "unit"
+      ? { code: c.obj.code, kind: c.obj.kind === "şəhər" ? "city" : "district", name_en: enFull(c.obj), name_az: c.obj.full,
+          economic_region: d.byFips.get(c.obj.region)?.name_en, population: c.obj.population, page: unitPage(c.obj, "en") }
+      : { code: c.obj.fips, kind: "economic_region", name_en: `${c.obj.name_en} economic region`, name_az: c.obj.full,
+          population: c.obj.population, page: regionPage(c.obj, "en") });
+    return result({ query: q, results: hits });
+  }
+  if (name === "get_place") {
+    const q = String(args.place || "").trim().slice(0, 100);
+    const byCode = d.byCode.get(q.toUpperCase()) || null;
+    const byFips = /^\d{1,2}$/.test(q) ? d.byFips.get(q.padStart(2, "0")) : null;
+    const hit = byCode ? { kind: "unit", obj: byCode } : byFips ? { kind: "region", obj: byFips } : find(d, q, 1)[0];
+    if (!hit) return toolError(`No city, district or economic region matches "${q}". Try search_places.`);
+    return result({ ...(hit.kind === "unit" ? unitRecord(d, hit.obj) : regionRecord(d, hit.obj)),
+      source: "State Statistical Committee of the Republic of Azerbaijan (DSK) via CenPo, https://cenpo.com", license: "CC BY 4.0 (CenPo); DSK data CC0" });
+  }
+  if (name === "rank") {
+    const def = IND[args.indicator];
+    if (!def) return toolError(`Unknown indicator. Use one of: ${Object.keys(IND).join(", ")}.`);
+    let pool = d.units;
+    let regionName = null;
+    if (args.region) {
+      const r = /^\d{1,2}$/.test(String(args.region)) ? d.byFips.get(String(args.region).padStart(2, "0"))
+        : find(d, String(args.region), 20).find((c) => c.kind === "region")?.obj;
+      if (!r) return toolError(`No economic region matches "${args.region}".`);
+      pool = pool.filter((u) => u.region === r.fips);
+      regionName = `${r.name_en} economic region`;
+    }
+    const asc = args.order === "asc";
+    const limit = Math.max(1, Math.min(75, parseInt(args.limit ?? 10, 10) || 10));
+    const rows = pool.map((u) => [def.get(u), u]).filter(([v]) => v != null).sort((a, b) => (asc ? a[0] - b[0] : b[0] - a[0]));
+    return result({
+      indicator: args.indicator, label: def.label, unit: def.unit, tag: def.tag, source: def.source, order: asc ? "asc" : "desc",
+      region: regionName, count_with_data: rows.length,
+      results: rows.slice(0, limit).map(([v, u], i) => ({ rank: i + 1, code: u.code, name_en: enFull(u), name_az: u.full, value: v, page: unitPage(u, "en") })),
+    });
+  }
+  if (name === "list_indicators") {
+    const n = d.nation;
+    return result({
+      indicators: Object.entries(IND).map(([k, def]) => ({ id: k, label: def.label, unit: def.unit, tag: def.tag, source: def.source })),
+      tags: { official: "DSK's official figure, unchanged", estimate: "CenPo calculation from official figures (method: https://cenpo.com/en/data/)" },
+      national: { population: n.population, area_km2: n.area_km2, date: d.date, wage_2025_azn: n.econ?.wage, unemployment_2025_pct: n.econ?.unemployment,
+        income_per_person_month_2025_azn_estimate: n.econ?.income_pc },
+      sources: d.sources.map((s) => ({ id: s.id, title: s.title, publisher: s.publisher, license: s.license, vintage: s.vintage, tag: s.tag })),
+      downloads: [`${SITE}/data/cenpo-units.csv`, `${SITE}/data/cenpo-regions.csv`, `${SITE}/data/units.json`],
+    });
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// JSON-RPC
+
+async function handle(ctx, msg) {
+  const isReq = msg && typeof msg === "object" && "id" in msg && msg.id !== null && typeof msg.method === "string";
+  const ok = (r) => ({ jsonrpc: "2.0", id: msg.id, result: r });
+  const err = (code, message) => ({ jsonrpc: "2.0", id: msg?.id ?? null, error: { code, message } });
+  if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") return "id" in (msg || {}) ? err(-32600, "Invalid Request") : null;
+  if (!isReq) return null; // notifications (notifications/initialized, cancelled, …): nothing to answer
+  switch (msg.method) {
+    case "initialize": {
+      const asked = msg.params?.protocolVersion;
+      return ok({ protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0], capabilities: { tools: { listChanged: false } },
+        serverInfo: SERVER, instructions: INSTRUCTIONS });
+    }
+    case "ping":
+      return ok({});
+    case "tools/list":
+      return ok({ tools: TOOLS });
+    case "tools/call": {
+      const name = msg.params?.name;
+      if (!TOOLS.some((t) => t.name === name)) return err(-32602, `Unknown tool: ${name}`);
+      try {
+        return ok(await callTool(ctx, name, msg.params?.arguments || {}));
+      } catch (e) {
+        return ok(toolError(`CenPo data could not be read: ${e.message}`));
+      }
+    }
+    case "resources/list":
+      return ok({ resources: [] });
+    case "prompts/list":
+      return ok({ prompts: [] });
+    default:
+      return err(-32601, `Method not found: ${msg.method}`);
+  }
+}
+
+const json = (body, status = 200) => new Response(body == null ? null : JSON.stringify(body), {
+  status, headers: { ...CORS, ...(body == null ? {} : { "Content-Type": "application/json" }) },
+});
+
+export async function onRequest(ctx) {
+  const { request } = ctx;
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({
+      name: SERVER.title, transport: "MCP Streamable HTTP: POST JSON-RPC to this URL",
+      add: "claude mcp add --transport http cenpo https://cenpo.com/mcp", docs: `${SITE}/en/data/`,
+    }, null, 1), { status: 405, headers: { ...CORS, Allow: "POST, OPTIONS", "Content-Type": "application/json" } });
+  }
+  let body;
+  try {
+    const text = await request.text();
+    if (text.length > 100000) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" } }, 413);
+    body = JSON.parse(text);
+  } catch {
+    return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
+  }
+  if (Array.isArray(body)) {
+    const out = (await Promise.all(body.slice(0, 20).map((m) => handle(ctx, m)))).filter(Boolean);
+    return out.length ? json(out) : json(null, 202);
+  }
+  const out = await handle(ctx, body);
+  return out ? json(out) : json(null, 202);
+}

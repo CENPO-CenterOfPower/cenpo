@@ -2,7 +2,7 @@
 import { css } from "../color.js";
 import { esc } from "../format.js";
 import { showPanel } from "./infoPanel.js";
-import { figs, econ, relief, notes, dskSource, unitsTable, wireUnits, bordersFoot } from "./cpPanel.js";
+import { figs, econ, relief, notes, dskSource, unitsTable, wireUnits, bordersFoot, pageLink } from "./cpPanel.js";
 
 /**
  * Opens the panel for economic region `idx` (index into world.json states / states.json).
@@ -21,11 +21,11 @@ export function openStatePanel(idx, ctx) {
   const regionSection = {
     title: unit ? esc(regionFull) : "Əhali və ərazi",
     html: `${figs(st, { accent: !unit })}${notes(unit ? [] : st.notes)}
-      <div style="margin-top:10px">${unitsTable(members, { selected: unit?.code })}</div>${dskSource(date)}`,
+      <div style="margin-top:10px">${unitsTable(members, { selected: unit?.code })}</div>${dskSource(date)}${pageLink("region", st)}`,
   };
   const sections = unit
     ? [
-        { title: "Əhali və ərazi", html: `${figs(unit)}${notes(unit.notes)}${unit.drawn ? "" : notes(["Bu rayonun sərhədi prototipin konturlarında hələ yoxdur; ərazisi Ağdam, Kəlbəcər və Tərtər konturlarının içindədir."])}${dskSource(date)}` },
+        { title: "Əhali və ərazi", html: `${figs(unit)}${notes(unit.notes)}${unit.drawn ? "" : notes(["Bu rayonun sərhədi prototipin konturlarında hələ yoxdur; ərazisi Ağdam, Kəlbəcər və Tərtər konturlarının içindədir."])}${dskSource(date)}${pageLink("unit", unit)}` },
         { title: "İqtisadiyyat", html: econ(unit) },
         unit.drawn && { title: "Relyef", html: relief(unit.relief) },
         regionSection,
