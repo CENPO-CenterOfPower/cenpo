@@ -7,6 +7,7 @@ the 2019 census, density). Without it every population is null and the populatio
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -14,10 +15,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from units import REGIONS, UNITS  # noqa: E402
+import dsk_econ  # noqa: E402
 
 DATA = Path(sys.argv[1])
 INTERIM = DATA.parent.parent / "interim"
 dsk = json.load(open(sys.argv[2], encoding="utf-8")) if len(sys.argv) > 2 else None
+# DSK open data API (CC0): wage and unemployment by economic region and unit, next to dsk_units.json in api/
+ECON = dsk_econ.load(Path(sys.argv[2]).parent) if len(sys.argv) > 2 else None
+EY = (max(y for y, v in ECON["nation"].get("wage", {}).items() if v is not None) if ECON else None)  # latest year
+
+
+def econ_of(slot):
+    """Wage and unemployment of a unit, region or the nation for the panels: the latest year and both series."""
+    if not slot:
+        return None
+    w, u = slot.get("wage") or {}, slot.get("unemployment") or {}
+    first = min(w) if w else None
+    return {"year": EY, "wage": w.get(EY), "wage_first": w.get(first) if first is not None else None,
+            "wage_first_year": first, "unemployment": u.get(EY), "scope": slot.get("scope", "unit"),
+            "wage_series": {str(k): v for k, v in sorted(w.items())},
+            "unemployment_series": {str(k): v for k, v in sorted(u.items())}}
 
 world = json.load(open(DATA / "world.json", encoding="utf-8"))
 iw = json.load(open(INTERIM / "_world.json", encoding="utf-8"))
@@ -114,6 +131,7 @@ for code, nm, kind, reg in ALL_UNITS:
         "change": change([code]) if code not in CHANGE_GROUP else None,
         "relief": relief_summary(cells), "cells": len(cells), "drawn": bool(cells),
         "center": iw["centers"].get(code), "center_ll": iw["centers_ll"].get(code), "notes": note,
+        "econ": econ_of(ECON["units"].get(code)) if ECON else None,
     })
 baku = dsk.get("baku_districts") if dsk else None
 json.dump({"vintage": dsk["vintage"] if dsk else None, "date": DSK_DATE, "census": dsk["census"] if dsk else None,
@@ -140,6 +158,7 @@ for k, (fips, short, full, en, abbr) in enumerate(REGIONS):
         "change": round(rp / r19 - 1, 4) if rp and r19 else None,
         "relief": relief_summary(cells), "notes": (["Əhali rəqəmləri DSK-nın bu rayonlara aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər."] if fips in FORMERLY_OCCUPIED_REGIONS else []),
         "yields": None, "jobs": None, "ranks": {}, "label": iw["region_label"][k], "land": None, "energy": None,
+        "econ": econ_of(ECON["regions"].get(fips)) if ECON else None,
     })
 # ranks by population (1 = largest)
 order = sorted(range(len(states)), key=lambda k: -(states[k]["population"] or 0))
@@ -179,7 +198,8 @@ nation = {
     "vintage": dsk["vintage"] if dsk else "Prototip", "year": 2026, "gdp_vintage": None,
     "nation": {"population": nat.get("population"), "population_2019": nat.get("population_2019"),
                "area_km2": nat.get("area_km2"), "density": nat.get("density"),
-               "yields": {}, "jobs": {}, "growth": None, "growth_years": None},
+               "yields": {}, "jobs": {}, "growth": None, "growth_years": None,
+               "econ": econ_of(ECON["nation"]) if ECON else None},
     "yields": [], "industries": {}, "gdp_industries": {},
     "cenpo": {
         "regions": len(REGIONS), "units": len(ALL_UNITS), "cities": sum(1 for u in ALL_UNITS if u[2] == "şəhər"),
@@ -235,6 +255,42 @@ if dsk:
                 "Qarabağ və Şərqi Zəngəzurda rəqəmlər rayona aid edilən əhalidir.",
         "values": cv,
     })
+if ECON:
+    wv, uv = [None] * N, [None] * N
+    for i in range(N):
+        if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
+            e = ECON["units"].get(CODES[county[i]]) or {}
+            wv[i] = (e.get("wage") or {}).get(EY)
+            uv[i] = (e.get("unemployment") or {}).get(EY)
+    nat_w, nat_u = ECON["nation"]["wage"][EY], ECON["nation"]["unemployment"][EY]
+    fmt1 = lambda v: f"{v:.1f}".replace(".", ",")  # noqa: E731
+    nmr = "Naxçıvan Muxtar Respublikasının 8 şəhər və rayonu üçün DSK yalnız ümumi rəqəm verir: onlar bu rəqəmlə eyni rəngdədir."
+    # the colours span the units' 5–95 percentiles (each unit once): Bakı alone would otherwise flatten the rayons
+    uw = [(e.get("wage") or {}).get(EY) for e in ECON["units"].values()]
+    lo, hi = round(pct(uw, 0.05), -1), round(pct(uw, 0.95), -1)
+    name_of = {u[0]: u[1] for u in ALL_UNITS}
+    top = sorted(((e.get("wage") or {}).get(EY) or 0, c) for c, e in ECON["units"].items())
+    above = [name_of[c] for v, c in reversed(top) if v > hi]
+    lenses.append({
+        "id": "wage", "group": "prosperity", "name": "Orta aylıq əmək haqqı", "icon": "l-income", "emoji": "💰",
+        "unit": f"₼, {EY}", "format": "int", "scale": "linear", "domain": [round(lo), round(hi)], "ramp": OD_DARK,
+        "higher_is": "good", "source": "dsk_open_data", "tag": "official",
+        "description": f"Muzdla işləyənlərin orta aylıq nominal əmək haqqı, {EY}, manatla. Rəqəm DSK-nındır (açıq data, cədvəl DT_AB_080); "
+                       f"ölkə üzrə {fmt_int(round(nat_w))} ₼. Bir inzibati vahidin bütün altıbucaqlıları eyni rəngdədir. Rənglər şəhər və "
+                       f"rayonların 5–95 faizil aralığını ({fmt_int(int(lo))}–{fmt_int(int(hi))} ₼) əhatə edir; daha yüksək olanlar ("
+                       + ", ".join(above) + ") son rənglə çəkilir.",
+        "note": nmr + " Xankəndi və Ağdərə üçün rəqəmlər 2024-cü ildən başlayır.",
+        "values": wv,
+    })
+    lenses.append({
+        "id": "unemployment", "group": "prosperity", "name": "İşsizlik səviyyəsi", "icon": "unemployment", "emoji": "📉",
+        "unit": f"%, {EY}", "format": "rate", "scale": "linear", "domain": [round(nat_u - 3, 1), round(nat_u + 3, 1)],
+        "ramp": DIV_DARK, "higher_is": "bad", "source": "dsk_open_data", "tag": "official",
+        "description": f"İşçi qüvvəsində işsizlərin payı, {EY}, faizlə. Rəqəm DSK-nındır (açıq data, cədvəl DT_AB_076). Ortadakı boz rəng "
+                       f"ölkə üzrə səviyyədir ({fmt1(nat_u)}%): mavi rənglər ondan aşağı, narıncı rənglər yuxarıdır. Şkala ±3 faiz bəndidir.",
+        "note": nmr + " Xankəndi və Ağdərə üçün DSK işsizlik rəqəmi vermir.",
+        "values": uv,
+    })
 ev = [elev[i] if (owner[i] >= 0 and water[i] == 0) else None for i in range(N)]
 lenses.append({
     "id": "elev", "group": "land", "name": "Hündürlük", "icon": "l-elev", "emoji": "⛰️", "unit": "m",
@@ -244,7 +300,7 @@ lenses.append({
     "note": "Təxmini: 1′ (≈1,5–1,9 km) şəbəkə, 8 bitlik mənbə (pillə ≈ 25 m).",
     "values": ev,
 })
-groups = [{"id": "people", "name": "Əhali"}, {"id": "land", "name": "Torpaq"}]
+groups = [{"id": "people", "name": "Əhali"}] + ([{"id": "prosperity", "name": "İqtisadiyyat"}] if ECON else []) + [{"id": "land", "name": "Torpaq"}]
 json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
           open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
@@ -263,6 +319,17 @@ sources = [
      "license": "Rəsmi sənəd", "vintage": "07.07.2021",
      "description": "14 iqtisadi rayon və onlara daxil olan şəhər və rayonlar. Xəritədəki bölgü bu Fərmanın 1-ci bəndinə uyğundur; 2023-cü ildə bərpa olunmuş Ağdərə rayonu DSK cədvəlində Qarabağ iqtisadi rayonundadır.",
      "used_for": ["İqtisadi rayonlar"], "tag": "official", "files": []},
+    *([{"id": "dsk_open_data",
+        "title": "DSK açıq data: orta aylıq nominal əmək haqqı və işsizlik səviyyəsi (iqtisadi rayonlar və inzibati ərazi vahidləri üzrə)",
+        "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi", "homepage": "https://opendata.az/",
+        "license": "CC0 (opendata.az)", "vintage": f"{ECON['years'][0]}–{EY}; 04.12.2026-da endirilib",
+        "description": ("DSK-nın açıq data API-sindən iki cədvəl: " + "; ".join(f"{t} — {dsk_econ.TITLES[t]}" for t in dsk_econ.TABLES.values())
+                        + ". API-nin JSON cavabı hər vahid üçün bir sətrə (ad və illər üzrə qiymət) çevrilib, başqa dəyişiklik yoxdur. "
+                        "Naxçıvan Muxtar Respublikası yalnız ümumi rəqəmlə verilir."),
+        "used_for": ["Orta aylıq əmək haqqı", "İşsizlik səviyyəsi"], "tag": "official",
+        "files": [{"file": f"api/{f.name}", "url": f"https://www.azstat.gov.az/AsisOpenDataApi/data?table_id={f.stem}&lang=az",
+                   "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "retrieved": "2026-12-04"} for f in ECON["files"]]}]
+      if ECON else []),
     *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
         "publisher": BOUNDARY.get("publisher"), "homepage": BOUNDARY.get("url"),
         "license": BOUNDARY.get("license") or "Təchizatçı ilə razılaşdırılmış şərtlər",

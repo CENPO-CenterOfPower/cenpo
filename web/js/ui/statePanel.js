@@ -2,7 +2,7 @@
 import { css } from "../color.js";
 import { esc } from "../format.js";
 import { showPanel } from "./infoPanel.js";
-import { figs, relief, notes, dskSource, unitsTable, wireUnits, bordersFoot } from "./cpPanel.js";
+import { figs, econ, relief, notes, dskSource, unitsTable, wireUnits, bordersFoot } from "./cpPanel.js";
 
 /**
  * Opens the panel for economic region `idx` (index into world.json states / states.json).
@@ -26,10 +26,11 @@ export function openStatePanel(idx, ctx) {
   const sections = unit
     ? [
         { title: "Əhali və ərazi", html: `${figs(unit)}${notes(unit.notes)}${unit.drawn ? "" : notes(["Bu rayonun sərhədi prototipin konturlarında hələ yoxdur; ərazisi Ağdam, Kəlbəcər və Tərtər konturlarının içindədir."])}${dskSource(date)}` },
+        { title: "İqtisadiyyat", html: econ(unit) },
         unit.drawn && { title: "Relyef", html: relief(unit.relief) },
         regionSection,
       ]
-    : [regionSection, { title: "Relyef", html: relief(st.relief) }];
+    : [regionSection, { title: "İqtisadiyyat", html: econ(st) }, { title: "Relyef", html: relief(st.relief) }];
 
   showPanel({
     kind: "state",

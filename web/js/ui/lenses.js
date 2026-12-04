@@ -19,6 +19,7 @@ export function formatLensValue(lens, v) {
     case "category": return lens.categories?.[Math.round(v)]?.name ?? "məlumat yoxdur";
     case "usd": return compact(v) + "\u00a0₼";
     case "pct": return (v > 0 ? "+" : "") + dec(v * 100, Math.abs(v) < 0.1 ? 1 : 0) + "%";
+    case "rate": return dec(v, 1) + "%"; // a level already in percent (unemployment 4,4%), no sign
     case "int": return intish(v) + unitOf(lens);
     case "minutes": return dec(v, 0) + "\u00a0dəq";
     case "years": return dec(v, 1) + "\u00a0il";

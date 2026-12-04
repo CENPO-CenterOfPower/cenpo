@@ -1,7 +1,7 @@
 {
  "name": "CenPo raw inputs",
- "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v2 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
- "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/46bce93c9ee2647051c111f47c055a4f281f6bfb",
+ "description": "Pipeline-in xam girişləri. Fayllar CENPO-CenterOfPower/cenpo-data repo-sunda eyni yolla saxlanılır; base_url o repo-nun v3 commit-inə bağlıdır, sha256 hər yükləmədə yoxlanılır.",
+ "base_url": "https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/bf866ed053fbfe6acd893d8d941ba89441fba0bc",
  "files": [
   {
    "path": "ne/ne_10m_admin_0_countries.geojson",
@@ -121,6 +121,30 @@
    "homepage": "https://www.stat.gov.az/source/demoqraphy/ap/",
    "license": "DSK-nın istifadə şərtləri",
    "version": "01.01.2026",
+   "retrieved": "2026-12-04",
+   "in_git": true
+  },
+  {
+   "path": "dsk/api/DT_AB_080.csv",
+   "bytes": 7275,
+   "sha256": "0a4045095a15432c927a8f0f53f157e815208e158b0737e65c6aa4c6307b9418",
+   "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi, açıq data API, cədvəl DT_AB_080 (orta aylıq nominal əmək haqqı)",
+   "homepage": "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AB_080&lang=az",
+   "license": "CC0 (opendata.az)",
+   "version": "2015–2025",
+   "note": "API-nin JSON cavabının CSV forması: hər DSK bəndi üçün bir sətir, rəqəmlər dəyişməyib",
+   "retrieved": "2026-12-04",
+   "in_git": true
+  },
+  {
+   "path": "dsk/api/DT_AB_076.csv",
+   "bytes": 5507,
+   "sha256": "aaa40de8b9a7b65f8d13e91ebcfe89448d651871c3e2957e00b19ce321ef1d62",
+   "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi, açıq data API, cədvəl DT_AB_076 (işsizlik səviyyəsi)",
+   "homepage": "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AB_076&lang=az",
+   "license": "CC0 (opendata.az)",
+   "version": "2015–2025",
+   "note": "API-nin JSON cavabının CSV forması: hər DSK bəndi üçün bir sətir, rəqəmlər dəyişməyib",
    "retrieved": "2026-12-04",
    "in_git": true
   },

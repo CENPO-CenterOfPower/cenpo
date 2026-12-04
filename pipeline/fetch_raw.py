@@ -5,7 +5,7 @@ usage: python3 pipeline/fetch_raw.py [--base URL] [--only ne,nasa]
   --base  where the files are served (default: the manifest's base_url, the CENPO-CenterOfPower/cenpo-data
           repo pinned to a commit); each file is fetched from <base>/<path>, so any mirror with the same
           layout works
-  --only  comma-separated top folders to fetch (ne, nasa, etopo10, geonames, dsk, gb)
+  --only  comma-separated top folders to fetch (ne, nasa, etopo10, geonames, dsk, gb, etsn)
 
 Files already in data_raw/ with the right hash are skipped. A download whose hash differs from the manifest is
 deleted and reported: the pipeline only ever runs on the exact bytes the manifest names.

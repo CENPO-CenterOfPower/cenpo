@@ -97,7 +97,7 @@ export function initPedia(data) {
           <div class="lens-entry"><div class="le-ic">${glyph(l, 26)}</div><div>
           <h4>${esc(l.name)} ${tagOf(l.tag)}</h4><p>${esc(l.description)}${l.note ? `<br><span class="muted">${esc(l.note)}</span>` : ""}<br>
           <i class="le-ramp" style="background:linear-gradient(90deg, ${(l.ramp || []).map(esc).join(",")})"></i>
-          <span class="muted">Şkala: ${l.scale === "log" ? "loqarifmik" : "xətti"}, ${num(l.format === "pct" ? Math.round(l.domain[0] * 100) + "%" : l.domain[0])} – ${num(l.format === "pct" ? "+" + Math.round(l.domain[1] * 100) + "%" : l.domain[1])}${l.unit ? " · " + esc(l.unit) : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
+          <span class="muted">Şkala: ${l.scale === "log" ? "loqarifmik" : "xətti"}, ${num(l.format === "pct" ? Math.round(l.domain[0] * 100) + "%" : l.domain[0])} – ${num(l.format === "pct" ? "+" + Math.round(l.domain[1] * 100) + "%" : l.domain[1])}${l.format === "rate" ? "%" : ""}${l.unit ? " · " + esc(l.unit) : ""}${l.source ? " · " + esc(srcName(l.source)) : ""}</span></p></div></div>`).join("")}`;
       }).join("")}`,
     "Mənbələr": () => `
       ${h2("pedia", "📖", "Mənbələr")}
