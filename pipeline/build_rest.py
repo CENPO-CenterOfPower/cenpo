@@ -25,16 +25,28 @@ ECON = dsk_econ.load(Path(sys.argv[2]).parent) if len(sys.argv) > 2 else None
 EY = (max(y for y, v in ECON["nation"].get("wage", {}).items() if v is not None) if ECON else None)  # latest year
 
 
-def econ_of(slot):
-    """Wage and unemployment of a unit, region or the nation for the panels: the latest year and both series."""
+PER_CAPITA = {"income": 12, "trade": 1, "investment": 1}  # DSK totals in thousand manat; income per month, the rest per year
+
+
+def econ_of(slot, population=None, pc=True):
+    """DSK's figures of a unit, region or the nation for the panels: wage and unemployment (latest year and both
+    series), and the income, retail trade and investment totals (thousand manat) with CenPo's per-capita figures
+    (total ÷ DSK population; None where pc is False: a population DSK attributes to the place, not its residents)."""
     if not slot:
         return None
     w, u = slot.get("wage") or {}, slot.get("unemployment") or {}
     first = min(w) if w else None
-    return {"year": EY, "wage": w.get(EY), "wage_first": w.get(first) if first is not None else None,
-            "wage_first_year": first, "unemployment": u.get(EY), "scope": slot.get("scope", "unit"),
-            "wage_series": {str(k): v for k, v in sorted(w.items())},
-            "unemployment_series": {str(k): v for k, v in sorted(u.items())}}
+    out = {"year": EY, "wage": w.get(EY), "wage_first": w.get(first) if first is not None else None,
+           "wage_first_year": first, "unemployment": u.get(EY), "scope": slot.get("scope", "unit"),
+           "wage_series": {str(k): v for k, v in sorted(w.items())},
+           "unemployment_series": {str(k): v for k, v in sorted(u.items())}}
+    for key, months in PER_CAPITA.items():
+        total = (slot.get(key) or {}).get(EY)
+        out[key] = total
+        out[key + "_pc"] = (round(total * 1000 / population / months, 1)
+                            if pc and total is not None and population else None)
+    out["pc"] = bool(pc and population)
+    return out
 
 world = json.load(open(DATA / "world.json", encoding="utf-8"))
 iw = json.load(open(INTERIM / "_world.json", encoding="utf-8"))
@@ -70,6 +82,11 @@ CHANGE_GROUP = ["AZ-AGM", "AZ-KAL", "AZ-TAR", "CP-AGD"]  # their 2019 census fig
 OLD_OUTLINE_GROUP = [] if AGD_DRAWN else CHANGE_GROUP     # density is grouped only while Ağdərə cannot be drawn
 FORMERLY_OCCUPIED_REGIONS = {"06", "13"}  # Qarabağ, Şərqi Zəngəzur (attribution note on population figures)
 ALL_UNITS = [(u[0], u[1], u[2], u[3]) for u in UNITS] + EXTRA_UNITS
+# Per-capita figures need the people who live there. In the units occupied until 2020–2023 DSK's population is the one
+# it attributes to the unit and can be far from the residents, so CenPo computes no per-capita figure there, nor for
+# the two economic regions that contain them. Ağcabədi, Bərdə and Tərtər keep theirs.
+PC_EXCLUDED = ["AZ-XA", "AZ-AGM", "CP-AGD", "AZ-FUZ", "AZ-XCI", "AZ-XVD", "AZ-SUS"] + [u[0] for u in UNITS if u[3] == "13"]
+PC_EXCLUDED_REGIONS = {"06", "13"}
 
 unit_cells = {u[0]: [] for u in ALL_UNITS}
 for i in range(N):
@@ -79,6 +96,7 @@ for i in range(N):
 D = dsk["units"] if dsk else {}
 DSK_DATE = dsk["date"] if dsk else None
 pop = {c: D[c]["population"] for c in D}
+NMR_POP = sum(pop.get(u[0]) or 0 for u in ALL_UNITS if u[3] == "02") or None  # the AR's total goes over its people
 pop19 = {c: D[c]["population_2019"] for c in D}
 area = {c: D[c]["area_km2"] for c in D}
 dens = {c: D[c]["density"] for c in D}
@@ -131,7 +149,9 @@ for code, nm, kind, reg in ALL_UNITS:
         "change": change([code]) if code not in CHANGE_GROUP else None,
         "relief": relief_summary(cells), "cells": len(cells), "drawn": bool(cells),
         "center": iw["centers"].get(code), "center_ll": iw["centers_ll"].get(code), "notes": note,
-        "econ": econ_of(ECON["units"].get(code)) if ECON else None,
+        "econ": econ_of(ECON["units"].get(code),
+                        population=NMR_POP if (ECON["units"].get(code) or {}).get("scope") == "nmr" else pop.get(code),
+                        pc=code not in PC_EXCLUDED) if ECON else None,
     })
 baku = dsk.get("baku_districts") if dsk else None
 json.dump({"vintage": dsk["vintage"] if dsk else None, "date": DSK_DATE, "census": dsk["census"] if dsk else None,
@@ -158,7 +178,7 @@ for k, (fips, short, full, en, abbr) in enumerate(REGIONS):
         "change": round(rp / r19 - 1, 4) if rp and r19 else None,
         "relief": relief_summary(cells), "notes": (["Əhali rəqəmləri DSK-nın bu rayonlara aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər."] if fips in FORMERLY_OCCUPIED_REGIONS else []),
         "yields": None, "jobs": None, "ranks": {}, "label": iw["region_label"][k], "land": None, "energy": None,
-        "econ": econ_of(ECON["regions"].get(fips)) if ECON else None,
+        "econ": econ_of(ECON["regions"].get(fips), population=rp, pc=fips not in PC_EXCLUDED_REGIONS) if ECON else None,
     })
 # ranks by population (1 = largest)
 order = sorted(range(len(states)), key=lambda k: -(states[k]["population"] or 0))
@@ -199,7 +219,7 @@ nation = {
     "nation": {"population": nat.get("population"), "population_2019": nat.get("population_2019"),
                "area_km2": nat.get("area_km2"), "density": nat.get("density"),
                "yields": {}, "jobs": {}, "growth": None, "growth_years": None,
-               "econ": econ_of(ECON["nation"]) if ECON else None},
+               "econ": econ_of(ECON["nation"], population=nat.get("population")) if ECON else None},
     "yields": [], "industries": {}, "gdp_industries": {},
     "cenpo": {
         "regions": len(REGIONS), "units": len(ALL_UNITS), "cities": sum(1 for u in ALL_UNITS if u[2] == "şəhər"),
@@ -291,6 +311,53 @@ if ECON:
         "note": nmr + " Xankəndi və Ağdərə üçün DSK işsizlik rəqəmi vermir.",
         "values": uv,
     })
+    # Per capita (CenPo calculation): DSK's total ÷ DSK's population. Colours span the units' 5–95 percentiles (each
+    # unit once), as for the wage; investment, which one large project can multiply, on a log scale.
+    pc_note = (f" Qarabağ və Şərqi Zəngəzurun {len(PC_EXCLUDED)} vahidində ({', '.join(name_of[c] for c in PC_EXCLUDED)}) "
+               "adambaşına rəqəm hesablanmır: DSK-nın əhali rəqəmi orada rayona aid edilən əhalidir və faktiki yaşayanların "
+               "sayından çox fərqlənə bilər.")
+    nat_econ = nation["nation"]["econ"] or {}
+
+    def nice(v, scale):
+        if scale == "log":  # two significant figures
+            return float(f"{v:.2g}")
+        return round(v, -2 if v >= 1000 else -1)
+
+    def pc_lens(key, lid, name, icon, emoji, per, scale, higher, head, method, extra=""):
+        vals = [None] * N
+        for i in range(N):
+            if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
+                vals[i] = ((U.get(CODES[county[i]]) or {}).get("econ") or {}).get(key + "_pc")
+        unit_vals = {u["code"]: (u["econ"] or {}).get(key + "_pc") for u in units}
+        lo_, hi_ = nice(pct(list(unit_vals.values()), 0.05), scale), nice(pct(list(unit_vals.values()), 0.95), scale)
+        over = [name_of[c] for c, v in sorted(unit_vals.items(), key=lambda kv: -(kv[1] or 0)) if v is not None and v > hi_]
+        nat_v = nat_econ.get(key + "_pc")
+        lenses.append({
+            "id": lid, "group": "prosperity", "name": name, "icon": icon, "emoji": emoji,
+            "unit": f"₼ {per}, {EY}", "format": "int", "scale": scale, "domain": [int(lo_), int(hi_)], "ramp": OD_DARK,
+            "higher_is": higher, "source": "dsk_open_data", "tag": "estimate",
+            "description": (f"{head}, {EY}, manatla. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({DSK_DATE})"
+                            + (" ÷ 12" if PER_CAPITA[key] == 12 else "") + "; DSK-nın açıq datasında şəhər və rayonlar üzrə "
+                            "adambaşına rəqəm yoxdur."
+                            + (f" Ölkə üzrə {fmt_int(round(nat_v))} ₼." if nat_v else "") + extra
+                            + f" Rənglər şəhər və rayonların 5–95 faizil aralığını ({fmt_int(round(lo_))}–{fmt_int(round(hi_))} ₼) "
+                            "əhatə edir" + (f"; daha yüksək olanlar ({', '.join(over)}) son rənglə çəkilir." if over else ".")),
+            "note": nmr + pc_note,
+            "values": vals,
+        })
+
+    if "income" in ECON["keys"]:
+        pc_lens("income", "income", "Adambaşına gəlir", "y-gold", "🪙", "ayda", "linear", "good",
+                "Əhalinin gəlirləri adambaşına, ayda", "DSK-nın gəlirlər cəmi (açıq data, cədvəl DT_BA_362)")
+    if "trade" in ECON["keys"]:
+        pc_lens("trade", "trade", "Adambaşına pərakəndə ticarət", "i-retail", "🛍️", "ildə", "linear", "neutral",
+                "Pərakəndə ticarət dövriyyəsi adambaşına", "DSK-nın dövriyyə cəmi (açıq data, cədvəl DT_BG_025)")
+    if "investment" in ECON["keys"]:
+        pc_lens("investment", "investment", "Adambaşına investisiya", "i-construction", "🏗️", "ildə", "log", "neutral",
+                "Əsas kapitala yönəldilmiş investisiyalar adambaşına",
+                "DSK-nın investisiya cəmi (açıq data, hər ərazi üçün ayrıca cədvəl, DT_BE_039–118)",
+                extra=" Bir böyük layihə kiçik rayonun rəqəmini bir neçə dəfə artırır, ona görə rəqəm ildən-ilə kəskin dəyişir;"
+                      " şkala loqarifmikdir.")
 ev = [elev[i] if (owner[i] >= 0 and water[i] == 0) else None for i in range(N)]
 lenses.append({
     "id": "elev", "group": "land", "name": "Hündürlük", "icon": "l-elev", "emoji": "⛰️", "unit": "m",
@@ -320,16 +387,31 @@ sources = [
      "description": "14 iqtisadi rayon və onlara daxil olan şəhər və rayonlar. Xəritədəki bölgü bu Fərmanın 1-ci bəndinə uyğundur; 2023-cü ildə bərpa olunmuş Ağdərə rayonu DSK cədvəlində Qarabağ iqtisadi rayonundadır.",
      "used_for": ["İqtisadi rayonlar"], "tag": "official", "files": []},
     *([{"id": "dsk_open_data",
-        "title": "DSK açıq data: orta aylıq nominal əmək haqqı və işsizlik səviyyəsi (iqtisadi rayonlar və inzibati ərazi vahidləri üzrə)",
+        "title": "DSK açıq data: əmək haqqı, işsizlik, əhalinin gəlirləri, pərakəndə ticarət, investisiyalar (iqtisadi rayonlar və inzibati ərazi vahidləri üzrə)",
         "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi", "homepage": "https://opendata.az/",
         "license": "CC0 (opendata.az)", "vintage": f"{ECON['years'][0]}–{EY}; 04.12.2026-da endirilib",
-        "description": ("DSK-nın açıq data API-sindən iki cədvəl: " + "; ".join(f"{t} — {dsk_econ.TITLES[t]}" for t in dsk_econ.TABLES.values())
-                        + ". API-nin JSON cavabı hər vahid üçün bir sətrə (ad və illər üzrə qiymət) çevrilib, başqa dəyişiklik yoxdur. "
-                        "Naxçıvan Muxtar Respublikası yalnız ümumi rəqəmlə verilir."),
-        "used_for": ["Orta aylıq əmək haqqı", "İşsizlik səviyyəsi"], "tag": "official",
-        "files": [{"file": f"api/{f.name}", "url": f"https://www.azstat.gov.az/AsisOpenDataApi/data?table_id={f.stem}&lang=az",
-                   "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "retrieved": "2026-12-04"} for f in ECON["files"]]}]
+        "description": ("DSK-nın açıq data API-sindən: " + "; ".join(f"{dsk_econ.TABLES[k]} — {dsk_econ.TITLES[dsk_econ.TABLES[k]]}" for k in ECON["keys"])
+                        + ". API-nin JSON cavabı CSV-yə çevrilib, rəqəmlər dəyişməyib: hər DSK bəndi bir sətirdir (ad və illər üzrə "
+                        "qiymət); investisiya üçün hər ərazinin cədvəlindən bir sətir. Naxçıvan Muxtar Respublikası yalnız ümumi rəqəmlə verilir."),
+        "used_for": ["Orta aylıq əmək haqqı", "İşsizlik səviyyəsi"]
+                    + (["Adambaşına gəlir", "Adambaşına pərakəndə ticarət", "Adambaşına investisiya", "Panellərdə İqtisadiyyat"]
+                       if "investment" in ECON["keys"] else []),
+        "tag": "official",
+        "files": [{"file": f"api/{f.name}", "url": dsk_econ.url(k), "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                   "retrieved": "2026-12-04"} for k, f in zip(ECON["keys"], ECON["files"])]}]
       if ECON else []),
+    *([{"id": "cenpo_per_capita", "title": "Adambaşına gəlir, pərakəndə ticarət və investisiya (CenPo hesablaması)",
+        "publisher": "CenPo", "homepage": "https://github.com/CENPO-CenterOfPower/cenpo", "license": "CC BY 4.0",
+        "vintage": f"{EY}; əhali {DSK_DATE}",
+        "description": (f"DSK-nın açıq datasında şəhər və rayonlar üzrə adambaşına rəqəm yoxdur, ona görə CenPo onu iki rəsmi rəqəmdən "
+                        f"hesablayır: DSK-nın illik cəmi ({EY}; əhalinin gəlirləri, pərakəndə ticarət dövriyyəsi, əsas kapitala investisiyalar) "
+                        f"÷ DSK-nın {DSK_DATE} vəziyyətinə əhalisi; gəlir 12-yə bölünür (ayda), qalanları illikdir. DSK adambaşına "
+                        "rəqəmləri ilin orta əhalisinə bölür; ilin sonundakı əhali ilə fərq adətən 1%-dən azdır. Naxçıvan MR-in "
+                        "vahidləri MR-in rəqəmini göstərir. " + pc_note.strip()
+                        + " Bu iki iqtisadi rayon üzrə də adambaşına rəqəm verilmir."),
+        "used_for": ["Adambaşına gəlir", "Adambaşına pərakəndə ticarət", "Adambaşına investisiya"], "tag": "estimate",
+        "files": []}]
+      if ECON and "investment" in ECON["keys"] else []),
     *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
         "publisher": BOUNDARY.get("publisher"), "homepage": BOUNDARY.get("url"),
         "license": BOUNDARY.get("license") or "Təchizatçı ilə razılaşdırılmış şərtlər",

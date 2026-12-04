@@ -1,12 +1,21 @@
-"""DSK open data: average monthly nominal wage and unemployment rate by economic region and administrative unit.
+"""DSK open data: wage, unemployment, population income, retail trade and fixed-capital investment by economic region
+and administrative unit.
 
 Source: the State Statistical Committee's open data API (https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=…),
-published on opendata.az under CC0:
-  DT_AB_080  İqtisadi rayonlar və inzibati ərazi vahidləri üzrə orta aylıq nominal əməkhaqqı, manat (2015–2025)
-  DT_AB_076  İqtisadi rayonlar və inzibati ərazi vahidləri üzrə əhalinin işsizlik səviyyəsi, faizlə (2015–2025)
+published on opendata.az under CC0. data_raw/dsk/api/ holds the API's JSON written as CSV, values unchanged:
 
-data_raw/dsk/api/<table>.csv is the API's JSON reduced to one row per DSK item: level_1_id, the item's name and one
-column per year (empty where DSK gives no figure). This module matches the items to CenPo's units and economic regions.
+  DT_AB_080.csv  orta aylıq nominal əməkhaqqı, manat (2015–2025, the whole table)
+  DT_AB_076.csv  əhalinin işsizlik səviyyəsi, faizlə (2015–2025, the whole table)
+  DT_BA_362.csv  əhalinin gəlirləri, min manat (2015–2025; the API goes back to 2003)
+  DT_BG_025.csv  pərakəndə ticarət dövriyyəsi, min manat (2015–2025; the API goes back to 1991)
+      one row per DSK item: level_1_id, the item's name, one column per year (empty where DSK gives no figure)
+  DT_BE_039-118_002001.csv  əsas kapitala yönəldilmiş investisiyalar, min manat (2016–2025)
+      DSK publishes investment as one table per area (DT_BE_039 Bakı … DT_BE_118 Salyan: the 67 cities and rayons
+      outside Nakhchivan, the 12 other economic regions and the Nakhchivan AR). The file keeps one row per table,
+      its item 002001 (investment, thousand manat): table_id, the area from the table's title, level_1_id, years.
+
+This module matches DSK's items to CenPo's units and economic regions by name. DSK writes the names three ways
+("Bakı şəhəri - cəmi", "Bakı", "Sumqayıt şəhəri" / "Sumqayıt"); every item must match, load() reports any that do not.
 
 DSK gives the Nakhchivan Autonomous Republic as one total, not by its eight units: those units carry the total and are
 marked "nmr" so the map and the panels say so.
@@ -20,76 +29,118 @@ from pathlib import Path
 
 from units import REGIONS, UNITS
 
-TABLES = {"wage": "DT_AB_080", "unemployment": "DT_AB_076"}
-TITLES = {
-    "DT_AB_080": "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə orta aylıq nominal əməkhaqqı, manat (2015–2025)",
-    "DT_AB_076": "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə əhalinin işsizlik səviyyəsi, faizlə (2015–2025)",
+API = "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id={}&lang=az"
+# key → file in api/, the DSK table(s), its title
+FILES = {
+    "wage": ("DT_AB_080.csv", "DT_AB_080",
+             "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə orta aylıq nominal əməkhaqqı, manat (2015–2025)"),
+    "unemployment": ("DT_AB_076.csv", "DT_AB_076",
+                     "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə əhalinin işsizlik səviyyəsi, faizlə (2015–2025)"),
+    "income": ("DT_BA_362.csv", "DT_BA_362",
+               "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə əhalinin gəlirləri, min manatla (2015–2025 götürülüb)"),
+    "trade": ("DT_BG_025.csv", "DT_BG_025",
+              "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə pərakəndə ticarət dövriyyəsi, min manat (2015–2025 götürülüb)"),
+    "investment": ("DT_BE_039-118_002001.csv", "DT_BE_039…DT_BE_118",
+                   "Ərazilər üzrə əsas kapitala yönəldilmiş investisiyalar və tikinti işlərinin dəyəri, 80 cədvəl; "
+                   "götürülən bənd 002001: investisiyalar, min manat (2016–2025)"),
 }
+KEYS = list(FILES)
+TABLES = {k: v[1] for k, v in FILES.items()}
+TITLES = {v[1]: v[2] for v in FILES.values()}
 EXTRA = [("CP-AGD", "Ağdərə", "rayon", "06")]  # Ağdərə is in DSK's tables but not in units.UNITS
 
 
+def url(key: str) -> str:
+    tid = TABLES[key]
+    if "…" in tid:  # one table per area
+        a, b = tid.split("…")
+        return API.format(a) + " … " + b
+    return API.format(tid)
+
+
 def norm(s: str) -> str:
-    return re.sub(r"\s+", " ", s.replace("–", "-").replace("—", "-")).strip()
+    s = s.replace("–", "-").replace("—", "-").replace("ә", "ə").replace("Ә", "Ə")  # DSK sometimes types Cyrillic ә
+    return re.sub(r"\s+", " ", s).strip()
 
 
-def read_table(path: Path) -> dict[str, tuple[str, dict[int, float]]]:
-    """level_1_id → (name, {year: value})"""
-    out = {}
+def _years(cells, years):
+    return {y: float(v) for y, v in zip(years, cells) if v != ""}
+
+
+def read_table(path: Path) -> list[tuple[str, dict[int, float]]]:
+    """[(name, {year: value})] in file order."""
+    out = []
     with open(path, encoding="utf-8", newline="") as f:
         rd = csv.reader(f)
-        years = [int(y) for y in next(rd)[2:]]
-        for rec in rd:
-            out[rec[0]] = (norm(rec[1]), {y: float(v) for y, v in zip(years, rec[2:]) if v != ""})
+        head = next(rd)
+        if head[0] == "table_id":  # one row per investment table: table_id, area, level_1_id, years
+            years = [int(y) for y in head[3:]]
+            for rec in rd:
+                out.append((norm(rec[1]), _years(rec[3:], years)))
+        else:                      # level_1_id, item, years
+            years = [int(y) for y in head[2:]]
+            for rec in rd:
+                out.append((norm(rec[1]), _years(rec[2:], years)))
     return out
 
 
 def match(name: str):
-    """A DSK item → ("nation", None) | ("region", fips) | ("unit", code), or None. Bakı is both a unit and a region."""
-    n = norm(name)
-    if n == "Azərbaycan Respublikası":
+    """A DSK item → [("nation", None)] | [("region", fips)] | [("unit", code)], or None. Bakı is a unit and a region."""
+    n = re.sub(r" ?- ?cəmi$", "", norm(name))
+    if n in ("Azərbaycan Respublikası", "Ölkə üzrə"):
         return [("nation", None)]
-    if n.startswith("Bakı şəhəri"):
+    if n in ("Bakı", "Bakı şəhəri"):
         return [("unit", "AZ-BA"), ("region", "01")]
-    if n.startswith("Naxçıvan Muxtar Respublikası"):
+    if n in ("Naxçıvan Muxtar Respublikası", "Naxçıvan iqtisadi rayonu"):
         return [("region", "02")]
-    m = re.fullmatch(r"(.+?) iqtisadi rayonu ?- ?cəmi", n)
+    m = re.fullmatch(r"(.+?) iqtisadi rayonu", n)
     if m:
         hit = [r[0] for r in REGIONS if norm(r[1]) == m.group(1)]
         return [("region", hit[0])] if len(hit) == 1 else None
-    m = re.fullmatch(r"(.+?) (rayonu|şəhəri)", n)
-    if m:
-        hit = [u[0] for u in list(UNITS) + EXTRA if u[1] == m.group(1)]
-        return [("unit", hit[0])] if len(hit) == 1 else None
-    return None
+    m = re.fullmatch(r"(.+?)(?: rayonu| şəhəri)?", n)
+    hit = [u[0] for u in list(UNITS) + EXTRA if u[1] == m.group(1)]
+    return [("unit", hit[0])] if len(hit) == 1 else None
 
 
 def load(raw_dir: Path):
-    """{"years": [...], "nation": {...}, "regions": {fips: {...}}, "units": {code: {...}}, "files": [...]}, or None.
+    """{"years", "nation", "regions": {fips: …}, "units": {code: …}, "files": [Path], "unmatched": [...]}, or None.
 
-    Each entry: {"wage": {year: v}, "unemployment": {year: v}, "scope": "unit" | "nmr"}.
+    Each entry holds {key: {year: value}} for the keys in FILES, and "scope": "unit" | "nmr". Only the wage and
+    unemployment tables are required; the others are added when their files are present.
     """
     api = Path(raw_dir) / "api"
-    if not all((api / f"{t}.csv").exists() for t in TABLES.values()):
+    if not all((api / FILES[k][0]).exists() for k in ("wage", "unemployment")):
         return None
-    out = {"nation": {}, "regions": {}, "units": {}, "files": [], "years": set(), "unmatched": []}
-    for key, tid in TABLES.items():
-        path = api / f"{tid}.csv"
+    out = {"nation": {}, "regions": {}, "units": {}, "files": [], "keys": [], "years": set(), "unmatched": []}
+    for key, (fname, _, _) in FILES.items():
+        path = api / fname
+        if not path.exists():
+            continue
         out["files"].append(path)
-        for _, (name, series) in read_table(path).items():
+        out["keys"].append(key)
+        for name, series in read_table(path):
             out["years"].update(series)
             targets = match(name)
             if not targets:
-                out["unmatched"].append(name)
+                out["unmatched"].append(f"{fname}: {name}")
                 continue
             for kind, k in targets:
                 slot = out["nation"] if kind == "nation" else out[kind + "s"].setdefault(k, {})
                 slot[key] = series
-                slot["scope"] = "unit"
-    # Nakhchivan's units carry the autonomous republic's total
+    # Nakhchivan's units carry the autonomous republic's total (DSK lists them in some tables with no figures)
     nmr = out["regions"].get("02", {})
     for u in UNITS:
-        if u[3] == "02" and u[0] not in out["units"]:
-            out["units"][u[0]] = {**{k: nmr.get(k, {}) for k in TABLES}, "scope": "nmr"}
+        if u[3] != "02":
+            continue
+        slot = out["units"].setdefault(u[0], {})
+        for key in out["keys"]:
+            if not slot.get(key):
+                slot[key] = nmr.get(key, {})
+                slot["scope"] = "nmr"
+    for group in (out["units"], out["regions"]):
+        for slot in group.values():
+            slot.setdefault("scope", "unit")
+    out["nation"].setdefault("scope", "unit")
     out["years"] = sorted(out["years"])
     return out
 

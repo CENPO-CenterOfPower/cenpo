@@ -26,7 +26,7 @@ Qərar (04.12.2026, Kanan): R2 WESA hesabında aktiv deyil, aktiv etmək isə he
 
 - Repo: https://github.com/CENPO-CenterOfPower/cenpo-data. Fayllar `data_raw/` ilə eyni yolla, dəyişdirilmədən saxlanılır (`.gitattributes`: `* -text`). `SHA256SUMS` və mənbə cədvəli oradadır.
 - `data/manifest.json`-da `base_url` = `https://raw.githubusercontent.com/CENPO-CenterOfPower/cenpo-data/<commit>`. Versiya commit-ə bağlanır; `fetch_raw.py` `<base_url>/<path>` endirir və sha256-ı yoxlayır.
-- v1: commit `53976a3` (04.12.2026), 12 fayl, 137 MB. v2: commit `46bce93` (04.12.2026), v1 + ETSN-in rayon sərhədləri və yaşayış məntəqələri, 14 fayl, 149 MB. v3: commit `bf866ed` (04.12.2026), v2 + DSK açıq data API-dən əmək haqqı və işsizlik cədvəlləri (`dsk/api/`, JSON cavabının CSV forması), 16 fayl, 149 MB.
+- v1: commit `53976a3` (04.12.2026), 12 fayl, 137 MB. v2: commit `46bce93` (04.12.2026), v1 + ETSN-in rayon sərhədləri və yaşayış məntəqələri, 14 fayl, 149 MB. v3: commit `bf866ed` (04.12.2026), v2 + DSK açıq data API-dən əmək haqqı və işsizlik cədvəlləri (`dsk/api/`, JSON cavabının CSV forması), 16 fayl, 149 MB. v4: commit `066587a` (04.12.2026), v3 + əhalinin gəlirləri, pərakəndə ticarət və investisiya cədvəlləri (illər və sətirlər README-dədir), 19 fayl, 149 MB.
 - Yeni xam fayl və ya yeni versiya: `cenpo-data`-ya commit, sonra burada manifest-də `base_url` (yeni commit) və hash-lər yenilənir. Tarixçə yenidən yazılmır.
 - Hədd: GitHub-da hər fayl 100 MB-dan kiçik olmalıdır (50 MB-dan böyük faylda xəbərdarlıq verir).
 

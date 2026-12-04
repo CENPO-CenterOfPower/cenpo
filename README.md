@@ -40,7 +40,7 @@ python3 pipeline/build_rest.py web/data data_raw/dsk/dsk_units.json
 
 Yoxlamalar: hər vahidin mərkəzi (GeoNames) öz konturunun içində; DSK-da 75 vahidin cəmi ölkə rəqəminə (10 262 400) bərabər.
 
-`build_rest.py` əmək haqqı və işsizlik qatlarını `data_raw/dsk/api/` cədvəllərindən (DSK açıq data API, DT_AB_080 və DT_AB_076) `pipeline/dsk_econ.py` ilə qurur: DSK-nın hər bəndi vahidə və ya iqtisadi rayona adla uyğunlaşdırılır, uyğunlaşmayan bənd qalmır. Naxçıvan MR-in 8 vahidi DSK-da ayrıca yoxdur, onlar MR-in ümumi rəqəmini göstərir və bu, qatda və paneldə yazılır.
+`build_rest.py` İqtisadiyyat qatlarını `data_raw/dsk/api/` cədvəllərindən (DSK açıq data API: DT_AB_080 əmək haqqı, DT_AB_076 işsizlik, DT_BA_362 əhalinin gəlirləri, DT_BG_025 pərakəndə ticarət, DT_BE_039–118 investisiyalar) `pipeline/dsk_econ.py` ilə qurur: DSK-nın hər bəndi vahidə və ya iqtisadi rayona adla uyğunlaşdırılır, uyğunlaşmayan bənd qalmır. Naxçıvan MR-in 8 vahidi DSK-da ayrıca yoxdur, onlar MR-in ümumi rəqəmini göstərir və bu, qatda və paneldə yazılır. Gəlir, ticarət və investisiya qatları adambaşınadır (CenPo hesablaması, "Təxmin": DSK-nın cəmi ÷ DSK-nın 01.01.2026 əhalisi); Qarabağ və Şərqi Zəngəzurun 12 vahidində adambaşına rəqəm hesablanmır, çünki əhali rəqəmi orada rayona aid edilən əhalidir. Panellərdə DSK-nın cəmləri "Rəsmi" kimi ayrıca sütundadır.
 
 ## Rəsmi sərhədlər
 
@@ -64,7 +64,7 @@ python3 pipeline/tests/test_official.py data_raw --build
 ## Yerləşdirmə və saxlama
 
 - Kod və emal olunmuş data: bu repo (GitHub). `main` branch-ı Cloudflare Pages-ə avtomatik yayımlanır.
-- Xam data: ayrıca [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-su (16 fayl, 149 MB), manifest konkret commit-ə bağlıdır. Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` eyni quruluşlu istənilən güzgünü qəbul edir.
+- Xam data: ayrıca [cenpo-data](https://github.com/CENPO-CenterOfPower/cenpo-data) repo-su (19 fayl, 149 MB), manifest konkret commit-ə bağlıdır. Hər faylın sha256-ı `data/manifest.json`-dadır. Data böyüyəndə Cloudflare R2-yə (`data.cenpo.com`) keçmək olar: `fetch_raw.py --base` eyni quruluşlu istənilən güzgünü qəbul edir.
 - Ətraflı: `docs/deploy.md`.
 
 ## Lisenziya
