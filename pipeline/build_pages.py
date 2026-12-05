@@ -225,11 +225,13 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+QSLUG = {"az": "zelzeleler", "en": "earthquakes", "tr": "depremler", "zh": "earthquakes", "ru": "earthquakes"}  # earthquake page
 # downloadable maps (pipeline/maps_spec.json; the files come from pipeline/maps.mjs)
 MAPSPEC = json.loads((Path(__file__).resolve().parent / "maps_spec.json").read_text(encoding="utf-8"))
 for lang in LANGS:
     PATHS[lang]["maps"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/"
     PATHS[lang]["map"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/{{}}/"
+    PATHS[lang]["quakes"] = f"/{lang}/{QSLUG[lang]}/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -750,7 +752,7 @@ def nav(lang, alts):
     return f"""<header class="top"><div class="wrap">
   <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
   <nav aria-label="CenPo">
-    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
+    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
     {lang_links(lang, alts)}
   </nav></div></header>"""
 
@@ -1674,6 +1676,7 @@ def index_page(lang, fact_items):
 <p><a class="btn" href="{map_href(lang)}">{t['open_map']} →</a> <a class="btn btn-2" href="{PATHS[lang]['data']}">{t['data']}</a></p></header>
 {national_cards(lang)}
 {maps_chips(lang)}
+{quakes_teaser(lang)}
 {extra}
 <section><h2>{h_facts}</h2><ul class="teaser">{teaser}</ul><p><a href="{PATHS[lang]['facts']}">{more_txt}</a></p></section>
 <section><h2>{h_ranks}</h2>{rank_links(lang)}</section>
@@ -1874,6 +1877,311 @@ def maps_index(maps, lang):
     crumbs = [("CenPo", PATHS[lang]["index"]), (mt["nav"], None)]
     write(alts, lang, page(lang, alts, f"{title} · CenPo", desc, body, og_image=f"{SITE}/maps/{lang}/{first['file'][lang]}.jpg",
                            og_size=(1200, 848), jsonld=jsonld, crumbs=crumbs))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Earthquakes (/az/zelzeleler/, /en/earthquakes/ …): a live list from /api/quakes (functions/api/quakes.js: EMSC-CSEM,
+# CC BY 4.0; USGS when EMSC is down) on a map of official boundaries; web/assets/quakes.js draws it in the browser.
+QVIEW = (-330, -284, 695, 549)  # Albers km (pipeline/maps_prep.py): the API's area, 37.8–42.6° N and 44.0–51.8° E
+RSSC = {"az": "https://seismology.az/az", "en": "https://seismology.az/en", "tr": "https://seismology.az/en",
+        "zh": "https://seismology.az/en", "ru": "https://seismology.az/ru"}
+FHN_QUAKE = {"az": "https://fhn.gov.az/az/maariflendirme/fovqelade-hallarla-bagli-davranis-qaydalari-t/zelzele",
+             "en": "https://fhn.gov.az/en/education/ethical-stand/earthquake",
+             "tr": "https://fhn.gov.az/en/education/ethical-stand/earthquake",
+             "zh": "https://fhn.gov.az/en/education/ethical-stand/earthquake",
+             "ru": "https://fhn.gov.az/ru/obrazovanie/eticeskieorganov-mcs/zemletriasenie"}
+QAPI = ("<code>/api/quakes?range=30d</code>", "<code>1y</code>", "<code>10y</code>")
+QT = {
+    "az": {
+        "nav": "Zəlzələlər", "kicker": "Canlı xəritə", "h1": "Azərbaycanda son zəlzələlər",
+        "title": "Azərbaycanda son zəlzələlər: canlı xəritə və siyahı · CenPo",
+        "desc": "Azərbaycanda və qonşu bölgələrdə son zəlzələlər canlı xəritədə: maqnituda, yer, dərinlik və Bakı vaxtı. "
+                "Son 30 gün, son il və son 10 il.",
+        "lede": "Azərbaycanda və ətraf bölgələrdə qeydə alınan zəlzələlər: harada, nə vaxt (Bakı vaxtı), hansı maqnituda ilə və nə "
+                "dərinlikdə. Siyahı beynəlxalq EMSC kataloqundan avtomatik yenilənir; rəsmi qeydiyyatı Respublika Seysmoloji Xidmət "
+                "Mərkəzi aparır.",
+        "ranges": {"30d": "Son 30 gün", "1y": "Son il", "10y": "Son 10 il"}, "range_aria": "Dövr",
+        "latest": "Son zəlzələ", "bakutime": "Bakı vaxtı", "depth_v": "dərinlik {d} km", "km": "km",
+        "th": ["Vaxt (Bakı)", "Maqnituda", "Dərinlik", "Yer", "Mənbə"], "list_h": "Zəlzələlərin siyahısı",
+        "age": ["Son 24 saat", "Son 7 gün", "Daha əvvəl"], "size": "Dairənin ölçüsü maqnitudanı göstərir",
+        "loading": "Yüklənir…", "empty": "Bu dövrdə qeydə alınmış zəlzələ yoxdur.",
+        "error": "Siyahı hazırda yüklənmədi. Bir neçə dəqiqədən sonra yenidən cəhd edin və ya rəsmi saytı açın: seismology.az.",
+        "sum": {"30d": "Son 30 gündə maqnitudası 2 və daha çox olan {n} zəlzələ qeydə alınıb.",
+                "1y": "Son ildə maqnitudası 3 və daha çox olan {n} zəlzələ qeydə alınıb.",
+                "10y": "Son 10 ildə maqnitudası 4 və daha çox olan {n} zəlzələ qeydə alınıb."},
+        "strongest": "Ən güclüsü: M{m}, {place}, {date}.", "updated": "Yeniləndi: {t} (Bakı vaxtı). Mənbə: {src}.",
+        "ago": {"now": "indicə", "m": "{n} dəqiqə əvvəl", "h": "{n} saat əvvəl", "d": "{n} gün əvvəl"},
+        "months": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+        "fmt": {"long": "{d} {M} {y}", "short": "{dd}.{mm}.{y}"}, "dec": ",", "kz": "Qazaxıstan",
+        "official_h": "Rəsmi məlumat və təhlükəsizlik",
+        "official": ['Azərbaycanda zəlzələlərin rəsmi qeydiyyatını Azərbaycan Milli Elmlər Akademiyası nəzdində Respublika Seysmoloji '
+                     'Xidmət Mərkəzi aparır: <a href="{rssc}" rel="noopener">seismology.az</a>. Rəsmi maqnituda, vaxt və koordinat '
+                     'buradakından fərqlənə bilər.',
+                     'Zəlzələ zamanı necə davranmalı: <a href="{fhn}" rel="noopener">Fövqəladə Hallar Nazirliyinin qaydaları</a>. '
+                     'Nazirliyin qaynar xətti: <strong>112</strong>.'],
+        "src_h": "Mənbə və metod",
+        "src": ["Zəlzələlər: EMSC-CSEM (Avropa-Aralıq dənizi Seysmologiya Mərkəzi), SeismicPortal — beynəlxalq açıq kataloq, "
+                "lisenziya CC BY 4.0. EMSC cavab verməyəndə: ABŞ Geoloji Xidməti (USGS), ictimai mülkiyyət.",
+                "Yer: episentrin düşdüyü şəhər və ya rayon, rəsmi sərhədlərə görə (Ekologiya və Təbii Sərvətlər Nazirliyi); qonşu "
+                "ölkələr: Natural Earth. Episentrin yeri bir neçə kilometr dəqiqliklə müəyyən edilir.",
+                "Ərazi: 37,8°–42,6° şimal en dairəsi, 44,0°–51,8° şərq uzunluğu (Azərbaycan və qonşu bölgələr). Vaxt: Bakı vaxtı (UTC+4).",
+                "Açıq API: {api} (həmçinin {y1}, {y10}), JSON, CORS açıq."],
+        "map_aria": "Azərbaycanda və ətraf bölgələrdə zəlzələlərin xəritəsi",
+        "noscript": "Canlı siyahı üçün JavaScript lazımdır. Mənbələr: EMSC (seismicportal.eu) və Respublika Seysmoloji Xidmət "
+                    "Mərkəzi (seismology.az).",
+        "teaser": "Azərbaycanda və ətrafında son zəlzələlər: canlı xəritə, maqnituda, yer və Bakı vaxtı.", "open": "Xəritəyə bax →",
+    },
+    "en": {
+        "nav": "Earthquakes", "kicker": "Live map", "h1": "Latest earthquakes in Azerbaijan",
+        "title": "Latest earthquakes in Azerbaijan: live map and list · CenPo",
+        "desc": "Recent earthquakes in and around Azerbaijan on a live map: magnitude, place, depth and Baku time. Last 30 days, "
+                "last year and last 10 years.",
+        "lede": "Earthquakes recorded in and around Azerbaijan: where, when (Baku time), how strong and how deep. The list updates "
+                "automatically from the international EMSC catalogue; the official record is kept by the Republican Seismic Survey Center.",
+        "ranges": {"30d": "Last 30 days", "1y": "Last year", "10y": "Last 10 years"}, "range_aria": "Period",
+        "latest": "Latest earthquake", "bakutime": "Baku time", "depth_v": "depth {d} km", "km": "km",
+        "th": ["Time (Baku)", "Magnitude", "Depth", "Place", "Source"], "list_h": "List of earthquakes",
+        "age": ["Last 24 hours", "Last 7 days", "Earlier"], "size": "Circle size shows magnitude",
+        "loading": "Loading…", "empty": "No earthquakes were recorded in this period.",
+        "error": "The list could not be loaded just now. Please try again in a few minutes, or see the official site: seismology.az.",
+        "sum": {"30d": ["{n} earthquake of magnitude 2 or more in the last 30 days.", "{n} earthquakes of magnitude 2 or more in the last 30 days."],
+                "1y": ["{n} earthquake of magnitude 3 or more in the last year.", "{n} earthquakes of magnitude 3 or more in the last year."],
+                "10y": ["{n} earthquake of magnitude 4 or more in the last 10 years.", "{n} earthquakes of magnitude 4 or more in the last 10 years."]},
+        "strongest": "Strongest: M{m}, {place}, {date}.", "updated": "Updated {t} (Baku time). Source: {src}.",
+        "ago": {"now": "just now", "m": ["{n} minute ago", "{n} minutes ago"], "h": ["{n} hour ago", "{n} hours ago"],
+                "d": ["{n} day ago", "{n} days ago"]},
+        "months": MONTHS["en"], "mon": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        "fmt": {"long": "{d} {M} {y}", "short": "{d} {Mon} {y}"}, "dec": ".", "kz": "Kazakhstan",
+        "official_h": "Official information and safety",
+        "official": ['Azerbaijan\'s official earthquake record is kept by the Republican Seismic Survey Center of the Azerbaijan National '
+                     'Academy of Sciences: <a href="{rssc}" rel="noopener">seismology.az</a>. Its magnitudes, times and locations can '
+                     'differ from those shown here.',
+                     'What to do in an earthquake: <a href="{fhn}" rel="noopener">guidance of the Ministry of Emergency Situations</a>. '
+                     'The ministry\'s hotline: <strong>112</strong>.'],
+        "src_h": "Source and method",
+        "src": ["Earthquakes: EMSC-CSEM (Euro-Mediterranean Seismological Centre), SeismicPortal — an international open catalogue, "
+                "licence CC BY 4.0. When EMSC does not answer: the U.S. Geological Survey (USGS), public domain.",
+                "Place: the city or district the epicentre falls in, by official boundaries (Ministry of Ecology and Natural "
+                "Resources); neighbouring countries: Natural Earth. Epicentres are located to within a few kilometres.",
+                "Area: 37.8°–42.6° N, 44.0°–51.8° E (Azerbaijan and the neighbouring regions). Times: Baku time (UTC+4).",
+                "Open API: {api} (also {y1}, {y10}), JSON, CORS open."],
+        "map_aria": "Map of earthquakes in and around Azerbaijan",
+        "noscript": "The live list needs JavaScript. Sources: EMSC (seismicportal.eu) and the Republican Seismic Survey Center (seismology.az).",
+        "teaser": "Latest earthquakes in and around Azerbaijan: a live map with magnitude, place and Baku time.", "open": "See the map →",
+    },
+    "tr": {
+        "nav": "Depremler", "kicker": "Canlı harita", "h1": "Azerbaycan'da son depremler",
+        "title": "Azerbaycan'da son depremler: canlı harita ve liste · CenPo",
+        "desc": "Azerbaycan ve çevresindeki son depremler canlı haritada: büyüklük, yer, derinlik ve Bakü saati. Son 30 gün, son yıl "
+                "ve son 10 yıl.",
+        "lede": "Azerbaycan ve çevresinde kaydedilen depremler: nerede, ne zaman (Bakü saati), hangi büyüklükte ve hangi derinlikte. "
+                "Liste uluslararası EMSC kataloğundan otomatik güncellenir; resmî kayıtları Cumhuriyet Sismoloji Hizmet Merkezi tutar.",
+        "ranges": {"30d": "Son 30 gün", "1y": "Son yıl", "10y": "Son 10 yıl"}, "range_aria": "Dönem",
+        "latest": "Son deprem", "bakutime": "Bakü saati", "depth_v": "derinlik {d} km", "km": "km",
+        "th": ["Zaman (Bakü)", "Büyüklük", "Derinlik", "Yer", "Kaynak"], "list_h": "Deprem listesi",
+        "age": ["Son 24 saat", "Son 7 gün", "Daha önce"], "size": "Dairenin boyutu büyüklüğü gösterir",
+        "loading": "Yükleniyor…", "empty": "Bu dönemde kaydedilmiş deprem yok.",
+        "error": "Liste şu anda yüklenemedi. Birkaç dakika sonra yeniden deneyin veya resmî siteye bakın: seismology.az.",
+        "sum": {"30d": "Son 30 günde büyüklüğü 2 ve üzeri {n} deprem kaydedildi.",
+                "1y": "Son yılda büyüklüğü 3 ve üzeri {n} deprem kaydedildi.",
+                "10y": "Son 10 yılda büyüklüğü 4 ve üzeri {n} deprem kaydedildi."},
+        "strongest": "En güçlüsü: M{m}, {place}, {date}.", "updated": "Güncellendi: {t} (Bakü saati). Kaynak: {src}.",
+        "ago": {"now": "az önce", "m": "{n} dakika önce", "h": "{n} saat önce", "d": "{n} gün önce"},
+        "months": MONTHS["tr"], "fmt": {"long": "{d} {M} {y}", "short": "{dd}.{mm}.{y}"}, "dec": ",", "kz": "Kazakistan",
+        "official_h": "Resmî bilgi ve güvenlik",
+        "official": ['Azerbaycan\'da depremlerin resmî kaydını Azerbaycan Millî Bilimler Akademisi\'ne bağlı Cumhuriyet Sismoloji Hizmet '
+                     'Merkezi tutar: <a href="{rssc}" rel="noopener">seismology.az</a>. Resmî büyüklük, zaman ve konum burada '
+                     'gösterilenden farklı olabilir.',
+                     'Deprem sırasında ne yapmalı: <a href="{fhn}" rel="noopener">Olağanüstü Durumlar Bakanlığı\'nın kuralları</a> '
+                     '(İngilizce). Bakanlığın acil hattı: <strong>112</strong>.'],
+        "src_h": "Kaynak ve yöntem",
+        "src": ["Depremler: EMSC-CSEM (Avrupa-Akdeniz Sismoloji Merkezi), SeismicPortal — uluslararası açık katalog, lisans CC BY 4.0. "
+                "EMSC yanıt vermediğinde: ABD Jeoloji Araştırmaları Kurumu (USGS), kamu malı.",
+                "Yer: depremin merkez üssünün bulunduğu şehir veya rayon, resmî sınırlara göre (Ekoloji ve Doğal Kaynaklar "
+                "Bakanlığı); komşu ülkeler: Natural Earth. Merkez üssü birkaç kilometre hassasiyetle belirlenir.",
+                "Alan: 37,8°–42,6° K, 44,0°–51,8° D (Azerbaycan ve komşu bölgeler). Saat: Bakü saati (UTC+4).",
+                "Açık API: {api} (ayrıca {y1}, {y10}), JSON, CORS açık."],
+        "map_aria": "Azerbaycan ve çevresindeki depremlerin haritası",
+        "noscript": "Canlı liste için JavaScript gerekir. Kaynaklar: EMSC (seismicportal.eu) ve Cumhuriyet Sismoloji Hizmet Merkezi "
+                    "(seismology.az).",
+        "teaser": "Azerbaycan ve çevresindeki son depremler: büyüklük, yer ve Bakü saatiyle canlı harita.", "open": "Haritaya bak →",
+    },
+    "zh": {
+        "nav": "地震", "kicker": "实时地图", "h1": "阿塞拜疆最新地震",
+        "title": "阿塞拜疆最新地震：实时地图与列表 · CenPo",
+        "desc": "阿塞拜疆及周边地区最新地震的实时地图：震级、地点、深度和巴库时间。最近30天、最近一年和最近10年。",
+        "lede": "阿塞拜疆及周边地区记录到的地震：发生在哪里、何时（巴库时间）、震级多大、深度多少。列表根据国际EMSC目录自动更新；"
+                "官方记录由阿塞拜疆共和国地震服务中心保存。",
+        "ranges": {"30d": "最近30天", "1y": "最近一年", "10y": "最近10年"}, "range_aria": "时间范围",
+        "latest": "最近一次地震", "bakutime": "巴库时间", "depth_v": "深度{d}公里", "km": "公里",
+        "th": ["时间（巴库）", "震级", "深度", "地点", "来源"], "list_h": "地震列表",
+        "age": ["最近24小时", "最近7天", "更早"], "size": "圆圈大小表示震级",
+        "loading": "加载中…", "empty": "此期间没有记录到地震。",
+        "error": "列表暂时无法加载。请几分钟后重试，或访问官方网站：seismology.az。",
+        "sum": {"30d": "最近30天共记录到{n}次2级及以上地震。", "1y": "最近一年共记录到{n}次3级及以上地震。",
+                "10y": "最近10年共记录到{n}次4级及以上地震。"},
+        "strongest": "最强一次：M{m}，{place}，{date}。", "updated": "更新于{t}（巴库时间）。来源：{src}。",
+        "ago": {"now": "刚刚", "m": "{n}分钟前", "h": "{n}小时前", "d": "{n}天前"},
+        "months": [f"{i}月" for i in range(1, 13)], "fmt": {"long": "{y}年{m}月{d}日", "short": "{y}-{mm}-{dd}"}, "dec": ".",
+        "kz": "哈萨克斯坦",
+        "official_h": "官方信息与安全",
+        "official": ['阿塞拜疆地震的官方记录由阿塞拜疆国家科学院共和国地震服务中心保存：<a href="{rssc}" rel="noopener">seismology.az</a>。'
+                     '官方公布的震级、时间和位置可能与此处不同。',
+                     '地震时如何应对：<a href="{fhn}" rel="noopener">阿塞拜疆紧急情况部的指南</a>（英文）。紧急情况部热线：<strong>112</strong>。'],
+        "src_h": "来源与方法",
+        "src": ["地震数据：EMSC-CSEM（欧洲—地中海地震中心）SeismicPortal，国际开放目录，许可CC BY 4.0。EMSC无响应时：美国地质调查局（USGS），公有领域。",
+                "地点：震中所在的城市或区，按官方边界（阿塞拜疆生态与自然资源部）；邻国：Natural Earth。震中定位精度约为几公里。",
+                "范围：北纬37.8°–42.6°，东经44.0°–51.8°（阿塞拜疆及周边地区）。时间：巴库时间（UTC+4）。",
+                "开放API：{api}（另有{y1}、{y10}），JSON，允许跨域访问。"],
+        "map_aria": "阿塞拜疆及周边地区地震分布图",
+        "noscript": "实时列表需要JavaScript。来源：EMSC（seismicportal.eu）和阿塞拜疆共和国地震服务中心（seismology.az）。",
+        "teaser": "阿塞拜疆及周边地区最新地震：显示震级、地点和巴库时间的实时地图。", "open": "查看地图 →",
+    },
+    "ru": {
+        "nav": "Землетрясения", "kicker": "Карта онлайн", "h1": "Последние землетрясения в Азербайджане",
+        "title": "Последние землетрясения в Азербайджане: карта и список онлайн · CenPo",
+        "desc": "Последние землетрясения в Азербайджане и соседних регионах на карте онлайн: магнитуда, место, глубина и бакинское "
+                "время. За 30 дней, за год и за 10 лет.",
+        "lede": "Землетрясения, зарегистрированные в Азербайджане и вокруг него: где, когда (по бакинскому времени), какой магнитуды "
+                "и на какой глубине. Список обновляется автоматически по международному каталогу EMSC; официальный учёт ведёт "
+                "Республиканский центр сейсмологической службы.",
+        "ranges": {"30d": "30 дней", "1y": "Год", "10y": "10 лет"}, "range_aria": "Период",
+        "latest": "Последнее землетрясение", "bakutime": "по бакинскому времени", "depth_v": "глубина {d} км", "km": "км",
+        "th": ["Время (Баку)", "Магнитуда", "Глубина", "Место", "Источник"], "list_h": "Список землетрясений",
+        "age": ["Последние 24 часа", "Последние 7 дней", "Раньше"], "size": "Размер круга — магнитуда",
+        "loading": "Загрузка…", "empty": "За этот период землетрясений не зарегистрировано.",
+        "error": "Список сейчас не загрузился. Попробуйте через несколько минут или откройте официальный сайт: seismology.az.",
+        "sum": {r: [f"{p} зарегистрировано {{n}} {w} магнитудой {m} и выше." for w in ("землетрясение", "землетрясения", "землетрясений")]
+                for r, p, m in (("30d", "За последние 30 дней", 2), ("1y", "За последний год", 3), ("10y", "За последние 10 лет", 4))},
+        "strongest": "Сильнейшее: M{m}, {place}, {date}.", "updated": "Обновлено в {t} (по бакинскому времени). Источник: {src}.",
+        "ago": {"now": "только что", "m": ["{n} минуту назад", "{n} минуты назад", "{n} минут назад"],
+                "h": ["{n} час назад", "{n} часа назад", "{n} часов назад"], "d": ["{n} день назад", "{n} дня назад", "{n} дней назад"]},
+        "months": MONTHS["ru"], "fmt": {"long": "{d} {M} {y}", "short": "{dd}.{mm}.{y}"}, "dec": ",", "kz": "Казахстан",
+        "official_h": "Официальная информация и безопасность",
+        "official": ['Официальный учёт землетрясений в Азербайджане ведёт Республиканский центр сейсмологической службы при '
+                     'Национальной академии наук Азербайджана: <a href="{rssc}" rel="noopener">seismology.az</a>. Официальные '
+                     'магнитуда, время и координаты могут отличаться от приведённых здесь.',
+                     'Как действовать при землетрясении: <a href="{fhn}" rel="noopener">правила Министерства по чрезвычайным '
+                     'ситуациям</a>. Горячая линия министерства: <strong>112</strong>.'],
+        "src_h": "Источник и метод",
+        "src": ["Землетрясения: EMSC-CSEM (Европейско-Средиземноморский сейсмологический центр), SeismicPortal — международный "
+                "открытый каталог, лицензия CC BY 4.0. Если EMSC не отвечает — Геологическая служба США (USGS), общественное достояние.",
+                "Место: город или район, в котором находится эпицентр, по официальным границам (Министерство экологии и природных "
+                "ресурсов); соседние страны — Natural Earth. Эпицентр определяется с точностью до нескольких километров.",
+                "Территория: 37,8°–42,6° с. ш., 44,0°–51,8° в. д. (Азербайджан и соседние регионы). Время — бакинское (UTC+4).",
+                "Открытый API: {api} (также {y1}, {y10}), JSON, CORS открыт."],
+        "map_aria": "Карта землетрясений в Азербайджане и соседних регионах",
+        "noscript": "Для списка онлайн нужен JavaScript. Источники: EMSC (seismicportal.eu) и Республиканский центр сейсмологической "
+                    "службы (seismology.az).",
+        "teaser": "Последние землетрясения в Азербайджане и рядом: карта онлайн с магнитудой, местом и бакинским временем.",
+        "open": "Открыть карту →",
+    },
+}
+QMIN = {"30d": 2, "1y": 3, "10y": 4}
+
+
+@functools.lru_cache(maxsize=1)
+def geo():
+    """build/maps/geo.json (pipeline/maps_prep.py): official boundaries in the maps' Albers projection, km."""
+    return json.loads((ROOT / "build" / "maps" / "geo.json").read_text(encoding="utf-8"))
+
+
+def quakes_ready():
+    try:
+        return bool(geo().get("towns"))
+    except FileNotFoundError:
+        return False
+
+
+def quake_svg(lang):
+    """The page's base map: official boundaries of the 75 units (each a path with its code, so the script can name the
+    district an epicentre falls in), neighbouring countries, lakes, a few towns (ETSN's points) and labels."""
+    g, q = geo(), QT[lang]
+    names = g["names"][lang]
+    x0, y0, w, h = QVIEW
+    nb = "".join(f'<path data-c="{c["id"]}" d="{c["dq"]}"/>' for c in g["countries"])
+    az = "".join(f'<path data-c="{u["code"]}" d="{u["dq"]}"/>' for u in g["units"])
+    lk = "".join(f'<path d="{l["dq"]}"/>' for l in g["lakes"])
+    lb = [f'<text class="lb-n" x="{g["places"][p][0][0]}" y="{g["places"][p][0][1]}">{esc(names["places"][p])}</text>'
+          for p in ("ru", "ge", "am", "ir", "tr")]
+    sx, sy = g["places"]["sea"][0]
+    lb.append(f'<text class="lb-s" x="{sx}" y="{sy}">{esc(names["places"]["sea"])}</text>')
+    for t in g["towns"]:
+        x, y = t["xy"]
+        lb.append(f'<circle class="town" cx="{x}" cy="{y}" r="1.8"/>'
+                  f'<text class="lb-t" x="{x}" y="{y}" dx=".5em" dy=".35em">{esc(names["units"][t["code"]])}</text>')
+    return (f'<svg id="qmap" viewBox="{x0} {y0} {w} {h}" role="img" aria-label="{esc(q["map_aria"])}">'
+            f'<rect class="sea" x="{x0}" y="{y0}" width="{w}" height="{h}"/><g class="nb">{nb}</g><g class="az">{az}</g>'
+            f'<g class="lk">{lk}</g><path class="ol" d="{g["outline"]["dq"]}"/><g class="lb">{"".join(lb)}</g>'
+            f'<g id="qdots"></g></svg>')
+
+
+def quakes_text(lang):
+    """Strings and names for web/assets/quakes.js."""
+    q = QT[lang]
+    g = geo()
+    places = dict(g["names"][lang]["places"])
+    places["kz"] = q["kz"]
+    keep = ("ranges", "latest", "bakutime", "depth_v", "km", "age", "loading", "empty", "error", "sum", "strongest", "updated",
+            "ago", "months", "mon", "fmt", "dec")
+    out = {k: q[k] for k in keep if k in q}
+    out["units"] = {u["code"]: ufull(u, lang) for u in UNITS}
+    out["places"] = places
+    out["lang"] = lang
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def quakes_teaser(lang):
+    if not quakes_ready():
+        return ""
+    q = QT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["quakes"]}">{q["nav"]}</a></h2><p>{esc(q["teaser"])} <a href="{PATHS[lang]["quakes"]}">{q["open"]}</a></p></section>'
+
+
+def quakes_page(lang):
+    q = QT[lang]
+    alts = {l: PATHS[l]["quakes"] for l in LANGS}
+    bar = "".join(f'<button type="button" data-r="{r}" aria-pressed="{"true" if r == "30d" else "false"}">{esc(q["ranges"][r])} '
+                  f'<small>M{QMIN[r]}+</small></button>' for r in ("30d", "1y", "10y"))
+    legend = ("".join(f'<span class="a{i}"><i></i>{esc(q["age"][i])}</span>' for i in range(3))
+              + f'<span class="sz"><i class="s1"></i><i class="s2"></i><i class="s3"></i>{esc(q["size"])}</span>')
+    th = "".join(f'<th{" class=\"n\"" if i in (1, 2) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(q["th"]))
+    off = "".join(f"<p>{p.format(rssc=RSSC[lang], fhn=FHN_QUAKE[lang])}</p>" for p in q["official"])
+    src = "".join(f"<li>{esc(s) if '{api}' not in s else esc(s).format(api=QAPI[0], y1=QAPI[1], y10=QAPI[2])}</li>" for s in q["src"])
+    body = f"""<header class="hero"><p class="kicker"><span class="live">{esc(q['kicker'])}</span></p>
+<h1>{esc(q['h1'])}</h1>
+<p class="lede">{esc(q['lede'])}</p></header>
+<div class="qwrap">
+<figure class="qfig">
+<div class="qbar" role="group" aria-label="{esc(q['range_aria'])}">{bar}</div>
+<div class="qmapbox">{quake_svg(lang)}<div class="qtip" id="qtip" hidden></div></div>
+<figcaption class="qleg">{legend}</figcaption>
+</figure>
+<aside class="qside">
+<div class="card qlatest"><div class="l">{esc(q['latest'])}</div><div class="v" id="qlm">…</div><div class="qp" id="qlp"></div><div class="d" id="qld">{esc(q['loading'])}</div></div>
+<p id="qsum" class="qsum"></p>
+<p id="qupd" class="dim qupd"></p>
+<noscript><p class="note">{esc(q['noscript'])}</p></noscript>
+</aside>
+</div>
+<section><h2>{esc(q['list_h'])}</h2><div class="tbl"><table class="qtable"><thead><tr>{th}</tr></thead>
+<tbody id="qrows"><tr><td colspan="5" class="dim">{esc(q['loading'])}</td></tr></tbody></table></div></section>
+<section><h2>{esc(q['official_h'])}</h2>{off}</section>
+<section><h2>{esc(q['src_h'])}</h2><ul class="src">{src}</ul></section>
+<script type="application/json" id="qtext">{quakes_text(lang)}</script>
+<script src="/assets/quakes.js" defer></script>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": q["h1"], "description": q["desc"] + " " + q["src"][0],
+              "url": url, "inLanguage": HREFLANG[lang], "isAccessibleForFree": True,
+              "license": "https://creativecommons.org/licenses/by/4.0/",
+              "creator": {"@type": "Organization", "name": "EMSC-CSEM (Euro-Mediterranean Seismological Centre)", "url": "https://www.emsc-csem.org"},
+              "publisher": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"},
+              "isBasedOn": "https://www.seismicportal.eu",
+              "spatialCoverage": {"@type": "Place", "geo": {"@type": "GeoShape", "box": "37.8 44.0 42.6 51.8"}},
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                                "contentUrl": f"{SITE}/api/quakes?range={r}"} for r in ("30d", "1y", "10y")]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (q["nav"], None)]
+    write(alts, lang, page(lang, alts, q["title"], q["desc"], body, jsonld=jsonld, crumbs=crumbs))
 
 
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
@@ -2083,6 +2391,9 @@ def write_llms(fact_items):
         f"- [Interactive map]({SITE}/): ?lang=az, en, tr, zh or ru",
         f"- [Maps to download]({SITE}/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, "
         "Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0",
+        f"- [Latest earthquakes]({SITE}/en/earthquakes/): live map and list for Azerbaijan and the neighbouring regions "
+        "(EMSC-CSEM, CC BY 4.0), place named by official boundaries, Baku time; also /az/zelzeleler/, /tr/depremler/, "
+        "/zh/earthquakes/, /ru/earthquakes/",
         "",
         "## Data",
         f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
@@ -2092,6 +2403,7 @@ def write_llms(fact_items):
         "",
         "## For AI agents",
         f"- MCP server (Streamable HTTP, no key): {SITE}/mcp — tools: search_places, get_place, rank, list_indicators",
+        f"- Earthquake API (JSON, CORS open, no key): {SITE}/api/quakes?range=30d (also 1y, 10y); source EMSC-CSEM, CC BY 4.0",
         "",
         "## Facts",
     ] + [f"- {f['txt']['en']}" for f in fact_items] + ["", "## Districts", ""] + [
@@ -2123,6 +2435,8 @@ def main():
             maps_index(maps, lang)
             for m in maps:
                 map_page(m, maps, lang)
+        if quakes_ready():
+            quakes_page(lang)
     write_csv()
     write_sitemap()
     write_robots()

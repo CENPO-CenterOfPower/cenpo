@@ -36,6 +36,10 @@ TO_M = Transformer.from_crs("EPSG:4326", "+proj=aea +lat_1=39 +lat_2=41.3 +lat_0
 CLIP = box(43.2, 37.6, 52.2, 42.9)  # lon/lat window around Azerbaijan for neighbours, lakes and rivers
 NEIGHBOURS = {"RUS": "ru", "GEO": "ge", "ARM": "am", "IRN": "ir", "TUR": "tr", "KAZ": "kz", "TKM": "tm"}
 RIVERS = {"Kura": "Kür", "Aras": "Araz"}  # Natural Earth name → official Azerbaijani name (labels)
+# towns marked on the earthquake page's map (ETSN's settlement points, data_raw/etsn/), with the unit that names them
+QUAKE_TOWNS = {"BAKI": "AZ-BA", "GƏNCƏ": "AZ-GA", "SUMQAYIT": "AZ-SM", "MİNGƏÇEVİR": "AZ-MI", "ŞƏKİ": "AZ-SAK", "ŞAMAXI": "AZ-SMI",
+               "QUBA": "AZ-QBA", "LƏNKƏRAN": "AZ-LAN", "NAXÇIVAN": "AZ-NV", "XANKƏNDİ": "AZ-XA", "QƏBƏLƏ": "AZ-QAB",
+               "İSMAYILLI": "AZ-ISM", "ŞİRVAN": "AZ-SR", "QAZAX": "AZ-QAZ"}
 
 
 def km(geom):
@@ -114,6 +118,40 @@ def path(geom, nd=2) -> str:
     return "".join(out)
 
 
+def path_rel(geom, nd=1) -> str:
+    """Compact SVG path data for a web page: relative moves ("M12.3 4.5l1.2-3 .4 2z"), rounded to nd decimals."""
+    out = []
+    def fmt(v):
+        s = f"{v:.{nd}f}".rstrip("0").rstrip(".")
+        s = "0" if s in ("-0", "") else s
+        return s.replace("0.", ".", 1) if s.startswith("0.") else s.replace("-0.", "-.", 1)
+    def ring(coords, close):
+        pts = [(round(x, nd), round(y, nd)) for x, y in coords]
+        keep = [pts[0]] + [p for i, p in enumerate(pts[1:], 1) if p != pts[i - 1]]
+        if len(keep) < (3 if close else 2):
+            return
+        s = f"M{fmt(keep[0][0])} {fmt(keep[0][1])}l"
+        prev = keep[0]
+        for x, y in keep[1:]:
+            dx, dy = fmt(x - prev[0]), fmt(y - prev[1])
+            s += ("" if s.endswith("l") else " ") + dx + ("" if dy.startswith("-") else " ") + dy
+            prev = (x, y)
+        out.append(s + ("z" if close else ""))
+    if geom.is_empty:
+        return ""
+    t = geom.geom_type
+    if t == "Polygon":
+        ring(geom.exterior.coords[:-1], True)
+        for r in geom.interiors:
+            ring(r.coords[:-1], True)
+    elif t in ("MultiPolygon", "GeometryCollection", "MultiLineString"):
+        for g in geom.geoms:
+            out.append(path_rel(g, nd))
+    elif t == "LineString":
+        ring(geom.coords, False)
+    return "".join(out)
+
+
 def anchor(geom):
     """Pole of inaccessibility of the largest part, plus the radius of the biggest circle inside it (km)."""
     part = max(geom.geoms, key=lambda g: g.area) if geom.geom_type == "MultiPolygon" else geom
@@ -182,11 +220,12 @@ def main():
     anchors = [anchor(g) for g in raw]
     coarse = shapely.coverage_simplify(raw, 0.35)   # national maps (~1 px at print width)
     fine = shapely.coverage_simplify(raw, 0.06)     # zoomed maps
+    screen = shapely.coverage_simplify(raw, 1.5)    # the earthquake page's inline map (about a pixel on a laptop screen)
     units = []
-    for p, g, gc, gf, (pt, r) in zip(props, raw, coarse, fine, anchors):
+    for p, g, gc, gf, gq, (pt, r) in zip(props, raw, coarse, fine, screen, anchors):
         units.append({"code": p["code"], "name": p["name"], "kind": p["kind"], "region": p["region"],
                       "area": round(g.area, 1), "label": pt, "r": r, "bbox": bbox(g),
-                      "d": path(gc), "df": path(gf, 3)})
+                      "d": path(gc), "df": path(gf, 3), "dq": path_rel(gq)})
     # economic regions: union of their members (from the simplified coverage, so the borders line up)
     regions = sorted({u["region"] for u in units})
     reg_geoms = {fips: no_slivers(unary_union([gc for p, gc in zip(props, coarse) if p["region"] == fips])) for fips in regions}
@@ -205,7 +244,7 @@ def main():
                            "d": path(reg_geoms[fips])})
     country = no_slivers(unary_union(raw))
     outline = {"d": path(no_slivers(shapely.coverage_simplify([country], 0.35)[0])), "bbox": bbox(country),
-               "df": path(no_slivers(unary_union(fine)), 3)}
+               "df": path(no_slivers(unary_union(fine)), 3), "dq": path_rel(no_slivers(unary_union(screen)))}
 
     # Bakı's 12 city districts
     bfe = json.loads((RAW / "official" / "baku_districts_official.geojson").read_text(encoding="utf-8"))["features"]
@@ -230,8 +269,8 @@ def main():
         if g.is_empty:
             continue
         g = km(g).difference(country.buffer(0.02))  # the official outline wins where the two sources disagree
-        g = g.simplify(0.3, preserve_topology=True)
-        countries.append({"id": NEIGHBOURS[iso], "d": path(g), "bbox": bbox(g)})
+        countries.append({"id": NEIGHBOURS[iso], "d": path(g.simplify(0.3, preserve_topology=True)), "bbox": bbox(g),
+                          "dq": path_rel(g.simplify(1.2, preserve_topology=True))})
     lakes = []
     for f in json.loads((RAW / "ne" / "ne_10m_lakes.geojson").read_text(encoding="utf-8"))["features"]:
         g = shape(f["geometry"]).buffer(0)
@@ -240,7 +279,8 @@ def main():
         g = km(g.intersection(CLIP)).simplify(0.15, preserve_topology=True)
         if g.area < 3:  # km²
             continue
-        lakes.append({"name": f["properties"].get("name") or "", "area": round(g.area, 1), "d": path(g)})
+        lakes.append({"name": f["properties"].get("name") or "", "area": round(g.area, 1), "d": path(g),
+                      "dq": path_rel(g.simplify(0.8, preserve_topology=True))})
     rivers = []
     for f in json.loads((RAW / "ne" / "ne_10m_rivers_lake_centerlines.geojson").read_text(encoding="utf-8"))["features"]:
         g = shape(f["geometry"])
@@ -251,9 +291,13 @@ def main():
             continue
         nm = f["properties"].get("name") or ""
         rivers.append({"name": RIVERS.get(nm, ""), "ne": nm, "rank": f["properties"].get("scalerank"), "d": path(g)})
+    pts = json.loads((RAW / "etsn" / "azrbaycann_hrlri_v_inzibati_razi_vahidlri.geojson").read_text(encoding="utf-8"))["features"]
+    towns = [{"code": QUAKE_TOWNS[f["properties"]["NAME_AZ"]], "xy": km_pt(*f["geometry"]["coordinates"][:2])}
+             for f in pts if f["properties"].get("TYPE_AZ") == "şəhər" and f["properties"].get("NAME_AZ") in QUAKE_TOWNS]
+    assert len(towns) == len(QUAKE_TOWNS), "a town of the earthquake map is missing from ETSN's points"
     geo = {"projection": "Albers equal-area, lat_1 39, lat_2 41.3, lat_0 40.15, lon_0 47.7; km, y down",
            "units": units, "regions": region_out, "outline": outline, "baku": baku,
-           "countries": countries, "lakes": lakes, "rivers": rivers,
+           "countries": countries, "lakes": lakes, "rivers": rivers, "towns": towns,
            "places": {k: [km_pt(*p) for p in v[0]] for k, v in PLACES.items()}, "names": names()}
     (OUT / "geo.json").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     size = (OUT / "geo.json").stat().st_size / 1024

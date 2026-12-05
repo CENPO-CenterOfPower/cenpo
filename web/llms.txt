@@ -13,6 +13,7 @@
 - [Open data, API and MCP](https://cenpo.com/en/data/): downloads, method, citation
 - [Interactive map](https://cenpo.com/): ?lang=az, en, tr, zh or ru
 - [Maps to download](https://cenpo.com/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0
+- [Latest earthquakes](https://cenpo.com/en/earthquakes/): live map and list for Azerbaijan and the neighbouring regions (EMSC-CSEM, CC BY 4.0), place named by official boundaries, Baku time; also /az/zelzeleler/, /tr/depremler/, /zh/earthquakes/, /ru/earthquakes/
 
 ## Data
 - [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages
@@ -22,6 +23,7 @@
 
 ## For AI agents
 - MCP server (Streamable HTTP, no key): https://cenpo.com/mcp — tools: search_places, get_place, rank, list_indicators
+- Earthquake API (JSON, CORS open, no key): https://cenpo.com/api/quakes?range=30d (also 1y, 10y); source EMSC-CSEM, CC BY 4.0
 
 ## Facts
 - Baku is home to 23% of Azerbaijan's population but 62% of its population income (2025) and 61% of its retail trade.
