@@ -57,6 +57,20 @@ def main():
             err.append(f"{i}: year {it['year']} is in the future")
         if int(str(it.get("year") or 0)[:4] or 0) > today.year and not it.get("plan"):
             err.append(f"{i}: a figure for {it['year']} must be tagged plan")
+    lp = ROOT / "pipeline" / "layers.json"
+    if lp.exists():
+        lay = json.loads(lp.read_text(encoding="utf-8"))
+        for s in [lay["industry"]["source"]] + lay["education"]["sources"]:
+            urls.setdefault(s["url"], []).append("layers")
+        try:
+            age = (today - dt.datetime.strptime(lay["checked"], "%d.%m.%Y").date()).days
+            if age > a.max_age:
+                warn.append(f"layers.json: lists were checked {age} days ago ({lay['checked']}); re-check the official lists")
+        except Exception:
+            err.append("layers.json: 'checked' is missing or not DD.MM.YYYY")
+        for n, u, k, ad in lay["education"]["items"]:
+            if k not in ("state", "other", "private"):
+                err.append(f"layers.json: {n}: unknown type {k}")
     sp = ROOT / "web" / "data" / "sources.json"
     if sp.exists():
         for s in json.loads(sp.read_text(encoding="utf-8")):

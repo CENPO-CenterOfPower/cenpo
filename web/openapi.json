@@ -145,6 +145,42 @@
     }
    }
   },
+  "/data/industry.json": {
+   "get": {
+    "summary": "Industrial parks",
+    "description": "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/education.json": {
+   "get": {
+    "summary": "Higher-education institutions",
+    "description": "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/catalog.jsonld": {
    "get": {
     "summary": "Dataset catalogue",

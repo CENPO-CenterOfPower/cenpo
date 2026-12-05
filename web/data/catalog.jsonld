@@ -100,6 +100,30 @@
   },
   {
    "@type": "Dataset",
+   "@id": "https://cenpo.com/en/industry-and-education/#dataset",
+   "name": "Industrial parks and higher-education institutions of Azerbaijan",
+   "description": "Azerbaijan's 10 industrial parks and 42 civilian higher-education institutions on official boundaries: two views, official lists, with source and check date.",
+   "url": "https://cenpo.com/en/industry-and-education/",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "spatialCoverage": "Azerbaijan",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/industry.json"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/education.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
    "@id": "https://cenpo.com/en/maps/",
    "name": "Maps of Azerbaijan to download",
    "description": "Administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan and Baku districts on official boundaries; PNG, PDF, SVG in five languages.",

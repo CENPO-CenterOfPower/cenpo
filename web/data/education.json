@@ -1,0 +1,358 @@
+{
+ "title": "CenPo: civilian higher-education institutions of Azerbaijan",
+ "checked": "06.12.2026",
+ "license": "CC BY 4.0",
+ "note": "Places are shown at the level of the city or district named by the official list, not at the building. Per-institution student numbers are not published officially, so no size is shown. Military and special-purpose institutions are left out.",
+ "sources": [
+  {
+   "name": "Ministry of Science and Education, institutions under the Ministry",
+   "url": "https://edu.gov.az/higher-education/tehsil-nazirliyinin-tabeliyinde-olan-ali-tehsil-muessiseleri"
+  },
+  {
+   "name": "Ministry of Science and Education, institutions under other ministries and committees",
+   "url": "https://edu.gov.az/ali-tehsil-muessiseleri/diger-nazirlik-ve-komitelerin-tabeliyinde-olan-ali-tehsil-muessiseleri"
+  },
+  {
+   "name": "Ministry of Science and Education, private institutions",
+   "url": "https://edu.gov.az/ali-tehsil-muessiseleri/ozel-ali-tehsil-muessiseleri"
+  }
+ ],
+ "items": [
+  {
+   "name": "Bakı Dövlət Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Z.Xəlilov küç. 33",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Azadlıq pr. 20",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Texniki Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Hüseyn Cavid pr. 25",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət İqtisad Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "İstiqlaliyyət küç. 6",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Pedaqoji Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Ü.Hacıbəyov küç. 34",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Memarlıq və İnşaat Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "A.Sultanova küç. 5",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Slavyan Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "S.Rüstəm küç. 25",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dillər Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "R.Behbudov küç. 134",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Mühəndislik Universiteti",
+   "unit": "AZ-ABS",
+   "unit_name": "Abşeron",
+   "type": "state",
+   "address": "Xırdalan, Həsən Əliyev küç. 120",
+   "tag": "official"
+  },
+  {
+   "name": "Üzeyir Hacıbəyli adına Bakı Musiqi Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Ş.Bədəlbəyli küç. 98",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "İnşaatçılar pr. 9",
+   "tag": "official"
+  },
+  {
+   "name": "Sumqayıt Dövlət Universiteti",
+   "unit": "AZ-SM",
+   "unit_name": "Sumqayıt",
+   "type": "state",
+   "address": "43-cü məhəllə",
+   "tag": "official"
+  },
+  {
+   "name": "Lənkəran Dövlət Universiteti",
+   "unit": "AZ-LAN",
+   "unit_name": "Lənkəran",
+   "type": "state",
+   "address": "Gen. Həzi Aslanov xiyabanı 50",
+   "tag": "official"
+  },
+  {
+   "name": "Gəncə Dövlət Universiteti",
+   "unit": "AZ-GA",
+   "unit_name": "Gəncə",
+   "type": "state",
+   "address": "Şah İsmayıl Xətai pr. 187",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Texnologiya Universiteti",
+   "unit": "AZ-GA",
+   "unit_name": "Gəncə",
+   "type": "state",
+   "address": "Heydər Əliyev pr. 103",
+   "tag": "official"
+  },
+  {
+   "name": "Mingəçevir Dövlət Universiteti",
+   "unit": "AZ-MI",
+   "unit_name": "Mingəçevir",
+   "type": "state",
+   "address": "D.Əliyeva küç. 21",
+   "tag": "official"
+  },
+  {
+   "name": "Naxçıvan Dövlət Universiteti",
+   "unit": "AZ-NV",
+   "unit_name": "Naxçıvan",
+   "type": "state",
+   "address": "Universitet şəhərciyi",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Rəssamlıq Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Heydər Əliyev pr. 58",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Milli Konservatoriyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Mirzə İbrahimov küç. 8",
+   "tag": "official"
+  },
+  {
+   "name": "Qarabağ Universiteti",
+   "unit": "AZ-XA",
+   "unit_name": "Xankəndi",
+   "type": "state",
+   "address": "Xankəndi",
+   "tag": "official"
+  },
+  {
+   "name": "Türkiyə-Azərbaycan Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "state",
+   "address": "Xocalı pr. 30",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Tibb Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Bakıxanov küç. 23",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan İdman Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Fətəli Xan Xoyski pr. 98",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Aqrar Universiteti",
+   "unit": "AZ-GA",
+   "unit_name": "Gəncə",
+   "type": "other",
+   "address": "Atatürk pr. 262",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Respublikası Prezidenti Yanında Dövlət İdarəçilik Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Lermontov küç. 74",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Dövlət Dəniz Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Zərifə Əliyeva küç. 18",
+   "tag": "official"
+  },
+  {
+   "name": "Milli Aviasiya Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Binə qəs., Aviaşəhərcik",
+   "tag": "official"
+  },
+  {
+   "name": "ADA Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Əhməd Ağaoğlu küç. 11",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Ali Neft Məktəbi",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Xocalı pr. 30",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Turizm və Menecment Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "K.Rəhimov 822/23",
+   "tag": "official"
+  },
+  {
+   "name": "M.V. Lomonosov adına Moskva Dövlət Universitetinin Bakı filialı",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "H.Cavid pr. 133",
+   "tag": "official"
+  },
+  {
+   "name": "İ.M. Seçenov adına Birinci Moskva Dövlət Tibb Universitetinin Bakı filialı",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Hüseyn Cavid pr. 33",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Xoreoqrafiya Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Rəşid Behbudov küç. 75",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan İlahiyyat İnstitutu",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "other",
+   "address": "Əhməd Cəmil küç. 41a",
+   "tag": "official"
+  },
+  {
+   "name": "Qərbi Kaspi Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "İstiqlaliyyət küç. 27",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "Mirəli Qaşqay küç. 84",
+   "tag": "official"
+  },
+  {
+   "name": "Xəzər Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "Məhsəti küç. 11",
+   "tag": "official"
+  },
+  {
+   "name": "Odlar Yurdu Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "Koroğlu Rəhimov küç. 13",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Avrasiya Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "akad. H.Əliyev küç. 135a",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Kooperasiya Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "Nəcəf Nərimanov küç. 8b",
+   "tag": "official"
+  },
+  {
+   "name": "Bakı Biznes Universiteti",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "H.Zərdabi küç. 88a",
+   "tag": "official"
+  },
+  {
+   "name": "Azərbaycan Əmək və Sosial Münasibətlər Akademiyası",
+   "unit": "AZ-BA",
+   "unit_name": "Bakı",
+   "type": "private",
+   "address": "Azadlıq pr. 181",
+   "tag": "official"
+  }
+ ]
+}
