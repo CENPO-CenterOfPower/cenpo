@@ -256,7 +256,7 @@ async function callTool(ctx, name, args = {}) {
     if (!r.ok) return toolError("The investment figures are not available right now.");
     const inv = await r.json();
     const g = args.group ? String(args.group) : null;
-    if (g && !Object.hasOwn(inv.groups, g)) return toolError(`Unknown group. Use one of: ${Object.keys(inv.groups).join(", ")}.`);
+    if (g && !inv.groups.includes(g)) return toolError(`Unknown group. Use one of: ${inv.groups.join(", ")}.`);
     return result({ ...inv, items: g ? inv.items.filter((i) => i.group === g) : inv.items, page: `${SITE}/en/investment/` });
   }
   if (name === "list_indicators") {
