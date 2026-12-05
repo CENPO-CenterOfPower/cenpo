@@ -1,0 +1,165 @@
+{
+ "title": "CenPo: industrial parks of Azerbaijan",
+ "checked": "06.12.2026",
+ "license": "CC BY 4.0",
+ "note": "Places are shown at the level of the city or district named by the official list, not at the building. Per-institution student numbers are not published officially, so no size is shown. Military and special-purpose institutions are left out.",
+ "source": {
+  "name": "Ministry of Economy of Azerbaijan, Industrial Parks",
+  "url": "https://www.economy.gov.az/en/page/senaye-zonalari/senaye-parklari"
+ },
+ "items": [
+  {
+   "id": "sumgait",
+   "name": {
+    "az": "Sumqayıt Sənaye Parkı",
+    "en": "Sumgait Industrial Park"
+   },
+   "unit": "AZ-SM",
+   "district": null,
+   "established": 2011,
+   "residents": 40,
+   "operating": 30,
+   "area_ha": 640,
+   "decree_date": "21.12.2011",
+   "tag": "official"
+  },
+  {
+   "id": "balakhani",
+   "name": {
+    "az": "Balaxanı Sənaye Parkı",
+    "en": "Balakhani Industrial Park"
+   },
+   "unit": "AZ-BA",
+   "district": "Sabunçu",
+   "established": 2011,
+   "residents": 28,
+   "operating": 21,
+   "area_ha": null,
+   "decree_date": "28.12.2011",
+   "tag": "official"
+  },
+  {
+   "id": "garadagh",
+   "name": {
+    "az": "Qaradağ Sənaye Parkı",
+    "en": "Garadagh Industrial Park"
+   },
+   "unit": "AZ-BA",
+   "district": "Qaradağ",
+   "established": 2015,
+   "residents": 1,
+   "operating": 1,
+   "area_ha": null,
+   "decree_date": "03.06.2015",
+   "tag": "official"
+  },
+  {
+   "id": "mingachevir",
+   "name": {
+    "az": "Mingəçevir Sənaye Parkı",
+    "en": "Mingachevir Industrial Park"
+   },
+   "unit": "AZ-MI",
+   "district": null,
+   "established": 2015,
+   "residents": 2,
+   "operating": 1,
+   "area_ha": null,
+   "decree_date": "26.02.2015",
+   "tag": "official"
+  },
+  {
+   "id": "pirallahi",
+   "name": {
+    "az": "Pirallahı Sənaye Parkı",
+    "en": "Pirallahi Industrial Park"
+   },
+   "unit": "AZ-BA",
+   "district": "Pirallahı",
+   "established": 2016,
+   "residents": 7,
+   "operating": 2,
+   "area_ha": 30,
+   "decree_date": "14.09.2016",
+   "tag": "official"
+  },
+  {
+   "id": "aghdam",
+   "name": {
+    "az": "Ağdam Sənaye Parkı",
+    "en": "Aghdam Industrial Park"
+   },
+   "unit": "AZ-AGM",
+   "district": null,
+   "established": 2021,
+   "residents": 38,
+   "operating": 13,
+   "area_ha": 190,
+   "decree_date": "28.05.2021",
+   "tag": "official"
+  },
+  {
+   "id": "araz",
+   "name": {
+    "az": "Araz Vadisi İqtisadi Zonası Sənaye Parkı",
+    "en": "Araz Valley Economic Zone Industrial Park"
+   },
+   "unit": null,
+   "district": null,
+   "established": 2021,
+   "residents": 19,
+   "operating": 3,
+   "area_ha": 200,
+   "decree_date": "04.10.2021",
+   "tag": "official"
+  },
+  {
+   "id": "hajigabul",
+   "name": {
+    "az": "Hacıqabul Sənaye Parkı",
+    "en": "Hajigabul Industrial Park"
+   },
+   "unit": "AZ-HAC",
+   "district": null,
+   "established": 2024,
+   "residents": 13,
+   "operating": 13,
+   "area_ha": 60,
+   "decree_date": "12.06.2024",
+   "tag": "official"
+  },
+  {
+   "id": "nakhchivan",
+   "name": {
+    "az": "Naxçıvan Sənaye Parkı",
+    "en": "Nakhchivan Industrial Park"
+   },
+   "unit": "AZ-NV",
+   "district": null,
+   "established": 2024,
+   "residents": null,
+   "operating": null,
+   "area_ha": null,
+   "decree_date": "05.12.2024",
+   "tag": "official"
+  },
+  {
+   "id": "west",
+   "name": {
+    "az": "Qərb Sənaye Parkı",
+    "en": "West Industrial Park"
+   },
+   "unit": [
+    "AZ-GA",
+    "AZ-SKR"
+   ],
+   "district": null,
+   "established": 2026,
+   "residents": null,
+   "operating": null,
+   "area_ha": null,
+   "decree_date": "15.01.2026",
+   "tag": "official"
+  }
+ ]
+}

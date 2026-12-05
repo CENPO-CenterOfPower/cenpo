@@ -1,0 +1,50 @@
+{
+ "checked": "06.12.2026",
+ "note": "Places are shown at the level of the city or district named by the official list, not at the building. Per-institution student numbers are not published officially, so no size is shown. Military and special-purpose institutions are left out.",
+ "industry": {
+  "source": {"name": "Ministry of Economy of Azerbaijan, Industrial Parks", "url": "https://www.economy.gov.az/en/page/senaye-zonalari/senaye-parklari"},
+  "items": [
+   {"id": "sumgait", "unit": "AZ-SM", "year": 2011, "residents": 40, "operating": 30, "area_ha": 640, "decree": "21.12.2011"},
+   {"id": "balakhani", "unit": "AZ-BA", "district": "Sabunçu", "year": 2011, "residents": 28, "operating": 21, "decree": "28.12.2011"},
+   {"id": "garadagh", "unit": "AZ-BA", "district": "Qaradağ", "year": 2015, "residents": 1, "operating": 1, "decree": "03.06.2015"},
+   {"id": "mingachevir", "unit": "AZ-MI", "year": 2015, "residents": 2, "operating": 1, "decree": "26.02.2015"},
+   {"id": "pirallahi", "unit": "AZ-BA", "district": "Pirallahı", "year": 2016, "residents": 7, "operating": 2, "area_ha": 30, "decree": "14.09.2016"},
+   {"id": "aghdam", "unit": "AZ-AGM", "year": 2021, "residents": 38, "operating": 13, "area_ha": 190, "decree": "28.05.2021"},
+   {"id": "araz", "unit": null, "year": 2021, "residents": 19, "operating": 3, "area_ha": 200, "decree": "04.10.2021"},
+   {"id": "hajigabul", "unit": "AZ-HAC", "year": 2024, "residents": 13, "operating": 13, "area_ha": 60, "decree": "12.06.2024"},
+   {"id": "nakhchivan", "unit": "AZ-NV", "year": 2024, "decree": "05.12.2024"},
+   {"id": "west", "unit": ["AZ-GA", "AZ-SKR"], "year": 2026, "decree": "15.01.2026"}
+  ]
+ },
+ "education": {
+  "sources": [
+   {"name": "Ministry of Science and Education, institutions under the Ministry", "url": "https://edu.gov.az/higher-education/tehsil-nazirliyinin-tabeliyinde-olan-ali-tehsil-muessiseleri"},
+   {"name": "Ministry of Science and Education, institutions under other ministries and committees", "url": "https://edu.gov.az/ali-tehsil-muessiseleri/diger-nazirlik-ve-komitelerin-tabeliyinde-olan-ali-tehsil-muessiseleri"},
+   {"name": "Ministry of Science and Education, private institutions", "url": "https://edu.gov.az/ali-tehsil-muessiseleri/ozel-ali-tehsil-muessiseleri"}
+  ],
+  "items": [
+   ["Bakı Dövlət Universiteti","AZ-BA","state","Z.Xəlilov küç. 33"],["Azərbaycan Dövlət Neft və Sənaye Universiteti","AZ-BA","state","Azadlıq pr. 20"],
+   ["Azərbaycan Texniki Universiteti","AZ-BA","state","Hüseyn Cavid pr. 25"],["Azərbaycan Dövlət İqtisad Universiteti","AZ-BA","state","İstiqlaliyyət küç. 6"],
+   ["Azərbaycan Dövlət Pedaqoji Universiteti","AZ-BA","state","Ü.Hacıbəyov küç. 34"],["Azərbaycan Memarlıq və İnşaat Universiteti","AZ-BA","state","A.Sultanova küç. 5"],
+   ["Bakı Slavyan Universiteti","AZ-BA","state","S.Rüstəm küç. 25"],["Azərbaycan Dillər Universiteti","AZ-BA","state","R.Behbudov küç. 134"],
+   ["Bakı Mühəndislik Universiteti","AZ-ABS","state","Xırdalan, Həsən Əliyev küç. 120"],["Üzeyir Hacıbəyli adına Bakı Musiqi Akademiyası","AZ-BA","state","Ş.Bədəlbəyli küç. 98"],
+   ["Azərbaycan Dövlət Mədəniyyət və İncəsənət Universiteti","AZ-BA","state","İnşaatçılar pr. 9"],["Sumqayıt Dövlət Universiteti","AZ-SM","state","43-cü məhəllə"],
+   ["Lənkəran Dövlət Universiteti","AZ-LAN","state","Gen. Həzi Aslanov xiyabanı 50"],["Gəncə Dövlət Universiteti","AZ-GA","state","Şah İsmayıl Xətai pr. 187"],
+   ["Azərbaycan Texnologiya Universiteti","AZ-GA","state","Heydər Əliyev pr. 103"],["Mingəçevir Dövlət Universiteti","AZ-MI","state","D.Əliyeva küç. 21"],
+   ["Naxçıvan Dövlət Universiteti","AZ-NV","state","Universitet şəhərciyi"],["Azərbaycan Dövlət Rəssamlıq Akademiyası","AZ-BA","state","Heydər Əliyev pr. 58"],
+   ["Azərbaycan Milli Konservatoriyası","AZ-BA","state","Mirzə İbrahimov küç. 8"],["Qarabağ Universiteti","AZ-XA","state","Xankəndi"],
+   ["Türkiyə-Azərbaycan Universiteti","AZ-BA","state","Xocalı pr. 30"],
+   ["Azərbaycan Tibb Universiteti","AZ-BA","other","Bakıxanov küç. 23"],["Azərbaycan İdman Akademiyası","AZ-BA","other","Fətəli Xan Xoyski pr. 98"],
+   ["Azərbaycan Dövlət Aqrar Universiteti","AZ-GA","other","Atatürk pr. 262"],["Azərbaycan Respublikası Prezidenti Yanında Dövlət İdarəçilik Akademiyası","AZ-BA","other","Lermontov küç. 74"],
+   ["Azərbaycan Dövlət Dəniz Akademiyası","AZ-BA","other","Zərifə Əliyeva küç. 18"],["Milli Aviasiya Akademiyası","AZ-BA","other","Binə qəs., Aviaşəhərcik"],
+   ["ADA Universiteti","AZ-BA","other","Əhməd Ağaoğlu küç. 11"],["Bakı Ali Neft Məktəbi","AZ-BA","other","Xocalı pr. 30"],
+   ["Azərbaycan Turizm və Menecment Universiteti","AZ-BA","other","K.Rəhimov 822/23"],["M.V. Lomonosov adına Moskva Dövlət Universitetinin Bakı filialı","AZ-BA","other","H.Cavid pr. 133"],
+   ["İ.M. Seçenov adına Birinci Moskva Dövlət Tibb Universitetinin Bakı filialı","AZ-BA","other","Hüseyn Cavid pr. 33"],["Bakı Xoreoqrafiya Akademiyası","AZ-BA","other","Rəşid Behbudov küç. 75"],
+   ["Azərbaycan İlahiyyat İnstitutu","AZ-BA","other","Əhməd Cəmil küç. 41a"],
+   ["Qərbi Kaspi Universiteti","AZ-BA","private","İstiqlaliyyət küç. 27"],["Azərbaycan Universiteti","AZ-BA","private","Mirəli Qaşqay küç. 84"],
+   ["Xəzər Universiteti","AZ-BA","private","Məhsəti küç. 11"],["Odlar Yurdu Universiteti","AZ-BA","private","Koroğlu Rəhimov küç. 13"],
+   ["Bakı Avrasiya Universiteti","AZ-BA","private","akad. H.Əliyev küç. 135a"],["Azərbaycan Kooperasiya Universiteti","AZ-BA","private","Nəcəf Nərimanov küç. 8b"],
+   ["Bakı Biznes Universiteti","AZ-BA","private","H.Zərdabi küç. 88a"],["Azərbaycan Əmək və Sosial Münasibətlər Akademiyası","AZ-BA","private","Azadlıq pr. 181"]
+  ]
+ }
+}

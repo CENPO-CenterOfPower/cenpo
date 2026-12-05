@@ -226,6 +226,7 @@ PATHS = {
            "data": "/ru/data/"},
 }
 INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
+LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
 QSLUG = {"az": "zelzeleler", "en": "earthquakes", "tr": "depremler", "zh": "earthquakes", "ru": "earthquakes"}  # earthquake page
 # downloadable maps (pipeline/maps_spec.json; the files come from pipeline/maps.mjs)
 MAPSPEC = json.loads((Path(__file__).resolve().parent / "maps_spec.json").read_text(encoding="utf-8"))
@@ -235,6 +236,7 @@ for lang in LANGS:
     PATHS[lang]["quakes"] = f"/{lang}/{QSLUG[lang]}/"
     PATHS[lang]["ai"] = f"/{lang}/ai/"
     PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
+    PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -808,7 +810,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 </main>
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
-  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
+  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
@@ -1682,6 +1684,7 @@ def index_page(lang, fact_items):
 {maps_chips(lang)}
 {quakes_teaser(lang)}
 {invest_teaser(lang)}
+{lay_teaser(lang) if lay_ready() else ""}
 {extra}
 <section><h2>{h_facts}</h2><ul class="teaser">{teaser}</ul><p><a href="{PATHS[lang]['facts']}">{more_txt}</a></p></section>
 <section><h2>{h_ranks}</h2>{rank_links(lang)}</section>
@@ -2190,6 +2193,193 @@ def quakes_page(lang):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# Industry and education map (/az/senaye-ve-tehsil/, /en/industry-and-education/ …): the 10 industrial parks of the Ministry of
+# Economy's list and the civilian higher-education institutions of the Ministry of Science and Education's lists, on the official
+# boundaries; one switch between the two views. Places are shown at city or district level (not the building); no sizes, because
+# per-institution student numbers and company turnover are not official data. Military and special-purpose institutions are left out.
+LAY = json.loads((Path(__file__).resolve().parent / "layers.json").read_text(encoding="utf-8"))
+LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
+PARK_NAMES = {
+    "sumgait": {"az": "Sumqayıt Sənaye Parkı", "en": "Sumgait Industrial Park", "tr": "Sumqayıt Sanayi Parkı", "zh": "苏姆盖特工业园区", "ru": "Сумгаитский индустриальный парк"},
+    "balakhani": {"az": "Balaxanı Sənaye Parkı", "en": "Balakhani Industrial Park", "tr": "Balahanı Sanayi Parkı", "zh": "巴拉哈尼工业园区", "ru": "Балаханский индустриальный парк"},
+    "garadagh": {"az": "Qaradağ Sənaye Parkı", "en": "Garadagh Industrial Park", "tr": "Karadağ Sanayi Parkı", "zh": "加拉达格工业园区", "ru": "Гарадагский индустриальный парк"},
+    "mingachevir": {"az": "Mingəçevir Sənaye Parkı", "en": "Mingachevir Industrial Park", "tr": "Mingeçevir Sanayi Parkı", "zh": "明盖恰乌尔工业园区", "ru": "Мингячевирский индустриальный парк"},
+    "pirallahi": {"az": "Pirallahı Sənaye Parkı", "en": "Pirallahi Industrial Park", "tr": "Pirallahı Sanayi Parkı", "zh": "皮拉拉希工业园区", "ru": "Пираллахинский индустриальный парк"},
+    "aghdam": {"az": "Ağdam Sənaye Parkı", "en": "Aghdam Industrial Park", "tr": "Ağdam Sanayi Parkı", "zh": "阿格达姆工业园区", "ru": "Агдамский индустриальный парк"},
+    "araz": {"az": "Araz Vadisi İqtisadi Zonası Sənaye Parkı", "en": "Araz Valley Economic Zone Industrial Park", "tr": "Aras Vadisi Ekonomik Bölgesi Sanayi Parkı",
+             "zh": "阿拉兹河谷经济区工业园区", "ru": "Индустриальный парк Экономической зоны «Долина Аракса»"},
+    "hajigabul": {"az": "Hacıqabul Sənaye Parkı", "en": "Hajigabul Industrial Park", "tr": "Hacıkabul Sanayi Parkı", "zh": "哈吉卡布勒工业园区", "ru": "Гаджигабульский индустриальный парк"},
+    "nakhchivan": {"az": "Naxçıvan Sənaye Parkı", "en": "Nakhchivan Industrial Park", "tr": "Nahçıvan Sanayi Parkı", "zh": "纳希切万工业园区", "ru": "Нахичеванский индустриальный парк"},
+    "west": {"az": "Qərb Sənaye Parkı", "en": "West Industrial Park", "tr": "Batı Sanayi Parkı", "zh": "西部工业园区", "ru": "Западный индустриальный парк"},
+}
+LAYT = {
+    "az": {"nav": "Sənaye və təhsil xəritəsi", "kicker": "Rəsmi siyahılar", "h1": "Sənaye parkları və ali təhsil müəssisələri xəritədə",
+           "title": "Azərbaycanın sənaye parkları və universitetləri xəritədə · CenPo",
+           "desc": "Azərbaycanın 10 sənaye parkı və 42 mülki ali təhsil müəssisəsi rəsmi sərhədlər üzərində: iki rejim, rəsmi siyahılar, mənbə və yoxlama tarixi ilə.",
+           "lede": "İki rejim: sənaye parkları (İqtisadiyyat Nazirliyinin siyahısı) və ali təhsil müəssisələri (Elm və Təhsil Nazirliyinin siyahıları). Yer şəhər və ya rayon səviyyəsində göstərilir, bina üzrə yox. Ölçü göstərilmir: müəssisələr üzrə tələbə sayı və şirkət dövriyyəsi rəsmi dərc olunmur.",
+           "modes": ["Sənaye parkları", "Ali təhsil"], "count": ["{n} sənaye parkı", "{n} ali təhsil müəssisəsi"], "map_aria": "Sənaye parkları və ali təhsil müəssisələri olan şəhər və rayonlar",
+           "kinds": {"state": "Elm və Təhsil Nazirliyi", "other": "Digər nazirlik və komitələr", "private": "Özəl"},
+           "th_i": ["Sənaye parkı", "Yer", "Yaranma ili", "Rezident (fəaliyyət göstərən)", "Sahə, ha", "Fərman"], "th_e": ["Müəssisə", "Yer", "Tabelik", "Ünvan"],
+           "place_unknown": "yer rəsmi səhifədə göstərilməyib", "west_places": "Gəncə şəhəri və Şəmkir rayonu",
+           "notes_h": "Qeydlər", "notes": ["Hərbi və xüsusi təyinatlı ali məktəblər göstərilmir.", "Regional filiallar göstərilmir, yalnız əsas müəssisələr.",
+                   "Yerlər rəsmi siyahıdakı şəhər və ya rayona görədir; Bakıda parklar rayonu ilə, universitetlər isə ünvanı ilə yazılır.",
+                   "Rəsmi səhifələr: {src}. Açıq data: {json}."], "checked": "Siyahılar {d} tarixində rəsmi saytlarla yoxlanıb.",
+           "teaser": "Sənaye parkları və ali təhsil müəssisələri: rəsmi siyahılar, iki rejimli xəritə.", "open": "Xəritəyə bax →", "inbaku": "Bakı"},
+    "en": {"nav": "Industry and education map", "kicker": "Official lists", "h1": "Industrial parks and universities on the map",
+           "title": "Azerbaijan's industrial parks and universities on the map · CenPo",
+           "desc": "Azerbaijan's 10 industrial parks and 42 civilian higher-education institutions on official boundaries: two views, official lists, with source and check date.",
+           "lede": "Two views: industrial parks (Ministry of Economy's list) and higher-education institutions (Ministry of Science and Education's lists). Places are shown at city or district level, not at the building. No sizes are shown: student numbers per institution and company turnover are not official data.",
+           "modes": ["Industrial parks", "Higher education"], "count": ["{n} industrial parks", "{n} higher-education institutions"], "map_aria": "Cities and districts with industrial parks and higher-education institutions",
+           "kinds": {"state": "Ministry of Science and Education", "other": "Other ministries and committees", "private": "Private"},
+           "th_i": ["Industrial park", "Place", "Established", "Residents (operating)", "Area, ha", "Decree"], "th_e": ["Institution", "Place", "Subordination", "Address"],
+           "place_unknown": "place not given on the official page", "west_places": "Ganja city and Shamkir district",
+           "notes_h": "Notes", "notes": ["Military and special-purpose institutions are not shown.", "Regional branches are not shown, only the main institutions.",
+                   "Places follow the city or district of the official list; in Baku parks are given by district, universities by address.",
+                   "Official pages: {src}. Open data: {json}."], "checked": "Lists checked against the official sites on {d}.",
+           "teaser": "Industrial parks and higher-education institutions: official lists, a map with two views.", "open": "See the map →", "inbaku": "Baku"},
+    "tr": {"nav": "Sanayi ve eğitim haritası", "kicker": "Resmî listeler", "h1": "Sanayi parkları ve yükseköğretim kurumları haritada",
+           "title": "Azerbaycan'ın sanayi parkları ve üniversiteleri haritada · CenPo",
+           "desc": "Azerbaycan'ın 10 sanayi parkı ve 42 sivil yükseköğretim kurumu resmî sınırlar üzerinde: iki görünüm, resmî listeler, kaynak ve kontrol tarihiyle.",
+           "lede": "İki görünüm: sanayi parkları (Ekonomi Bakanlığı listesi) ve yükseköğretim kurumları (Bilim ve Eğitim Bakanlığı listeleri). Yerler şehir veya rayon düzeyinde gösterilir, bina düzeyinde değil. Büyüklük gösterilmez: kurum bazında öğrenci sayısı ve şirket cirosu resmî veri olarak yayımlanmaz.",
+           "modes": ["Sanayi parkları", "Yükseköğretim"], "count": ["{n} sanayi parkı", "{n} yükseköğretim kurumu"], "map_aria": "Sanayi parkı ve yükseköğretim kurumu bulunan şehir ve rayonlar",
+           "kinds": {"state": "Bilim ve Eğitim Bakanlığı", "other": "Diğer bakanlık ve komiteler", "private": "Özel"},
+           "th_i": ["Sanayi parkı", "Yer", "Kuruluş yılı", "Rezident (faal)", "Alan, ha", "Kararname"], "th_e": ["Kurum", "Yer", "Bağlılık", "Adres"],
+           "place_unknown": "yer resmî sayfada belirtilmemiş", "west_places": "Gence şehri ve Şemkir rayonu",
+           "notes_h": "Notlar", "notes": ["Askerî ve özel amaçlı kurumlar gösterilmez.", "Bölgesel şubeler gösterilmez, yalnızca ana kurumlar.",
+                   "Yerler resmî listedeki şehir veya rayona göredir; Bakü'de parklar rayonuyla, üniversiteler adresiyle yazılır.",
+                   "Resmî sayfalar: {src}. Açık veri: {json}."], "checked": "Listeler {d} tarihinde resmî sitelerle kontrol edildi.",
+           "teaser": "Sanayi parkları ve yükseköğretim kurumları: resmî listeler, iki görünümlü harita.", "open": "Haritaya bak →", "inbaku": "Bakü"},
+    "zh": {"nav": "工业与教育地图", "kicker": "官方名单", "h1": "工业园区与高等院校地图",
+           "title": "阿塞拜疆工业园区与大学地图 · CenPo",
+           "desc": "阿塞拜疆的10个工业园区和42所民用高等院校，标在官方边界上：两种视图，官方名单，注明来源和核对日期。",
+           "lede": "两种视图：工业园区（经济部名单）和高等院校（科学与教育部名单）。地点只标到城市或区一级，不标到具体建筑。不显示规模：各院校的学生人数和企业营业额不属于官方公布数据。",
+           "modes": ["工业园区", "高等教育"], "count": ["{n}个工业园区", "{n}所高等院校"], "map_aria": "设有工业园区和高等院校的城市和区",
+           "kinds": {"state": "科学与教育部", "other": "其他部委和委员会", "private": "私立"},
+           "th_i": ["工业园区", "地点", "成立年份", "入驻企业（运营中）", "面积（公顷）", "总统令"], "th_e": ["院校", "地点", "隶属", "地址"],
+           "place_unknown": "官方页面未注明地点", "west_places": "占贾市和沙姆基尔区",
+           "notes_h": "说明", "notes": ["不显示军事和特殊用途院校。", "不显示地区分校，只显示主校。",
+                   "地点依官方名单中的城市或区；在巴库，园区按区标注，大学按地址标注。",
+                   "官方页面：{src}。开放数据：{json}。"], "checked": "名单已于{d}与官方网站核对。",
+           "teaser": "工业园区和高等院校：官方名单，两种视图的地图。", "open": "查看地图 →", "inbaku": "巴库"},
+    "ru": {"nav": "Карта промышленности и образования", "kicker": "Официальные списки", "h1": "Индустриальные парки и вузы на карте",
+           "title": "Индустриальные парки и университеты Азербайджана на карте · CenPo",
+           "desc": "10 индустриальных парков и 42 гражданских вуза Азербайджана на официальных границах: два режима, официальные списки, с источником и датой проверки.",
+           "lede": "Два режима: индустриальные парки (список Министерства экономики) и вузы (списки Министерства науки и образования). Места показаны на уровне города или района, а не здания. Размеры не показаны: число студентов по вузам и оборот компаний не являются официальными данными.",
+           "modes": ["Индустриальные парки", "Высшее образование"], "count": ["Индустриальных парков: {n}", "Вузов: {n}"], "map_aria": "Города и районы с индустриальными парками и вузами",
+           "kinds": {"state": "Министерство науки и образования", "other": "Другие министерства и комитеты", "private": "Частные"},
+           "th_i": ["Индустриальный парк", "Место", "Год создания", "Резиденты (действующие)", "Площадь, га", "Указ"], "th_e": ["Учреждение", "Место", "Подчинение", "Адрес"],
+           "place_unknown": "место на официальной странице не указано", "west_places": "город Гянджа и Шамкирский район",
+           "notes_h": "Примечания", "notes": ["Военные вузы и вузы специального назначения не показаны.", "Региональные филиалы не показаны, только основные учреждения.",
+                   "Места даны по городу или району из официального списка; в Баку парки указаны по району, вузы по адресу.",
+                   "Официальные страницы: {src}. Открытые данные: {json}."], "checked": "Списки проверены по официальным сайтам {d}.",
+           "teaser": "Индустриальные парки и вузы: официальные списки, карта с двумя режимами.", "open": "Смотреть карту →", "inbaku": "Баку"},
+}
+
+
+def lay_ready():
+    try:
+        return bool(geo().get("units"))
+    except FileNotFoundError:
+        return False
+
+
+def lay_places(it, lang):
+    if it["id"] == "west":
+        return LAYT[lang]["west_places"]
+    if it["id"] == "araz":
+        return LAYT[lang]["place_unknown"]
+    nm = geo()["names"][lang]["units"][it["unit"]]
+    if it["unit"] == "AZ-BA" and it.get("district"):
+        d = {"Sabunçu": {"az": "Sabunçu", "en": "Sabunchu", "tr": "Sabunçu", "zh": "萨布恩楚", "ru": "Сабунчи"},
+             "Qaradağ": {"az": "Qaradağ", "en": "Garadagh", "tr": "Karadağ", "zh": "加拉达格", "ru": "Гарадаг"},
+             "Pirallahı": {"az": "Pirallahı", "en": "Pirallahi", "tr": "Pirallahı", "zh": "皮拉拉希", "ru": "Пираллахи"}}[it["district"]][lang]
+        return f"{nm}, {d}"
+    return nm
+
+
+def lay_markers(lang):
+    """Two groups of bubbles at the label point of each city or district, one per view; count inside when more than one."""
+    g = geo()
+    pos = {u["code"]: u["label"] for u in g["units"]}
+    pos["AZ-ABS"] = [174.33, -35.18]  # Xırdalan (the university's city); the label point of Abşeron district lies far inland
+    nm = g["names"][lang]["units"]
+    out = []
+    ind, edu = {}, {}
+    for it in LAY["industry"]["items"]:
+        for u in (it["unit"] if isinstance(it["unit"], list) else [it["unit"]] if it["unit"] else []):
+            ind.setdefault(u, []).append(PARK_NAMES[it["id"]][lang])
+    for n, u, k, a in LAY["education"]["items"]:
+        edu.setdefault(u, []).append(n)
+    for cls, grp in (("ind", ind), ("edu", edu)):
+        s = []
+        for u, names in sorted(grp.items(), key=lambda kv: -len(kv[1])):
+            x, y = pos[u]
+            r = 4.5 + 2.4 * len(names) ** 0.5
+            tip = esc(nm[u] + ": " + "; ".join(names))
+            s.append(f'<g class="mk"><title>{tip}</title><circle cx="{x}" cy="{y}" r="{r:.1f}"/>'
+                     + (f'<text x="{x}" y="{y}" dy=".35em">{len(names)}</text>' if len(names) > 1 else "") + "</g>")
+        out.append(f'<g class="lyr lyr-{cls}"{" hidden" if cls == "edu" else ""}>{"".join(s)}</g>')
+    return "".join(out)
+
+
+def lay_teaser(lang):
+    t = LAYT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["layers"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["layers"]}">{t["open"]}</a></p></section>'
+
+
+def layers_page(lang):
+    t = LAYT[lang]
+    alts = {l: PATHS[l]["layers"] for l in LANGS}
+    nm = geo()["names"][lang]["units"]
+    svg = quake_svg(lang).replace('id="qmap"', 'id="lmap"').replace('<g id="qdots"></g>', lay_markers(lang))
+    ni, ne = len(LAY["industry"]["items"]), len(LAY["education"]["items"])
+    bar = "".join(f'<button type="button" data-m="{m}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t["modes"][i])} <small>{n}</small></button>'
+                  for i, (m, n) in enumerate((("ind", ni), ("edu", ne))))
+    th_i = "".join(f'<th{" class=\"n\"" if i in (2, 3, 4) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th_i"]))
+    rows_i = []
+    for it in LAY["industry"]["items"]:
+        res = f'{it["residents"]} ({it["operating"]})' if it.get("residents") is not None else "–"
+        rows_i.append(f'<tr><td>{esc(PARK_NAMES[it["id"]][lang])}</td><td>{esc(lay_places(it, lang))}</td><td class="n">{it["year"]}</td>'
+                      f'<td class="n">{res}</td><td class="n">{it.get("area_ha", "–")}</td><td class="n">{esc(it["decree"])}</td></tr>')
+    th_e = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["th_e"])
+    rows_e = "".join(f'<tr><td>{esc(n)}</td><td>{esc(nm[u])}</td><td>{esc(t["kinds"][k])}</td><td>{esc(a)}</td></tr>'
+                     for n, u, k, a in LAY["education"]["items"])
+    srcs = [LAY["industry"]["source"]] + LAY["education"]["sources"]
+    src_links = "; ".join(f'<a href="{s["url"]}" rel="noopener">{esc(s["name"])}</a>' for s in srcs)
+    notes = "".join("<li>" + (esc(n).replace("{src}", src_links).replace("{json}", '<a href="/data/industry.json"><code>/data/industry.json</code></a>, '
+                    '<a href="/data/education.json"><code>/data/education.json</code></a>') if "{src}" in n else esc(n)) + "</li>" for n in t["notes"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1><p class="lede">{esc(t['lede'])}</p>
+<p class="dim">{esc(t['checked'].format(d=date_l(LAY['checked'], lang)))}</p></header>
+<div class="lwrap"><div class="qbar" role="group" id="lbar">{bar}</div>
+<div class="qmapbox">{svg}</div></div>
+<section id="lt-ind"><h2>{esc(t['modes'][0])}</h2><div class="tbl"><table><thead><tr>{th_i}</tr></thead><tbody>{"".join(rows_i)}</tbody></table></div></section>
+<section id="lt-edu" hidden><h2>{esc(t['modes'][1])}</h2><div class="tbl"><table><thead><tr>{th_e}</tr></thead><tbody>{rows_e}</tbody></table></div></section>
+<section><h2>{esc(t['notes_h'])}</h2><ul class="src">{notes}</ul></section>
+<script src="/assets/layers.js" defer></script>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": HREFLANG[lang],
+              "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/", "spatialCoverage": "Azerbaijan",
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": "2026-12-06",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/industry.json"},
+                               {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/education.json"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], t["desc"], body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_layers_json():
+    g = geo()["names"]
+    ind = [{"id": i["id"], "name": {l: PARK_NAMES[i["id"]][l] for l in ("az", "en")}, "unit": i["unit"], "district": i.get("district"),
+            "established": i["year"], "residents": i.get("residents"), "operating": i.get("operating"), "area_ha": i.get("area_ha"),
+            "decree_date": i["decree"], "tag": "official"} for i in LAY["industry"]["items"]]
+    edu = [{"name": n, "unit": u, "unit_name": g["az"]["units"][u], "type": k, "address": a, "tag": "official"} for n, u, k, a in LAY["education"]["items"]]
+    common = {"checked": LAY["checked"], "license": "CC BY 4.0", "note": LAY["note"]}
+    (DATA / "industry.json").write_text(json.dumps({"title": "CenPo: industrial parks of Azerbaijan", **common, "source": LAY["industry"]["source"], "items": ind},
+                                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (DATA / "education.json").write_text(json.dumps({"title": "CenPo: civilian higher-education institutions of Azerbaijan", **common,
+                                                     "sources": LAY["education"]["sources"], "items": edu}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # For AI agents and developers: /az/ai/, /en/ai/ … (one page per language), plus the machine-readable files that go with it:
 # /openapi.json, /llms-full.txt and /data/catalog.jsonld. llms.txt, robots.txt, sitemap.xml and the MCP server are written above.
 AI_EP = [  # (path, {lang: what it is})
@@ -2214,6 +2404,12 @@ AI_EP = [  # (path, {lang: what it is})
                            "tr": "Demiryolu, metro, Karabağ'ın yeniden inşası, yabancı yatırım ve ADB, Dünya Bankası, EBRD rakamları: kaynak ve tarihle",
                            "zh": "铁路、地铁、卡拉巴赫重建、外国投资以及亚行、世界银行、欧洲复兴开发银行数据：附来源和日期",
                            "ru": "Железные дороги, метро, восстановление Карабаха, иностранные инвестиции, данные АБР, Всемирного банка, ЕБРР: с источником и датой"}),
+    ("/data/industry.json", {"az": "10 sənaye parkı: yer, rezident sayı, fərman tarixi; rəsmi siyahı", "en": "10 industrial parks: place, residents, decree date; official list",
+                             "tr": "10 sanayi parkı: yer, rezident sayısı, kararname tarihi; resmî liste", "zh": "10个工业园区：地点、入驻企业数、总统令日期；官方名单",
+                             "ru": "10 индустриальных парков: место, число резидентов, дата указа; официальный список"}),
+    ("/data/education.json", {"az": "42 mülki ali təhsil müəssisəsi: ad, şəhər, tabelik, ünvan; rəsmi siyahılar", "en": "42 civilian higher-education institutions: name, city, subordination, address; official lists",
+                              "tr": "42 sivil yükseköğretim kurumu: ad, şehir, bağlılık, adres; resmî listeler", "zh": "42所民用高等院校：名称、城市、隶属、地址；官方名单",
+                              "ru": "42 гражданских вуза: название, город, подчинение, адрес; официальные списки"}),
     ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
                               "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
                               "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
@@ -2402,6 +2598,8 @@ def write_openapi():
             "/data/cenpo-units.csv": get("Cities and districts (CSV)", "One row per unit; names and page URLs in five languages.", "text/csv"),
             "/data/cenpo-regions.csv": get("Economic regions (CSV)", "One row per economic region.", "text/csv"),
             "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
+            "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
+            "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
             "/data/catalog.jsonld": get("Dataset catalogue", "schema.org DataCatalog (JSON-LD).", "application/ld+json"),
             "/api/quakes": get("Earthquakes in and around Azerbaijan", "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. "
                                "Not the official record (seismology.az).", "application/json", {
@@ -2452,6 +2650,13 @@ def write_llms_full(fact_items):
     for it in INV["items"]:
         L.append(f"- {it['label']['en']}: {inv_value(it, 'en').replace(NBSP, ' ')} ({inv_period(it)})" + (f", {inv_change(it, 'en')} vs {it['prev_year']}" if it.get("prev") else "")
                  + (" [plan]" if it.get("plan") else " [official]") + f"; source: {it['source']['name']} {it['source']['url']}" + (f" (read from {it['via']})" if it.get("via") else ""))
+    L += ["", f"## Industrial parks (official list of the Ministry of Economy, checked {LAY['checked']}; {SITE}{PATHS['en']['layers']}; data {SITE}/data/industry.json)"]
+    for it in LAY["industry"]["items"]:
+        L.append(f"- {PARK_NAMES[it['id']]['en']}: {lay_places(it, 'en')}; established {it['year']}; decree {it['decree']}" + (f"; residents {it['residents']} ({it['operating']} operating)" if it.get("residents") is not None else "")
+                 + (f"; {it['area_ha']} ha" if it.get("area_ha") else "") + " [official]")
+    L += ["", f"## Civilian higher-education institutions (official lists of the Ministry of Science and Education, checked {LAY['checked']}; data {SITE}/data/education.json)"]
+    for n, u, k, a in LAY["education"]["items"]:
+        L.append(f"- {n}: {geo()['names']['en']['units'][u]}; {a}; {LAYT['en']['kinds'][k]} [official]")
     L += ["", "## Facts"] + [f"- {f['txt']['en']}" for f in fact_items]
     L += ["", "## Sources"] + [f"- {s['id']}: {s.get('publisher')}; {s.get('homepage')}; licence {s.get('license')}; vintage {s.get('vintage')} [{s.get('tag')}]"
                               for s in SOURCES.values()]
@@ -2481,6 +2686,9 @@ def write_catalog():
                "description": INVT["en"]["desc"], "url": SITE + PATHS["en"]["invest"], "license": lic, "creator": {"@id": SITE + "/#org"},
                "temporalCoverage": "2025/2027", "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/invest.json"}]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
+               "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
     maps = maps_ready()
     if maps:
         ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["maps"], "name": "Maps of Azerbaijan to download",
@@ -2900,6 +3108,8 @@ def write_llms(fact_items):
         "/zh/earthquakes/, /ru/earthquakes/",
         f"- [Infrastructure and investment]({SITE}/en/investment/): rail and metro annual totals, Karabakh reconstruction funding, foreign investment, "
         "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
+        f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
+        "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
         "",
         "## Data",
         f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
@@ -2945,6 +3155,8 @@ def main():
             quakes_page(lang)
         ai_page(lang)
         invest_page(lang)
+        if lay_ready():
+            layers_page(lang)
     write_csv()
     write_sitemap()
     write_robots()
@@ -2953,6 +3165,8 @@ def main():
     write_openapi()
     write_catalog()
     write_invest_json()
+    if lay_ready():
+        write_layers_json()
     OUT_CARDS.parent.mkdir(exist_ok=True)
     for c in CARDS:  # Chinese cards get the same spacing as the pages
         if c["lang"] == "zh":

@@ -210,3 +210,21 @@ code { font-family: var(--mono); font-size: .92em; }
 .qtable td { white-space: normal; }
 .qtable td.n { white-space: nowrap; }
 @media (max-width: 860px) { .qwrap { grid-template-columns: 1fr; } }
+
+/* industry and education map */
+.lwrap { margin-top: 8px; }
+#lmap { display: block; width: 100%; height: auto; }
+#lmap .sea { fill: #0b1d4a; }
+#lmap .nb path { fill: #1a2650; stroke: #2a3766; stroke-width: .6; }
+#lmap .az path { fill: #26356b; stroke: #4a5a92; stroke-width: .5; }
+#lmap .lk path { fill: #0b1d4a; stroke: none; }
+#lmap .ol { fill: none; stroke: #8fb1f0; stroke-width: 1.2; }
+#lmap .lb text { font: 500 10px "IBM Plex Sans", system-ui, sans-serif; fill: #8a96b8; pointer-events: none; }
+#lmap .lb .lb-n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; fill: #5d6a8f; text-anchor: middle; }
+#lmap .lb .lb-s { font-size: 13px; font-style: italic; fill: #5878b8; text-anchor: middle; letter-spacing: .06em; }
+#lmap .lb .lb-t { fill: #c3cde6; font-size: 10px; }
+#lmap .town { fill: #c3cde6; }
+#lmap .lyr-ind .mk circle { fill: #F55D1A; stroke: #fff; stroke-width: 1.2; fill-opacity: .92; }
+#lmap .lyr-edu .mk circle { fill: #4d94ff; stroke: #fff; stroke-width: 1.2; fill-opacity: .92; }
+#lmap .mk text { fill: #fff; font: 600 11px "IBM Plex Sans", sans-serif; text-anchor: middle; pointer-events: none; }
+#lmap .lyr[hidden] { display: none; }
