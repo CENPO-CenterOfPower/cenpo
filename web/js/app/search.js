@@ -1,14 +1,14 @@
 // Top-bar search over cities, rayons and economic regions: prefix matches first, then word-prefix, then substring;
 // ties by population. Azerbaijani letters fold to Latin (Şəki → seki) and common English spellings match too
 // (Shaki, Ganja, Khachmaz), so either keyboard finds a place; in every language both the shown and the official
-// Azerbaijani names match (Chinese characters are kept: 巴库).
+// Azerbaijani names match (Chinese and Cyrillic letters are kept: 巴库, Шеки; ё and й fold to е and и).
 import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
 import { t } from "../i18n.js";
 
 const FOLD = { ə: "e", ı: "i", ş: "s", ç: "c", ğ: "g", ö: "o", ü: "u" };
 const norm = (s) => String(s || "").toLocaleLowerCase("az").replace(/[əışçğöü]/g, (c) => FOLD[c]).normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u3400-\u9fff]+/g, " ").trim();
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\u0430-\u044f\u3400-\u9fff]+/g, " ").trim();
 const alt = (o) => [o.full, o.name_en, o.name_az, o.full_az].map(norm).join(" ");
 const MAX = 8;
 

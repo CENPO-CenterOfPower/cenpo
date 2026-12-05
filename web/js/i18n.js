@@ -1,6 +1,6 @@
-// CenPo in four languages: Azerbaijani (the source text), English, Turkish and Chinese.
+// CenPo in five languages: Azerbaijani (the source text), English, Turkish, Chinese and Russian.
 //
-// The language: ?lang=az|en|tr|zh wins and is remembered; then the remembered choice; then Baku's time zone (az); then
+// The language: ?lang=az|en|tr|zh|ru wins and is remembered; then the remembered choice; then Baku's time zone (az); then
 // the first of the browser's languages CenPo has; else English. Changing it reloads the page with ?lang=.
 //
 // UI text: t("Əhali") looks the Azerbaijani string up in js/i18n/<lang>.js and falls back to it; "{name}" placeholders
@@ -8,14 +8,15 @@
 // from data/i18n/<lang>.json (pipeline/build_i18n.py) and is swapped into the loaded data once (localizeData).
 //
 // Place names follow the static pages: the official Azerbaijani name in AZ and TR, the official English romanisation
-// in EN and ZH (巴库 for Bakı in ZH); natural features with an established name in the language (Caspian Sea) use it.
+// in EN and ZH (巴库 for Bakı in ZH), the official Azerbaijani-Russian usage in RU (Шекинский район, Ханкенди); natural
+// features with an established name in the language (Caspian Sea, Каспийское море) use it.
 
-export const LANGS = ["az", "en", "tr", "zh"];
-export const LANG_LABEL = { az: "AZ", en: "EN", tr: "TR", zh: "中文" };
-export const LANG_NAME = { az: "Azərbaycanca", en: "English", tr: "Türkçe", zh: "简体中文" };
-export const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans" };
+export const LANGS = ["az", "en", "tr", "zh", "ru"];
+export const LANG_LABEL = { az: "AZ", en: "EN", tr: "TR", zh: "中文", ru: "RU" };
+export const LANG_NAME = { az: "Azərbaycanca", en: "English", tr: "Türkçe", zh: "简体中文", ru: "Русский" };
+export const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru" };
 /** Index of the static pages (cities and districts) in each language. */
-export const PAGES_INDEX = { az: "/az/", en: "/en/", tr: "/tr/", zh: "/zh/" };
+export const PAGES_INDEX = { az: "/az/", en: "/en/", tr: "/tr/", zh: "/zh/", ru: "/ru/" };
 const KEY = "cenpo.lang";
 
 function detect() {
@@ -43,7 +44,7 @@ export const LANG = detect();
 /** List separator inside a sentence (Chinese uses the full-width comma). */
 export const COMMA = LANG === "zh" ? "，" : ", ";
 /** Locale for upper-casing names: Azerbaijani and Turkish turn i into İ, English and Chinese names must not. */
-export const UPPER = LANG === "az" || LANG === "tr" ? LANG : "en";
+export const UPPER = LANG === "az" || LANG === "tr" || LANG === "ru" ? LANG : "en";
 
 let DICT = {};
 if (LANG !== "az") {
@@ -57,7 +58,11 @@ if (LANG !== "az") {
 /** The UI string in the current language; `vars` fill {placeholders}. */
 export function t(s, vars) {
   let out = DICT[s] ?? s;
-  if (vars) out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  if (vars) {
+    out = out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+    // a Russian date ends in "г." (22 июля 2025 г.); at the end of a sentence it takes no second period
+    if (LANG === "ru") out = out.replace(/(\sг)\.\./g, "$1.");
+  }
   return out;
 }
 
@@ -130,7 +135,7 @@ export function localizeData(d, L) {
   for (const c of d.cities || []) swap(c, N.units?.[c.id]);
   for (const s of d.world?.states || []) {
     const x = N.regions?.[s.fips];
-    if (x) s.name = x.name;
+    if (x) { s.name = x.name; if (x.full) s.full = x.full; }
   }
   for (const c of d.world?.counties || []) {
     const x = N.units?.[c.geoid];

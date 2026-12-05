@@ -1,5 +1,5 @@
 // CenPo: the panel of a city DSK reports as its own unit (Bakı, Sumqayıt, Gəncə, …).
-import { esc, int, dec } from "../format.js";
+import { esc, int, dec, KM2 } from "../format.js";
 import { isCapital } from "../world.js";
 import { showPanel, hidePanel } from "./infoPanel.js";
 import { figs, econ, relief, notes, dskSource, bordersFoot, pageLink } from "./cpPanel.js";
@@ -20,7 +20,7 @@ export function openCityPanel(city, ctx) {
   let districts = "";
   if (city.id === "AZ-BA" && w.cp.baku?.length) {
     const rows = [...w.cp.baku].sort((a, b) => b.population - a.population);
-    districts = `<table class="cp-table"><thead><tr><th>${t("Rayon")}</th><th class="n">${t("Əhali")}</th><th class="n">km²</th><th class="n">${t("nəfər/km²")}</th></tr></thead><tbody>
+    districts = `<table class="cp-table"><thead><tr><th>${t("Rayon")}</th><th class="n">${t("Əhali")}</th><th class="n">${KM2}</th><th class="n">${t("nəfər/km²")}</th></tr></thead><tbody>
       ${rows.map((d) => `<tr><td>${esc(d.name)}</td><td class="n">${int(d.population)}</td><td class="n">${int(d.area_km2)}</td><td class="n">${dec(d.density, 0)}</td></tr>`).join("")}
       </tbody></table>${dskSource(date)}`;
   }

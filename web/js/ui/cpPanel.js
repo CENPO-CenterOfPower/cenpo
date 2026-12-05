@@ -1,5 +1,5 @@
 // CenPo panel building blocks: official figures (DSK), relief summary (estimate), notes and source lines.
-import { esc, int, dec, signedPct, compact, money } from "../format.js";
+import { esc, int, dec, signedPct, compact, money, KM2, METRE } from "../format.js";
 import { t, LANG, COMMA } from "../i18n.js";
 
 export const TAG = {
@@ -16,8 +16,8 @@ export function figs(o, { accent = true } = {}) {
   const p19 = o.population_2019 != null ? `2019: ${int(o.population_2019)}` : t("2019: rəqəm yoxdur");
   return `<div class="cp-figs">
     <div class="cp-fig ${accent ? "accent" : ""}"><div class="l">${esc(t("Əhali"))}</div><div class="v">${esc(compact(o.population))}</div><div class="d">${esc(t("{n} nəfər", { n: int(o.population) }))}</div></div>
-    <div class="cp-fig"><div class="l">${esc(t("Ərazi"))}</div><div class="v">${int(o.area_km2)}<small>km²</small></div><div class="d">DSK</div></div>
-    <div class="cp-fig"><div class="l">${esc(t("Sıxlıq"))}</div><div class="v">${dec(o.density, o.density >= 100 ? 0 : 1)}<small>/km²</small></div><div class="d">${esc(t("nəfər"))}</div></div>
+    <div class="cp-fig"><div class="l">${esc(t("Ərazi"))}</div><div class="v">${int(o.area_km2)}<small>${KM2}</small></div><div class="d">DSK</div></div>
+    <div class="cp-fig"><div class="l">${esc(t("Sıxlıq"))}</div><div class="v">${dec(o.density, o.density >= 100 ? 0 : 1)}<small>/${KM2}</small></div><div class="d">${esc(t("nəfər"))}</div></div>
   </div>
   <div class="cp-figs" style="margin-top:6px;grid-template-columns:1fr">
     <div class="cp-fig"><div class="l">${esc(t("Dəyişiklik, 2019 → 2026"))}</div><div class="v">${ch == null ? "–" : signedPct(ch)}</div><div class="d ${chCls}">${esc(p19)}</div></div>
@@ -60,8 +60,8 @@ export function relief(r) {
   if (!r) return `<p class="muted">${esc(t("Bu vahid xəritədə çəkilməyib."))}</p>`;
   const m = Math.round(r.mountain_share * 100);
   return `<div class="cp-figs">
-    <div class="cp-fig"><div class="l">${esc(t("Orta hündürlük"))}</div><div class="v">${int(r.elev_mean)}<small>m</small></div></div>
-    <div class="cp-fig"><div class="l">${esc(t("Ən hündür nöqtə"))}</div><div class="v">${int(r.elev_max)}<small>m</small></div></div>
+    <div class="cp-fig"><div class="l">${esc(t("Orta hündürlük"))}</div><div class="v">${int(r.elev_mean)}<small>${METRE}</small></div></div>
+    <div class="cp-fig"><div class="l">${esc(t("Ən hündür nöqtə"))}</div><div class="v">${int(r.elev_max)}<small>${METRE}</small></div></div>
     <div class="cp-fig"><div class="l">${esc(t("Dağlıq hissə"))}</div><div class="v">${m}<small>%</small></div></div>
   </div>
   <div class="cp-src">${TAG.estimate} ${esc(t("Altıbucaqlılar üzrə: NASA/GEBCO (1′), ETOPO1. Ən hündür nöqtə 1′ şəbəkədə ölçülür, ona görə zirvələrdən aşağıdır."))}</div>`;

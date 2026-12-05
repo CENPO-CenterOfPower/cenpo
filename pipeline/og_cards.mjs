@@ -1,4 +1,4 @@
-// Share images (1200×630 JPEG) for the static pages: one per city/rayon, economic region and fact, in AZ, EN, TR and ZH.
+// Share images (1200×630 JPEG) for the static pages: one per city/rayon, economic region and fact, in AZ, EN, TR, ZH and RU.
 // Reads build/og-cards.json written by pipeline/build_pages.py and renders each card with Playwright.
 // Chinese text uses Noto Sans CJK SC from the system (fonts-noto-cjk); the Latin brand faces come first.
 //
@@ -16,13 +16,13 @@ const web = resolve(process.argv[2] || "web");
 const root = dirname(web);
 const only = process.argv[3] ? new Set(process.argv[3].split(",")) : null;
 const cards = JSON.parse(readFileSync(join(root, "build", "og-cards.json"), "utf8")).filter((c) => !only || only.has(c.lang));
-const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans" };
+const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru" };
 const TAGS = { az: { official: "Rəsmi", estimate: "Təxmin" }, en: { official: "Official", estimate: "Estimate" },
-  tr: { official: "Resmî", estimate: "Tahmin" }, zh: { official: "官方", estimate: "估算" } };
+  tr: { official: "Resmî", estimate: "Tahmin" }, zh: { official: "官方", estimate: "估算" }, ru: { official: "Официально", estimate: "Оценка" } };
 const fontDirs = [join(root, "build", "node_modules", "@fontsource"), process.env.FONTSOURCE_DIR].filter(Boolean);
 const fontDir = fontDirs.find((d) => existsSync(join(d, "montserrat")));
 if (!fontDir) throw new Error("brand fonts missing: npm i --prefix build @fontsource/montserrat @fontsource/ibm-plex-sans");
-const face = (family, pkg, w) => ["latin", "latin-ext"].map((s) =>
+const face = (family, pkg, w) => ["latin", "latin-ext", "cyrillic", "cyrillic-ext"].map((s) =>
   `@font-face{font-family:"${family}";font-weight:${w};src:url("file://${fontDir}/${pkg}/files/${pkg}-${s}-${w}-normal.woff2") format("woff2");}`).join("");
 const fonts = [face("Montserrat", "montserrat", 600), face("Montserrat", "montserrat", 700),
   face("IBM Plex Sans", "ibm-plex-sans", 400), face("IBM Plex Sans", "ibm-plex-sans", 500), face("IBM Plex Sans", "ibm-plex-sans", 600)].join("");

@@ -1,19 +1,20 @@
 """Static pages for search engines, AI crawlers and sharing.
 
-One page per city/rayon (75) and economic region (13; Bakı is both and keeps its city page) in four languages
-(Azerbaijani, English, Turkish, Chinese), plus indexes, rankings, facts, an open-data page, CSV downloads, sitemap.xml,
+One page per city/rayon (75) and economic region (13; Bakı is both and keeps its city page) in five languages
+(Azerbaijani, English, Turkish, Chinese, Russian), plus indexes, rankings, facts, an open-data page, CSV downloads, sitemap.xml,
 robots.txt and llms.txt. Everything is generated from web/data/*.json, so the pages say exactly what the map says, with
 the same "Rəsmi" / "Təxmin" tags.
 
     python3 -I pipeline/build_pages.py web      # pages, CSVs, sitemap, robots, llms.txt, build/og-cards.json
     node pipeline/og_cards.mjs web              # share images listed in build/og-cards.json (Playwright)
-    node pipeline/posters.mjs web               # /az/, /en/, /tr/, /zh/ previews (og/<lang>/landing.jpg) and map posters
+    node pipeline/posters.mjs web               # /az/, /en/, /tr/, /zh/, /ru/ previews (og/<lang>/landing.jpg) and map posters
 
-The map app keeps "/" (its language: ?lang=az|en|tr|zh); pages live under /az/, /en/, /tr/ and /zh/.
+The map app keeps "/" (its language: ?lang=az|en|tr|zh|ru); pages live under /az/, /en/, /tr/, /zh/ and /ru/.
 
 Place names: the official Azerbaijani name in AZ and TR, the official English romanisation (DSK's English tables) in EN
-and ZH, and 巴库 for Bakı in ZH (its long-established Chinese name). Generic words (rayon, city, economic region) are
-translated; no other names are used.
+and ZH, 巴库 for Bakı in ZH (its long-established Chinese name), and in RU the names of official Azerbaijani Russian
+usage (Шекинский район, Ханкенди; RU below). Generic words (rayon, city, economic region) are translated; no other
+names are used.
 """
 
 from __future__ import annotations
@@ -31,11 +32,11 @@ WEB = Path(sys.argv[1] if len(sys.argv) > 1 else "web")
 ROOT = WEB.parent
 DATA = WEB / "data"
 OUT_CARDS = ROOT / "build" / "og-cards.json"
-LANGS = ("az", "en", "tr", "zh")
-HREFLANG = {"az": "az", "en": "en", "tr": "tr", "zh": "zh-Hans"}
-LANG_LABEL = {"az": "AZ", "en": "EN", "tr": "TR", "zh": "中文"}
-LANG_NAME = {"az": "Azərbaycanca", "en": "English", "tr": "Türkçe", "zh": "简体中文"}
-LOCALE = {"az": "az_AZ", "en": "en_GB", "tr": "tr_TR", "zh": "zh_CN"}
+LANGS = ("az", "en", "tr", "zh", "ru")
+HREFLANG = {"az": "az", "en": "en", "tr": "tr", "zh": "zh-Hans", "ru": "ru"}
+LANG_LABEL = {"az": "AZ", "en": "EN", "tr": "TR", "zh": "中文", "ru": "RU"}
+LANG_NAME = {"az": "Azərbaycanca", "en": "English", "tr": "Türkçe", "zh": "简体中文", "ru": "Русский"}
+LOCALE = {"az": "az_AZ", "en": "en_GB", "tr": "tr_TR", "zh": "zh_CN", "ru": "ru_RU"}
 X_DEFAULT = "en"  # for readers whose language is none of the four
 NBSP = " "
 
@@ -84,11 +85,75 @@ def az_full(u) -> str:
 ZH_UNIT = {"AZ-BA": "巴库"}   # long-established Chinese names; every other place keeps its official romanisation
 ZH_REGION = {"01": "巴库"}
 
+# Russian: the names of official Azerbaijani Russian usage (the decree of 07.07.2021, AZERTAC): short name, full name
+RU_UNIT = {
+    "AZ-BA": ("Баку", "Баку"), "AZ-NV": ("Нахчыван", "Нахчыван"), "AZ-BAB": ("Бабек", "Бабекский район"),
+    "AZ-CUL": ("Джульфа", "Джульфинский район"), "AZ-KAN": ("Кенгерли", "Кенгерлинский район"),
+    "AZ-ORD": ("Ордубад", "Ордубадский район"), "AZ-SAD": ("Садарак", "Садаракский район"),
+    "AZ-SAH": ("Шахбуз", "Шахбузский район"), "AZ-SAR": ("Шарур", "Шарурский район"), "AZ-SM": ("Сумгайыт", "Сумгайыт"),
+    "AZ-ABS": ("Абшерон", "Абшеронский район"), "AZ-XIZ": ("Хызы", "Хызинский район"), "AZ-AGU": ("Агсу", "Агсуинский район"),
+    "AZ-ISM": ("Исмаиллы", "Исмаиллинский район"), "AZ-QOB": ("Гобустан", "Гобустанский район"),
+    "AZ-SMI": ("Шамахы", "Шамахинский район"), "AZ-GA": ("Гянджа", "Гянджа"), "AZ-NA": ("Нафталан", "Нафталан"),
+    "AZ-DAS": ("Дашкесан", "Дашкесанский район"), "AZ-GOR": ("Геранбой", "Геранбойский район"),
+    "AZ-GYG": ("Гёйгёль", "Гёйгёльский район"), "AZ-SMX": ("Самух", "Самухский район"), "AZ-XA": ("Ханкенди", "Ханкенди"),
+    "AZ-AGC": ("Агджабеди", "Агджабединский район"), "AZ-AGM": ("Агдам", "Агдамский район"),
+    "AZ-BAR": ("Барда", "Бардинский район"), "AZ-FUZ": ("Физули", "Физулинский район"),
+    "AZ-XCI": ("Ходжалы", "Ходжалинский район"), "AZ-XVD": ("Ходжавенд", "Ходжавендский район"),
+    "AZ-SUS": ("Шуша", "Шушинский район"), "AZ-TAR": ("Тертер", "Тертерский район"),
+    "AZ-AGA": ("Агстафа", "Агстафинский район"), "AZ-GAD": ("Гедабек", "Гедабекский район"),
+    "AZ-QAZ": ("Газах", "Газахский район"), "AZ-SKR": ("Шамкир", "Шамкирский район"), "AZ-TOV": ("Товуз", "Товузский район"),
+    "AZ-XAC": ("Хачмаз", "Хачмазский район"), "AZ-QBA": ("Губа", "Губинский район"), "AZ-QUS": ("Гусар", "Гусарский район"),
+    "AZ-SIY": ("Сиязань", "Сиязаньский район"), "AZ-SBN": ("Шабран", "Шабранский район"),
+    "AZ-AST": ("Астара", "Астаринский район"), "AZ-CAL": ("Джалилабад", "Джалилабадский район"),
+    "AZ-LER": ("Лерик", "Лерикский район"), "AZ-LAN": ("Ленкорань", "Ленкоранский район"),
+    "AZ-MAS": ("Масаллы", "Масаллинский район"), "AZ-YAR": ("Ярдымлы", "Ярдымлинский район"),
+    "AZ-MI": ("Мингечевир", "Мингечевир"), "AZ-AGS": ("Агдаш", "Агдашский район"), "AZ-GOY": ("Гёйчай", "Гёйчайский район"),
+    "AZ-KUR": ("Кюрдамир", "Кюрдамирский район"), "AZ-UCA": ("Уджар", "Уджарский район"), "AZ-YEV": ("Евлах", "Евлахский район"),
+    "AZ-ZAR": ("Зардаб", "Зардабский район"), "AZ-BEY": ("Бейляган", "Бейляганский район"),
+    "AZ-IMI": ("Имишли", "Имишлинский район"), "AZ-SAT": ("Саатлы", "Саатлинский район"),
+    "AZ-SAB": ("Сабирабад", "Сабирабадский район"), "AZ-BAL": ("Балакен", "Балакенский район"), "AZ-QAX": ("Гах", "Гахский район"),
+    "AZ-QAB": ("Габала", "Габалинский район"), "AZ-OGU": ("Огуз", "Огузский район"), "AZ-SAK": ("Шеки", "Шекинский район"),
+    "AZ-ZAQ": ("Загатала", "Загатальский район"), "AZ-CAB": ("Джебраил", "Джебраильский район"),
+    "AZ-KAL": ("Кельбаджар", "Кельбаджарский район"), "AZ-QBI": ("Губадлы", "Губадлинский район"),
+    "AZ-LAC": ("Лачин", "Лачинский район"), "AZ-ZAN": ("Зангилан", "Зангиланский район"), "AZ-SR": ("Ширван", "Ширван"),
+    "AZ-BIL": ("Билясувар", "Билясуварский район"), "AZ-HAC": ("Гаджигабул", "Гаджигабульский район"),
+    "AZ-NEF": ("Нефтчала", "Нефтчалинский район"), "AZ-SAL": ("Сальян", "Сальянский район"), "CP-AGD": ("Агдере", "Агдеринский район"),
+}
+RU_REGION = {
+    "01": ("Баку", "Бакинский экономический район"), "02": ("Нахчыван", "Нахчыванский экономический район"),
+    "03": ("Абшерон–Хызы", "Абшерон-Хызинский экономический район"), "04": ("Нагорный Ширван", "Нагорно-Ширванский экономический район"),
+    "05": ("Гянджа–Дашкесан", "Гянджа-Дашкесанский экономический район"), "06": ("Карабах", "Карабахский экономический район"),
+    "07": ("Газах–Товуз", "Газах-Товузский экономический район"), "08": ("Губа–Хачмаз", "Губа-Хачмазский экономический район"),
+    "09": ("Ленкорань–Астара", "Ленкорань-Астаринский экономический район"), "10": ("Центральный Аран", "Центрально-Аранский экономический район"),
+    "11": ("Мил–Мугань", "Мил-Муганский экономический район"), "12": ("Шеки–Загатала", "Шеки-Загатальский экономический район"),
+    "13": ("Восточный Зангезур", "Восточно-Зангезурский экономический район"), "14": ("Ширван–Сальян", "Ширван-Сальянский экономический район"),
+}
+# Bakı's 12 city districts: Azerbaijani name → Russian adjective (Сабунчинский район)
+RU_BAKU = {"Binəqədi": "Бинагадинский", "Xətai": "Хатаинский", "Xəzər": "Хазарский", "Qaradağ": "Гарадагский",
+           "Nərimanov": "Наримановский", "Nəsimi": "Насиминский", "Nizami": "Низаминский", "Pirallahı": "Пираллахинский",
+           "Sabunçu": "Сабунчинский", "Səbail": "Сабаильский", "Suraxanı": "Сураханский", "Yasamal": "Ясамальский"}
+
+
+def ru_plural(n, forms):
+    """forms: (1, 2–4, 5+): ("манат", "маната", "манатов")."""
+    n = abs(int(n)) % 100
+    if 11 <= n <= 14:
+        return forms[2]
+    n %= 10
+    return forms[0] if n == 1 else forms[1] if 2 <= n <= 4 else forms[2]
+
+
+RU_PEOPLE = ("человек", "человека", "человек")
+RU_MANAT = ("манат", "маната", "манатов")
+RU_CD = ("город и район", "города и района", "городов и районов")
+
 
 def uname(u, lang) -> str:
-    """Short name: Şəki / Shaki / Şəki / Shaki."""
+    """Short name: Şəki / Shaki / Şəki / Shaki / Шеки."""
     if lang in ("az", "tr"):
         return u["name"]
+    if lang == "ru":
+        return RU_UNIT[u["code"]][0]
     if lang == "zh" and u["code"] in ZH_UNIT:
         return ZH_UNIT[u["code"]]
     return en_name(u)
@@ -103,6 +168,8 @@ def ufull(u, lang) -> str:
         return en_full(u)
     if lang == "tr":
         return u["name"] if city else f"{u['name']} rayonu"
+    if lang == "ru":
+        return RU_UNIT[u["code"]][1]
     n = uname(u, "zh")
     return n if city else f"{n} 区"
 
@@ -110,6 +177,8 @@ def ufull(u, lang) -> str:
 def rname(s, lang) -> str:
     if lang in ("az", "tr"):
         return s["name"]
+    if lang == "ru":
+        return RU_REGION[s["fips"]][0]
     if lang == "zh" and s["fips"] in ZH_REGION:
         return ZH_REGION[s["fips"]]
     return s["name_en"]
@@ -122,6 +191,8 @@ def rfull(s, lang) -> str:
         return f"{s['name_en']} economic region"
     if lang == "tr":
         return f"{s['name']} ekonomik bölgesi"
+    if lang == "ru":
+        return RU_REGION[s["fips"]][1]
     return f"{ZH_REGION[s['fips']]}经济区" if s["fips"] in ZH_REGION else f"{s['name_en']} 经济区"
 
 
@@ -135,8 +206,10 @@ def region_en(s) -> str:
 
 UNIT_SLUG = {"az": {u["code"]: slugify(u["name"]) for u in UNITS}, "en": {u["code"]: slugify(en_name(u)) for u in UNITS}}
 REGION_SLUG = {"az": {s["fips"]: slugify(s["name"]) for s in STATES}, "en": {s["fips"]: slugify(s["name_en"]) for s in STATES}}
-UNIT_SLUG["tr"], UNIT_SLUG["zh"] = UNIT_SLUG["az"], UNIT_SLUG["en"]
-REGION_SLUG["tr"], REGION_SLUG["zh"] = REGION_SLUG["az"], REGION_SLUG["en"]
+UNIT_SLUG["tr"], UNIT_SLUG["zh"], UNIT_SLUG["ru"] = UNIT_SLUG["az"], UNIT_SLUG["en"], UNIT_SLUG["en"]
+REGION_SLUG["tr"], REGION_SLUG["zh"], REGION_SLUG["ru"] = REGION_SLUG["az"], REGION_SLUG["en"], REGION_SLUG["en"]
+assert set(RU_UNIT) == {u["code"] for u in UNITS}, "RU_UNIT must name every unit"
+assert set(RU_REGION) == {s["fips"] for s in STATES}, "RU_REGION must name every economic region"
 BAKU_FIPS = "01"  # Bakı is a city and an economic region at once: the city page serves both
 
 PATHS = {
@@ -148,6 +221,8 @@ PATHS = {
            "data": "/tr/acik-veri/"},
     "zh": {"index": "/zh/", "region": "/zh/region/{}/", "rank": "/zh/ranking/{}/", "facts": "/zh/facts/",
            "data": "/zh/data/"},
+    "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
+           "data": "/ru/data/"},
 }
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
@@ -183,7 +258,7 @@ def zh_space(text: str) -> str:
     return _ZH_GAP.sub(" ", text)
 
 
-SEP = {"az": (NBSP, ","), "en": (",", "."), "tr": (".", ","), "zh": (",", ".")}  # thousands, decimal
+SEP = {"az": (NBSP, ","), "en": (",", "."), "tr": (".", ","), "zh": (",", "."), "ru": (NBSP, ",")}  # thousands, decimal
 
 
 def num(x, lang, d=0) -> str:
@@ -212,17 +287,35 @@ def rate(x, lang, d=1) -> str:  # already a percent (5.2 → 5,2%)
     return "–" if x is None else _pc(num(x, lang, d), lang)
 
 
-CUR = {"az": "₼", "en": "AZN", "tr": "manat", "zh": "马纳特"}
+CUR = {"az": "₼", "en": "AZN", "tr": "manat", "zh": "马纳特", "ru": "манатов"}
+
+
+def azn_gen(x, lang, d=0) -> str:
+    """After a Russian preposition (с, до, около) the noun is genitive plural: до 1 103 манатов."""
+    if lang == "ru" and x is not None:
+        return f"{num(x, lang, d)}{NBSP}{RU_MANAT[2] if d == 0 else RU_MANAT[1]}"
+    return azn(x, lang, d)
 
 
 def azn(x, lang, d=0) -> str:
     if x is None:
         return "–"
+    if lang == "ru":  # 1 манат, 3 маната, 5 манатов; a fraction takes "маната"
+        word = ru_plural(round(x), RU_MANAT) if d == 0 else RU_MANAT[1]
+        return f"{num(x, lang, d)}{NBSP}{word}"
     return f"{num(x, lang, d)}{CUR[lang]}" if lang == "zh" else f"{num(x, lang, d)}{NBSP}{CUR[lang]}"
 
 
+def azn_card(x, lang) -> str:
+    """A stat card's big figure: Russian takes the manat sign there (699 ₼); 699 манатов does not fit the card."""
+    if lang == "ru" and x is not None:
+        return f"{num(x, lang)}{NBSP}₼"
+    return azn(x, lang)
+
+
 BIG = {"az": (("mlrd", 1e9), ("mln", 1e6), ("min", 1e3)), "en": (("bn", 1e9), ("mn", 1e6), ("k", 1e3)),
-       "tr": (("milyar", 1e9), ("milyon", 1e6), ("bin", 1e3)), "zh": (("亿", 1e8), ("万", 1e4))}
+       "tr": (("milyar", 1e9), ("milyon", 1e6), ("bin", 1e3)), "zh": (("亿", 1e8), ("万", 1e4)),
+       "ru": (("млрд", 1e9), ("млн", 1e6), ("тыс.", 1e3))}
 
 
 def big_azn(x, lang) -> str:
@@ -248,6 +341,8 @@ def ordinal(n: int, lang: str) -> str:
         return f"{n}."
     if lang == "zh":
         return f"第{n}"
+    if lang == "ru":
+        return f"{n}-е"
     last = n % 10
     if last:
         suf = {1: "ci", 2: "ci", 3: "cü", 4: "cü", 5: "ci", 6: "cı", 7: "ci", 8: "ci", 9: "cu"}[last]
@@ -265,7 +360,9 @@ def year_az(y: int) -> str:  # "2025-ci", "2019-cu"
 MONTHS = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                  "November", "December"],
           "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
-                 "Aralık"]}
+                 "Aralık"],
+          "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября",
+                 "декабря"]}
 
 
 def date_l(d: str, lang: str) -> str:
@@ -278,6 +375,8 @@ def date_l(d: str, lang: str) -> str:
         return d
     if lang == "zh":
         return f"{yy}年{mm}月{dd}日"
+    if lang == "ru":
+        return f"{dd}\u00a0{MONTHS['ru'][mm - 1]} {yy}\u00a0г."  # no-break spaces: 1 января 2026 г. stays on one line
     return f"{dd} {MONTHS[lang][mm - 1]} {yy}"
 
 
@@ -313,77 +412,85 @@ def rl(u, k):
     return (u.get("relief") or {}).get(k)
 
 
+def km2(lang):  # Russian writes км², м
+    return "км²" if lang == "ru" else "km²"
+
+
+def mtr(lang):
+    return "м" if lang == "ru" else "m"
+
+
 def _dens(v, l):
-    return f"{num(v, l, 0 if v >= 100 else 1)}{NBSP}/km²"
+    return f"{num(v, l, 0 if v >= 100 else 1)}{NBSP}/{km2(l)}"
 
 
 IND = [
     dict(key="population", get=lambda u: u.get("population"), tag="official", fmt=lambda v, l: num(v, l),
-         label={"az": "Əhali", "en": "Population", "tr": "Nüfus", "zh": "人口"},
-         slug={"az": "ehali", "en": "population", "tr": "nufus", "zh": "population"},
+         label={"az": "Əhali", "en": "Population", "tr": "Nüfus", "zh": "人口", "ru": "Население"},
+         slug={"az": "ehali", "en": "population", "tr": "nufus", "zh": "population", "ru": "population"},
          desc={"az": f"Əhalinin sayı, {DSK_DATE} vəziyyətinə (DSK).", "en": f"Population on {date_l(DSK_DATE, 'en')} (DSK).",
-               "tr": f"{date_l(DSK_DATE, 'tr')} itibarıyla nüfus (DSK).", "zh": f"截至{date_l(DSK_DATE, 'zh')}的人口（DSK）。"},
+               "tr": f"{date_l(DSK_DATE, 'tr')} itibarıyla nüfus (DSK).", "zh": f"截至{date_l(DSK_DATE, 'zh')}的人口（DSK）。", "ru": f"Численность населения на {date_l(DSK_DATE, 'ru')} (DSK)."},
          lens="density"),
     dict(key="density", get=lambda u: u.get("density"), tag="official", fmt=_dens,
-         label={"az": "Əhalinin sıxlığı", "en": "Population density", "tr": "Nüfus yoğunluğu", "zh": "人口密度"},
-         slug={"az": "sixliq", "en": "density", "tr": "nufus-yogunlugu", "zh": "density"},
+         label={"az": "Əhalinin sıxlığı", "en": "Population density", "tr": "Nüfus yoğunluğu", "zh": "人口密度", "ru": "Плотность населения"},
+         slug={"az": "sixliq", "en": "density", "tr": "nufus-yogunlugu", "zh": "density", "ru": "density"},
          desc={"az": "Km²-ə düşən əhali (DSK).", "en": "People per km² (DSK).", "tr": "Kilometrekare başına düşen nüfus (DSK).",
-               "zh": "每平方公里人口（DSK）。"},
+               "zh": "每平方公里人口（DSK）。", "ru": "Число жителей на 1 км² (DSK)."},
          lens="density"),
     dict(key="change", get=lambda u: u.get("change"), tag="official", fmt=lambda v, l: pct(v, l, 1, signed=True),
          label={"az": "Əhali dəyişikliyi, 2019→2026", "en": "Population change, 2019→2026", "tr": "Nüfus değişimi, 2019→2026",
-                "zh": "人口变化，2019→2026"},
-         slug={"az": "ehali-deyisikliyi", "en": "population-change", "tr": "nufus-degisimi", "zh": "population-change"},
+                "zh": "人口变化，2019→2026", "ru": "Изменение численности населения, 2019→2026"},
+         slug={"az": "ehali-deyisikliyi", "en": "population-change", "tr": "nufus-degisimi", "zh": "population-change", "ru": "population-change"},
          desc={"az": "2019-cu il siyahıyaalmasından 01.01.2026-ya qədər (DSK).", "en": "From the 2019 census to 1 January 2026 (DSK).",
-               "tr": "2019 nüfus sayımından 1 Ocak 2026'ya kadar (DSK).", "zh": "从2019年人口普查到2026年1月1日（DSK）。"},
+               "tr": "2019 nüfus sayımından 1 Ocak 2026'ya kadar (DSK).", "zh": "从2019年人口普查到2026年1月1日（DSK）。", "ru": "С переписи 2019 года по 1 января 2026\u00a0г. (DSK)."},
          lens="change"),
     dict(key="wage", get=lambda u: e(u, "wage"), tag="official", fmt=lambda v, l: azn(v, l),
          label={"az": f"Orta aylıq nominal əmək haqqı, {EY}", "en": f"Average monthly nominal wage, {EY}",
-                "tr": f"Ortalama aylık nominal ücret, {EY}", "zh": f"月均名义工资，{EY}年"},
-         slug={"az": "emek-haqqi", "en": "wages", "tr": "ucretler", "zh": "wages"},
+                "tr": f"Ortalama aylık nominal ücret, {EY}", "zh": f"月均名义工资，{EY}年", "ru": f"Средняя месячная номинальная зарплата, {EY}"},
+         slug={"az": "emek-haqqi", "en": "wages", "tr": "ucretler", "zh": "wages", "ru": "wages"},
          desc={"az": "DSK açıq data, cədvəl DT_AB_080.", "en": "DSK open data, table DT_AB_080.",
-               "tr": "DSK açık verisi, tablo DT_AB_080.", "zh": "DSK开放数据，表DT_AB_080。"},
+               "tr": "DSK açık verisi, tablo DT_AB_080.", "zh": "DSK开放数据，表DT_AB_080。", "ru": "Открытые данные DSK, таблица DT_AB_080."},
          lens="wage"),
     dict(key="unemployment", get=lambda u: e(u, "unemployment"), tag="official", fmt=lambda v, l: rate(v, l),
          label={"az": f"İşsizlik səviyyəsi, {EY}", "en": f"Unemployment rate, {EY}", "tr": f"İşsizlik oranı, {EY}",
-                "zh": f"失业率，{EY}年"},
-         slug={"az": "issizlik", "en": "unemployment", "tr": "issizlik", "zh": "unemployment"},
+                "zh": f"失业率，{EY}年", "ru": f"Уровень безработицы, {EY}"},
+         slug={"az": "issizlik", "en": "unemployment", "tr": "issizlik", "zh": "unemployment", "ru": "unemployment"},
          desc={"az": "DSK açıq data, cədvəl DT_AB_076.", "en": "DSK open data, table DT_AB_076.",
-               "tr": "DSK açık verisi, tablo DT_AB_076.", "zh": "DSK开放数据，表DT_AB_076。"},
+               "tr": "DSK açık verisi, tablo DT_AB_076.", "zh": "DSK开放数据，表DT_AB_076。", "ru": "Открытые данные DSK, таблица DT_AB_076."},
          lens="unemployment"),
     dict(key="income_pc", get=lambda u: e(u, "income_pc"), tag="estimate", fmt=lambda v, l: azn(v, l),
          label={"az": f"Adambaşına gəlir, ayda, {EY}", "en": f"Income per person, monthly, {EY}",
-                "tr": f"Kişi başına gelir, aylık, {EY}", "zh": f"人均收入（每月），{EY}年"},
-         slug={"az": "gelir", "en": "income", "tr": "gelir", "zh": "income"},
+                "tr": f"Kişi başına gelir, aylık, {EY}", "zh": f"人均收入（每月），{EY}年", "ru": f"Доход на душу населения, в месяц, {EY}"},
+         slug={"az": "gelir", "en": "income", "tr": "gelir", "zh": "income", "ru": "income"},
          desc={"az": "CenPo hesablaması: əhalinin gəlirləri (DSK, DT_BA_362) ÷ əhali ÷ 12.",
                "en": "CenPo calculation: population income (DSK, DT_BA_362) ÷ population ÷ 12.",
                "tr": "CenPo hesaplaması: nüfusun gelirleri (DSK, DT_BA_362) ÷ nüfus ÷ 12.",
-               "zh": "CenPo计算：居民收入（DSK，DT_BA_362）÷ 人口 ÷ 12。"},
+               "zh": "CenPo计算：居民收入（DSK，DT_BA_362）÷ 人口 ÷ 12。", "ru": "Расчёт CenPo: доходы населения (DSK, DT_BA_362) ÷ население ÷ 12."},
          lens="income"),
     dict(key="trade_pc", get=lambda u: e(u, "trade_pc"), tag="estimate", fmt=lambda v, l: azn(v, l),
          label={"az": f"Adambaşına pərakəndə ticarət, ildə, {EY}", "en": f"Retail trade per person, yearly, {EY}",
-                "tr": f"Kişi başına perakende ticaret, yıllık, {EY}", "zh": f"人均零售额（每年），{EY}年"},
-         slug={"az": "ticaret", "en": "retail-trade", "tr": "perakende-ticaret", "zh": "retail-trade"},
+                "tr": f"Kişi başına perakende ticaret, yıllık, {EY}", "zh": f"人均零售额（每年），{EY}年", "ru": f"Розничная торговля на душу населения, в год, {EY}"},
+         slug={"az": "ticaret", "en": "retail-trade", "tr": "perakende-ticaret", "zh": "retail-trade", "ru": "retail-trade"},
          desc={"az": "CenPo hesablaması: pərakəndə ticarət dövriyyəsi (DSK, DT_BG_025) ÷ əhali.",
                "en": "CenPo calculation: retail trade turnover (DSK, DT_BG_025) ÷ population.",
                "tr": "CenPo hesaplaması: perakende ticaret hacmi (DSK, DT_BG_025) ÷ nüfus.",
-               "zh": "CenPo计算：零售贸易额（DSK，DT_BG_025）÷ 人口。"},
+               "zh": "CenPo计算：零售贸易额（DSK，DT_BG_025）÷ 人口。", "ru": "Расчёт CenPo: оборот розничной торговли (DSK, DT_BG_025) ÷ население."},
          lens="trade"),
     dict(key="investment_pc", get=lambda u: e(u, "investment_pc"), tag="estimate", fmt=lambda v, l: azn(v, l),
          label={"az": f"Adambaşına investisiya, ildə, {EY}", "en": f"Fixed-capital investment per person, yearly, {EY}",
-                "tr": f"Kişi başına sabit sermaye yatırımı, yıllık, {EY}", "zh": f"人均固定资产投资（每年），{EY}年"},
-         slug={"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment"},
+                "tr": f"Kişi başına sabit sermaye yatırımı, yıllık, {EY}", "zh": f"人均固定资产投资（每年），{EY}年", "ru": f"Инвестиции в основной капитал на душу населения, в год, {EY}"},
+         slug={"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"},
          desc={"az": "CenPo hesablaması: əsas kapitala investisiyalar (DSK, DT_BE_039–118) ÷ əhali.",
                "en": "CenPo calculation: fixed-capital investment (DSK, DT_BE_039–118) ÷ population.",
                "tr": "CenPo hesaplaması: sabit sermaye yatırımları (DSK, DT_BE_039–118) ÷ nüfus.",
-               "zh": "CenPo计算：固定资产投资（DSK，DT_BE_039–118）÷ 人口。"},
+               "zh": "CenPo计算：固定资产投资（DSK，DT_BE_039–118）÷ 人口。", "ru": "Расчёт CenPo: инвестиции в основной капитал (DSK, DT_BE_039–118) ÷ население."},
          lens="investment"),
-    dict(key="elev_mean", get=lambda u: rl(u, "elev_mean"), tag="estimate", fmt=lambda v, l: f"{num(v, l)}{NBSP}m",
-         label={"az": "Orta hündürlük", "en": "Mean elevation", "tr": "Ortalama rakım", "zh": "平均海拔"},
-         slug={"az": "hundurluk", "en": "elevation", "tr": "rakim", "zh": "elevation"},
+    dict(key="elev_mean", get=lambda u: rl(u, "elev_mean"), tag="estimate", fmt=lambda v, l: f"{num(v, l)}{NBSP}{mtr(l)}",
+         label={"az": "Orta hündürlük", "en": "Mean elevation", "tr": "Ortalama rakım", "zh": "平均海拔", "ru": "Средняя высота"},
+         slug={"az": "hundurluk", "en": "elevation", "tr": "rakim", "zh": "elevation", "ru": "elevation"},
          desc={"az": "Altıbucaqlılar üzrə orta (NASA/GEBCO 1′, ETOPO1).", "en": "Mean over the map's hexagons (NASA/GEBCO 1′, ETOPO1).",
                "tr": "Haritanın altıgenleri üzerinden ortalama (NASA/GEBCO 1′, ETOPO1).",
-               "zh": "按地图六边形计算的平均值（NASA/GEBCO 1′，ETOPO1）。"},
+               "zh": "按地图六边形计算的平均值（NASA/GEBCO 1′，ETOPO1）。", "ru": "Среднее по шестиугольникам карты (NASA/GEBCO 1′, ETOPO1)."},
          lens="elev"),
 ]
 IND_BY = {i["key"]: i for i in IND}
@@ -574,6 +681,33 @@ T = {
         "pub_bound": "阿塞拜疆共和国生态与自然资源部",
         "lang_aria": "语言", "stop": "。",
     },
+    "ru": {
+        "map": "Карта", "units": "Города и районы", "ranks": "Рейтинги", "facts": "Знаете ли вы?", "data": "Открытые данные",
+        "open_map": "Открыть на карте", "official": "Официально", "estimate": "Оценка",
+        "tag_official": "Официальные данные Государственного статистического комитета (DSK)",
+        "tag_estimate": "Расчёт CenPo; методика — на странице «Открытые данные»",
+        "slogan": "Открытая дверь в Азербайджан", "about": "Атлас открытых данных Азербайджана",
+        "foot": "Тексты и расчёты CenPo открыты по лицензии CC BY 4.0; данные DSK — CC0 и условия DSK, границы — CC BY. "
+                "Код открыт (MIT).",
+        "indicator": "Показатель", "value": "Значение", "place": "Место", "source": "Источник", "of": "из {n}",
+        "region_word": "Экономический район", "members": "Города и районы", "neighbours": "Соседние города и районы",
+        "sources_h": "Источники", "built": "Страница создана {d} из данных карты.", "home": "CenPo",
+        "all_figures": "Все показатели", "city": "Город", "district": "Район", "cd": "Город, район",
+        "pop": "Население", "pop2019": "Население, перепись 2019\u00a0г.", "area": "Площадь", "density": "Плотность", "wage": "Зарплата",
+        "avg_wage": "Средняя зарплата", "unemp": "Безработица", "n_units": "Городов и районов", "people_suffix": "",
+        "wage_year": "Средняя месячная зарплата, {y}",
+        "totals": {"income": "Доходы населения", "trade": "Оборот розничной торговли", "investment": "Инвестиции в основной капитал"},
+        "nmr_scope": " (Нахчыванская АР)", "elev_max": "Наивысшая точка (сетка 1′)", "mountain": "Доля гор",
+        "lede_unit": "Атлас открытых данных Азербайджана: официальная статистика, карта и источники.",
+        "official_name": "Официальное название: {n}.",
+        "src_dsk": "Население, площадь, плотность: таблица 2.4, {d}", "src_open": " · открытые данные",
+        "src_bound": "Официальные границы, {d} (CC BY)", "src_relief": "Рельеф (оценка)", "method_link": "Методика, файлы и sha256",
+        "more": "Подробнее", "image": "Изображение",
+        "n_of": lambda n: f"{n} {ru_plural(n, ('единица', 'единицы', 'единиц'))}", "div_pop": "население",
+        "pub_dsk": "Государственный статистический комитет Азербайджанской Республики",
+        "pub_bound": "Министерство экологии и природных ресурсов Азербайджанской Республики",
+        "lang_aria": "Язык", "stop": ".",
+    },
 }
 
 FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600"
@@ -702,18 +836,24 @@ NOTES = {
         "en": "The population figure is the population DSK attributes to this district; the number of people actually living "
               "here may differ.",
         "tr": "Nüfus rakamı, DSK'nın bu rayona atfettiği nüfustur; burada fiilen yaşayanların sayısı farklı olabilir.",
-        "zh": "人口数字是DSK归属于该区的人口；实际居住人数可能不同。"},
+        "zh": "人口数字是DSK归属于该区的人口；实际居住人数可能不同。",
+        "ru": "Численность населения — это население, которое DSK относит к этому району; число фактически проживающих здесь "
+              "может отличаться."},
     "Ağdərə rayonu 2023-cü ildə bərpa olunub, 2019-cu il rəqəmləri köhnə sərhədlərlədir. Dəyişiklik Ağdam, Ağdərə, "
     "Kəlbəcər və Tərtər üçün birlikdə hesablanır.": {
         "en": "Aghdara District was re-established in 2023; the 2019 figures use the old boundaries. The change is computed "
               "for Aghdam, Aghdara, Kalbajar and Tartar together.",
         "tr": "Ağdərə rayonu 2023'te yeniden kuruldu; 2019 rakamları eski sınırlara göredir. Değişim Ağdam, Ağdərə, Kəlbəcər "
               "ve Tərtər için birlikte hesaplanır.",
-        "zh": "Aghdara 区于2023年恢复设立；2019年的数字按旧边界统计。人口变化按Aghdam、Aghdara、Kalbajar和Tartar四个区合并计算。"},
+        "zh": "Aghdara 区于2023年恢复设立；2019年的数字按旧边界统计。人口变化按Aghdam、Aghdara、Kalbajar和Tartar四个区合并计算。",
+        "ru": "Агдеринский район восстановлен в 2023 году; данные 2019 года приведены в старых границах. Изменение рассчитывается "
+              "для Агдамского, Агдеринского, Кельбаджарского и Тертерского районов вместе."},
     "Əhali rəqəmləri DSK-nın bu rayonlara aid etdiyi əhalidir; burada faktiki yaşayanların sayı fərqli ola bilər.": {
         "en": "Population figures are those DSK attributes to these districts; the number of people actually living here may differ.",
         "tr": "Nüfus rakamları, DSK'nın bu rayonlara atfettiği nüfustur; burada fiilen yaşayanların sayısı farklı olabilir.",
-        "zh": "人口数字是DSK归属于这些区的人口；实际居住人数可能不同。"},
+        "zh": "人口数字是DSK归属于这些区的人口；实际居住人数可能不同。",
+        "ru": "Численность населения — это население, которое DSK относит к этим районам; число фактически проживающих здесь "
+              "может отличаться."},
 }
 
 
@@ -743,7 +883,7 @@ def figures_table(o, lang, code=None):
     row(t["pop"], f"{num(o.get('population'), lang)}{t['people_suffix']}", "official", f"{dsk}, {date_l(DSK_DATE, lang)}", "population")
     if o.get("population_2019") is not None:
         row(t["pop2019"], num(o["population_2019"], lang), "official", f"{dsk}, 2019", None)
-    row(t["area"], f"{num(o.get('area_km2'), lang)}{NBSP}km²", "official", dsk, None)
+    row(t["area"], f"{num(o.get('area_km2'), lang)}{NBSP}{km2(lang)}", "official", dsk, None)
     row(lab("density"), IND_BY["density"]["fmt"](o.get("density"), lang) if o.get("density") else "–", "official", dsk, "density")
     row(lab("change"), pct(o.get("change"), lang, 1, signed=True), "official", dsk, "change")
     if ec:
@@ -762,8 +902,8 @@ def figures_table(o, lang, code=None):
             row(lab(k), azn(ec.get(k), lang) if ec.get(k) is not None else "–", "estimate", "CenPo", k)
     rel = o.get("relief")
     if rel:
-        row(lab("elev_mean"), f"{num(rel['elev_mean'], lang)}{NBSP}m", "estimate", "NASA/GEBCO", "elev_mean")
-        row(t["elev_max"], f"{num(rel['elev_max'], lang)}{NBSP}m", "estimate", "NASA/GEBCO", None)
+        row(lab("elev_mean"), f"{num(rel['elev_mean'], lang)}{NBSP}{mtr(lang)}", "estimate", "NASA/GEBCO", "elev_mean")
+        row(t["elev_max"], f"{num(rel['elev_max'], lang)}{NBSP}{mtr(lang)}", "estimate", "NASA/GEBCO", None)
         row(t["mountain"], pct(rel.get("mountain_share"), lang, 0), "estimate", "NASA/GEBCO", None)
     head = f"<tr><th>{t['indicator']}</th><th class='n'>{t['value']}</th>" + (f"<th class='n'>{t['place']}</th>" if code else "") \
         + f"<th>{t['source']}</th></tr>"
@@ -779,7 +919,7 @@ def unit_story(u, lang):
     pr = RANKS["population"][0][u["code"]][0]
     ch = u.get("change")
     rel = u.get("relief")
-    dens = IND_BY["density"]["fmt"](u["density"], lang).replace(NBSP + "/km²", "")
+    dens = IND_BY["density"]["fmt"](u["density"], lang).replace(NBSP + "/" + km2(lang), "")
     up, down = (ch is not None and ch > 0.0005), (ch is not None and ch < -0.0005)
     name = ufull(u, lang)
     baku = u["region"] == BAKU_FIPS
@@ -860,6 +1000,33 @@ def unit_story(u, lang):
         if rel:
             p.append(f"Ortalama rakım {num(rel['elev_mean'], lang)} m, en yüksek nokta {num(rel['elev_max'], lang)} m "
                      f"(1′ ızgarada tahmin); dağlık alanların payı {pct(rel.get('mountain_share'), lang, 0)}.")
+    elif lang == "ru":
+        p.append(f"{name} образует Бакинский экономический район." if baku
+                 else f"{name} входит в {rfull(s, lang)} Азербайджана.")
+        p.append(f"На {date_l(DSK_DATE, lang)} население составляло {num(u['population'], lang)} "
+                 f"{ru_plural(u['population'], RU_PEOPLE)} — {ordinal(pr, lang)} место среди {NU} городов и районов страны. "
+                 f"Площадь — {num(u['area_km2'], lang)} км², плотность — {dens} чел./км².")
+        if ch is not None:
+            p.append("С переписи 2019 года население " + (f"выросло на {pct(abs(ch), lang)}." if up
+                     else f"сократилось на {pct(abs(ch), lang)}." if down else "почти не изменилось."))
+        if ec.get("wage") is not None:
+            x = f"В {EY} году средняя месячная номинальная зарплата составила {azn(ec['wage'], lang)} (по стране — {azn(ne.get('wage'), lang)})"
+            if ec.get("unemployment") is not None:
+                x += f", уровень безработицы — {rate(ec['unemployment'], lang)} (по стране — {rate(ne.get('unemployment'), lang)})"
+            p.append(x + ".")
+        if ec.get("scope") == "nmr":
+            p.append("Экономические показатели приведены в целом по Нахчыванской Автономной Республике: DSK не публикует их "
+                     "отдельно по городам и районам.")
+        if ec.get("income_pc") is not None:
+            p.append(f"По расчёту CenPo (итог DSK ÷ население) доход на душу населения составляет {azn(ec['income_pc'], lang)} в месяц, "
+                     f"розничная торговля — {azn(ec.get('trade_pc'), lang)} в год, инвестиции в основной капитал — "
+                     f"{azn(ec.get('investment_pc'), lang)} в год.")
+        elif ec and not ec.get("pc", True):
+            p.append("Показатели на душу населения здесь не рассчитываются: численность населения по DSK — это население, "
+                     "отнесённое к району, и она может сильно отличаться от числа фактически проживающих.")
+        if rel:
+            p.append(f"Средняя высота — {num(rel['elev_mean'], lang)} м, наивысшая точка — {num(rel['elev_max'], lang)} м "
+                     f"(оценка по сетке 1′); горы занимают {pct(rel.get('mountain_share'), lang, 0)} территории.")
     else:  # zh
         p.append(f"{name}单独构成巴库经济区。" if baku else f"{name}隶属于阿塞拜疆的{rfull(s, lang)}。")
         p.append(f"截至{date_l(DSK_DATE, lang)}，人口为{num(u['population'], lang)}人，在全国{NU}个城市和区中排名{ordinal(pr, lang)}。"
@@ -923,6 +1090,11 @@ def unit_title_desc(u, lang):
                 f"{name}, Azerbaycan: nüfus {num(u['population'], lang)} ({date_l(DSK_DATE, lang)}), yüzölçümü {num(u['area_km2'], lang)} km²"
                 + (f", ortalama ücret {azn(w, lang)} ({EY})" if w else "")
                 + (f", işsizlik {rate(un, lang)}" if un is not None else "") + ". DSK'nın resmî rakamları, harita ve kaynaklar.")
+    if lang == "ru":
+        return (f"{name}, Азербайджан: население, зарплаты, статистика · CenPo",
+                f"{name}, Азербайджан: население {num(u['population'], lang)} ({date_l(DSK_DATE, lang)}), площадь {num(u['area_km2'], lang)} км²"
+                + (f", средняя зарплата {azn(w, lang)} ({EY})" if w else "")
+                + (f", безработица {rate(un, lang)}" if un is not None else "") + ". Официальные данные DSK, карта и источники.")
     return (f"{name}（阿塞拜疆）：人口、工资与统计 · CenPo",
             f"{name}（阿塞拜疆）：人口{num(u['population'], lang)}（{date_l(DSK_DATE, lang)}），面积{num(u['area_km2'], lang)}平方公里"
             + (f"，平均工资{azn(w, lang)}（{EY}年）" if w else "")
@@ -948,7 +1120,7 @@ def unit_page(u, lang):
     cards = [(t["pop"], num(u["population"], lang), dd),
              (t["density"], IND_BY["density"]["fmt"](u["density"], lang) if u.get("density") else "–", "DSK")]
     if ec.get("wage") is not None:
-        cards.append((t["avg_wage"], azn(ec["wage"], lang), f"{EY} · DSK"))
+        cards.append((t["avg_wage"], azn_card(ec["wage"], lang), f"{EY} · DSK"))
     if ec.get("unemployment") is not None:
         cards.append((t["unemp"], rate(ec["unemployment"], lang), f"{EY} · DSK"))
     official = (" " + t["official_name"].format(n=az_full(u))) if t["official_name"] else ""
@@ -1039,6 +1211,18 @@ def region_texts(s, lang, members, share):
         if w is not None:
             story.append(f"{EY} yılında ortalama aylık nominal ücret: {azn(w, lang)}"
                          + (f"; işsizlik oranı: {rate(un, lang)}" if un is not None else "") + ".")
+    elif lang == "ru":
+        cr = ru_plural(n, RU_CD)
+        title = f"{name}, Азербайджан: население, города и районы · CenPo"
+        desc = (f"{name}, Азербайджан: {n} {cr}, население {pop} ({date_l(DSK_DATE, lang)}), {area} км²"
+                + (f", средняя зарплата {azn(w, lang)} ({EY})" if w else "") + ".")
+        story = [f"{name} — один из 14 экономических районов Азербайджана, установленных Указом Президента от 7 июля 2021 года; "
+                 f"в него входят {n} {cr}.",
+                 f"На {date_l(DSK_DATE, lang)} население составляло {pop} {ru_plural(s['population'], RU_PEOPLE)} "
+                 f"({pct(share, lang)} населения страны), площадь — {area} км²."]
+        if w is not None:
+            story.append(f"В {EY} году средняя месячная номинальная зарплата составила {azn(w, lang)}"
+                         + (f", уровень безработицы — {rate(un, lang)}" if un is not None else "") + ".")
     else:
         title = f"{name}（阿塞拜疆）：人口、城市与区 · CenPo"
         desc = (f"{name}（阿塞拜疆）：{n}个城市和区，人口{pop}（{date_l(DSK_DATE, lang)}），面积{area}平方公里"
@@ -1076,7 +1260,7 @@ def region_page(s, lang):
     og = og_path("r", REGION_SLUG[lang][fips], lang)
     cards = [(t["pop"], num(s["population"], lang), date_l(DSK_DATE, lang)),
              (t["n_units"], str(len(members)), "2021"),
-             (t["avg_wage"], azn(ec.get("wage"), lang), f"{EY} · DSK"),
+             (t["avg_wage"], azn_card(ec.get("wage"), lang), f"{EY} · DSK"),
              (t["unemp"], rate(ec.get("unemployment"), lang), f"{EY} · DSK")]
     body = f"""
 <article class="place">
@@ -1150,6 +1334,10 @@ def ranking_page(key, lang):
         title = f"{label}: Azerbaycan'ın şehir ve rayonları sıralaması · CenPo"
         desc = f"{label}: büyükten küçüğe {len(vals)} şehir ve rayon. En yüksek: {first} ({first_v})."
         miss = f"{missing} birim için rakam yok veya hesaplanmıyor." if missing else ""
+    elif lang == "ru":
+        title = f"{label}: рейтинг городов и районов Азербайджана · CenPo"
+        desc = f"{label}: {len(vals)} {ru_plural(len(vals), RU_CD)} от большего к меньшему. Максимум: {first} ({first_v})."
+        miss = f"Нет данных или расчёта: {missing} ед." if missing else ""
     else:
         title = f"{label}：阿塞拜疆城市与区排名 · CenPo"
         desc = f"{label}：{len(vals)}个城市和区从高到低排列。最高：{first}（{first_v}）。"
@@ -1193,14 +1381,17 @@ def facts():
                    f"({EY}) and {pct(st, 'en', 0)} of its retail trade.",
              "tr": f"Bakı'nın ülke nüfusundaki payı {pct(sp, 'tr', 0)}, nüfusun gelirlerindeki payı ise {pct(si, 'tr', 0)} ({EY}); "
                    f"perakende ticaretteki payı {pct(st, 'tr', 0)}.",
-             "zh": f"巴库人口占全国的{pct(sp, 'zh', 0)}，但居民收入占全国的{pct(si, 'zh', 0)}（{EY}年），零售贸易额占{pct(st, 'zh', 0)}。"},
+             "zh": f"巴库人口占全国的{pct(sp, 'zh', 0)}，但居民收入占全国的{pct(si, 'zh', 0)}（{EY}年），零售贸易额占{pct(st, 'zh', 0)}。",
+             "ru": f"В Баку живёт {pct(sp, 'ru', 0)} населения страны, но здесь сосредоточено {pct(si, 'ru', 0)} доходов населения "
+                   f"({EY}) и {pct(st, 'ru', 0)} розничной торговли."},
             "official", "DSK: 2.4, DT_BA_362, DT_BG_025", "AZ-BA")
     dens = max((u for u in UNITS if u.get("density")), key=lambda u: u["density"])
     add("densest", {l: num(dens["density"], l) for l in LANGS},
         {"az": f"Ən sıx məskunlaşmış şəhər {cop(dens['name'])}: km²-ə {num(dens['density'], 'az')} nəfər.",
          "en": f"The most densely populated city is {en_name(dens)}: {num(dens['density'], 'en')} people per km².",
          "tr": f"Nüfus yoğunluğu en yüksek şehir: {dens['name']}, kilometrekare başına {num(dens['density'], 'tr')} kişi.",
-         "zh": f"人口密度最高的城市是{uname(dens, 'zh')}：每平方公里{num(dens['density'], 'zh')}人。"},
+         "zh": f"人口密度最高的城市是{uname(dens, 'zh')}：每平方公里{num(dens['density'], 'zh')}人。",
+         "ru": f"Самый густонаселённый город — {uname(dens, 'ru')}: {num(dens['density'], 'ru')} чел. на км²."},
         "official", {l: f"DSK, {date_l(DSK_DATE, l)}" for l in LANGS}, dens["code"])
     wmax = max((u for u in UNITS if e(u, "wage") is not None and e(u, "scope") == "unit"), key=lambda u: e(u, "wage"))
     add("top-wage", {l: azn(e(wmax, "wage"), l) for l in LANGS},
@@ -1210,7 +1401,9 @@ def facts():
                f"(national: {azn(ne.get('wage'), 'en')}).",
          "tr": f"{EY} yılında en yüksek ortalama aylık ücret: {wmax['name']}, {azn(e(wmax, 'wage'), 'tr')} "
                f"(ülke geneli: {azn(ne.get('wage'), 'tr')}).",
-         "zh": f"{EY}年月均工资最高的是{uname(wmax, 'zh')}：{azn(e(wmax, 'wage'), 'zh')}（全国：{azn(ne.get('wage'), 'zh')}）。"},
+         "zh": f"{EY}年月均工资最高的是{uname(wmax, 'zh')}：{azn(e(wmax, 'wage'), 'zh')}（全国：{azn(ne.get('wage'), 'zh')}）。",
+         "ru": f"Самая высокая средняя месячная зарплата в {EY} году — {ufull(wmax, 'ru')}: {azn(e(wmax, 'wage'), 'ru')} "
+               f"(по стране — {azn(ne.get('wage'), 'ru')})."},
         "official", "DSK, DT_AB_080", wmax["code"])
     if ne.get("wage") and NATION["nation"]["econ"].get("wage_first"):
         w0, y0 = NATION["nation"]["econ"]["wage_first"], NATION["nation"]["econ"]["wage_first_year"]
@@ -1223,7 +1416,9 @@ def facts():
              "tr": f"Ülke genelinde ortalama aylık nominal ücret {y0} yılında {azn(w0, 'tr')} iken {EY} yılında "
                    f"{azn(ne['wage'], 'tr')} oldu: {num(x, 'tr', 1)} kat artış (nominal, enflasyondan arındırılmamış).",
              "zh": f"全国月均名义工资从{y0}年的{azn(w0, 'zh')}增至{EY}年的{azn(ne['wage'], 'zh')}，为原来的{num(x, 'zh', 1)}倍"
-                   f"（名义值，未扣除通胀）。"},
+                   f"（名义值，未扣除通胀）。",
+             "ru": f"Средняя месячная номинальная зарплата по стране выросла с {azn_gen(w0, 'ru')} в {y0} году до {azn_gen(ne['wage'], 'ru')} "
+                   f"в {EY} году — в {num(x, 'ru', 1)} раза (номинально, без учёта инфляции)."},
             "official", "DSK, DT_AB_080", None)
     umin = min((u for u in UNITS if e(u, "unemployment") is not None and e(u, "scope") == "unit"), key=lambda u: e(u, "unemployment"))
     add("low-unemployment", {l: rate(e(umin, "unemployment"), l) for l in LANGS},
@@ -1233,22 +1428,26 @@ def facts():
                f"(national: {rate(ne.get('unemployment'), 'en')}).",
          "tr": f"{EY} yılında en düşük işsizlik oranı: {umin['name']}, {rate(e(umin, 'unemployment'), 'tr')} "
                f"(ülke geneli: {rate(ne.get('unemployment'), 'tr')}).",
-         "zh": f"{EY}年失业率最低的是{uname(umin, 'zh')}：{rate(e(umin, 'unemployment'), 'zh')}（全国：{rate(ne.get('unemployment'), 'zh')}）。"},
+         "zh": f"{EY}年失业率最低的是{uname(umin, 'zh')}：{rate(e(umin, 'unemployment'), 'zh')}（全国：{rate(ne.get('unemployment'), 'zh')}）。",
+         "ru": f"Самый низкий уровень безработицы в {EY} году — {ufull(umin, 'ru')}: {rate(e(umin, 'unemployment'), 'ru')} "
+               f"(по стране — {rate(ne.get('unemployment'), 'ru')})."},
         "official", "DSK, DT_AB_076", umin["code"])
     big = max(UNITS, key=lambda u: u.get("area_km2") or 0)
-    add("largest-area", {l: f"{num(big['area_km2'], l)} km²" for l in LANGS},
+    add("largest-area", {l: f"{num(big['area_km2'], l)} {km2(l)}" for l in LANGS},
         {"az": f"Ərazisinə görə ən böyük vahid {cop(big['full'])}: {num(big['area_km2'], 'az')} km².",
          "en": f"The largest unit by area is {en_full(big)}: {num(big['area_km2'], 'en')} km².",
          "tr": f"Yüzölçümü en büyük birim: {ufull(big, 'tr')}, {num(big['area_km2'], 'tr')} km².",
-         "zh": f"面积最大的行政单位是{ufull(big, 'zh')}：{num(big['area_km2'], 'zh')}平方公里。"},
+         "zh": f"面积最大的行政单位是{ufull(big, 'zh')}：{num(big['area_km2'], 'zh')}平方公里。",
+         "ru": f"Самая большая по площади единица — {ufull(big, 'ru')}: {num(big['area_km2'], 'ru')} км²."},
         "official", "DSK, 2.4", big["code"])
     high = max((u for u in UNITS if u.get("relief")), key=lambda u: u["relief"]["elev_mean"])
     hv = high["relief"]["elev_mean"]
-    add("highest", {l: f"{num(hv, l)} m" for l in LANGS},
+    add("highest", {l: f"{num(hv, l)} {mtr(l)}" for l in LANGS},
         {"az": f"Orta hündürlüyü ən böyük olan vahid {cop(high['full'])}: təxminən {num(hv, 'az')} m.",
          "en": f"The unit with the highest mean elevation is {en_full(high)}: about {num(hv, 'en')} m.",
          "tr": f"Ortalama rakımı en yüksek birim: {ufull(high, 'tr')}, yaklaşık {num(hv, 'tr')} m.",
-         "zh": f"平均海拔最高的行政单位是{ufull(high, 'zh')}：约{num(hv, 'zh')}米。"},
+         "zh": f"平均海拔最高的行政单位是{ufull(high, 'zh')}：约{num(hv, 'zh')}米。",
+         "ru": f"Самая высокая средняя высота — {ufull(high, 'ru')}: около {num(hv, 'ru')} м."},
         "estimate", "NASA/GEBCO 1′", high["code"])
     per_pop = {l: f"÷ {T[l]['div_pop']}" for l in LANGS}
     if ne.get("income_pc"):
@@ -1259,7 +1458,9 @@ def facts():
                    f"in Baku {azn(bae.get('income_pc'), 'en')}.",
              "tr": f"Ülke genelinde nüfusun gelirleri kişi başına aylık yaklaşık {azn(ne['income_pc'], 'tr')} ({EY}); "
                    f"Bakı'da {azn(bae.get('income_pc'), 'tr')}.",
-             "zh": f"全国居民收入折合人均每月约{azn(ne['income_pc'], 'zh')}（{EY}年）；巴库为{azn(bae.get('income_pc'), 'zh')}。"},
+             "zh": f"全国居民收入折合人均每月约{azn(ne['income_pc'], 'zh')}（{EY}年）；巴库为{azn(bae.get('income_pc'), 'zh')}。",
+             "ru": f"Доходы населения в расчёте на душу составляют по стране около {azn_gen(ne['income_pc'], 'ru')} в месяц ({EY}); "
+                   f"в Баку — {azn(bae.get('income_pc'), 'ru')}."},
             "estimate", {l: f"CenPo: DSK DT_BA_362 {per_pop[l]}" for l in LANGS}, "AZ-BA")
     inv = max((u for u in UNITS if e(u, "investment_pc") is not None and e(u, "scope") == "unit"), key=lambda u: e(u, "investment_pc"))
     iv = e(inv, "investment_pc")
@@ -1270,7 +1471,9 @@ def facts():
                "one large project can multiply a small district's figure.",
          "tr": f"{EY} yılında kişi başına en fazla sabit sermaye yatırımı yapılan birim: {ufull(inv, 'tr')}, {azn(iv, 'tr')}; "
                "tek bir büyük proje küçük bir rayonun rakamını birkaç kat artırabilir.",
-         "zh": f"{EY}年人均固定资产投资最多的是{ufull(inv, 'zh')}：{azn(iv, 'zh')}；一个大型项目就能让小区的数字成倍增长。"},
+         "zh": f"{EY}年人均固定资产投资最多的是{ufull(inv, 'zh')}：{azn(iv, 'zh')}；一个大型项目就能让小区的数字成倍增长。",
+         "ru": f"Больше всего инвестиций в основной капитал на душу населения в {EY} году — {ufull(inv, 'ru')}: {azn(iv, 'ru')}; "
+               "один крупный проект может многократно увеличить показатель небольшого района."},
         "estimate", {l: f"CenPo: DSK DT_BE_039–118 {per_pop[l]}" for l in LANGS}, inv["code"])
     bd = U.get("baku_districts") or []
     if bd:
@@ -1280,7 +1483,9 @@ def facts():
             {"az": f"Bakının 12 şəhər rayonu arasında ən çox əhali {d['name']} rayonundadır: {num(d['population'], 'az')} nəfər.",
              "en": f"Of Baku's 12 city districts, {den} has the most people: {num(d['population'], 'en')}.",
              "tr": f"Bakı'nın 12 şehir rayonu arasında en kalabalığı {d['name']} rayonu: {num(d['population'], 'tr')} kişi.",
-             "zh": f"在巴库的12个城区中，人口最多的是{den} 区：{num(d['population'], 'zh')}人。"},
+             "zh": f"在巴库的12个城区中，人口最多的是{den} 区：{num(d['population'], 'zh')}人。",
+             "ru": f"Самый населённый из 12 районов Баку — {RU_BAKU.get(d['name'], d['name'])} район: {num(d['population'], 'ru')} "
+                   f"{ru_plural(d['population'], RU_PEOPLE)}."},
             "official", {l: f"DSK, {date_l(DSK_DATE, l)}" for l in LANGS}, "AZ-BA")
     return out
 
@@ -1300,12 +1505,15 @@ def facts_page(lang, items):
                       "text": f["txt"][lang], "tagkind": f["kind"], "tagtxt": t[f["kind"]], "src": f["src"][lang],
                       "tag": t["about"], "svg": map_svg([code], (), "") if code else ""})
     title = {"az": "Bilirdinizmi? Azərbaycan rəqəmlərlə · CenPo", "en": "Did you know? Azerbaijan in numbers · CenPo",
-             "tr": "Biliyor muydunuz? Rakamlarla Azerbaycan · CenPo", "zh": "你知道吗？数字看阿塞拜疆 · CenPo"}[lang]
-    h1 = {"az": "Azərbaycan rəqəmlərlə", "en": "Azerbaijan in numbers", "tr": "Rakamlarla Azerbaycan", "zh": "数字看阿塞拜疆"}[lang]
+             "tr": "Biliyor muydunuz? Rakamlarla Azerbaycan · CenPo", "zh": "你知道吗？数字看阿塞拜疆 · CenPo",
+             "ru": "Знаете ли вы? Азербайджан в цифрах · CenPo"}[lang]
+    h1 = {"az": "Azərbaycan rəqəmlərlə", "en": "Azerbaijan in numbers", "tr": "Rakamlarla Azerbaycan", "zh": "数字看阿塞拜疆",
+          "ru": "Азербайджан в цифрах"}[lang]
     lede = {"az": "Hər fakt mənbəli və paylaşılandır: rəsmi rəqəmlər “Rəsmi”, CenPo-nun hesablamaları “Təxmin” işarəlidir.",
             "en": "Every fact is sourced and shareable: official figures are marked “Official”, CenPo's calculations “Estimate”.",
             "tr": "Her bilgi kaynaklı ve paylaşılabilir: resmî rakamlar “Resmî”, CenPo'nun hesaplamaları “Tahmin” olarak işaretlidir.",
-            "zh": "每条数据都有来源，可以分享：官方数据标为“官方”，CenPo的计算标为“估算”。"}[lang]
+            "zh": "每条数据都有来源，可以分享：官方数据标为“官方”，CenPo的计算标为“估算”。",
+            "ru": "У каждого факта есть источник, и им можно поделиться: официальные данные отмечены «Официально», расчёты CenPo — «Оценка»."}[lang]
     desc = items[0]["txt"][lang] if items else ""
     body = f"""<header class="hero"><p class="kicker">{t['facts']}</p>
 <h1>{h1}</h1>
@@ -1348,8 +1556,8 @@ def national_cards(lang):
     t = T[lang]
     ne = NAT.get("econ") or {}
     c = [(t["pop"], num(NAT["population"], lang), date_l(DSK_DATE, lang)),
-         (t["area"], f"{num(NAT['area_km2'], lang)}{NBSP}km²", "DSK"),
-         (t["avg_wage"], azn(ne.get("wage"), lang), f"{EY} · DSK"),
+         (t["area"], f"{num(NAT['area_km2'], lang)}{NBSP}{km2(lang)}", "DSK"),
+         (t["avg_wage"], azn_card(ne.get("wage"), lang), f"{EY} · DSK"),
          (t["unemp"], rate(ne.get("unemployment"), lang), f"{EY} · DSK")]
     return '<div class="cards cards4">' + stat_cards(c) + "</div>"
 
@@ -1383,6 +1591,14 @@ WHY = {
         "<strong>对人和机器开放。</strong>CSV与JSON下载、<a href=\"{data}\">面向AI智能体的MCP服务器</a>，代码开源。"
         "地图引擎是Andrej Karpathy的<a href=\"https://karpathy.ai/usaciv/\">usaciv</a>（MIT），已针对阿塞拜疆改编。"],
         "CenPo的阿塞拜疆六边形地图"),
+    "ru": ("Почему CenPo", [
+        "<strong>Официальные, проверяемые данные.</strong> Каждое число ведёт к Государственному статистическому комитету или к "
+        "официальному файлу границ; исходные данные зафиксированы коммитом и SHA-256 в открытом репозитории.",
+        "<strong>Одна карта, много слоёв.</strong> Население, плотность, изменение с переписи 2019 года, зарплаты, безработица, "
+        "доходы, розничная торговля, инвестиции и рельеф на сетке шестиугольников по 3&nbsp;км.",
+        "<strong>Открыто для людей и машин.</strong> Загрузки CSV и JSON, <a href=\"{data}\">MCP-сервер для ИИ-агентов</a> и "
+        "открытый код. Картографический движок — <a href=\"https://karpathy.ai/usaciv/\">usaciv</a> Andrej Karpathy (MIT), "
+        "адаптированный для Азербайджана."], "Шестиугольная карта Азербайджана CenPo"),
 }
 
 
@@ -1417,6 +1633,17 @@ def index_page(lang, fact_items):
                  f"hesaplamalarıyla asla karıştırılmaz. Aşağıda {NU} şehir ve rayonun ve 14 ekonomik bölgenin sayfaları yer alıyor.")
         h1 = "CenPo: Azerbaycan'ın açık veri atlası"
         h = ("Ekonomik bölgeler", "Tüm şehirler ve rayonlar", "Sıralamalar", "Biliyor muydunuz?", "Tüm bilgiler →")
+    elif lang == "ru":
+        title = "CenPo: атлас открытых данных Азербайджана · города, районы, официальная статистика"
+        desc = (f"Официальная статистика по {NU} городам и районам и 14 экономическим районам Азербайджана (Государственный "
+                "статистический комитет): население, плотность, зарплаты, безработица, доходы, торговля, инвестиции. Шестиугольная "
+                "карта, рейтинги, открытые данные и MCP-сервер.")
+        intro = (f"CenPo — атлас открытых данных Азербайджана: официальные данные Государственного статистического комитета (DSK) и "
+                 f"официальные границы на одной шестиугольной карте. У каждого числа указаны источник, дата и лицензия, а "
+                 f"официальные данные никогда не смешиваются с собственными расчётами CenPo. Ниже — страницы всех {NU} городов и "
+                 f"районов и 14 экономических районов.")
+        h1 = "CenPo: атлас открытых данных Азербайджана"
+        h = ("Экономические районы", "Все города и районы", "Рейтинги", "Знаете ли вы?", "Все факты →")
     else:
         title = "CenPo：阿塞拜疆开放数据地图集 · 城市、区与官方统计"
         desc = (f"阿塞拜疆{NU}个城市和区及14个经济区的官方统计（国家统计委员会）：人口、密度、工资、失业、收入、贸易、投资。"
@@ -1458,7 +1685,7 @@ CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "r
             "area_km2", "density", "change_2019_2026", "wage_2025_azn", "unemployment_2025_pct", "income_total_2025_thousand_azn",
             "income_per_person_month_2025_azn_estimate", "retail_trade_total_2025_thousand_azn", "retail_trade_per_person_2025_azn_estimate",
             "investment_total_2025_thousand_azn", "investment_per_person_2025_azn_estimate", "nakhchivan_total", "elev_mean_m_estimate",
-            "elev_max_m_estimate", "lat", "lon", "page_az", "page_en", "page_tr", "page_zh"]
+            "elev_max_m_estimate", "lat", "lon", "page_az", "page_en", "page_tr", "page_zh", "page_ru", "name_ru"]
 
 
 def write_csv():
@@ -1472,14 +1699,14 @@ def write_csv():
                      region_en(s), u.get("population"), u.get("population_2019"), u.get("area_km2"), u.get("density"), u.get("change"),
                      ec.get("wage"), ec.get("unemployment"), ec.get("income"), ec.get("income_pc"), ec.get("trade"), ec.get("trade_pc"),
                      ec.get("investment"), ec.get("investment_pc"), 1 if ec.get("scope") == "nmr" else 0, rel.get("elev_mean"),
-                     rel.get("elev_max"), ll[1], ll[0]] + [SITE + unit_path(u["code"], l) for l in LANGS])
+                     rel.get("elev_max"), ll[1], ll[0]] + [SITE + unit_path(u["code"], l) for l in LANGS] + [ufull(u, "ru")])
     with open(DATA / "cenpo-units.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(CSV_COLS)
         w.writerows(["" if v is None else v for v in r] for r in rows)
     cols = ["code", "name_az", "name_en", "units", "population_2026", "population_2019", "area_km2", "density", "change_2019_2026",
             "wage_2025_azn", "unemployment_2025_pct", "income_total_2025_thousand_azn", "retail_trade_total_2025_thousand_azn",
-            "investment_total_2025_thousand_azn", "page_az", "page_en", "page_tr", "page_zh"]
+            "investment_total_2025_thousand_azn", "page_az", "page_en", "page_tr", "page_zh", "page_ru", "name_ru"]
     with open(DATA / "cenpo-regions.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -1488,7 +1715,7 @@ def write_csv():
             w.writerow(["" if v is None else v for v in [
                 s["fips"], s["full"], region_en(s), len(s.get("units") or []), s.get("population"), s.get("population_2019"),
                 s.get("area_km2"), s.get("density"), s.get("change"), ec.get("wage"), ec.get("unemployment"), ec.get("income"),
-                ec.get("trade"), ec.get("investment")] + [SITE + region_path(s["fips"], l) for l in LANGS]])
+                ec.get("trade"), ec.get("investment")] + [SITE + region_path(s["fips"], l) for l in LANGS] + [rfull(s, "ru")]])
 
 
 DATA_PAGE = {
@@ -1497,7 +1724,7 @@ DATA_PAGE = {
         desc="CenPo-nun bütün rəqəmləri CSV və JSON kimi, AI agentlər üçün MCP serveri, mənbələr, sha256 və metodologiya.",
         h1="Açıq data, API və MCP",
         lede="Xəritədəki hər rəqəm aşağıdakı fayllardadır. CenPo-nun mətnləri və hesablamaları CC BY 4.0, DSK datası CC0 və DSK-nın şərtləri, sərhədlər CC BY ilədir.",
-        dl="Yükləmələr", units_csv="{n} şəhər və rayon, bütün göstəricilər, adlar və dörd dildə səhifə keçidləri",
+        dl="Yükləmələr", units_csv="{n} şəhər və rayon, bütün göstəricilər, adlar və beş dildə səhifə keçidləri",
         regions_csv="14 iqtisadi rayon", json="xəritənin öz JSON faylları (CORS açıq)", raw="xam fayllar, commit və sha256 ilə",
         mcp_h="AI agentlər üçün MCP serveri",
         mcp="Claude, ChatGPT və digər agentlər rəsmi statistikanı birbaşa soruşa bilər: <code>https://cenpo.com/mcp</code> (Streamable HTTP, açar tələb etmir). Alətlər: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.",
@@ -1508,7 +1735,7 @@ DATA_PAGE = {
         desc="All of CenPo's figures as CSV and JSON, an MCP server for AI agents, sources with SHA-256, and the method.",
         h1="Open data, API and MCP server",
         lede="Every number on the map is in the files below. CenPo's texts and calculations are CC BY 4.0; DSK data CC0 and DSK terms; boundaries CC BY.",
-        dl="Downloads", units_csv="{n} cities and districts, all indicators, names and page links in four languages",
+        dl="Downloads", units_csv="{n} cities and districts, all indicators, names and page links in five languages",
         regions_csv="14 economic regions", json="the map's own JSON (CORS open)", raw="raw inputs, pinned by commit and SHA-256",
         mcp_h="MCP server for AI agents",
         mcp="Claude, ChatGPT and other agents can query the official statistics directly: <code>https://cenpo.com/mcp</code> (Streamable HTTP, no key). Tools: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.",
@@ -1524,7 +1751,7 @@ DATA_PAGE = {
         desc="CenPo'nun tüm rakamları CSV ve JSON olarak, yapay zekâ ajanları için MCP sunucusu, SHA-256'lı kaynaklar ve yöntem.",
         h1="Açık veri, API ve MCP sunucusu",
         lede="Haritadaki her rakam aşağıdaki dosyalarda. CenPo'nun metinleri ve hesaplamaları CC BY 4.0; DSK verisi CC0 ve DSK koşulları; sınırlar CC BY.",
-        dl="İndirmeler", units_csv="{n} şehir ve rayon, tüm göstergeler, adlar ve dört dilde sayfa bağlantıları",
+        dl="İndirmeler", units_csv="{n} şehir ve rayon, tüm göstergeler, adlar ve beş dilde sayfa bağlantıları",
         regions_csv="14 ekonomik bölge", json="haritanın kendi JSON dosyaları (CORS açık)", raw="ham girdiler, commit ve SHA-256 ile sabitlenmiş",
         mcp_h="Yapay zekâ ajanları için MCP sunucusu",
         mcp="Claude, ChatGPT ve diğer ajanlar resmî istatistikleri doğrudan sorgulayabilir: <code>https://cenpo.com/mcp</code> (Streamable HTTP, anahtar gerekmez). Araçlar: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.",
@@ -1541,7 +1768,7 @@ DATA_PAGE = {
         desc="CenPo全部数字的CSV和JSON下载、面向AI智能体的MCP服务器、附SHA-256的数据来源以及方法说明。",
         h1="开放数据、API与MCP服务器",
         lede="地图上的每个数字都在下列文件中。CenPo的文字与计算采用CC BY 4.0；DSK数据为CC0并适用DSK条款；边界数据为CC BY。",
-        dl="下载", units_csv="{n}个城市和区，全部指标，名称及四种语言的页面链接",
+        dl="下载", units_csv="{n}个城市和区，全部指标，名称及五种语言的页面链接",
         regions_csv="14个经济区", json="地图自身的JSON文件（开放CORS）", raw="原始数据，以提交记录和SHA-256固定",
         mcp_h="面向AI智能体的MCP服务器",
         mcp="Claude、ChatGPT等智能体可以直接查询官方统计：<code>https://cenpo.com/mcp</code>（Streamable HTTP，无需密钥）。工具：<code>search_places</code>、<code>get_place</code>、<code>rank</code>、<code>list_indicators</code>。",
@@ -1552,6 +1779,25 @@ DATA_PAGE = {
                 "纳希切万自治共和国的8个单位显示该共和国的总数。"),
         details="详情", cite_h="引用",
         cite="CenPo (2026). 阿塞拜疆开放数据地图集. https://cenpo.com. 数据：阿塞拜疆共和国国家统计委员会。"),
+    "ru": dict(
+        title="Открытые данные, API и MCP-сервер: официальная статистика Азербайджана · CenPo",
+        desc="Все данные CenPo в CSV и JSON, MCP-сервер для ИИ-агентов, источники с SHA-256 и методика.",
+        h1="Открытые данные, API и MCP-сервер",
+        lede="Каждое число на карте есть в файлах ниже. Тексты и расчёты CenPo — CC BY 4.0; данные DSK — CC0 и условия DSK; границы — CC BY.",
+        dl="Загрузки", units_csv="{n} городов и районов, все показатели, названия и ссылки на страницы на пяти языках",
+        regions_csv="14 экономических районов", json="собственные JSON-файлы карты (CORS открыт)",
+        raw="исходные данные, зафиксированные коммитом и SHA-256",
+        mcp_h="MCP-сервер для ИИ-агентов",
+        mcp="Claude, ChatGPT и другие агенты могут напрямую запрашивать официальную статистику: <code>https://cenpo.com/mcp</code> (Streamable HTTP, без ключа). Инструменты: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.",
+        method_h="Методика",
+        method=("Официальные данные берутся из таблиц DSK (Государственный статистический комитет Азербайджанской Республики) без изменений. "
+                "Показатели доходов, розничной торговли и инвестиций на душу населения — расчёт CenPo: итог DSK за {ey} год ÷ численность "
+                "населения по DSK на {d}; доходы делятся на 12 (в месяц). В открытых данных DSK нет показателей на душу населения по городам "
+                "и районам. Для 12 единиц Карабахского и Восточно-Зангезурского экономических районов, где численность населения по DSK — "
+                "это население, отнесённое к району, показатели на душу населения не рассчитываются. 8 единиц Нахчыванской Автономной "
+                "Республики показывают итоги республики."),
+        details="Подробнее", cite_h="Как ссылаться",
+        cite="CenPo (2026). Атлас открытых данных Азербайджана. https://cenpo.com. Данные: Государственный статистический комитет Азербайджанской Республики."),
 }
 
 
@@ -1577,7 +1823,8 @@ def data_page(lang):
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "@id": SITE + "/en/data/#dataset",
               "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions",
               "alternateName": ["Azərbaycanın şəhər və rayonları üzrə rəsmi statistika",
-                                "Azerbaycan'ın şehir ve rayonlarına ait resmî istatistikler", "阿塞拜疆城市、区和经济区官方统计"],
+                                "Azerbaycan'ın şehir ve rayonlarına ait resmî istatistikler", "阿塞拜疆城市、区和经济区官方统计",
+                                "Официальная статистика городов, районов и экономических районов Азербайджана"],
               "description": ("Population (1 January 2026, 2019 census), area, density, average monthly nominal wage and unemployment rate (2025), "
                               "population income, retail trade turnover and fixed-capital investment (2025 totals; per-person values are "
                               "CenPo estimates) and relief for Azerbaijan's 75 cities and districts and 14 economic regions. Source: State "
@@ -1627,20 +1874,21 @@ def write_llms(fact_items):
         f"Committee (DSK) and official boundaries, on a hexagon map. Population {NAT['population']:,} ({DSK_DATE}); average "
         f"monthly nominal wage {ne.get('wage')} AZN and unemployment {ne.get('unemployment')}% ({EY}). Every figure has a source, "
         "date and licence; CenPo's own calculations are marked as estimates. Text CC BY 4.0, DSK data CC0. Pages in Azerbaijani, "
-        "English, Turkish and Chinese.",
+        "English, Turkish, Chinese and Russian.",
         "",
         "## Pages",
         f"- [Cities and districts (English)]({SITE}/en/): national figures, all {NU} units and 14 economic regions",
         f"- [Şəhər və rayonlar (Azərbaycanca)]({SITE}/az/)",
         f"- [Şehirler ve rayonlar (Türkçe)]({SITE}/tr/)",
         f"- [城市与区（简体中文）]({SITE}/zh/)",
+        f"- [Города и районы (Русский)]({SITE}/ru/)",
         f"- [Facts]({SITE}/en/facts/): sourced one-line facts",
         f"- [Rankings]({SITE}/en/ranking/population/): population, density, change, wages, unemployment, income, trade, investment, elevation",
         f"- [Open data, API and MCP]({SITE}/en/data/): downloads, method, citation",
-        f"- [Interactive map]({SITE}/): ?lang=az, en, tr or zh",
+        f"- [Interactive map]({SITE}/): ?lang=az, en, tr, zh or ru",
         "",
         "## Data",
-        f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ and EN names, page URLs in four languages",
+        f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
         f"- [cenpo-regions.csv]({SITE}/data/cenpo-regions.csv)",
         f"- [units.json]({SITE}/data/units.json), [sources.json]({SITE}/data/sources.json)",
         "- [Raw inputs with SHA-256](https://github.com/CENPO-CenterOfPower/cenpo-data)",
