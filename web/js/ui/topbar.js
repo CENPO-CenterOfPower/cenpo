@@ -1,4 +1,4 @@
-import { esc, compact, int } from "../format.js";
+import { esc, compact, int, KM2 } from "../format.js";
 import { t } from "../i18n.js";
 
 // CenPo top bar: the country's headline figures (DSK, official) and the build stamp. usaciv's yield buttons and
@@ -9,7 +9,7 @@ export function renderTopbar(nation) {
   const dsk = c.dsk_date ? `DSK, ${c.dsk_date}` : "";
   const items = [
     n.population != null && { k: t("Əhali"), v: compact(n.population), u: "", tip: t("Əhali: {n} nəfər ({src}). Rəsmi.", { n: int(n.population), src: dsk }) },
-    n.area_km2 != null && { k: t("Ərazi"), v: int(n.area_km2), u: "km²", tip: t("Ərazi: {n} km², Xəzərdəki adalar daxil ({src}). Rəsmi.", { n: int(n.area_km2), src: dsk }) },
+    n.area_km2 != null && { k: t("Ərazi"), v: int(n.area_km2), u: KM2, tip: t("Ərazi: {n} km², Xəzərdəki adalar daxil ({src}). Rəsmi.", { n: int(n.area_km2), src: dsk }) },
     c.regions && { k: t("İqtisadi rayon"), v: String(c.regions), u: "", tip: t("07.07.2021 tarixli Fərmana görə 14 iqtisadi rayon.") },
     c.units && { k: t("Şəhər və rayon"), v: String(c.units), u: "", tip: t("{c} şəhər və {r} rayon (DSK cədvəlinə görə).", { c: c.cities, r: c.rayons }) },
   ].filter(Boolean);

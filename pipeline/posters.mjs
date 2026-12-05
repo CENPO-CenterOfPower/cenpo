@@ -1,6 +1,6 @@
 // Map posters for link previews and social posts: Azerbaijan's hexagons coloured by a lens (the map's own colours and
-// domain), with title, legend and source. Writes web/og/<lang>/landing.jpg (1200×630, the /az/, /en/, /tr/ and /zh/
-// previews) and web/og/posters/<lens>-<lang>.png (1600×1200). Chinese uses the system's Noto Sans CJK SC.
+// domain), with title, legend and source. Writes web/og/<lang>/landing.jpg (1200×630, the /az/, /en/, /tr/, /zh/ and
+// /ru/ previews) and web/og/posters/<lens>-<lang>.png (1600×1200). Chinese uses the system's Noto Sans CJK SC.
 //
 //   node pipeline/posters.mjs web          (fonts as for og_cards.mjs)
 import { createRequire } from "node:module";
@@ -14,7 +14,7 @@ const J = (p) => JSON.parse(readFileSync(join(web, "data", p), "utf8"));
 const world = J("world.json"), units = J("units.json").units, lenses = J("lenses.json").lenses, nation = J("nation.json").nation;
 const fontDir = [join(root, "build", "node_modules", "@fontsource"), process.env.FONTSOURCE_DIR].find((d) => d && existsSync(join(d, "montserrat")));
 if (!fontDir) throw new Error("brand fonts missing (see og_cards.mjs)");
-const face = (f, pkg, w) => ["latin", "latin-ext"].map((s) =>
+const face = (f, pkg, w) => ["latin", "latin-ext", "cyrillic", "cyrillic-ext"].map((s) =>
   `@font-face{font-family:"${f}";font-weight:${w};src:url("file://${fontDir}/${pkg}/files/${pkg}-${s}-${w}-normal.woff2") format("woff2");}`).join("");
 const fonts = face("Montserrat", "montserrat", 700) + face("Montserrat", "montserrat", 600) + face("IBM Plex Sans", "ibm-plex-sans", 400) + face("IBM Plex Sans", "ibm-plex-sans", 500);
 
@@ -66,7 +66,12 @@ const legend = (lens, fmt) => {
     <div class="ticks"><span>≤ ${fmt(lens.domain[0])}</span><span>≥ ${fmt(lens.domain[1])}</span></div></div>`;
 };
 
-const num = (v, lang) => Math.round(v).toLocaleString(lang === "az" ? "az-Latn-AZ" : "en-US").replace(/[.,]/g, (m) => (lang === "az" ? " " : ","));
+// thousands as on the pages: 1 103 (AZ, RU, no-break space), 1,103 (EN, ZH), 1.103 (TR)
+const SEP = { az: "\u00a0", en: ",", tr: ".", zh: ",", ru: "\u00a0" };
+const num = (v, lang) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, SEP[lang]);
+// Russian noun after a number: 1 манат, 2–4 маната, 5+ манатов (11–14 манатов)
+const ruPlural = (n, f) => { n = Math.abs(Math.round(n)); const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2]; };
+const MANAT = ["манат", "маната", "манатов"];
 const T = {
   wage: {
     lens: "wage", get: (u) => u.econ?.wage,
@@ -74,6 +79,7 @@ const T = {
     az: { k: "Azərbaycan altıbucaqlılarda · 2025", t: "Şəhər və rayonlar üzrə orta aylıq əmək haqqı", s: `Ölkə üzrə ${num(nation.econ.wage, "az")} ₼. Rəsmi rəqəmlər: Dövlət Statistika Komitəsi, açıq data, cədvəl DT_AB_080.`, u: "₼" },
     tr: { k: "Altıgenlerle Azerbaycan · 2025", t: "Şehir ve rayonlara göre ortalama aylık ücret", s: `Ülke ortalaması ${num(nation.econ.wage, "tr")} manat. Resmî rakamlar: Devlet İstatistik Komitesi (DSK), açık veri, tablo DT_AB_080.`, u: "manat" },
     zh: { k: "六边形里的阿塞拜疆 · 2025", t: "各城市和区的月均工资", s: `全国平均 ${num(nation.econ.wage, "zh")} 马纳特。官方数据：阿塞拜疆国家统计委员会（DSK）开放数据，表 DT_AB_080。`, u: "马纳特" },
+    ru: { k: "Азербайджан в шестиугольниках · 2025", t: "Средняя месячная зарплата по городам и районам", s: `В среднем по стране — ${num(nation.econ.wage, "ru")} ${ruPlural(nation.econ.wage, MANAT)}. Официальные данные: Государственный статистический комитет (DSK), открытые данные, таблица DT_AB_080.`, u: (v) => ruPlural(v, MANAT) },
   },
 };
 
@@ -86,8 +92,8 @@ html:lang(zh) h1{letter-spacing:0}
 .foot{display:flex;align-items:center;gap:14px;color:#a3acc0}.foot img{height:30px}`;
 
 const browser = await chromium.launch();
-const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans" };
-const ABOUT = { az: "Azərbaycanın açıq data atlası", en: "open data atlas of Azerbaijan", tr: "Azerbaycan'ın açık veri atlası", zh: "阿塞拜疆开放数据地图集" };
+const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru" };
+const ABOUT = { az: "Azərbaycanın açıq data atlası", en: "open data atlas of Azerbaijan", tr: "Azerbaycan'ın açık veri atlası", zh: "阿塞拜疆开放数据地图集", ru: "атлас открытых данных Азербайджана" };
 async function render(htmlBody, w, h, out, type, lang) {
   const file = join(root, "build", "poster.html");
   writeFileSync(file, `<!doctype html><html lang="${HTML_LANG[lang]}"><head><meta charset="utf-8"><style>${css}</style></head><body style="width:${w}px;height:${h}px">${htmlBody}</body></html>`);
@@ -102,12 +108,12 @@ async function render(htmlBody, w, h, out, type, lang) {
 for (const key of Object.keys(T)) {
   const spec = T[key];
   const lens = lenses.find((l) => l.id === spec.lens);
-  for (const lang of ["en", "az", "tr", "zh"]) {
+  for (const lang of ["en", "az", "tr", "zh", "ru"]) {
     const t = spec[lang];
-    const fmt = (v) => `${num(v, lang)} ${t.u}`;
+    const fmt = (v) => `${num(v, lang)} ${typeof t.u === "function" ? t.u(v) : t.u}`;
     const svg = mapSvg(lens, spec.get);
     const logo = `<img src="file://${web}/img/cenpo-lockup-dark.svg">`;
-    // 1200×630 link preview for /en/, /az/, /tr/ and /zh/
+    // 1200×630 link preview for /en/, /az/, /tr/, /zh/ and /ru/
     await render(`<div class="map" style="position:absolute;left:24px;top:36px;width:640px;height:560px">${svg}</div>
       <div style="position:absolute;left:680px;top:58px;width:490px;bottom:42px;display:flex;flex-direction:column">
         <div class="k" style="font-size:19px">${t.k}</div><h1 style="font-size:46px;margin:12px 0 16px">${t.t}</h1>

@@ -1,12 +1,17 @@
 // Number formatting in the map's language (CenPo design system): Azerbaijani "17 248", "94,5", "2,36 mln", "4,5%";
-// English "17,248", "94.5", "2.36M"; Turkish "17.248", "94,5", "2,36 mn", "%4,5"; Chinese "17,248", "236万", "8.8亿".
+// English "17,248", "94.5", "2.36M"; Turkish "17.248", "94,5", "2,36 mn", "%4,5"; Chinese "17,248", "236万", "8.8亿";
+// Russian "17 248", "94,5", "2,36 млн", "4,5%".
 // The API matches usaciv's format.js so the engine's modules keep working.
 import { LANG, UPPER } from "./i18n.js";
 
 const NBSP = " ";
-export const [GROUP, DECIMAL] = { az: [NBSP, ","], en: [",", "."], tr: [".", ","], zh: [",", "."] }[LANG] || [NBSP, ","];
+export const [GROUP, DECIMAL] = { az: [NBSP, ","], en: [",", "."], tr: [".", ","], zh: [",", "."], ru: [NBSP, ","] }[LANG] || [NBSP, ","];
 // thousand, million, billion; Chinese counts in 万 and 亿 instead (zhCompact)
-const BIG = LANG === "zh" ? null : { az: ["min", "mln", "mlrd"], en: ["K", "M", "B"], tr: ["bin", "mn", "mlr"] }[LANG] || ["min", "mln", "mlrd"];
+const BIG = LANG === "zh" ? null
+  : { az: ["min", "mln", "mlrd"], en: ["K", "M", "B"], tr: ["bin", "mn", "mlr"], ru: ["тыс.", "млн", "млрд"] }[LANG] || ["min", "mln", "mlrd"];
+/** Unit symbols: Russian writes км² and м. */
+export const KM2 = LANG === "ru" ? "км²" : "km²";
+export const METRE = LANG === "ru" ? "м" : "m";
 const glue = LANG === "en" ? "" : NBSP; // 2.4M; 2,4 mln
 const trimZero = new RegExp(`\\${DECIMAL}0$`);
 

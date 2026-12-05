@@ -57,7 +57,7 @@ async function main() {
   // Load every face the canvas uses, with the Azerbaijani letters (Ə, İ, ı, Ş, Ğ… live in the latin-ext subset, which
   // the DOM alone may not have requested yet), so canvas labels never fall back to another font.
   try {
-    const AZ = "AaƏəİıŞşÇçĞğÖöÜüXxQq0123456789–";
+    const AZ = "AaƏəİıŞşÇçĞğÖöÜüXxQq0123456789–" + (LANG === "ru" ? "АаБбЖжЩщЯяЁё" : "");
     const specs = ['500 16px "Montserrat"', '600 16px "Montserrat"', '700 16px "Montserrat"', '400 14px "IBM Plex Sans"',
       '500 14px "IBM Plex Sans"', '600 14px "IBM Plex Sans"', 'italic 500 14px "IBM Plex Sans"'];
     await Promise.race([Promise.all(specs.map((f) => document.fonts.load(f, AZ))), new Promise((r) => setTimeout(r, 3000))]);
@@ -881,8 +881,10 @@ async function main() {
     getInfo: shareInfo,
     beforeCopy: () => url.flush(),
     fileName: () => {
-      const sel = shareInfo().selection;
-      return `cenpo-azerbaycan-${state.lens?.id || "relyef"}${sel ? "-" + slug(sel.name) : ""}.png`;
+      // the Azerbaijani name keeps the file name in Latin letters in every language (巴库, Шеки would slug to nothing)
+      const az = state.selectedCity ? state.selectedCity.name_az || state.selectedCity.name
+        : state.selectedState != null ? states?.[state.selectedState]?.full_az || stateName(state.selectedState) : "";
+      return `cenpo-azerbaycan-${state.lens?.id || "relyef"}${az ? "-" + slug(az) : ""}.png`;
     },
     onToast: toast,
   });
