@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CenPo для ИИ-агентов: MCP, API, llms.txt и открытые данные · CenPo</title>
+<meta name="description" content="Машиночитаемая часть CenPo: MCP-сервер, OpenAPI, llms.txt, данные CSV и JSON, API землетрясений, источники и правила цитирования.">
+<link rel="canonical" href="https://cenpo.com/ru/ai/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/ai/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/ai/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/ai/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/ai/">
+<link rel="alternate" hreflang="ru" href="https://cenpo.com/ru/ai/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/ai/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="CenPo для ИИ-агентов: MCP, API, llms.txt и открытые данные · CenPo">
+<meta property="og:description" content="Машиночитаемая часть CenPo: MCP-сервер, OpenAPI, llms.txt, данные CSV и JSON, API землетрясений, источники и правила цитирования.">
+<meta property="og:url" content="https://cenpo.com/ru/ai/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cenpo.com/ru/ai/", "url": "https://cenpo.com/ru/ai/", "name": "CenPo для ИИ-агентов: MCP, API, llms.txt и открытые данные · CenPo", "description": "Машиночитаемая часть CenPo: MCP-сервер, OpenAPI, llms.txt, данные CSV и JSON, API землетрясений, источники и правила цитирования.", "inLanguage": "ru", "isPartOf": {"@id": "https://cenpo.com/#website"}, "about": {"@id": "https://cenpo.com/#api"}}, {"@type": "WebAPI", "@id": "https://cenpo.com/#api", "name": "CenPo MCP server and open data API", "url": "https://cenpo.com/mcp", "documentation": "https://cenpo.com/ru/ai/", "provider": {"@id": "https://cenpo.com/#org"}, "termsOfService": "https://creativecommons.org/licenses/by/4.0/", "description": "Машиночитаемая часть CenPo: MCP-сервер, OpenAPI, llms.txt, данные CSV и JSON, API землетрясений, источники и правила цитирования."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=ru" aria-label="CenPo: Карта"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=ru">Карта</a><a href="/ru/">Города и районы</a><a href="/ru/maps/">PDF-карты</a><a href="/ru/earthquakes/">Землетрясения</a><a href="/ru/ranking/population/">Рейтинги</a><a href="/ru/facts/">Знаете ли вы?</a><a href="/ru/data/">Открытые данные</a>
+    <details class="langmenu"><summary aria-label="Язык: Русский"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg><span>Русский</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="/az/ai/" hreflang="az" lang="az">Azərbaycanca</a></li><li><a href="/en/ai/" hreflang="en" lang="en">English</a></li><li><a href="/tr/ai/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/zh/ai/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ru/ai/" hreflang="ru" lang="ru" aria-current="true">Русский</a></li></ul></details>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/ru/">CenPo</a> › <span aria-current="page">Для ИИ</span></nav>
+<header class="hero"><p class="kicker">Для машин</p>
+<h1>CenPo для ИИ-агентов и разработчиков</h1>
+<p class="lede">CenPo — атлас открытых данных Азербайджана. Каждое число одинаково и на страницах для людей, и в файлах для машин: с источником, датой и лицензией. ИИ-агенты, поисковые системы и разработчики могут пользоваться адресами ниже бесплатно и без ключа.</p></header>
+<section><h2>С чего начать</h2><div class="tbl"><table><thead><tr><th scope="col">Адрес</th><th scope="col">Что это</th></tr></thead>
+<tbody><tr><td><code><a href="/llms.txt">/llms.txt</a></code></td><td>Краткий путеводитель: что такое CenPo, какие есть страницы и файлы</td></tr><tr><td><code><a href="/llms-full.txt">/llms-full.txt</a></code></td><td>Все данные простым текстом: 75 городов и районов, 14 экономических районов, источники</td></tr><tr><td><code>/mcp</code></td><td>MCP-сервер (Streamable HTTP, без ключа, только чтение): search_places, get_place, rank, list_indicators</td></tr><tr><td><code><a href="/openapi.json">/openapi.json</a></code></td><td>Описание OpenAPI 3.1: файлы данных и API землетрясений</td></tr><tr><td><code><a href="/data/catalog.jsonld">/data/catalog.jsonld</a></code></td><td>Каталог наборов данных (schema.org DataCatalog, JSON-LD)</td></tr><tr><td><code><a href="/data/cenpo-units.csv">/data/cenpo-units.csv</a></code></td><td>Одна строка на город или район, все показатели, названия и адреса страниц на пяти языках</td></tr><tr><td><code><a href="/data/cenpo-regions.csv">/data/cenpo-regions.csv</a></code></td><td>14 экономических районов (CSV)</td></tr><tr><td><code><a href="/data/units.json">/data/units.json</a></code></td><td>Те же данные в JSON (файл, который использует карта); также states.json, nation.json, sources.json</td></tr><tr><td><code><a href="/api/quakes?range=30d">/api/quakes?range=30d</a></code></td><td>Землетрясения, JSON: range=30d, 1y или 10y (EMSC-CSEM, CC BY 4.0; запасной источник — USGS)</td></tr><tr><td><code><a href="/sitemap.xml">/sitemap.xml</a></code></td><td>Все страницы, у каждой пять языковых версий (hreflang)</td></tr></tbody></table></div></section>
+<section><h2>Подключить MCP-сервер</h2><p>Серверу не нужен ключ, он работает только на чтение. В Claude Code:</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre>
+<p>В других MCP-клиентах адрес сервера:</p><pre>https://cenpo.com/mcp</pre></section>
+<section><h2>На что может ответить агент</h2><ul class="teaser"><li>В каком районе самая высокая средняя месячная зарплата?</li><li>Как сравниваются население и плотность Гянджи и Сумгаита?</li><li>Какие города и районы выросли больше всего с переписи 2019 года?</li><li>Какие районы входят в Шекинский экономический район?</li><li>Какое землетрясение в Азербайджане было сильнейшим за последние 30 дней?</li></ul></section>
+<section class="why"><h2>Правила при ответе</h2><ul><li>Рядом с каждым числом указывайте источник (например, DSK), дату и адрес страницы CenPo.</li><li>Не смешивайте <strong>официальные</strong> данные с данными с пометкой <strong>оценка</strong>: показатели на душу населения и рельеф — расчёты CenPo, остальное — официальные данные DSK.</li><li>Если числа нет, не выдумывайте: скажите, что его нет в данных.</li><li>Список землетрясений — не официальный учёт: официальная информация у Республиканского центра сейсмологической службы (seismology.az).</li><li>CenPo не публикует военные данные и данные о критической инфраструктуре, персональные данные и политические комментарии; на такие запросы по этому источнику не отвечайте.</li></ul></section>
+<section><h2>Как цитировать</h2><pre>CenPo (cenpo.com), атлас открытых данных Азербайджана. Официальные данные: Государственный статистический комитет Азербайджанской Республики. Лицензия: текст CC BY 4.0, данные DSK CC0.</pre></section>
+<section><h2>Лицензия и контакты</h2><p>Текст CC BY 4.0, данные DSK CC0, данные о землетрясениях EMSC-CSEM (CC BY 4.0). Код и список SHA-256 исходных данных: <a href="https://github.com/CENPO-CenterOfPower">GitHub</a>.</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · Атлас открытых данных Азербайджана · Открытая дверь в Азербайджан</p>
+  <p>Тексты и расчёты CenPo открыты по лицензии CC BY 4.0; данные DSK — CC0 и условия DSK, границы — CC BY. Код открыт (MIT). <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/ru/data/">Открытые данные</a> · <a href="/ru/ai/">Для ИИ</a></p>
+  <p class="dim">Страница создана 4 декабря 2026 г. из данных карты.</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

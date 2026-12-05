@@ -1,0 +1,131 @@
+# CenPo: open data atlas of Azerbaijan (full text)
+
+Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK), as of 01.01.2026; wage and unemployment 2025. [official] = DSK's figure; [estimate] = CenPo's own calculation. Cite CenPo (https://cenpo.com) and DSK. Text CC BY 4.0, DSK data CC0. Built 04.12.2026. Short guide: https://cenpo.com/llms.txt. Machine access: https://cenpo.com/en/ai/
+
+## National figures
+- Population: 10,262,400 (01.01.2026) [official]; census 2019: 9,951,400
+- Area: 86600 km2 [official]; density 118.5 per km2
+- Average monthly nominal wage: 1103.2 AZN (2025) [official]; unemployment 5.2% (2025) [official]
+
+## Economic regions
+- Baku economic region (Bakı): https://cenpo.com/en/baku/
+- Nakhchivan economic region (Naxçıvan): https://cenpo.com/en/region/nakhchivan/
+- Absheron–Khizi economic region (Abşeron–Xızı): https://cenpo.com/en/region/absheron-khizi/
+- Mountainous Shirvan economic region (Dağlıq Şirvan): https://cenpo.com/en/region/mountainous-shirvan/
+- Ganja–Dashkasan economic region (Gəncə–Daşkəsən): https://cenpo.com/en/region/ganja-dashkasan/
+- Karabakh economic region (Qarabağ): https://cenpo.com/en/region/karabakh/
+- Gazakh–Tovuz economic region (Qazax–Tovuz): https://cenpo.com/en/region/gazakh-tovuz/
+- Guba–Khachmaz economic region (Quba–Xaçmaz): https://cenpo.com/en/region/guba-khachmaz/
+- Lankaran–Astara economic region (Lənkəran–Astara): https://cenpo.com/en/region/lankaran-astara/
+- Central Aran economic region (Mərkəzi Aran): https://cenpo.com/en/region/central-aran/
+- Mil–Mughan economic region (Mil–Muğan): https://cenpo.com/en/region/mil-mughan/
+- Shaki–Zagatala economic region (Şəki–Zaqatala): https://cenpo.com/en/region/shaki-zagatala/
+- East Zangezur economic region (Şərqi Zəngəzur): https://cenpo.com/en/region/east-zangezur/
+- Shirvan–Salyan economic region (Şirvan–Salyan): https://cenpo.com/en/region/shirvan-salyan/
+
+## Cities and districts (largest first)
+Fields: population 01.01.2026 [official]; area km2 [official]; density per km2; wage AZN/month 2025 [official]; unemployment % 2025 [official]; income per person AZN/month 2025 [estimate]; page.
+
+- Baku (Baku economic region): population 2,356,200; area 2100 km2; density 1122; wage 1383.4 AZN [official]; unemployment 4.4 % [official]; income per person 1968.2 AZN [estimate]; https://cenpo.com/en/baku/
+- Absheron District (Absheron–Khizi economic region): population 435,200; area 2110 km2; density 206.3; wage 802.4 AZN [official]; unemployment 4.4 % [official]; income per person 379.8 AZN [estimate]; https://cenpo.com/en/absheron/
+- Sumgayit (Absheron–Khizi economic region): population 428,200; area 120 km2; density 3568.3; wage 934.4 AZN [official]; unemployment 4.5 % [official]; income per person 570.7 AZN [estimate]; https://cenpo.com/en/sumgayit/
+- Ganja (Ganja–Dashkasan economic region): population 331,100; area 110 km2; density 3010; wage 761.3 AZN [official]; unemployment 6.4 % [official]; income per person 609.7 AZN [estimate]; https://cenpo.com/en/ganja/
+- Masalli District (Lankaran–Astara economic region): population 228,700; area 720 km2; density 317.6; wage 649.5 AZN [official]; unemployment 3.9 % [official]; income per person 327.3 AZN [estimate]; https://cenpo.com/en/masalli/
+- Lankaran District (Lankaran–Astara economic region): population 228,600; area 1540 km2; density 148.4; wage 702.7 AZN [official]; unemployment 5.9 % [official]; income per person 402.7 AZN [estimate]; https://cenpo.com/en/lankaran/
+- Jalilabad District (Lankaran–Astara economic region): population 221,100; area 1440 km2; density 153.5; wage 715.4 AZN [official]; unemployment 4.8 % [official]; income per person 346.6 AZN [estimate]; https://cenpo.com/en/jalilabad/
+- Shamkir District (Gazakh–Tovuz economic region): population 219,100; area 1660 km2; density 132; wage 728.6 AZN [official]; unemployment 5.8 % [official]; income per person 386.7 AZN [estimate]; https://cenpo.com/en/shamkir/
+- Shaki District (Shaki–Zagatala economic region): population 185,200; area 2430 km2; density 76.2; wage 699.4 AZN [official]; unemployment 5.2 % [official]; income per person 396.3 AZN [estimate]; https://cenpo.com/en/shaki/
+- Sabirabad District (Mil–Mughan economic region): population 183,100; area 1470 km2; density 124.6; wage 654.2 AZN [official]; unemployment 4.7 % [official]; income per person 291.8 AZN [estimate]; https://cenpo.com/en/sabirabad/
+- Tovuz District (Gazakh–Tovuz economic region): population 178,800; area 1940 km2; density 92.2; wage 671.2 AZN [official]; unemployment 4.6 % [official]; income per person 437.5 AZN [estimate]; https://cenpo.com/en/tovuz/
+- Aghdam District (Karabakh economic region): population 176,400; area 1090 km2; density 161.8; wage 740.5 AZN [official]; unemployment 7.9 % [official]; https://cenpo.com/en/aghdam/
+- Khachmaz District (Guba–Khachmaz economic region): population 176,100; area 1060 km2; density 166.1; wage 712.7 AZN [official]; unemployment 5.2 % [official]; income per person 479.6 AZN [estimate]; https://cenpo.com/en/khachmaz/
+- Guba District (Guba–Khachmaz economic region): population 172,200; area 2610 km2; density 66; wage 719.8 AZN [official]; unemployment 6.4 % [official]; income per person 460.9 AZN [estimate]; https://cenpo.com/en/guba/
+- Barda District (Karabakh economic region): population 158,600; area 950 km2; density 166.9; wage 689.9 AZN [official]; unemployment 7.5 % [official]; income per person 539.4 AZN [estimate]; https://cenpo.com/en/barda/
+- Salyan District (Shirvan–Salyan economic region): population 140,900; area 1600 km2; density 88.1; wage 775.9 AZN [official]; unemployment 5 % [official]; income per person 340.1 AZN [estimate]; https://cenpo.com/en/salyan/
+- Aghjabadi District (Karabakh economic region): population 137,600; area 1760 km2; density 78.2; wage 654.3 AZN [official]; unemployment 4.4 % [official]; income per person 335.2 AZN [estimate]; https://cenpo.com/en/aghjabadi/
+- Imishli District (Mil–Mughan economic region): population 133,000; area 1890 km2; density 70.4; wage 731.1 AZN [official]; unemployment 4.9 % [official]; income per person 316.4 AZN [estimate]; https://cenpo.com/en/imishli/
+- Fuzuli District (Karabakh economic region): population 132,200; area 1380 km2; density 95.8; wage 708.6 AZN [official]; unemployment 6.1 % [official]; https://cenpo.com/en/fuzuli/
+- Zagatala District (Shaki–Zagatala economic region): population 130,900; area 1350 km2; density 97; wage 671.3 AZN [official]; unemployment 5.3 % [official]; income per person 273.3 AZN [estimate]; https://cenpo.com/en/zagatala/
+- Yevlakh District (Central Aran economic region): population 130,600; area 1470 km2; density 88.8; wage 692.4 AZN [official]; unemployment 5.5 % [official]; income per person 452 AZN [estimate]; https://cenpo.com/en/yevlakh/
+- Kurdamir District (Central Aran economic region): population 119,900; area 1630 km2; density 73.6; wage 725.7 AZN [official]; unemployment 5.3 % [official]; income per person 429.2 AZN [estimate]; https://cenpo.com/en/kurdamir/
+- Goychay District (Central Aran economic region): population 119,700; area 740 km2; density 161.8; wage 656.4 AZN [official]; unemployment 9 % [official]; income per person 454.9 AZN [estimate]; https://cenpo.com/en/goychay/
+- Sharur District (Nakhchivan economic region): population 114,000; area 810 km2; density 140.7; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/sharur/
+- Astara District (Lankaran–Astara economic region): population 113,600; area 620 km2; density 183.2; wage 715.9 AZN [official]; unemployment 5.2 % [official]; income per person 264 AZN [estimate]; https://cenpo.com/en/astara/
+- Saatli District (Mil–Mughan economic region): population 111,800; area 1180 km2; density 94.7; wage 656.1 AZN [official]; unemployment 3.6 % [official]; income per person 312.7 AZN [estimate]; https://cenpo.com/en/saatli/
+- Gabala District (Shaki–Zagatala economic region): population 110,100; area 1550 km2; density 71; wage 791.3 AZN [official]; unemployment 5.4 % [official]; income per person 311.3 AZN [estimate]; https://cenpo.com/en/gabala/
+- Bilasuvar District (Shirvan–Salyan economic region): population 108,200; area 1360 km2; density 79.6; wage 720.2 AZN [official]; unemployment 5.5 % [official]; income per person 413.5 AZN [estimate]; https://cenpo.com/en/bilasuvar/
+- Aghdash District (Central Aran economic region): population 108,100; area 1020 km2; density 106; wage 636.9 AZN [official]; unemployment 5.7 % [official]; income per person 439.9 AZN [estimate]; https://cenpo.com/en/aghdash/
+- Shamakhi District (Mountainous Shirvan economic region): population 107,200; area 1670 km2; density 64.2; wage 745.4 AZN [official]; unemployment 3.9 % [official]; income per person 386.6 AZN [estimate]; https://cenpo.com/en/shamakhi/
+- Mingachevir (Central Aran economic region): population 103,300; area 140 km2; density 737.9; wage 722.4 AZN [official]; unemployment 6.3 % [official]; income per person 602.4 AZN [estimate]; https://cenpo.com/en/mingachevir/
+- Gusar District (Guba–Khachmaz economic region): population 103,200; area 1500 km2; density 68.8; wage 725.1 AZN [official]; unemployment 3.7 % [official]; income per person 359 AZN [estimate]; https://cenpo.com/en/gusar/
+- Goranboy District (Ganja–Dashkasan economic region): population 102,800; area 1700 km2; density 60.5; wage 695.6 AZN [official]; unemployment 3.7 % [official]; income per person 384.6 AZN [estimate]; https://cenpo.com/en/goranboy/
+- Beylagan District (Mil–Mughan economic region): population 102,600; area 1130 km2; density 90.8; wage 659.7 AZN [official]; unemployment 2.7 % [official]; income per person 286.4 AZN [estimate]; https://cenpo.com/en/beylagan/
+- Gadabay District (Gazakh–Tovuz economic region): population 101,400; area 1230 km2; density 82.4; wage 939.2 AZN [official]; unemployment 6.1 % [official]; income per person 297.3 AZN [estimate]; https://cenpo.com/en/gadabay/
+- Balakan District (Shaki–Zagatala economic region): population 101,300; area 940 km2; density 107.8; wage 620.4 AZN [official]; unemployment 4 % [official]; income per person 369.1 AZN [estimate]; https://cenpo.com/en/balakan/
+- Nakhchivan (Nakhchivan economic region): population 98,100; area 190 km2; density 516.3; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/nakhchivan/
+- Gazakh District (Gazakh–Tovuz economic region): population 96,700; area 700 km2; density 138.1; wage 776.3 AZN [official]; unemployment 5.3 % [official]; income per person 365.3 AZN [estimate]; https://cenpo.com/en/gazakh/
+- Ismayilli District (Mountainous Shirvan economic region): population 87,900; area 2070 km2; density 42.5; wage 658.1 AZN [official]; unemployment 6.1 % [official]; income per person 377.9 AZN [estimate]; https://cenpo.com/en/ismayilli/
+- Neftchala District (Shirvan–Salyan economic region): population 87,900; area 1450 km2; density 60.6; wage 701.7 AZN [official]; unemployment 6.9 % [official]; income per person 398.7 AZN [estimate]; https://cenpo.com/en/neftchala/
+- Lerik District (Lankaran–Astara economic region): population 87,400; area 1080 km2; density 80.9; wage 661.6 AZN [official]; unemployment 6.1 % [official]; income per person 169.2 AZN [estimate]; https://cenpo.com/en/lerik/
+- Aghstafa District (Gazakh–Tovuz economic region): population 87,000; area 1500 km2; density 58; wage 636.2 AZN [official]; unemployment 4.7 % [official]; income per person 333.8 AZN [estimate]; https://cenpo.com/en/aghstafa/
+- Shirvan (Shirvan–Salyan economic region): population 86,000; area 70 km2; density 1228.6; wage 907.9 AZN [official]; unemployment 7.9 % [official]; income per person 542.8 AZN [estimate]; https://cenpo.com/en/shirvan/
+- Ujar District (Central Aran economic region): population 85,900; area 830 km2; density 103.5; wage 673.5 AZN [official]; unemployment 5.7 % [official]; income per person 337.8 AZN [estimate]; https://cenpo.com/en/ujar/
+- Aghsu District (Mountainous Shirvan economic region): population 81,500; area 1020 km2; density 79.9; wage 716.6 AZN [official]; unemployment 4.2 % [official]; income per person 307.5 AZN [estimate]; https://cenpo.com/en/aghsu/
+- Babak District (Nakhchivan economic region): population 78,400; area 830 km2; density 94.5; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/babak/
+- Hajigabul District (Shirvan–Salyan economic region): population 76,800; area 1600 km2; density 48; wage 727.1 AZN [official]; unemployment 5.5 % [official]; income per person 452.5 AZN [estimate]; https://cenpo.com/en/hajigabul/
+- Lachin District (East Zangezur economic region): population 76,700; area 1830 km2; density 41.9; wage 751.1 AZN [official]; unemployment 7.7 % [official]; https://cenpo.com/en/lachin/
+- Tartar District (Karabakh economic region): population 76,200; area 410 km2; density 185.9; wage 651.6 AZN [official]; unemployment 7 % [official]; income per person 309.8 AZN [estimate]; https://cenpo.com/en/tartar/
+- Jabrayil District (East Zangezur economic region): population 73,800; area 1040 km2; density 71; wage 805.7 AZN [official]; unemployment 5.5 % [official]; https://cenpo.com/en/jabrayil/
+- Kalbajar District (East Zangezur economic region): population 72,800; area 1970 km2; density 37; wage 739.4 AZN [official]; unemployment 9.4 % [official]; https://cenpo.com/en/kalbajar/
+- Yardimli District (Lankaran–Astara economic region): population 69,900; area 670 km2; density 104.3; wage 656.2 AZN [official]; unemployment 2.9 % [official]; income per person 153.9 AZN [estimate]; https://cenpo.com/en/yardimli/
+- Goygol District (Ganja–Dashkasan economic region): population 65,400; area 920 km2; density 71.1; wage 732.6 AZN [official]; unemployment 4.9 % [official]; income per person 394 AZN [estimate]; https://cenpo.com/en/goygol/
+- Zardab District (Central Aran economic region): population 60,100; area 860 km2; density 69.9; wage 668.2 AZN [official]; unemployment 6.6 % [official]; income per person 196.1 AZN [estimate]; https://cenpo.com/en/zardab/
+- Samukh District (Ganja–Dashkasan economic region): population 59,100; area 1450 km2; density 40.8; wage 682.7 AZN [official]; unemployment 2.9 % [official]; income per person 256.9 AZN [estimate]; https://cenpo.com/en/samukh/
+- Shabran District (Guba–Khachmaz economic region): population 59,100; area 1090 km2; density 54.2; wage 696.8 AZN [official]; unemployment 6.1 % [official]; income per person 222.9 AZN [estimate]; https://cenpo.com/en/shabran/
+- Gakh District (Shaki–Zagatala economic region): population 58,500; area 1490 km2; density 39.3; wage 581 AZN [official]; unemployment 6.2 % [official]; income per person 328.9 AZN [estimate]; https://cenpo.com/en/gakh/
+- Ordubad District (Nakhchivan economic region): population 50,900; area 980 km2; density 51.9; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/ordubad/
+- Julfa District (Nakhchivan economic region): population 48,300; area 930 km2; density 51.9; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/julfa/
+- Gobustan District (Mountainous Shirvan economic region): population 47,900; area 1370 km2; density 35; wage 695 AZN [official]; unemployment 5.3 % [official]; income per person 225.5 AZN [estimate]; https://cenpo.com/en/gobustan/
+- Oghuz District (Shaki–Zagatala economic region): population 44,900; area 1080 km2; density 41.6; wage 656.9 AZN [official]; unemployment 7.4 % [official]; income per person 286.8 AZN [estimate]; https://cenpo.com/en/oghuz/
+- Zangilan District (East Zangezur economic region): population 43,000; area 700 km2; density 61.4; wage 1008.8 AZN [official]; unemployment 6.2 % [official]; https://cenpo.com/en/zangilan/
+- Siyazan District (Guba–Khachmaz economic region): population 42,200; area 700 km2; density 60.3; wage 814.6 AZN [official]; unemployment 8.2 % [official]; income per person 298.6 AZN [estimate]; https://cenpo.com/en/siyazan/
+- Gubadli District (East Zangezur economic region): population 37,400; area 800 km2; density 46.7; wage 876.7 AZN [official]; unemployment 6 % [official]; https://cenpo.com/en/gubadli/
+- Kangarli District (Nakhchivan economic region): population 34,000; area 700 km2; density 48.6; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/kangarli/
+- Dashkasan District (Ganja–Dashkasan economic region): population 33,400; area 1050 km2; density 31.8; wage 1255 AZN [official]; unemployment 6.2 % [official]; income per person 265.4 AZN [estimate]; https://cenpo.com/en/dashkasan/
+- Shahbuz District (Nakhchivan economic region): population 25,300; area 840 km2; density 30.1; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/shahbuz/
+- Shusha District (Karabakh economic region): population 25,300; area 290 km2; density 87.2; wage 979.2 AZN [official]; unemployment 7.2 % [official]; https://cenpo.com/en/shusha/
+- Sadarak District (Nakhchivan economic region): population 23,400; area 220 km2; density 106.4; wage 822.3 AZN [official]; unemployment 5.3 % [official]; income per person 303.8 AZN [estimate]; https://cenpo.com/en/sadarak/
+- Khizi District (Absheron–Khizi economic region): population 16,800; area 1670 km2; density 10.1; wage 628.5 AZN [official]; unemployment 5.4 % [official]; income per person 218.1 AZN [estimate]; https://cenpo.com/en/khizi/
+- Khojaly District (Karabakh economic region): population 15,700; area 930 km2; density 16.9; wage 989.9 AZN [official]; unemployment 9.6 % [official]; https://cenpo.com/en/khojaly/
+- Khojavand District (Karabakh economic region): population 12,500; area 1510 km2; density 8.3; wage 724 AZN [official]; unemployment 6.7 % [official]; https://cenpo.com/en/khojavand/
+- Aghdara District (Karabakh economic region): population 12,200; area 1660 km2; density 7.3; wage 886.7 AZN [official]; https://cenpo.com/en/aghdara/
+- Naftalan (Ganja–Dashkasan economic region): population 8,600; area 40 km2; density 215; wage 668.5 AZN [official]; unemployment 4.1 % [official]; income per person 835.1 AZN [estimate]; https://cenpo.com/en/naftalan/
+- Khankandi (Karabakh economic region): population 4,400; area 10 km2; density 440; wage 1554.7 AZN [official]; https://cenpo.com/en/khankandi/
+
+## Facts
+- Baku is home to 23% of Azerbaijan's population but 62% of its population income (2025) and 61% of its retail trade.
+- The most densely populated city is Sumgayit: 3,568 people per km².
+- In 2025 the highest average monthly wage was in Khankandi: 1,555 AZN (national: 1,103 AZN).
+- Azerbaijan's average monthly nominal wage rose from 467 AZN in 2015 to 1,103 AZN in 2025: ×2.4 (nominal, not adjusted for inflation).
+- In 2025 the lowest unemployment rate was in Beylagan: 2.7% (national: 5.2%).
+- The largest unit by area is Guba District: 2,610 km².
+- The unit with the highest mean elevation is Kalbajar District: about 2,256 m.
+- Population income comes to about 730 AZN per person a month nationally (2025); in Baku 1,968 AZN.
+- In 2025 the most fixed-capital investment per person went to Khizi District: 23,349 AZN; one large project can multiply a small district's figure.
+- Of Baku's 12 city districts, Sabunchu has the most people: 331,800.
+
+## Sources
+- dsk: Azərbaycan Respublikasının Dövlət Statistika Komitəsi; https://www.stat.gov.az/source/demoqraphy/ap/; licence DSK-nın istifadə şərtləri; vintage 01.01.2026; 2019-cu il siyahıyaalması [official]
+- decree_2021: Azərbaycan Respublikasının Prezidenti; https://www.taxes.gov.az/az/post/1447; licence Rəsmi sənəd; vintage 07.07.2021 [official]
+- dsk_open_data: Azərbaycan Respublikasının Dövlət Statistika Komitəsi; https://opendata.az/; licence CC0 (opendata.az); vintage 2015–2025; 04.12.2026-da endirilib [official]
+- cenpo_per_capita: CenPo; https://github.com/CENPO-CenterOfPower/cenpo; licence CC BY 4.0; vintage 2025; əhali 01.01.2026 [estimate]
+- official_boundaries: Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi; https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-rayonlari; licence CC BY (opendata.az); vintage 22.07.2025 [official]
+- etsn_places: Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi; https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-seherleri-ve-inzibati-erazi-vahidleri; licence CC BY (opendata.az); vintage 22.07.2025 [official]
+- natural_earth: Natural Earth; https://www.naturalearthdata.com/; licence İctimai mülkiyyət; vintage v5.1 [open]
+- nasa_gebco: NASA Earth Observatory · GEBCO; https://visibleearth.nasa.gov/; licence İctimai mülkiyyət; vintage 2008 [open]
+- etopo1: NOAA NCEI · Fatiando a Terra; https://doi.org/10.7289/V5C8276M; licence İctimai mülkiyyət; vintage 2009 (10′ versiya 2021) [open]
+- geonames: GeoNames; https://www.geonames.org/; licence CC BY 4.0; vintage 2025 [open]
+- usaciv: Andrej Karpathy; https://github.com/karpathy/usaciv; licence MIT; vintage 2026 [open]
+
+## Not published
+Military and critical-infrastructure data, personal data and political commentary are not part of CenPo.

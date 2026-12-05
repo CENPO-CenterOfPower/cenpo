@@ -1,0 +1,248 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "CenPo open data",
+  "version": "1.0.0",
+  "description": "Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions (State Statistical Committee, DSK), official boundaries, and an earthquake list for Azerbaijan. No key, CORS open. Values tagged 'estimate' are CenPo calculations. For an MCP server (tools: search_places, get_place, rank, list_indicators) use https://cenpo.com/mcp.",
+  "license": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "contact": {
+   "name": "CenPo",
+   "url": "https://cenpo.com/en/ai/"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://cenpo.com"
+  }
+ ],
+ "paths": {
+  "/data/units.json": {
+   "get": {
+    "summary": "Cities and districts",
+    "description": "All 75 units with every indicator, sources and the official/estimate tag.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/states.json": {
+   "get": {
+    "summary": "Economic regions",
+    "description": "The 14 economic regions.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/nation.json": {
+   "get": {
+    "summary": "National figures",
+    "description": "Country totals and the build date.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/sources.json": {
+   "get": {
+    "summary": "Sources",
+    "description": "Every source with publisher, licence, vintage and SHA-256 of the raw files.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/cenpo-units.csv": {
+   "get": {
+    "summary": "Cities and districts (CSV)",
+    "description": "One row per unit; names and page URLs in five languages.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/cenpo-regions.csv": {
+   "get": {
+    "summary": "Economic regions (CSV)",
+    "description": "One row per economic region.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/catalog.jsonld": {
+   "get": {
+    "summary": "Dataset catalogue",
+    "description": "schema.org DataCatalog (JSON-LD).",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/ld+json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/quakes": {
+   "get": {
+    "summary": "Earthquakes in and around Azerbaijan",
+    "description": "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. Not the official record (seismology.az).",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "range": {
+           "type": "string"
+          },
+          "minmag": {
+           "type": "number"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "source": {
+           "type": "object"
+          },
+          "note": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "events": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "time": {
+              "type": "string",
+              "format": "date-time",
+              "description": "UTC"
+             },
+             "lat": {
+              "type": "number"
+             },
+             "lon": {
+              "type": "number"
+             },
+             "depth": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "km"
+             },
+             "mag": {
+              "type": "number"
+             },
+             "magtype": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "url": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "parameters": [
+     {
+      "name": "range",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "30d",
+        "1y",
+        "10y"
+       ],
+       "default": "30d"
+      },
+      "description": "30d: last 30 days, M2+; 1y: last year, M3+; 10y: last 10 years, M4+."
+     }
+    ]
+   }
+  }
+ }
+}
