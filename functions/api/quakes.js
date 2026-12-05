@@ -31,11 +31,26 @@ const since = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(
 const iso = (t) => { const d = new Date(t); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
 const num = (x, d) => (x === null || x === undefined || x === "" || !Number.isFinite(+x) ? null : Math.round(+x * 10 ** d) / 10 ** d);
 
+// Several ways to ask: the catalogue's edge has refused some of Cloudflare's request shapes (HTTP 502), so each is tried in turn.
+const WAYS = [
+  (ttl) => ({ headers: { accept: "application/json" } }),
+  (ttl) => ({ headers: { accept: "application/json", "user-agent": UA }, cf: { cacheTtl: ttl, cacheEverything: true } }),
+  (ttl) => ({}),
+];
+
 async function getJson(url, ttl) {
-  const r = await fetch(url, { headers: { accept: "application/json", "user-agent": UA }, cf: { cacheTtl: ttl, cacheEverything: true } });
-  if (r.status === 204) return { features: [] }; // FDSN: no event matched
-  if (!r.ok) throw new Error(`${new URL(url).host}: HTTP ${r.status}`);
-  return r.json();
+  const why = [];
+  for (let i = 0; i < WAYS.length; i++) {
+    try {
+      const r = await fetch(url, WAYS[i](ttl));
+      if (r.status === 204) return { features: [] }; // FDSN: no event matched
+      if (r.ok) return await r.json();
+      why.push(`#${i + 1} HTTP ${r.status}`);
+    } catch (e) {
+      why.push(`#${i + 1} ${String(e.message || e).slice(0, 60)}`);
+    }
+  }
+  throw new Error(`${new URL(url).host}: ${why.join(", ")}`);
 }
 
 async function fromEmsc(r) {
