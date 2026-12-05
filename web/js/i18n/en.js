@@ -229,5 +229,6 @@ export default {
  "Hesabat": "Report",
  "Mənbələri bağla": "Close sources",
  "Mənbələr səhifələri": "Source pages",
- "Xəritə hazırlanır…": "Preparing the map…"
+ "Xəritə hazırlanır…": "Preparing the map…",
+ "Dil": "Language"
 };

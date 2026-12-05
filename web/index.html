@@ -61,9 +61,7 @@
       <button id="btn-help" class="btn btn-icon" aria-label="Klaviatura və siçan" title="Kömək (?)" data-i18n-attr="aria-label,title"></button>
       <button id="btn-pedia" class="btn" aria-label="Mənbələri aç" title="Hər rəqəmin mənası və mənbəyi" data-i18n-attr="aria-label,title"></button>
       <a id="btn-pages" class="btn" href="/az/" title="Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data" data-i18n data-i18n-attr="title">Rayonlar</a>
-      <select id="lang-select" class="btn lang-select" aria-label="Dil · Language · Dil · 语言" title="Azərbaycanca · English · Türkçe · 中文">
-        <option value="az" lang="az">AZ</option><option value="en" lang="en">EN</option><option value="tr" lang="tr">TR</option><option value="zh" lang="zh-Hans">中文</option>
-      </select>
+      <button id="btn-lang" class="btn btn-lang" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-pop" title="Dil · Language · 语言">AZ</button>
     </div>
   </header>
 
@@ -87,6 +85,7 @@
 
   <div id="search-results" class="panel search-results" role="listbox" aria-label="Axtarış nəticələri" data-i18n-attr="aria-label" hidden></div>
   <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Paylaş" data-i18n-attr="aria-label" hidden></div>
+  <div id="lang-pop" class="panel lang-pop" role="menu" aria-label="Dil" data-i18n-attr="aria-label" hidden></div>
   <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Hesabat" data-i18n-attr="aria-label" tabindex="-1" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>

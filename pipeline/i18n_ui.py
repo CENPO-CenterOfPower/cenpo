@@ -353,4 +353,5 @@ UI = [
     ("Mənbələri bağla", "Close sources", "Kaynakları kapat", "关闭来源"),
     ("Mənbələr səhifələri", "Source pages", "Kaynak sayfaları", "来源页面"),
     ("Xəritə hazırlanır…", "Preparing the map…", "Harita hazırlanıyor…", "正在准备地图…"),
+    ("Dil", "Language", "Dil", "语言"),
 ]
