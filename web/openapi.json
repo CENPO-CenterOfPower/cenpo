@@ -181,6 +181,24 @@
     }
    }
   },
+  "/data/laws.json": {
+   "get": {
+    "summary": "Key laws and documents",
+    "description": "Register of 17 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/catalog.jsonld": {
    "get": {
     "summary": "Dataset catalogue",

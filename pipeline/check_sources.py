@@ -71,6 +71,21 @@ def main():
         for n, u, k, ad in lay["education"]["items"]:
             if k not in ("state", "other", "private"):
                 err.append(f"layers.json: {n}: unknown type {k}")
+    wp = ROOT / "pipeline" / "laws.json"
+    if wp.exists():
+        law = json.loads(wp.read_text(encoding="utf-8"))
+        try:
+            age = (today - dt.datetime.strptime(law["checked"], "%d.%m.%Y").date()).days
+            if age > a.max_age:
+                warn.append(f"laws.json: register checked {age} days ago ({law['checked']}); open each official page again")
+        except Exception:
+            err.append("laws.json: 'checked' is missing or not DD.MM.YYYY")
+        for it in law["items"]:
+            if it["status"] not in ("inforce", "unchecked"):
+                err.append(f"laws.json {it['id']}: unknown status {it['status']}")
+            if not it["url"].startswith("https://"):
+                err.append(f"laws.json {it['id']}: url must be https")
+            urls.setdefault(it["url"], []).append("laws")
     sp = ROOT / "web" / "data" / "sources.json"
     if sp.exists():
         for s in json.loads(sp.read_text(encoding="utf-8")):

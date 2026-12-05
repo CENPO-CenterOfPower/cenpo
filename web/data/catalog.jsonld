@@ -124,6 +124,26 @@
   },
   {
    "@type": "Dataset",
+   "@id": "https://cenpo.com/en/laws/#dataset",
+   "name": "Key laws and documents of Azerbaijan (register of links)",
+   "description": "Key laws on investment, tax, land, finance, special zones and the digital sector: number, adoption date, status and a link to the official text.",
+   "url": "https://cenpo.com/en/laws/",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "spatialCoverage": "Azerbaijan",
+   "isBasedOn": "https://e-qanun.az",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/laws.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
    "@id": "https://cenpo.com/en/maps/",
    "name": "Maps of Azerbaijan to download",
    "description": "Administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan and Baku districts on official boundaries; PNG, PDF, SVG in five languages.",

@@ -1,0 +1,230 @@
+{
+ "title": "CenPo: register of key laws and documents of Azerbaijan (links to official texts)",
+ "checked": "06.12.2026",
+ "license": "CC BY 4.0 (the register; the legal texts are official documents on e-qanun.az)",
+ "note": "A register of links to official texts, not a copy of them: the authoritative and current text of each act is on the official database e-qanun.az (Ministry of Justice). Entries marked in force were opened on e-qanun.az on the check date and carried the status 'Qüvvədədir' (in force). CenPo gives no legal advice.",
+ "not_listed": "Not listed because not confirmed on an official page: the current Customs Code, the public-private partnership law, a special economic zones law (parliament passed one in first reading only), an industrial parks law, the copyright law, the Karabakh and East Zangezur state programmes. The 1992 Law on Protection of Foreign Investments and the 1995 Law on Investment Activity were repealed in 2022.",
+ "items": [
+  {
+   "id": "constitution",
+   "area": "basic",
+   "type": "constitution",
+   "title": {
+    "az": "Azərbaycan Respublikasının Konstitusiyası",
+    "en": "Constitution of the Republic of Azerbaijan"
+   },
+   "number": null,
+   "adopted": "1995-11-12",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/897"
+  },
+  {
+   "id": "civil",
+   "area": "basic",
+   "type": "code",
+   "title": {
+    "az": "Azərbaycan Respublikasının Mülki Məcəlləsi",
+    "en": "Civil Code"
+   },
+   "number": "779-IQ",
+   "adopted": "1999-12-28",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/46944"
+  },
+  {
+   "id": "labour",
+   "area": "basic",
+   "type": "code",
+   "title": {
+    "az": "Azərbaycan Respublikasının Əmək Məcəlləsi",
+    "en": "Labour Code"
+   },
+   "number": "618-IQ",
+   "adopted": "1999-02-01",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/46943"
+  },
+  {
+   "id": "tax",
+   "area": "tax",
+   "type": "code",
+   "title": {
+    "az": "Azərbaycan Respublikasının Vergi Məcəlləsi",
+    "en": "Tax Code"
+   },
+   "number": "905-IQ",
+   "adopted": "2000-07-11",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/46948"
+  },
+  {
+   "id": "land",
+   "area": "property",
+   "type": "code",
+   "title": {
+    "az": "Azərbaycan Respublikasının Torpaq Məcəlləsi",
+    "en": "Land Code"
+   },
+   "number": "695-IQ",
+   "adopted": "1999-06-25",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/46942"
+  },
+  {
+   "id": "realestate",
+   "area": "property",
+   "type": "law",
+   "title": {
+    "az": "Daşınmaz əmlakın dövlət reyestri haqqında",
+    "en": "Law on the State Register of Immovable Property"
+   },
+   "number": "713-IIQ",
+   "adopted": "2004-06-29",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/5456"
+  },
+  {
+   "id": "investment",
+   "area": "investment",
+   "type": "law",
+   "title": {
+    "az": "İnvestisiya fəaliyyəti haqqında",
+    "en": "Law on Investment Activity (2022; replaced the 1992 and 1995 investment laws)"
+   },
+   "number": "551-VIQ",
+   "adopted": "2022-06-22",
+   "status": "not checked on e-qanun.az (text from parliament or ministry site)",
+   "official_text": "https://meclis.gov.az/documents/551-VIQ%20.pdf"
+  },
+  {
+   "id": "entrepreneurship",
+   "area": "investment",
+   "type": "law",
+   "title": {
+    "az": "Sahibkarlıq fəaliyyəti haqqında",
+    "en": "Law on Entrepreneurial Activity"
+   },
+   "number": "405",
+   "adopted": "1992-12-15",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/7920"
+  },
+  {
+   "id": "forex",
+   "area": "finance",
+   "type": "law",
+   "title": {
+    "az": "Valyuta tənzimi haqqında",
+    "en": "Law on Currency Regulation"
+   },
+   "number": "910",
+   "adopted": "1994-10-21",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/9238"
+  },
+  {
+   "id": "cbank",
+   "area": "finance",
+   "type": "law",
+   "title": {
+    "az": "Azərbaycan Respublikasının Mərkəzi Bankı haqqında",
+    "en": "Law on the Central Bank"
+   },
+   "number": "802-IIQ",
+   "adopted": "2004-12-10",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/5530"
+  },
+  {
+   "id": "banks",
+   "area": "finance",
+   "type": "law",
+   "title": {
+    "az": "Banklar haqqında",
+    "en": "Law on Banks"
+   },
+   "number": "590-IIQ",
+   "adopted": "2004-01-16",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/5825"
+  },
+  {
+   "id": "alat",
+   "area": "zones",
+   "type": "law",
+   "title": {
+    "az": "Ələt azad iqtisadi zonası haqqında",
+    "en": "Law on the Alat Free Economic Zone"
+   },
+   "number": "1143-VQ",
+   "adopted": "2018-05-18",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/39078"
+  },
+  {
+   "id": "araz",
+   "area": "zones",
+   "type": "decree",
+   "title": {
+    "az": "\"Araz Vadisi İqtisadi Zonası\" Sənaye Parkının yaradılması haqqında Azərbaycan Respublikası Prezidentinin Fərmanı",
+    "en": "Presidential Decree on the creation of the Araz Valley Economic Zone Industrial Park"
+   },
+   "number": null,
+   "adopted": "2021-10-04",
+   "status": "not checked on e-qanun.az (text from parliament or ministry site)",
+   "official_text": "https://www.taxes.gov.az/az/post/1571"
+  },
+  {
+   "id": "personal",
+   "area": "digital",
+   "type": "law",
+   "title": {
+    "az": "Fərdi məlumatlar haqqında",
+    "en": "Law on Personal Data"
+   },
+   "number": "998-IIIQ",
+   "adopted": "2010-05-11",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/19675"
+  },
+  {
+   "id": "esign",
+   "area": "digital",
+   "type": "law",
+   "title": {
+    "az": "Elektron imza və elektron sənəd haqqında",
+    "en": "Law on Electronic Signature and Electronic Document"
+   },
+   "number": "602-IIQ",
+   "adopted": "2004-03-09",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/5916"
+  },
+  {
+   "id": "access",
+   "area": "digital",
+   "type": "law",
+   "title": {
+    "az": "İnformasiya əldə etmək haqqında",
+    "en": "Law on Access to Information"
+   },
+   "number": "1024-IIQ",
+   "adopted": "2005-09-30",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/11142"
+  },
+  {
+   "id": "ai",
+   "area": "digital",
+   "type": "order",
+   "title": {
+    "az": "Azərbaycan Respublikasının 2025–2028-ci illər üçün süni intellekt Strategiyası (Prezident Sərəncamı ilə təsdiq edilib)",
+    "en": "Artificial Intelligence Strategy of Azerbaijan for 2025–2028 (approved by Presidential Order)"
+   },
+   "number": null,
+   "adopted": "2025-03-19",
+   "status": "not checked on e-qanun.az (text from parliament or ministry site)",
+   "official_text": "https://mincom.gov.az/storage/pages/3533/azerbaycan-respublikasinin-2025-2028-ci-iller-ucun-suni-intellekt-strategiyasinin-tesdiq-edilmesi-haqqinda.pdf"
+  }
+ ]
+}
