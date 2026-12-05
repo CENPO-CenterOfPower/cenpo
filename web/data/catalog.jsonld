@@ -80,6 +80,26 @@
   },
   {
    "@type": "Dataset",
+   "@id": "https://cenpo.com/en/investment/#dataset",
+   "name": "Infrastructure and investment figures of Azerbaijan",
+   "description": "Annual totals for the railways and Baku Metro, budget funds for the reconstruction of Karabakh and East Zangezur, foreign direct investment and the commitments of ADB, the World Bank and EBRD: each figure with its official source and date.",
+   "url": "https://cenpo.com/en/investment/",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "temporalCoverage": "2025/2027",
+   "spatialCoverage": "Azerbaijan",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/invest.json"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
    "@id": "https://cenpo.com/en/maps/",
    "name": "Maps of Azerbaijan to download",
    "description": "Administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan and Baku districts on official boundaries; PNG, PDF, SVG in five languages.",

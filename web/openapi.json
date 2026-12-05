@@ -127,6 +127,24 @@
     }
    }
   },
+  "/data/invest.json": {
+   "get": {
+    "summary": "Infrastructure and investment figures",
+    "description": "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/catalog.jsonld": {
    "get": {
     "summary": "Dataset catalogue",

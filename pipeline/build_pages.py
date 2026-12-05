@@ -225,6 +225,7 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
 QSLUG = {"az": "zelzeleler", "en": "earthquakes", "tr": "depremler", "zh": "earthquakes", "ru": "earthquakes"}  # earthquake page
 # downloadable maps (pipeline/maps_spec.json; the files come from pipeline/maps.mjs)
 MAPSPEC = json.loads((Path(__file__).resolve().parent / "maps_spec.json").read_text(encoding="utf-8"))
@@ -233,6 +234,7 @@ for lang in LANGS:
     PATHS[lang]["map"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/{{}}/"
     PATHS[lang]["quakes"] = f"/{lang}/{QSLUG[lang]}/"
     PATHS[lang]["ai"] = f"/{lang}/ai/"
+    PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -806,7 +808,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 </main>
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
-  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
+  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
 <script src="/assets/pages.js" defer></script>
@@ -1678,6 +1680,7 @@ def index_page(lang, fact_items):
 {national_cards(lang)}
 {maps_chips(lang)}
 {quakes_teaser(lang)}
+{invest_teaser(lang)}
 {extra}
 <section><h2>{h_facts}</h2><ul class="teaser">{teaser}</ul><p><a href="{PATHS[lang]['facts']}">{more_txt}</a></p></section>
 <section><h2>{h_ranks}</h2>{rank_links(lang)}</section>
@@ -2205,6 +2208,11 @@ AI_EP = [  # (path, {lang: what it is})
     ("/openapi.json", {"az": "OpenAPI 3.1 təsviri: data faylları və zəlzələ API-si", "en": "OpenAPI 3.1 description: data files and the earthquake API",
                        "tr": "OpenAPI 3.1 tanımı: veri dosyaları ve deprem API'si", "zh": "OpenAPI 3.1 描述：数据文件和地震 API",
                        "ru": "Описание OpenAPI 3.1: файлы данных и API землетрясений"}),
+    ("/data/invest.json", {"az": "Dəmir yolu, metro, Qarabağın bərpası, xarici investisiya və ADB, Dünya Bankı, EBRD rəqəmləri: hər biri mənbə və tarixlə",
+                           "en": "Railways, metro, Karabakh reconstruction, foreign investment and ADB, World Bank, EBRD figures: each with source and date",
+                           "tr": "Demiryolu, metro, Karabağ'ın yeniden inşası, yabancı yatırım ve ADB, Dünya Bankası, EBRD rakamları: kaynak ve tarihle",
+                           "zh": "铁路、地铁、卡拉巴赫重建、外国投资以及亚行、世界银行、欧洲复兴开发银行数据：附来源和日期",
+                           "ru": "Железные дороги, метро, восстановление Карабаха, иностранные инвестиции, данные АБР, Всемирного банка, ЕБРР: с источником и датой"}),
     ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
                               "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
                               "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
@@ -2392,6 +2400,7 @@ def write_openapi():
             "/data/sources.json": get("Sources", "Every source with publisher, licence, vintage and SHA-256 of the raw files.", "application/json"),
             "/data/cenpo-units.csv": get("Cities and districts (CSV)", "One row per unit; names and page URLs in five languages.", "text/csv"),
             "/data/cenpo-regions.csv": get("Economic regions (CSV)", "One row per economic region.", "text/csv"),
+            "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
             "/data/catalog.jsonld": get("Dataset catalogue", "schema.org DataCatalog (JSON-LD).", "application/ld+json"),
             "/api/quakes": get("Earthquakes in and around Azerbaijan", "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. "
                                "Not the official record (seismology.az).", "application/json", {
@@ -2438,6 +2447,10 @@ def write_llms_full(fact_items):
                 parts.append(f"{lab} {v:g} {unit} [{tg}]")
         s = BY_FIPS[u["region"]]
         L.append(f"- {en_full(u)} ({region_en(s)}): " + "; ".join(parts) + f"; {SITE}{unit_path(u['code'], 'en')}")
+    L += ["", f"## Infrastructure and investment (official figures, checked {INV['checked']}; {SITE}{PATHS['en']['invest']}; data {SITE}/data/invest.json)"]
+    for it in INV["items"]:
+        L.append(f"- {it['label']['en']}: {inv_value(it, 'en').replace(NBSP, ' ')} ({inv_period(it)})" + (f", {inv_change(it, 'en')} vs {it['prev_year']}" if it.get("prev") else "")
+                 + (" [plan]" if it.get("plan") else " [official]") + f"; source: {it['source']['name']} {it['source']['url']}" + (f" (read from {it['via']})" if it.get("via") else ""))
     L += ["", "## Facts"] + [f"- {f['txt']['en']}" for f in fact_items]
     L += ["", "## Sources"] + [f"- {s['id']}: {s.get('publisher')}; {s.get('homepage')}; licence {s.get('license')}; vintage {s.get('vintage')} [{s.get('tag')}]"
                               for s in SOURCES.values()]
@@ -2463,6 +2476,10 @@ def write_catalog():
          "url": SITE + PATHS["en"]["quakes"], "license": lic, "isBasedOn": "https://www.seismicportal.eu", "creator": {"@id": SITE + "/#org"},
          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE}/api/quakes?range={r}"} for r in ("30d", "1y", "10y")]},
     ]
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["invest"] + "#dataset", "name": "Infrastructure and investment figures of Azerbaijan",
+               "description": INVT["en"]["desc"], "url": SITE + PATHS["en"]["invest"], "license": lic, "creator": {"@id": SITE + "/#org"},
+               "temporalCoverage": "2025/2027", "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/invest.json"}]})
     maps = maps_ready()
     if maps:
         ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["maps"], "name": "Maps of Azerbaijan to download",
@@ -2474,6 +2491,171 @@ def write_catalog():
            "url": SITE + "/en/data/", "license": lic, "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "CenPo", "url": SITE + "/"},
            "dataset": ds}
     (DATA / "catalog.jsonld").write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Infrastructure and investment (/az/investisiya/, /en/investment/ …): annual totals of rail and Baku Metro (DSK), the state
+# budget for the reconstruction of Karabakh and East Zangezur and the returns, foreign direct investment (Central Bank) and the
+# commitments of ADB, the World Bank and EBRD. Only official institutions' own figures, each with its source and date, only
+# totals (no map of lines, stations or plants). pipeline/invest.json is the source; web/data/invest.json is the open copy.
+INV = json.loads((Path(__file__).resolve().parent / "invest.json").read_text(encoding="utf-8"))
+INV_SLUG_DUP = None
+INVT = {
+    "az": {"nav": "İnvestisiya və infrastruktur", "kicker": "Rəsmi rəqəmlər", "h1": "Azərbaycan: infrastruktur və investisiya rəqəmləri",
+           "title": "Azərbaycan: dəmir yolu, metro, Qarabağın bərpası, xarici investisiyalar · CenPo",
+           "desc": "Dəmir yolu və Bakı metrosunun illik ümumi göstəriciləri, Qarabağ və Şərqi Zəngəzurun bərpası üçün büdcə vəsaiti, xarici birbaşa investisiyalar və ADB, Dünya Bankı, EBRD öhdəlikləri: hər rəqəm rəsmi mənbə və tarixlə.",
+           "lede": "Yalnız rəsmi qurumların öz açıqladığı rəqəmlər: hər birinin mənbəyi, tarixi və yoxlama tarixi göstərilir. Xətlərin, stansiyaların və müəssisələrin yeri göstərilmir, yalnız illik ümumi göstəricilər. Rəqəm azalırsa da, olduğu kimi yazılır.",
+           "groups": {"transport": "Nəqliyyat", "karabakh": "Qarabağ və Şərqi Zəngəzurun bərpası", "investment": "Xarici investisiyalar",
+                      "ifi": "Beynəlxalq maliyyə qurumları"},
+           "th": ["Göstərici", "Rəqəm", "İl və ya tarix", "Əvvəlki ilə görə", "Mənbə"], "plan": "plan", "more": "> ", "via": "oxunduğu səhifə",
+           "checked": "Rəqəmlər {d} tarixində mənbələrlə yoxlanıb.", "vs": "{y} ilə nisbətən",
+           "method_h": "Qaydalar", "method": ["Hər rəqəm özünü açıqlayan rəsmi qurumdan götürülür; qurumun öz səhifəsi əlçatan olmayanda rəqəmin oxunduğu xəbər agentliyi ayrıca göstərilir.",
+                                              "Büdcə layihəsi və plan təsdiqlənmiş icra ilə qarışdırılmır: «plan» etiketi ilə işarələnir.",
+                                              "Şərhlər və proqnozlar yoxdur. Eyni göstəricilər açıq data kimi: {json}."],
+           "teaser": "Dəmir yolu və metro, Qarabağın bərpası, xarici investisiyalar: rəsmi rəqəmlər mənbə və tarixlə.", "open": "Rəqəmlərə bax →"},
+    "en": {"nav": "Investment and infrastructure", "kicker": "Official figures", "h1": "Azerbaijan: infrastructure and investment figures",
+           "title": "Azerbaijan: railways, metro, Karabakh reconstruction, foreign investment · CenPo",
+           "desc": "Annual totals for the railways and Baku Metro, budget funds for the reconstruction of Karabakh and East Zangezur, foreign direct investment and the commitments of ADB, the World Bank and EBRD: each figure with its official source and date.",
+           "lede": "Only figures that official institutions have published themselves: each with its source, date and the date we checked it. No lines, stations or plants are located; only annual totals. A figure that fell is written as it is.",
+           "groups": {"transport": "Transport", "karabakh": "Reconstruction of Karabakh and East Zangezur", "investment": "Foreign investment",
+                      "ifi": "International financial institutions"},
+           "th": ["Indicator", "Figure", "Year or date", "Change on previous year", "Source"], "plan": "plan", "more": "more than ", "via": "read from",
+           "checked": "Checked against the sources on {d}.", "vs": "vs {y}",
+           "method_h": "Rules", "method": ["Each figure comes from the official institution that published it; when the institution's own page is not available, the news agency it was read from is named too.",
+                                            "A draft budget or a plan is never mixed with executed figures: it carries the 'plan' tag.",
+                                            "No commentary and no forecasts. The same figures as open data: {json}."],
+           "teaser": "Railways and metro, Karabakh reconstruction, foreign investment: official figures with source and date.", "open": "See the figures →"},
+    "tr": {"nav": "Yatırım ve altyapı", "kicker": "Resmî rakamlar", "h1": "Azerbaycan: altyapı ve yatırım rakamları",
+           "title": "Azerbaycan: demiryolu, metro, Karabağ'ın yeniden inşası, yabancı yatırım · CenPo",
+           "desc": "Demiryolu ve Bakü Metrosu yıllık toplamları, Karabağ ve Doğu Zengezur'un yeniden inşası için bütçe kaynakları, doğrudan yabancı yatırım ve ADB, Dünya Bankası, EBRD taahhütleri: her rakam resmî kaynağı ve tarihiyle.",
+           "lede": "Yalnızca resmî kurumların kendi yayımladığı rakamlar: her birinin kaynağı, tarihi ve kontrol tarihi gösterilir. Hat, istasyon ve tesislerin yeri gösterilmez, yalnızca yıllık toplamlar yer alır. Düşen bir rakam da olduğu gibi yazılır.",
+           "groups": {"transport": "Ulaştırma", "karabakh": "Karabağ ve Doğu Zengezur'un yeniden inşası", "investment": "Yabancı yatırım",
+                      "ifi": "Uluslararası finans kuruluşları"},
+           "th": ["Gösterge", "Rakam", "Yıl veya tarih", "Önceki yıla göre", "Kaynak"], "plan": "plan", "more": "> ", "via": "okunduğu sayfa",
+           "checked": "Rakamlar {d} tarihinde kaynaklarla kontrol edildi.", "vs": "{y} yılına göre",
+           "method_h": "Kurallar", "method": ["Her rakam, onu yayımlayan resmî kurumdan alınır; kurumun kendi sayfasına ulaşılamadığında rakamın okunduğu haber ajansı da belirtilir.",
+                                              "Bütçe taslağı veya plan, gerçekleşen rakamlarla karıştırılmaz: 'plan' etiketi taşır.",
+                                              "Yorum ve tahmin yoktur. Aynı rakamlar açık veri olarak: {json}."],
+           "teaser": "Demiryolu ve metro, Karabağ'ın yeniden inşası, yabancı yatırım: kaynak ve tarihli resmî rakamlar.", "open": "Rakamlara bak →"},
+    "zh": {"nav": "投资与基础设施", "kicker": "官方数据", "h1": "阿塞拜疆：基础设施与投资数据",
+           "title": "阿塞拜疆：铁路、地铁、卡拉巴赫重建、外国投资 · CenPo",
+           "desc": "铁路和巴库地铁的年度总量、卡拉巴赫和东扎恩格祖尔重建的预算资金、外国直接投资以及亚行、世界银行和欧洲复兴开发银行的承诺：每个数字都注明官方来源和日期。",
+           "lede": "只收录官方机构自己公布的数字：每个都注明来源、日期和我们核对的日期。不标注线路、车站和工厂的位置，只提供年度总量。下降的数字也照实写出。",
+           "groups": {"transport": "交通", "karabakh": "卡拉巴赫和东扎恩格祖尔重建", "investment": "外国投资", "ifi": "国际金融机构"},
+           "th": ["指标", "数字", "年份或日期", "较上年", "来源"], "plan": "计划", "more": "超过", "via": "读取自",
+           "checked": "数字已于{d}与来源核对。", "vs": "对比{y}年",
+           "method_h": "规则", "method": ["每个数字均来自发布它的官方机构；当机构自己的页面无法访问时，同时注明读取该数字的通讯社。",
+                                         "预算草案或计划不会与已执行的数字混在一起：带有“计划”标签。",
+                                         "不加评论，不作预测。同样的数据以开放数据形式提供：{json}。"],
+           "teaser": "铁路和地铁、卡拉巴赫重建、外国投资：附来源和日期的官方数字。", "open": "查看数据 →"},
+    "ru": {"nav": "Инвестиции и инфраструктура", "kicker": "Официальные данные", "h1": "Азербайджан: инфраструктура и инвестиции в цифрах",
+           "title": "Азербайджан: железные дороги, метро, восстановление Карабаха, иностранные инвестиции · CenPo",
+           "desc": "Годовые итоги по железным дорогам и Бакинскому метро, бюджетные средства на восстановление Карабаха и Восточного Зангезура, прямые иностранные инвестиции и обязательства АБР, Всемирного банка и ЕБРР: каждое число с официальным источником и датой.",
+           "lede": "Только цифры, которые официальные учреждения опубликовали сами: у каждой указаны источник, дата и дата нашей проверки. Расположение линий, станций и предприятий не показывается, только годовые итоги. Если показатель упал, он записан как есть.",
+           "groups": {"transport": "Транспорт", "karabakh": "Восстановление Карабаха и Восточного Зангезура", "investment": "Иностранные инвестиции",
+                      "ifi": "Международные финансовые институты"},
+           "th": ["Показатель", "Значение", "Год или дата", "К предыдущему году", "Источник"], "plan": "план", "more": "более ", "via": "прочитано на странице",
+           "checked": "Проверено по источникам {d}.", "vs": "к {y} г.",
+           "method_h": "Правила", "method": ["Каждое число взято у официального учреждения, опубликовавшего его; если собственная страница учреждения недоступна, дополнительно указано агентство, на странице которого оно прочитано.",
+                                             "Проект бюджета или план не смешиваются с исполненными данными: они помечены «план».",
+                                             "Без комментариев и прогнозов. Те же данные как открытые данные: {json}."],
+           "teaser": "Железные дороги и метро, восстановление Карабаха, иностранные инвестиции: официальные данные с источником и датой.", "open": "Смотреть цифры →"},
+}
+
+
+def inv_value(it, lang):
+    d = it.get("d", 0)
+    unit = INV["units"][it["unit"]][lang]
+    sp = "" if lang == "zh" else NBSP
+    pre = INVT[lang]["more"] if it.get("more_than") else ""
+    return f"{pre}{num(it['value'], lang, d)}{sp}{unit}"
+
+
+def inv_change(it, lang):
+    if not it.get("prev"):
+        return ""
+    ch = (it["value"] - it["prev"]) / it["prev"]
+    return pct(ch, lang, 1, True) if abs(ch) >= 0.0005 else pct(0, lang, 1)
+
+
+def inv_period(it):
+    return str(it.get("year") or it.get("asof") or "–")
+
+
+def inv_source(it, lang):
+    s = it["source"]
+    via = f' <span class="dim">({INVT[lang]["via"]}: {esc(it["via"])})</span>' if it.get("via") else ""
+    return f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a>{via}'
+
+
+def invest_ready():
+    return bool(INV.get("items"))
+
+
+def invest_teaser(lang):
+    t = INVT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["invest"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["invest"]}">{t["open"]}</a></p></section>'
+
+
+def invest_page(lang):
+    t = INVT[lang]
+    alts = {l: PATHS[l]["invest"] for l in LANGS}
+    by = {it["id"]: it for it in INV["items"]}
+    cards = "".join(
+        f'<div class="card"><div class="l">{esc(by[k]["label"][lang])}</div><div class="v">{inv_value(by[k], lang)}</div>'
+        f'<div class="d">{esc(inv_period(by[k]))}' + (f' · {inv_change(by[k], lang)} {esc(t["vs"].format(y=by[k]["prev_year"]))}' if by[k].get("prev") else "") + "</div></div>"
+        for k in ("fdi_2025", "kb_2025", "rail_pass", "adb"))
+    sections = []
+    for g in INV["groups"]:
+        rows = []
+        for it in (i for i in INV["items"] if i["group"] == g):
+            plan = f' <span class="tag tag-estimate">{esc(t["plan"])}</span>' if it.get("plan") else ""
+            ch = inv_change(it, lang)
+            rows.append(f'<tr><td>{esc(it["label"][lang])}<div class="dim" style="font-size:13px">{esc(it["detail"][lang])}</div></td>'
+                        f'<td class="n">{inv_value(it, lang)}</td><td class="n">{esc(inv_period(it))}{plan}</td>'
+                        f'<td class="n">{ch}</td><td>{tag("official", lang)} {inv_source(it, lang)}</td></tr>')
+        th = "".join(f'<th{" class=\"n\"" if i in (1, 2, 3) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"]))
+        sections.append(f'<section><h2>{esc(t["groups"][g])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+    method = "".join(f"<li>{esc(m).format(json='<a href=\"/data/invest.json\"><code>/data/invest.json</code></a>') if '{json}' in m else esc(m)}</li>"
+                     for m in t["method"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'])}</p><p class="dim">{esc(t['checked'].format(d=date_l(INV['checked'], lang)))}</p></header>
+<div class="cards cards4">{cards}</div>
+{"".join(sections)}
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": t["desc"], "url": url,
+              "inLanguage": HREFLANG[lang], "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": "2026-12-06",
+              "spatialCoverage": "Azerbaijan",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/invest.json"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], t["desc"], body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_invest_json():
+    """/data/invest.json: the figures with sources, in the pages' own numbers (no rounding beyond the source's)."""
+    items = []
+    for it in INV["items"]:
+        o = {"id": it["id"], "group": it["group"], "label": {l: it["label"][l] for l in ("az", "en")}, "value": it["value"],
+             "unit": it["unit"], "unit_label": {l: INV["units"][it["unit"]][l] for l in ("az", "en")}}
+        for k in ("more_than", "plan"):
+            if it.get(k):
+                o[k] = True
+        for k in ("year", "asof", "prev", "prev_year"):
+            if it.get(k) not in (None, ""):
+                o[k] = it[k]
+        if it.get("prev"):
+            o["change_pct"] = round((it["value"] - it["prev"]) / it["prev"] * 100, 1)
+        o["detail"] = {l: it["detail"][l] for l in ("az", "en")}
+        o["tag"] = "official"
+        o["source"] = {"name": it["source"]["name"], "url": it["source"]["url"]}
+        if it.get("via"):
+            o["source"]["read_from"] = it["via"]
+        items.append(o)
+    out = {"title": "CenPo: infrastructure and investment figures of Azerbaijan", "checked": INV["checked"], "license": "CC BY 4.0",
+           "note": INV["note"], "groups": INV["groups"], "items": items}
+    (DATA / "invest.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
@@ -2696,6 +2878,8 @@ def write_llms(fact_items):
         f"- [Latest earthquakes]({SITE}/en/earthquakes/): live map and list for Azerbaijan and the neighbouring regions "
         "(EMSC-CSEM, CC BY 4.0), place named by official boundaries, Baku time; also /az/zelzeleler/, /tr/depremler/, "
         "/zh/earthquakes/, /ru/earthquakes/",
+        f"- [Infrastructure and investment]({SITE}/en/investment/): rail and metro annual totals, Karabakh reconstruction funding, foreign investment, "
+        "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
         "",
         "## Data",
         f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
@@ -2740,6 +2924,7 @@ def main():
         if quakes_ready():
             quakes_page(lang)
         ai_page(lang)
+        invest_page(lang)
     write_csv()
     write_sitemap()
     write_robots()
@@ -2747,6 +2932,7 @@ def main():
     write_llms_full(items)
     write_openapi()
     write_catalog()
+    write_invest_json()
     OUT_CARDS.parent.mkdir(exist_ok=True)
     for c in CARDS:  # Chinese cards get the same spacing as the pages
         if c["lang"] == "zh":
