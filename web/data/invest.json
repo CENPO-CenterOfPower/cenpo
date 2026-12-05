@@ -1,0 +1,422 @@
+{
+ "title": "CenPo: infrastructure and investment figures of Azerbaijan",
+ "checked": "06.12.2026",
+ "license": "CC BY 4.0",
+ "note": "Every figure is an official institution's own number; 'via' names the page it was read from when that is not the institution's own page. Re-check with pipeline/check_sources.py.",
+ "groups": [
+  "transport",
+  "karabakh",
+  "investment",
+  "ifi"
+ ],
+ "items": [
+  {
+   "id": "rail_freight",
+   "group": "transport",
+   "label": {
+    "az": "Dəmir yolu ilə yük daşınması",
+    "en": "Freight carried by rail"
+   },
+   "value": 16.813,
+   "unit": "mt",
+   "unit_label": {
+    "az": "mln ton",
+    "en": "million tonnes"
+   },
+   "year": 2025,
+   "prev": 18.565,
+   "prev_year": 2024,
+   "change_pct": -9.4,
+   "detail": {
+    "az": "Dəqiq: 16 813 min ton.",
+    "en": "Exactly 16,813 thousand tonnes."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "rail_pass",
+   "group": "transport",
+   "label": {
+    "az": "Dəmir yolu ilə sərnişin daşınması",
+    "en": "Passengers carried by rail"
+   },
+   "value": 10.267,
+   "unit": "mp",
+   "unit_label": {
+    "az": "mln nəfər",
+    "en": "million passengers"
+   },
+   "year": 2025,
+   "prev": 8.53,
+   "prev_year": 2024,
+   "change_pct": 20.4,
+   "detail": {
+    "az": "Dəqiq: 10 267 min nəfər.",
+    "en": "Exactly 10,267 thousand."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "rail_len",
+   "group": "transport",
+   "label": {
+    "az": "Dəmir yolu xətlərinin istismar uzunluğu",
+    "en": "Operational length of railway lines"
+   },
+   "value": 2118,
+   "unit": "km",
+   "unit_label": {
+    "az": "km",
+    "en": "km"
+   },
+   "year": 2025,
+   "prev": 2142,
+   "prev_year": 2024,
+   "change_pct": -1.1,
+   "detail": {
+    "az": "DSK-nın başqa cədvəli (6) ümumi uzunluğu 2268 km göstərir: ölçü fərqlidir.",
+    "en": "Another DSK table (6) gives a total length of 2,268 km: a different measure."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "metro_pass",
+   "group": "transport",
+   "label": {
+    "az": "Bakı metrosunun sərnişinləri",
+    "en": "Baku Metro passengers"
+   },
+   "value": 226.8,
+   "unit": "mp",
+   "unit_label": {
+    "az": "mln nəfər",
+    "en": "million passengers"
+   },
+   "year": 2025,
+   "prev": 230.0,
+   "prev_year": 2024,
+   "change_pct": -1.4,
+   "detail": {
+    "az": "Yalnız illik ümumi say.",
+    "en": "Annual total only."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "metro_len",
+   "group": "transport",
+   "label": {
+    "az": "Bakı metrosunun xətlərinin istismar uzunluğu",
+    "en": "Operational line length of Baku Metro"
+   },
+   "value": 40.7,
+   "unit": "km",
+   "unit_label": {
+    "az": "km",
+    "en": "km"
+   },
+   "year": 2025,
+   "prev": 40.7,
+   "prev_year": 2024,
+   "change_pct": 0.0,
+   "detail": {
+    "az": "İkiyollu ekvivalent.",
+    "en": "Double-track equivalent."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "kb_2025",
+   "group": "karabakh",
+   "label": {
+    "az": "Dövlət büdcəsindən bərpaya xərclənən vəsait",
+    "en": "Spent from the state budget on reconstruction"
+   },
+   "value": 3.78,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Ayrılmış 4,0 mlrd ₼ içində, icra 94,5 %.",
+    "en": "Of 4.0 bn AZN allocated, 94.5% executed."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Ministry of Finance of Azerbaijan, 2025 budget execution report (9 Feb 2026)",
+    "url": "https://caliber.az/en/post/azerbaijan-spent-94-5-of-2025-budget-for-reconstruction-of-liberated-territories",
+    "read_from": "Caliber.Az"
+   }
+  },
+  {
+   "id": "kb_2026",
+   "group": "karabakh",
+   "label": {
+    "az": "2026-cı il üçün büdcə layihəsində bərpaya ayrılan vəsait",
+    "en": "Allocated for reconstruction in the 2026 draft state budget"
+   },
+   "value": 3.5,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "plan": true,
+   "year": 2026,
+   "detail": {
+    "az": "Xərclərin 8,4 %-i; Milli Məclisdə I oxunuş (19.11.2025). Qəbul olunmuş qanunun rəqəmi ayrıca yoxlanmalıdır.",
+    "en": "8.4% of expenditure; first reading in the Milli Majlis (19 Nov 2025). The figure in the adopted law is to be checked separately."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Draft State Budget 2026, first reading, Milli Majlis (19 Nov 2025)",
+    "url": "https://report.az/en/finance/azerbaijan-to-allocate-3-5-billion-manats-for-restoration-of-karabakh-east-zangazur-in-2026",
+    "read_from": "Report.az"
+   }
+  },
+  {
+   "id": "kb_2027",
+   "group": "karabakh",
+   "label": {
+    "az": "2027-ci il üçün planlaşdırılan vəsait",
+    "en": "Planned for 2027"
+   },
+   "value": 3.4,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "plan": true,
+   "year": 2027,
+   "detail": {
+    "az": "Baş nazir Əli Əsədov, Nazirlər Kabinetinin iclası (24.09.2026).",
+    "en": "Prime Minister Ali Asadov, Cabinet of Ministers meeting (24 Sep 2026)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)",
+    "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030",
+    "read_from": "APA"
+   }
+  },
+  {
+   "id": "kb_cum",
+   "group": "karabakh",
+   "label": {
+    "az": "2020-ci ildən 2026-cı ilin daxil olmaqla büdcədən ayrılan vəsait",
+    "en": "Allocated from the state budget since 2020, 2026 included"
+   },
+   "value": 25,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "more_than": true,
+   "year": 2026,
+   "detail": {
+    "az": "Baş nazirin 24.09.2026 tarixli çıxışında: «25 mlrd manatdan çox».",
+    "en": "From the Prime Minister's statement of 24 Sep 2026: \"more than AZN 25 billion\"."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)",
+    "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030",
+    "read_from": "APA"
+   }
+  },
+  {
+   "id": "kb_settlements",
+   "group": "karabakh",
+   "label": {
+    "az": "Keçmiş sakinlərin qayıtdığı yaşayış məntəqələri",
+    "en": "Settlements where former residents have returned"
+   },
+   "value": 48,
+   "unit": "settl",
+   "unit_label": {
+    "az": "yaşayış məntəqəsi",
+    "en": "settlements"
+   },
+   "year": 2026,
+   "detail": {
+    "az": "Prezidentin VIII Qurultaydakı çıxışına istinadla.",
+    "en": "As stated in the President's speech to the VIII Congress."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "kb_people",
+   "group": "karabakh",
+   "label": {
+    "az": "Qarabağ və Şərqi Zəngəzurda yaşayan, işləyən və ya təhsil alan insanlar",
+    "en": "People living, working or studying in Karabakh and East Zangezur"
+   },
+   "value": 96000,
+   "unit": "ppl",
+   "unit_label": {
+    "az": "nəfər",
+    "en": "people"
+   },
+   "year": 2026,
+   "detail": {
+    "az": "Köçürmə sayından fərqli göstəricidir.",
+    "en": "A different measure from the number of people moved in under the resettlement programme."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "kb_sept",
+   "group": "karabakh",
+   "label": {
+    "az": "2026-cı ilin sentyabrında köçürülən insanlar",
+    "en": "People moved in during September 2026"
+   },
+   "value": 1251,
+   "unit": "ppl",
+   "unit_label": {
+    "az": "nəfər",
+    "en": "people"
+   },
+   "year": 2026,
+   "detail": {
+    "az": "302 ailə, 20 yaşayış məntəqəsi (Ağdam, Şükürbəyli, Xocavənd, Xocalı və s.).",
+    "en": "302 families, 20 settlements (Aghdam, Shukurbayli, Khojavend, Khojaly and others)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "fdi_2025",
+   "group": "investment",
+   "label": {
+    "az": "Xarici birbaşa investisiyalar, 2025",
+    "en": "Foreign direct investment, 2025"
+   },
+   "value": 6.595,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 6,595 mlrd ABŞ dolları. Mərkəzi Bankın 2025-ci il ödəniş balansı brifinqində açıqlanıb (18.03.2026).",
+    "en": "Exactly 6.595 bn USD. Announced at the Central Bank's briefing on the 2025 balance of payments (18 Mar 2026)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Central Bank of Azerbaijan, balance of payments 2025",
+    "url": "https://www.thestar.com.my/news/world/2026/03/18/azerbaijan039s-fdi-inflows-hit-nearly-66-bln-usd-in-2025",
+    "read_from": "Xinhua / The Star"
+   }
+  },
+  {
+   "id": "adb",
+   "group": "ifi",
+   "label": {
+    "az": "Asiya İnkişaf Bankı (ADB): ümumi öhdəlik",
+    "en": "Asian Development Bank (ADB): cumulative commitments"
+   },
+   "value": 4.4,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "asof": "31.12.2025",
+   "detail": {
+    "az": "79 kredit, qrant, zəmanət və texniki yardım (dövlət sektoru); cari portfel 619,16 mln $. Nəqliyyat, enerji, su, özəl sektor.",
+    "en": "79 public-sector loans, grants, guarantees and technical assistance; current portfolio USD 619.16 million. Transport, energy, water, private sector."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Asian Development Bank, Azerbaijan overview",
+    "url": "https://www.adb.org/where-we-work/azerbaijan/overview"
+   }
+  },
+  {
+   "id": "wb",
+   "group": "ifi",
+   "label": {
+    "az": "Dünya Bankı: 1992-ci ildən maliyyələşdirilən layihələr",
+    "en": "World Bank: investment projects financed since 1992"
+   },
+   "value": 4.5,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "more_than": true,
+   "detail": {
+    "az": "50-dən çox investisiya layihəsi. Səhifə tarix göstərmir.",
+    "en": "More than 50 investment projects. The page gives no date."
+   },
+   "tag": "official",
+   "source": {
+    "name": "World Bank, Azerbaijan country overview",
+    "url": "https://www.worldbank.org/en/country/azerbaijan/overview"
+   }
+  },
+  {
+   "id": "ebrd",
+   "group": "ifi",
+   "label": {
+    "az": "Avropa Yenidənqurma və İnkişaf Bankı (EBRD): ümumi investisiya",
+    "en": "European Bank for Reconstruction and Development (EBRD): cumulative investment"
+   },
+   "value": 3.648,
+   "unit": "bn_eur",
+   "unit_label": {
+    "az": "mlrd avro",
+    "en": "bn EUR"
+   },
+   "asof": "06.02.2026",
+   "detail": {
+    "az": "201 layihə. 2025-ci ildə 81 mln € (10 layihə); cari portfel 906 mln € (31.12.2025).",
+    "en": "201 projects. In 2025: EUR 81 million (10 projects); current portfolio EUR 906 million (31 Dec 2025)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "EBRD (figures of 6 Feb 2026)",
+    "url": "https://abc.az/en/news/195694/ebrd-has-invested-eur3648-billion-in-201-projects-in-azerbaijan",
+    "read_from": "ABC.AZ"
+   }
+  }
+ ]
+}

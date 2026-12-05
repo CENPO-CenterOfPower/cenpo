@@ -17,6 +17,7 @@
 - [Interactive map](https://cenpo.com/): ?lang=az, en, tr, zh or ru
 - [Maps to download](https://cenpo.com/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0
 - [Latest earthquakes](https://cenpo.com/en/earthquakes/): live map and list for Azerbaijan and the neighbouring regions (EMSC-CSEM, CC BY 4.0), place named by official boundaries, Baku time; also /az/zelzeleler/, /tr/depremler/, /zh/earthquakes/, /ru/earthquakes/
+- [Infrastructure and investment](https://cenpo.com/en/investment/): rail and metro annual totals, Karabakh reconstruction funding, foreign investment, ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json
 
 ## Data
 - [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages
