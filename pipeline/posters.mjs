@@ -1,6 +1,6 @@
 // Map posters for link previews and social posts: Azerbaijan's hexagons coloured by a lens (the map's own colours and
-// domain), with title, legend and source. Writes web/og/<lang>/landing.jpg (1200×630, the /az/ and /en/ previews)
-// and web/og/posters/<lens>-<lang>.png (1600×1200).
+// domain), with title, legend and source. Writes web/og/<lang>/landing.jpg (1200×630, the /az/, /en/, /tr/ and /zh/
+// previews) and web/og/posters/<lens>-<lang>.png (1600×1200). Chinese uses the system's Noto Sans CJK SC.
 //
 //   node pipeline/posters.mjs web          (fonts as for og_cards.mjs)
 import { createRequire } from "node:module";
@@ -72,20 +72,25 @@ const T = {
     lens: "wage", get: (u) => u.econ?.wage,
     en: { k: "Azerbaijan in hexagons · 2025", t: "Average monthly wage by city and district", s: `National average ${num(nation.econ.wage, "en")} AZN. Official figures: State Statistical Committee (DSK), open data table DT_AB_080.`, u: "AZN" },
     az: { k: "Azərbaycan altıbucaqlılarda · 2025", t: "Şəhər və rayonlar üzrə orta aylıq əmək haqqı", s: `Ölkə üzrə ${num(nation.econ.wage, "az")} ₼. Rəsmi rəqəmlər: Dövlət Statistika Komitəsi, açıq data, cədvəl DT_AB_080.`, u: "₼" },
+    tr: { k: "Altıgenlerle Azerbaycan · 2025", t: "Şehir ve rayonlara göre ortalama aylık ücret", s: `Ülke ortalaması ${num(nation.econ.wage, "tr")} manat. Resmî rakamlar: Devlet İstatistik Komitesi (DSK), açık veri, tablo DT_AB_080.`, u: "manat" },
+    zh: { k: "六边形里的阿塞拜疆 · 2025", t: "各城市和区的月均工资", s: `全国平均 ${num(nation.econ.wage, "zh")} 马纳特。官方数据：阿塞拜疆国家统计委员会（DSK）开放数据，表 DT_AB_080。`, u: "马纳特" },
   },
 };
 
 const css = `${fonts}*{box-sizing:border-box}html,body{margin:0;overflow:hidden}
-body{background:radial-gradient(ellipse at 40% 50%,#0c2257 0%,#010928 72%);color:#eef2fa;font-family:"IBM Plex Sans",sans-serif;position:relative}
-.k{color:#79aefe;text-transform:uppercase;letter-spacing:.06em}h1{font-family:Montserrat;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+body{background:radial-gradient(ellipse at 40% 50%,#0c2257 0%,#010928 72%);color:#eef2fa;font-family:"IBM Plex Sans","Noto Sans CJK SC",sans-serif;position:relative}
+.k{color:#79aefe;text-transform:uppercase;letter-spacing:.06em}h1{font-family:Montserrat,"Noto Sans CJK SC";font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+html:lang(zh) h1{letter-spacing:0}
 .s{color:#a3acc0}.map svg{width:100%;height:100%}
 .leg .bar{height:14px;border-radius:7px}.leg .ticks{display:flex;justify-content:space-between;color:#a3acc0;margin-top:6px}
 .foot{display:flex;align-items:center;gap:14px;color:#a3acc0}.foot img{height:30px}`;
 
 const browser = await chromium.launch();
-async function render(htmlBody, w, h, out, type) {
+const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans" };
+const ABOUT = { az: "Azərbaycanın açıq data atlası", en: "open data atlas of Azerbaijan", tr: "Azerbaycan'ın açık veri atlası", zh: "阿塞拜疆开放数据地图集" };
+async function render(htmlBody, w, h, out, type, lang) {
   const file = join(root, "build", "poster.html");
-  writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body style="width:${w}px;height:${h}px">${htmlBody}</body></html>`);
+  writeFileSync(file, `<!doctype html><html lang="${HTML_LANG[lang]}"><head><meta charset="utf-8"><style>${css}</style></head><body style="width:${w}px;height:${h}px">${htmlBody}</body></html>`);
   const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   await p.goto("file://" + file);
   await p.evaluate(() => document.fonts.ready);
@@ -97,19 +102,19 @@ async function render(htmlBody, w, h, out, type) {
 for (const key of Object.keys(T)) {
   const spec = T[key];
   const lens = lenses.find((l) => l.id === spec.lens);
-  for (const lang of ["en", "az"]) {
+  for (const lang of ["en", "az", "tr", "zh"]) {
     const t = spec[lang];
     const fmt = (v) => `${num(v, lang)} ${t.u}`;
     const svg = mapSvg(lens, spec.get);
     const logo = `<img src="file://${web}/img/cenpo-lockup-dark.svg">`;
-    // 1200×630 link preview for /en/ and /az/
+    // 1200×630 link preview for /en/, /az/, /tr/ and /zh/
     await render(`<div class="map" style="position:absolute;left:24px;top:36px;width:640px;height:560px">${svg}</div>
       <div style="position:absolute;left:680px;top:58px;width:490px;bottom:42px;display:flex;flex-direction:column">
         <div class="k" style="font-size:19px">${t.k}</div><h1 style="font-size:46px;margin:12px 0 16px">${t.t}</h1>
         <div class="s" style="font-size:19px;line-height:1.4">${t.s}</div>
         <div style="margin-top:26px">${legend(lens, fmt).replace('class="leg"', 'class="leg" style="font-size:17px"')}</div>
-        <div class="foot" style="margin-top:auto;font-size:19px">${logo}<span>cenpo.com · ${lang === "en" ? "open data atlas of Azerbaijan" : "Azərbaycanın açıq data atlası"}</span></div></div>`,
-      1200, 630, join(web, "og", lang, "landing.jpg"), "jpeg");
+        <div class="foot" style="margin-top:auto;font-size:19px">${logo}<span>cenpo.com · ${ABOUT[lang]}</span></div></div>`,
+      1200, 630, join(web, "og", lang, "landing.jpg"), "jpeg", lang);
     // 1600×1200 poster
     await render(`<div style="position:absolute;left:70px;top:56px;right:70px">
         <div class="k" style="font-size:24px">${t.k}</div><h1 style="font-size:58px;margin:10px 0 12px">${t.t}</h1>
@@ -117,7 +122,7 @@ for (const key of Object.keys(T)) {
       <div class="map" style="position:absolute;left:60px;top:250px;width:1480px;height:800px">${svg}</div>
       <div style="position:absolute;left:70px;bottom:52px;width:520px;font-size:20px">${legend(lens, fmt)}</div>
       <div class="foot" style="position:absolute;right:70px;bottom:52px;font-size:22px">${logo}<span>cenpo.com</span></div>`,
-      1600, 1200, join(web, "og", "posters", `${key}-${lang}.png`), "png");
+      1600, 1200, join(web, "og", "posters", `${key}-${lang}.png`), "png", lang);
   }
 }
 await browser.close();

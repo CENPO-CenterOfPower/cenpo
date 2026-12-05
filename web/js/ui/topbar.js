@@ -1,4 +1,5 @@
 import { esc, compact, int } from "../format.js";
+import { t } from "../i18n.js";
 
 // CenPo top bar: the country's headline figures (DSK, official) and the build stamp. usaciv's yield buttons and
 // their reports are not used.
@@ -7,10 +8,10 @@ export function renderTopbar(nation) {
   const c = nation.cenpo || {};
   const dsk = c.dsk_date ? `DSK, ${c.dsk_date}` : "";
   const items = [
-    n.population != null && { k: "Əhali", v: compact(n.population), u: "", tip: `Əhali: ${int(n.population)} nəfər (${dsk}). Rəsmi.` },
-    n.area_km2 != null && { k: "Ərazi", v: int(n.area_km2), u: "km²", tip: `Ərazi: ${int(n.area_km2)} km², Xəzərdəki adalar daxil (${dsk}). Rəsmi.` },
-    c.regions && { k: "İqtisadi rayon", v: String(c.regions), u: "", tip: "07.07.2021 tarixli Fərmana görə 14 iqtisadi rayon." },
-    c.units && { k: "Şəhər və rayon", v: String(c.units), u: "", tip: `${c.cities} şəhər və ${c.rayons} rayon (DSK cədvəlinə görə).` },
+    n.population != null && { k: t("Əhali"), v: compact(n.population), u: "", tip: t("Əhali: {n} nəfər ({src}). Rəsmi.", { n: int(n.population), src: dsk }) },
+    n.area_km2 != null && { k: t("Ərazi"), v: int(n.area_km2), u: "km²", tip: t("Ərazi: {n} km², Xəzərdəki adalar daxil ({src}). Rəsmi.", { n: int(n.area_km2), src: dsk }) },
+    c.regions && { k: t("İqtisadi rayon"), v: String(c.regions), u: "", tip: t("07.07.2021 tarixli Fərmana görə 14 iqtisadi rayon.") },
+    c.units && { k: t("Şəhər və rayon"), v: String(c.units), u: "", tip: t("{c} şəhər və {r} rayon (DSK cədvəlinə görə).", { c: c.cities, r: c.rayons }) },
   ].filter(Boolean);
   const el = document.getElementById("yields");
   el.innerHTML = items.map((d) => `<span class="cp-stat-pill" title="${esc(d.tip)}"><span class="k">${esc(d.k)}</span>`
@@ -20,7 +21,7 @@ export function renderTopbar(nation) {
   check();
   watchBarOverflow(document.getElementById("topbar"));
   document.getElementById("turn").innerHTML =
-    `<span class="proto" title="${c.boundaries?.official ? "Prototip: data yoxlanılır" : "Prototip: sərhədlər rəsmi deyil, data yoxlanılır"}">Prototip</span>${esc(dsk ? `Əhali: ${dsk}` : "")}`;
+    `<span class="proto" title="${esc(c.boundaries?.official ? t("Prototip: data yoxlanılır") : t("Prototip: sərhədlər rəsmi deyil, data yoxlanılır"))}">${esc(t("Prototip"))}</span>${esc(dsk ? t("Əhali: {src}", { src: dsk }) : "")}`;
 }
 
 // Phones scroll the whole bar sideways. Mark which ends have more to show (.more-l / .more-r) so CSS can fade

@@ -42,6 +42,20 @@ Yoxlamalar: hər vahidin mərkəzi (GeoNames) öz konturunun içində; DSK-da 75
 
 `build_rest.py` İqtisadiyyat qatlarını `data_raw/dsk/api/` cədvəllərindən (DSK açıq data API: DT_AB_080 əmək haqqı, DT_AB_076 işsizlik, DT_BA_362 əhalinin gəlirləri, DT_BG_025 pərakəndə ticarət, DT_BE_039–118 investisiyalar) `pipeline/dsk_econ.py` ilə qurur: DSK-nın hər bəndi vahidə və ya iqtisadi rayona adla uyğunlaşdırılır, uyğunlaşmayan bənd qalmır. Naxçıvan MR-in 8 vahidi DSK-da ayrıca yoxdur, onlar MR-in ümumi rəqəmini göstərir və bu, qatda və paneldə yazılır. Gəlir, ticarət və investisiya qatları adambaşınadır (CenPo hesablaması, "Təxmin": DSK-nın cəmi ÷ DSK-nın 01.01.2026 əhalisi); Qarabağ və Şərqi Zəngəzurun 12 vahidində adambaşına rəqəm hesablanmır, çünki əhali rəqəmi orada rayona aid edilən əhalidir. Panellərdə DSK-nın cəmləri "Rəsmi" kimi ayrıca sütundadır.
 
+## Dörd dil: azərbaycan, ingilis, türk, çin
+
+Sayt dörd dildədir. Xəritənin dili: `?lang=az|en|tr|zh` (seçim yadda saxlanılır), sonra əvvəlki seçim, sonra Bakı saat qurşağı (az), sonra brauzerin dili, yoxsa ingilis. Üst paneldəki dil seçimi səhifəni eyni görünüşlə (hash) yenidən yükləyir. Statik səhifələr `/az/`, `/en/`, `/tr/`, `/zh/` altındadır, hər səhifədə dörd dilin keçidi və hreflang var.
+
+Yer adları: AZ və TR-də rəsmi Azərbaycan adı (Şəki rayonu), EN və ZH-də rəsmi ingilis transliterasiyası (Shaki District, Shaki 区; DSK-nın ingilis cədvəllərindən), ZH-də Bakı üçün 巴库. Ümumi sözlər (rayon, şəhər, iqtisadi rayon) tərcümə olunur; Xəzər dənizi kimi təbii obyektlər dilin öz adı ilə yazılır (Caspian Sea, Hazar Denizi, 里海). Başqa ad işlədilmir.
+
+```
+python3 -I pipeline/build_i18n.py web     # build_rest.py və build_pages.py-dan sonra
+```
+
+- `pipeline/i18n_ui.py`: xəritə interfeysinin sətirləri (Azərbaycan mətni → en, tr, zh). `build_i18n.py` onları `web/js/i18n/<lang>.js`-ə yazır və `web/js`-dəki hər `t("…")` sətrinin tərcüməsi olduğunu yoxlayır (`pipeline/i18n_keys.py`).
+- Data mətnləri (yer adları, qatların və mənbələrin təsviri, qeydlər, relyef cədvəlləri, səhifə keçidləri): `web/data/i18n/<lang>.json`. Qat təsvirləri datadan eyni rəqəmlərlə qurulur; skript Azərbaycan mətnini də yenidən qurub `lenses.json` ilə tutuşdurur, fərq olsa dayanır. Mənbə təsvirləri əl ilə tərcümə olunub; Azərbaycan mətni dəyişsə, skript xəbərdarlıq edir.
+- Xəritədə `web/js/i18n.js`: `t()`, dilin seçilməsi, datanın tərcüməsi (`localizeData`), `index.html`-in `data-i18n` sətirləri. Rəqəm formatı dilə görədir (`format.js`): 17 248 / 17,248 / 17.248, %5,2 (türk), 236万 (çin).
+
 ## Statik səhifələr, paylaşım şəkilləri və MCP
 
 Xəritə JavaScript ilə çəkilir; axtarış sistemləri və AI botları (onların çoxu JavaScript işlətmir) üçün eyni data statik HTML kimi də yazılır:
@@ -49,11 +63,12 @@ Xəritə JavaScript ilə çəkilir; axtarış sistemləri və AI botları (onlar
 ```
 python3 -I pipeline/build_pages.py web
 npm i --prefix build @fontsource/montserrat@5.1.0 @fontsource/ibm-plex-sans@5.1.0   # brend şriftləri, bir dəfə
-node pipeline/og_cards.mjs web
+node pipeline/og_cards.mjs web            # və ya: node pipeline/og_cards.mjs web tr,zh
+node pipeline/posters.mjs web
 ```
 
-- `build_pages.py` `web/data/*.json`-dan yazır: hər şəhər və rayon (75) və iqtisadi rayon (13; Bakı şəhər səhifəsindədir) üçün AZ (`/az/<ad>/`) və EN (`/en/<name>/`) səhifə, indekslər, 9 sıralama, faktlar (`/az/bilirdinizmi/`, `/en/facts/`), açıq data səhifəsi, `web/data/cenpo-units.csv` və `cenpo-regions.csv`, `sitemap.xml` (hreflang ilə), `robots.txt` (Content-Signal: search, ai-input, ai-train açıqdır), `llms.txt`. Rəqəmlər xəritədəki ilə eynidir, "Rəsmi" və "Təxmin" etiketləri saxlanılır; hər səhifədə schema.org JSON-LD var.
-- `og_cards.mjs` hər səhifə və fakt üçün 1200×630 paylaşım şəkli çəkir (`web/og/`, Playwright).
+- `build_pages.py` `web/data/*.json`-dan yazır: hər şəhər və rayon (75) və iqtisadi rayon (13; Bakı şəhər səhifəsindədir) üçün dörd dildə səhifə (`/az/seki/`, `/en/shaki/`, `/tr/seki/`, `/zh/shaki/`), indekslər, 9 sıralama, faktlar (`/az/bilirdinizmi/`, `/en/facts/`, `/tr/biliyor-muydunuz/`, `/zh/facts/`), açıq data səhifəsi, `web/data/cenpo-units.csv` və `cenpo-regions.csv`, `sitemap.xml` (dörd dilin hreflang-ı ilə, 400 səhifə), `robots.txt` (Content-Signal: search, ai-input, ai-train açıqdır), `llms.txt`. Rəqəmlər xəritədəki ilə eynidir, "Rəsmi" və "Təxmin" etiketləri saxlanılır; hər səhifədə schema.org JSON-LD var.
+- `og_cards.mjs` hər səhifə və fakt üçün 1200×630 paylaşım şəkli çəkir (`web/og/<lang>/`, Playwright); çin mətni sistemin Noto Sans CJK SC şrifti ilə.
 - `functions/mcp.js`: `https://cenpo.com/mcp`, AI agentlər üçün MCP serveri (Cloudflare Pages Function, Streamable HTTP, açarsız, yalnız oxuma). Alətlər: `search_places`, `get_place`, `rank`, `list_indicators`. Qoşmaq: `claude mcp add --transport http cenpo https://cenpo.com/mcp`.
 - Xəritədə `#unit=AZ-SAK` rayonu açır; panellərdən statik səhifəyə keçid var.
 

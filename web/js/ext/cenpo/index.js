@@ -4,6 +4,7 @@
 //  * a dismissible "Prototip" notice naming the boundary source (official or not, from nation.json cenpo.boundaries)
 // Label positions are cartographic placement only; they carry no data.
 import { esc } from "../../format.js";
+import { t, UPPER } from "../../i18n.js";
 
 const SANS = '"IBM Plex Sans", system-ui, sans-serif';
 const DISPLAY = '"Montserrat", "IBM Plex Sans", system-ui, sans-serif';
@@ -11,15 +12,15 @@ const RAD = Math.PI / 180;
 
 // lon, lat, text, kind (water | land), size (css px at mid zoom), angle (deg)
 const PHYSICAL = [
-  [50.75, 39.35, "Xəzər dənizi", "sea", 17, 0],
-  [50.55, 41.55, "Xəzər dənizi", "sea", 13, 0],
-  [47.55, 41.33, "Böyük Qafqaz", "land", 14, -24],
-  [46.05, 40.38, "Kiçik Qafqaz", "land", 13, -12],
-  [48.36, 38.72, "Talış dağları", "land", 12, -62],
-  [48.05, 39.78, "Kür-Araz ovalığı", "land", 13, 0],
-  [46.8, 40.99, "Mingəçevir su anbarı", "water", 11, -14],
-  [47.63, 40.27, "Kür", "water", 12, 32],
-  [47.42, 39.37, "Araz", "water", 12, -8],
+  [50.75, 39.35, t("Xəzər dənizi"), "sea", 17, 0],
+  [50.55, 41.55, t("Xəzər dənizi"), "sea", 13, 0],
+  [47.55, 41.33, t("Böyük Qafqaz"), "land", 14, -24],
+  [46.05, 40.38, t("Kiçik Qafqaz"), "land", 13, -12],
+  [48.36, 38.72, t("Talış dağları"), "land", 12, -62],
+  [48.05, 39.78, t("Kür-Araz ovalığı"), "land", 13, 0],
+  [46.8, 40.99, t("Mingəçevir su anbarı"), "water", 11, -14],
+  [47.63, 40.27, t("Kür"), "water", 12, 32],
+  [47.42, 39.37, t("Araz"), "water", 12, -8],
 ];
 
 function albers(pp) {
@@ -165,7 +166,7 @@ export function install(app) {
         if (p.kind === "land") {
           ctx.font = `600 ${px.toFixed(1)}px ${DISPLAY}`;
           if ("letterSpacing" in ctx) ctx.letterSpacing = `${(px * 0.18).toFixed(1)}px`;
-          haloText(ctx, p.text.toLocaleUpperCase("az"), 0, 0, "rgba(255,240,226,.78)", "rgba(60,36,18,.5)", 2.4);
+          haloText(ctx, p.text.toLocaleUpperCase(UPPER), 0, 0, "rgba(255,240,226,.78)", "rgba(60,36,18,.5)", 2.4);
         } else {
           ctx.font = `italic 500 ${px.toFixed(1)}px ${SANS}`;
           if ("letterSpacing" in ctx) ctx.letterSpacing = p.kind === "sea" ? `${(px * 0.3).toFixed(1)}px` : "0.5px";
@@ -220,11 +221,11 @@ export function install(app) {
     el.id = "cp-proto";
     el.className = "panel";
     el.setAttribute("role", "note");
-    el.innerHTML = `<span class="cp-tag cp-tag-estimate">Prototip</span>
-      <span><b>CenPo-nun ilk nümunəsi.</b> Əhali rəqəmləri DSK-nındır (01.01.2026). ${bnd?.official
-        ? `Sərhədlər: ${esc(bnd.short || bnd.publisher || "rəsmi mənbə")}.`
-        : "Sərhədlər rəsmi deyil; 2023-də bərpa olunan Ağdərə rayonu hələ çəkilməyib."}</span>
-      <button class="icon-btn" aria-label="Bildirişi bağla" title="Bağla">✕</button>`;
+    el.innerHTML = `<span class="cp-tag cp-tag-estimate">${esc(t("Prototip"))}</span>
+      <span>${t("<b>CenPo-nun ilk nümunəsi.</b> Əhali rəqəmləri DSK-nındır (01.01.2026).")} ${bnd?.official
+        ? esc(t("Sərhədlər: {src}.", { src: bnd.short || bnd.publisher || t("rəsmi mənbə") }))
+        : esc(t("Sərhədlər rəsmi deyil; 2023-də bərpa olunan Ağdərə rayonu hələ çəkilməyib."))}</span>
+      <button class="icon-btn" aria-label="${esc(t("Bildirişi bağla"))}" title="${esc(t("Bağla"))}">✕</button>`;
     el.querySelector("button").onclick = () => {
       el.remove();
       try { localStorage.setItem(KEY, "1"); } catch { /* fine */ }

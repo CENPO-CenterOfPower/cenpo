@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açık veri, API ve MCP sunucusu: Azerbaycan&#x27;ın resmî istatistikleri · CenPo</title>
+<meta name="description" content="CenPo&#x27;nun tüm rakamları CSV ve JSON olarak, yapay zekâ ajanları için MCP sunucusu, SHA-256&#x27;lı kaynaklar ve yöntem.">
+<link rel="canonical" href="https://cenpo.com/tr/acik-veri/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/aciq-data/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/data/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/acik-veri/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/data/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/data/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="Açık veri, API ve MCP sunucusu: Azerbaycan&#x27;ın resmî istatistikleri · CenPo">
+<meta property="og:description" content="CenPo&#x27;nun tüm rakamları CSV ve JSON olarak, yapay zekâ ajanları için MCP sunucusu, SHA-256&#x27;lı kaynaklar ve yöntem.">
+<meta property="og:url" content="https://cenpo.com/tr/acik-veri/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://cenpo.com/en/data/#dataset", "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions", "alternateName": ["Azərbaycanın şəhər və rayonları üzrə rəsmi statistika", "Azerbaycan'ın şehir ve rayonlarına ait resmî istatistikler", "阿塞拜疆城市、区和经济区官方统计"], "description": "Population (1 January 2026, 2019 census), area, density, average monthly nominal wage and unemployment rate (2025), population income, retail trade turnover and fixed-capital investment (2025 totals; per-person values are CenPo estimates) and relief for Azerbaijan's 75 cities and districts and 14 economic regions. Source: State Statistical Committee of the Republic of Azerbaijan (DSK) and official boundaries from opendata.az.", "url": "https://cenpo.com/en/data/", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "inLanguage": ["az", "en", "tr", "zh-Hans"], "creator": {"@type": "Organization", "name": "CenPo", "url": "https://cenpo.com/"}, "keywords": ["Azerbaijan", "statistics", "population", "wages", "unemployment", "districts", "rayon", "open data"], "spatialCoverage": {"@type": "Place", "name": "Azerbaijan"}, "temporalCoverage": "2015/2026", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-units.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://cenpo.com/data/cenpo-regions.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://cenpo.com/data/units.json"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=tr" aria-label="CenPo: Harita"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=tr">Harita</a><a href="/tr/">Şehirler ve rayonlar</a><a href="/tr/siralama/nufus/">Sıralamalar</a><a href="/tr/biliyor-muydunuz/">Biliyor muydunuz?</a><a href="/tr/acik-veri/">Açık veri</a>
+    <span class="langs" role="group" aria-label="Dil"><a href="/az/aciq-data/" hreflang="az" lang="az" title="Azərbaycanca">AZ</a><a href="/en/data/" hreflang="en" lang="en" title="English">EN</a><a href="/tr/acik-veri/" hreflang="tr" lang="tr" title="Türkçe" aria-current="true">TR</a><a href="/zh/data/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">中文</a></span>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/?lang=tr">CenPo</a> › <span aria-current="page">Açık veri</span></nav>
+<header class="hero"><p class="kicker">Açık veri</p><h1>Açık veri, API ve MCP sunucusu</h1>
+<p class="lede">Haritadaki her rakam aşağıdaki dosyalarda. CenPo&#x27;nun metinleri ve hesaplamaları CC BY 4.0; DSK verisi CC0 ve DSK koşulları; sınırlar CC BY.</p></header>
+<section><h2>İndirmeler</h2><ul class="src">
+<li><a href="/data/cenpo-units.csv">cenpo-units.csv</a> · 75 şehir ve rayon, tüm göstergeler, adlar ve dört dilde sayfa bağlantıları</li>
+<li><a href="/data/cenpo-regions.csv">cenpo-regions.csv</a> · 14 ekonomik bölge</li>
+<li><a href="/data/units.json">units.json</a>, <a href="/data/states.json">states.json</a>, <a href="/data/nation.json">nation.json</a>, <a href="/data/sources.json">sources.json</a> · haritanın kendi JSON dosyaları (CORS açık)</li>
+<li><a href="https://github.com/CENPO-CenterOfPower/cenpo-data">cenpo-data</a> · ham girdiler, commit ve SHA-256 ile sabitlenmiş</li></ul></section>
+<section><h2>Yapay zekâ ajanları için MCP sunucusu</h2>
+<p>Claude, ChatGPT ve diğer ajanlar resmî istatistikleri doğrudan sorgulayabilir: <code>https://cenpo.com/mcp</code> (Streamable HTTP, anahtar gerekmez). Araçlar: <code>search_places</code>, <code>get_place</code>, <code>rank</code>, <code>list_indicators</code>.</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre></section>
+<section><h2>Yöntem</h2><p>Resmî rakamlar DSK&#x27;nın (Azerbaycan Cumhuriyeti Devlet İstatistik Komitesi) tablolarından değiştirilmeden alınır. Gelir, perakende ticaret ve yatırım için kişi başına rakamlar CenPo&#x27;nun hesaplamasıdır: DSK&#x27;nın 2025 toplamı ÷ DSK&#x27;nın 1 Ocak 2026 tarihli nüfusu; gelir 12&#x27;ye bölünür (aylık). DSK&#x27;nın açık verisinde şehir ve rayon bazında kişi başına rakam yoktur. DSK&#x27;nın nüfus rakamının rayona atfedilen nüfus olduğu Qarabağ ve Şərqi Zəngəzur ekonomik bölgelerinin 12 biriminde kişi başına rakam hesaplanmaz. Naxçıvan Özerk Cumhuriyeti&#x27;nin 8 birimi cumhuriyetin toplamlarını gösterir.</p>
+<p>Ayrıntılar: <a href="https://github.com/CENPO-CenterOfPower/cenpo/blob/main/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p></section>
+<section><h2>Atıf</h2><pre>CenPo (2026). Azerbaycan&#x27;ın açık veri atlası. https://cenpo.com. Veri: Azerbaycan Cumhuriyeti Devlet İstatistik Komitesi.</pre></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · Azerbaycan&#x27;ın açık veri atlası · Azerbaycan&#x27;a açık kapı</p>
+  <p>CenPo&#x27;nun metinleri ve hesaplamaları CC BY 4.0 lisansıyla açıktır; DSK verisi CC0 ve DSK koşulları, sınırlar CC BY ile kullanılır. Kod açık kaynaklıdır (MIT). <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/tr/acik-veri/">Açık veri</a></p>
+  <p class="dim">Sayfa 4 Aralık 2026 tarihinde haritanın verisinden oluşturuldu.</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

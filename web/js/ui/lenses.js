@@ -1,6 +1,7 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
-import { compact, esc, dec, int } from "../format.js";
+import { compact, esc, dec, int, pctStr } from "../format.js";
+import { t } from "../i18n.js";
 import { lensScale } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
@@ -14,12 +15,12 @@ const intish = (v) => (Number.isInteger(v) || Math.abs(v) >= 100 ? int(v) : dec(
 const unitOf = (lens) => (lens.unit ? "\u00a0" + lens.unit.split(",")[0].replace(/^%$/, "") : "");
 
 export function formatLensValue(lens, v) {
-  if (v == null || !Number.isFinite(v)) return "məlumat yoxdur";
+  if (v == null || !Number.isFinite(v)) return t("məlumat yoxdur");
   switch (lens.format) {
-    case "category": return lens.categories?.[Math.round(v)]?.name ?? "məlumat yoxdur";
+    case "category": return lens.categories?.[Math.round(v)]?.name ?? t("məlumat yoxdur");
     case "usd": return compact(v) + "\u00a0₼";
-    case "pct": return (v > 0 ? "+" : "") + dec(v * 100, Math.abs(v) < 0.1 ? 1 : 0) + "%";
-    case "rate": return dec(v, 1) + "%"; // a level already in percent (unemployment 4,4%), no sign
+    case "pct": return (v > 0 ? "+" : "") + pctStr(dec(v * 100, Math.abs(v) < 0.1 ? 1 : 0));
+    case "rate": return pctStr(dec(v, 1)); // a level already in percent (unemployment 4,4%), no sign
     case "int": return intish(v) + unitOf(lens);
     case "minutes": return dec(v, 0) + "\u00a0dəq";
     case "years": return dec(v, 1) + "\u00a0il";
@@ -37,7 +38,7 @@ export function formatLensTick(lens, t, k = -1) {
   const short = (lens.format === "int" || lens.format === "float") && lens.unit && lens.unit.length > 4 ? { ...lens, unit: null } : lens;
   let s = formatLensValue(short, v);
   const zero = Number.isFinite(v) && Math.abs(v) < 1e-9;
-  if (zero) s = s.replace(/^\+?0(,0+)?(?!\d)/, "0");
+  if (zero) s = s.replace(/^\+?(%?)0([.,]0+)?(?!\d)/, "$10");
   if (k === 0 && !zero) s = "≤ " + s;
   else if (k === 4) s = "≥ " + s;
   return s;
@@ -50,7 +51,7 @@ export function lensValueAt(lens, t) {
   return d0 + t * (d1 - d0);
 }
 
-const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "Relyef" };
+const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: t("Relyef") };
 const RECENT_KEY = "cenpo.recentLenses";
 const DEFAULT_RECENT = ["density", "change", "elev"];
 const BINS = 40;
@@ -97,22 +98,22 @@ export function initLensDock(opts) {
   const isActive = (l) => (l.id ?? null) === (active?.id ?? null);
   const quickBtn = (l) =>
     `<button class="lens-btn ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-      title="${esc(l.name)}${l.id ? " qatı" : " (əsas xəritə)"}">${glyph(l, 15)}<span>${esc(l.name)}</span></button>`;
+      title="${esc(l.id ? t("{name} qatı", { name: l.name }) : t("{name} (əsas xəritə)", { name: l.name }))}">${glyph(l, 15)}<span>${esc(l.name)}</span></button>`;
 
   function renderQuick() {
     const row = [TERRAIN, ...recent.map((id) => byId.get(id)).filter(Boolean)];
     quick.innerHTML = row.map(quickBtn).join("");
     const inRow = !active || recent.includes(active.id);
     moreBtn.classList.toggle("active", !inRow);
-    moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? "Qatlar" : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
-    moreBtn.title = "Bütün qatlar (L növbəti qat)";
+    moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? esc(t("Qatlar")) : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
+    moreBtn.title = t("Bütün qatlar (L növbəti qat)");
     moreBtn.hidden = !lenses.length;
   }
 
   function renderPicker() {
     const groups = [...(lensFile?.groups || [])];
     const known = new Set(groups.map((g) => g.id));
-    if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "Digər" });
+    if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: t("Digər") });
     const tile = (l) => `<button class="lp-tile ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
         title="${esc(l.description || l.name)}">
         <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
@@ -120,9 +121,9 @@ export function initLensDock(opts) {
       </button>`;
     const sec = (g, items) => !items.length ? "" : `<section class="lp-group"><h4>${icon(g.icon || `g-${g.id}`, "", { size: 14 })}${esc(g.name)}</h4>
         <div class="lp-tiles">${items.map(tile).join("")}</div></section>`;
-    picker.innerHTML = `<div class="lp-head"><span>Qat seçin</span><button class="icon-btn lp-close" aria-label="Qat seçimini bağla">${icon("close", "✕", { size: 12 })}</button></div>
+    picker.innerHTML = `<div class="lp-head"><span>${esc(t("Qat seçin"))}</span><button class="icon-btn lp-close" aria-label="${esc(t("Qat seçimini bağla"))}">${icon("close", "✕", { size: 12 })}</button></div>
       <div class="lp-body">
-      ${sec({ id: "base", name: "Əsas xəritə", icon: "terrain" }, [TERRAIN])}
+      ${sec({ id: "base", name: t("Əsas xəritə"), icon: "terrain" }, [TERRAIN])}
       ${groups.map((g) => sec(g, lenses.filter((l) => (g.id === "__other" ? !known.has(l.group) : l.group === g.id)))).join("")}
       </div>`;
   }
@@ -239,13 +240,13 @@ export function initLensDock(opts) {
     legend.hidden = false;
     legend.innerHTML = `
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Legendi tam göstər" title="Ətraflı">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Qatı bağla (relyefə qayıt)" title="Relyefə qayıt">${icon("close", "✕", { size: 11 })}</button></div>
+        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="${esc(t("Legendi tam göstər"))}" title="${esc(t("Ətraflı"))}">${legendExpanded ? "−" : "+"}</button>
+        <button class="icon-btn lg-close" aria-label="${esc(t("Qatı bağla (relyefə qayıt)"))}" title="${esc(t("Relyefə qayıt"))}">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
-      <div class="lg-cats" role="group" aria-label="${esc(l.name)}: yalnız birini göstərmək üçün klikləyin">${sw}</div>
+      <div class="lg-cats" role="group" aria-label="${esc(l.name)}: ${esc(t("yalnız birini göstərmək üçün klikləyin"))}">${sw}</div>
       <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
-      <div class="lg-hint" aria-live="polite">Yalnız birini göstərmək üçün klikləyin</div>`;
+      <div class="lg-hint" aria-live="polite">${esc(t("Yalnız birini göstərmək üçün klikləyin"))}</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);
     legend.querySelector(".lg-more").onclick = () => {
@@ -272,7 +273,7 @@ export function initLensDock(opts) {
     });
     legend.querySelector(".lg-cats")?.classList.toggle("filtered", !!band);
     if (hint) {
-      hint.textContent = picked >= 0 ? `Yalnız: ${l.categories[picked].name}` : "Yalnız birini göstərmək üçün klikləyin";
+      hint.textContent = picked >= 0 ? t("Yalnız: {x}", { x: l.categories[picked].name }) : t("Yalnız birini göstərmək üçün klikləyin");
       hint.classList.toggle("on", picked >= 0);
     }
   }
@@ -287,28 +288,28 @@ export function initLensDock(opts) {
     const l = active;
     if (isCategorical(l)) return renderCategoricalLegend(l);
     const ticks = [0, 0.25, 0.5, 0.75, 1]
-      .map((t, k) => `<span style="left:${t * 100}%;transform:translateX(-${t * 100}%)">${esc(formatLensTick(l, t, k))}</span>`)
+      .map((p, k) => `<span style="left:${p * 100}%;transform:translateX(-${p * 100}%)">${esc(formatLensTick(l, p, k))}</span>`)
       .join("");
-    const hib = l.higher_is === "good" ? `<span class="hib good">▲ Yüksək daha yaxşıdır</span>`
-      : l.higher_is === "bad" ? `<span class="hib bad">▲ Yüksək daha pisdir</span>` : "";
-    const tag = l.tag === "official" ? `<span class="cp-tag cp-tag-official">Rəsmi</span>` : l.tag === "estimate" ? `<span class="cp-tag cp-tag-estimate">Təxmin</span>`
-      : l.tag === "open" ? `<span class="cp-tag cp-tag-open">Açıq data</span>` : "";
+    const hib = l.higher_is === "good" ? `<span class="hib good">▲ ${esc(t("Yüksək daha yaxşıdır"))}</span>`
+      : l.higher_is === "bad" ? `<span class="hib bad">▲ ${esc(t("Yüksək daha pisdir"))}</span>` : "";
+    const tag = l.tag === "official" ? `<span class="cp-tag cp-tag-official">${esc(t("Rəsmi"))}</span>` : l.tag === "estimate" ? `<span class="cp-tag cp-tag-estimate">${esc(t("Təxmin"))}</span>`
+      : l.tag === "open" ? `<span class="cp-tag cp-tag-open">${esc(t("Açıq data"))}</span>` : "";
     legend.hidden = false;
     legend.innerHTML = `
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>${tag}
-        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Legendi tam göstər" title="Ətraflı">${legendExpanded ? "−" : "+"}</button>
-        <button class="icon-btn lg-close" aria-label="Qatı bağla (relyefə qayıt)" title="Relyefə qayıt">${icon("close", "✕", { size: 11 })}</button></div>
+        <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="${esc(t("Legendi tam göstər"))}" title="${esc(t("Ətraflı"))}">${legendExpanded ? "−" : "+"}</button>
+        <button class="icon-btn lg-close" aria-label="${esc(t("Qatı bağla (relyefə qayıt)"))}" title="${esc(t("Relyefə qayıt"))}">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
-      <div class="lg-scale" role="slider" tabindex="0" aria-label="${esc(l.name)}: qiymət aralığını seçin. Üzərinə gətirin və ya sürüşdürün; oxlar aralığı dəyişir, Escape təmizləyir."
+      <div class="lg-scale" role="slider" tabindex="0" aria-label="${esc(l.name)}: ${esc(t("qiymət aralığını seçin. Üzərinə gətirin və ya sürüşdürün; oxlar aralığı dəyişir, Escape təmizləyir."))}"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <canvas class="lg-hist" aria-hidden="true"></canvas>
         <div class="ramp" style="background:linear-gradient(90deg, ${l.ramp.map(esc).join(",")})"><div class="band-mark" hidden></div></div>
       </div>
       <div class="ticks">${ticks}</div>
       ${l.unit ? `<div class="lg-unit">${esc(l.unit)}</div>` : ""}
-      <div class="lg-meta">${hib}<span class="src">Mənbə: ${sourceLine(l)}</span></div>
-      <div class="lg-hint" aria-live="polite">Yalnız o aralığı göstərmək üçün şkalanın üzərinə gətirin və ya sürüşdürün</div>`;
+      <div class="lg-meta">${hib}<span class="src">${esc(t("Mənbə"))}: ${sourceLine(l)}</span></div>
+      <div class="lg-hint" aria-live="polite">${esc(t("Yalnız o aralığı göstərmək üçün şkalanın üzərinə gətirin və ya sürüşdürün"))}</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);
     legend.querySelector(".lg-more").onclick = () => {
@@ -356,7 +357,7 @@ export function initLensDock(opts) {
     if (!mark || !active) return;
     if (!band) {
       mark.hidden = true;
-      hint.textContent = "Yalnız o aralığı göstərmək üçün şkalanın üzərinə gətirin və ya sürüşdürün";
+      hint.textContent = t("Yalnız o aralığı göstərmək üçün şkalanın üzərinə gətirin və ya sürüşdürün");
       hint.classList.remove("on");
     } else {
       const a = Math.max(0, band[0]), b = Math.min(1, band[1]);
@@ -365,9 +366,9 @@ export function initLensDock(opts) {
       mark.style.width = Math.max(0.5, (b - a) * 100) + "%";
       const lo = band[0] <= 0 ? "≤ " + formatLensValue(active, lensValueAt(active, b)) : null;
       const hi = band[1] >= 1 ? "≥ " + formatLensValue(active, lensValueAt(active, a)) : null;
-      const txt = band[0] <= 0 && band[1] >= 1 ? "bütün qiymətlər"
+      const txt = band[0] <= 0 && band[1] >= 1 ? t("bütün qiymətlər")
         : lo || hi || `${formatLensValue(active, lensValueAt(active, a))} – ${formatLensValue(active, lensValueAt(active, b))}`;
-      hint.textContent = `Yalnız: ${txt}`;
+      hint.textContent = t("Yalnız: {x}", { x: txt });
       hint.classList.add("on");
       scale.setAttribute("aria-valuenow", String(Math.round(((a + b) / 2) * 100)));
     }

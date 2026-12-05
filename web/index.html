@@ -22,6 +22,8 @@
   <link rel="canonical" href="https://cenpo.com/">
   <link rel="alternate" hreflang="az" href="https://cenpo.com/">
   <link rel="alternate" hreflang="en" href="https://cenpo.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/">
   <link rel="alternate" type="text/csv" title="CenPo: cities and districts" href="https://cenpo.com/data/cenpo-units.csv">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,60 +37,64 @@
       <p>Dövlət Statistika Komitəsinin rəsmi rəqəmləri və rəsmi sərhədlər bir altıbucaqlı xəritədə: əhali, sıxlıq, əmək haqqı, işsizlik, gəlir, ticarət, investisiya. Xəritə JavaScript tələb edir; bütün rəqəmlər mətn kimi də var:</p>
       <p><a href="/az/">Şəhər və rayonlar</a> · <a href="/az/bilirdinizmi/">Bilirdinizmi?</a> · <a href="/az/aciq-data/">Açıq data</a></p>
       <p lang="en">CenPo is the open data atlas of Azerbaijan: official statistics of its 75 cities and districts and 14 economic regions. <a href="/en/">English pages</a> · <a href="/en/data/">Open data, API and MCP</a> · <a href="/llms.txt">llms.txt</a></p>
+      <p lang="tr">CenPo, Azerbaycan'ın açık veri atlasıdır: 75 şehir ve rayonun ve 14 ekonomik bölgenin resmî istatistikleri. <a href="/tr/">Türkçe sayfalar</a> · <a href="/tr/acik-veri/">Açık veri</a></p>
+      <p lang="zh-Hans">CenPo是阿塞拜疆的开放数据地图集：75个城市和区及14个经济区的官方统计。<a href="/zh/">中文页面</a> · <a href="/zh/data/">开放数据</a></p>
     </div>
   </noscript>
   <header id="topbar">
-    <a class="brand" href="#" title="CenPo · Azərbaycan" aria-label="CenPo, Azərbaycan xəritəsinin əvvəlinə qayıt">
+    <a class="brand" href="#" title="CenPo · Azərbaycan" aria-label="CenPo, Azərbaycan xəritəsinin əvvəlinə qayıt" data-i18n-attr="title,aria-label">
       <img class="brand-logo" src="img/cenpo-lockup-dark.svg" alt="CenPo" width="94" height="26">
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="brand-text">Azərbaycan</span>
+      <span class="brand-text" data-i18n>Azərbaycan</span>
     </a>
-    <div id="yields" class="yields" aria-label="Ölkə üzrə əsas rəqəmlər"></div>
+    <div id="yields" class="yields" aria-label="Ölkə üzrə əsas rəqəmlər" data-i18n-attr="aria-label"></div>
     <div class="spacer"></div>
     <div class="search" role="search">
       <span class="search-ic" aria-hidden="true"></span>
       <input id="search-input" type="search" placeholder="Axtar…" autocomplete="off" spellcheck="false"
-        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Şəhər, rayon və iqtisadi rayon axtar (/ və ya Ctrl K)">
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Şəhər, rayon və iqtisadi rayon axtar (/ və ya Ctrl K)" data-i18n-attr="aria-label">
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
     <div id="turn" class="turn"></div>
     <div class="tb-buttons">
-      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Bu görünüşü paylaş" title="Paylaş: keçidi köçür və ya şəkil yüklə"></button>
-      <button id="btn-help" class="btn btn-icon" aria-label="Klaviatura və siçan" title="Kömək (?)"></button>
-      <button id="btn-pedia" class="btn" aria-label="Mənbələri aç" title="Hər rəqəmin mənası və mənbəyi"></button>
-      <a id="btn-pages" class="btn" href="/az/" title="Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data">Rayonlar</a>
-      <a id="btn-en" class="btn" href="/en/" hreflang="en" lang="en" title="CenPo in English">EN</a>
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Bu görünüşü paylaş" title="Paylaş: keçidi köçür və ya şəkil yüklə" data-i18n-attr="aria-label,title"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Klaviatura və siçan" title="Kömək (?)" data-i18n-attr="aria-label,title"></button>
+      <button id="btn-pedia" class="btn" aria-label="Mənbələri aç" title="Hər rəqəmin mənası və mənbəyi" data-i18n-attr="aria-label,title"></button>
+      <a id="btn-pages" class="btn" href="/az/" title="Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data" data-i18n data-i18n-attr="title">Rayonlar</a>
+      <select id="lang-select" class="btn lang-select" aria-label="Dil · Language · Dil · 语言" title="Azərbaycanca · English · Türkçe · 中文">
+        <option value="az" lang="az">AZ</option><option value="en" lang="en">EN</option><option value="tr" lang="tr">TR</option><option value="zh" lang="zh-Hans">中文</option>
+      </select>
     </div>
   </header>
 
-  <canvas id="map" role="img" aria-label="Azərbaycanın altıbucaqlı xəritəsi"></canvas>
+  <canvas id="map" role="img" aria-label="Azərbaycanın altıbucaqlı xəritəsi" data-i18n-attr="aria-label"></canvas>
 
   <div id="tooltip" class="tooltip" hidden></div>
-  <aside id="city-panel" class="panel" hidden role="region" aria-label="Ətraflı"></aside>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Ətraflı" data-i18n-attr="aria-label"></aside>
 
   <div id="lens-area">
-    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Qat seç"></div>
-    <div id="legend" class="panel legend" hidden role="group" aria-label="Qatın legendi"></div>
-    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Xəritə qatları">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Qat seç" data-i18n-attr="aria-label"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Qatın legendi" data-i18n-attr="aria-label"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Xəritə qatları" data-i18n-attr="aria-label">
       <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Resurslar (R)" title="Resursları göstər və ya gizlət (R)" hidden></button>
       <div id="lens-quick" class="lens-quick"></div>
       <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
     </div>
   </div>
 
-  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Kiçik xəritə: keçmək üçün klikləyin" role="img"></canvas></div>
-  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Kiçik xəritəni göstər"></button>
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Kiçik xəritə: keçmək üçün klikləyin" role="img" data-i18n-attr="aria-label"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Kiçik xəritəni göstər" data-i18n-attr="aria-label"></button>
 
-  <div id="search-results" class="panel search-results" role="listbox" aria-label="Axtarış nəticələri" hidden></div>
-  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Paylaş" hidden></div>
-  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Hesabat" tabindex="-1" hidden></div>
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Axtarış nəticələri" data-i18n-attr="aria-label" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Paylaş" data-i18n-attr="aria-label" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Hesabat" data-i18n-attr="aria-label" tabindex="-1" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <div id="pedia" class="modal" hidden>
-    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Mənbələr">
-      <button class="close icon-btn" data-close aria-label="Mənbələri bağla">✕</button>
-      <nav id="pedia-nav" aria-label="Mənbələr səhifələri"></nav>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Mənbələr" data-i18n-attr="aria-label">
+      <button class="close icon-btn" data-close aria-label="Mənbələri bağla" data-i18n-attr="aria-label">✕</button>
+      <nav id="pedia-nav" aria-label="Mənbələr səhifələri" data-i18n-attr="aria-label"></nav>
       <article id="pedia-body"></article>
     </div>
   </div>
@@ -97,7 +103,7 @@
     <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
   </div>
 
-  <div id="loading">Xəritə hazırlanır…</div>
+  <div id="loading" data-i18n>Xəritə hazırlanır…</div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

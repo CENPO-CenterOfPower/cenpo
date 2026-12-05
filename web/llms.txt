@@ -1,17 +1,19 @@
 # CenPo: open data atlas of Azerbaijan
 
-> Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK) and official boundaries, on a hexagon map. Population 10,262,400 (01.01.2026); average monthly nominal wage 1103.2 AZN and unemployment 5.2% (2025). Every figure has a source, date and licence; CenPo's own calculations are marked as estimates. Text CC BY 4.0, DSK data CC0.
+> Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK) and official boundaries, on a hexagon map. Population 10,262,400 (01.01.2026); average monthly nominal wage 1103.2 AZN and unemployment 5.2% (2025). Every figure has a source, date and licence; CenPo's own calculations are marked as estimates. Text CC BY 4.0, DSK data CC0. Pages in Azerbaijani, English, Turkish and Chinese.
 
 ## Pages
 - [Cities and districts (English)](https://cenpo.com/en/): national figures, all 75 units and 14 economic regions
 - [Şəhər və rayonlar (Azərbaycanca)](https://cenpo.com/az/)
+- [Şehirler ve rayonlar (Türkçe)](https://cenpo.com/tr/)
+- [城市与区（简体中文）](https://cenpo.com/zh/)
 - [Facts](https://cenpo.com/en/facts/): sourced one-line facts
 - [Rankings](https://cenpo.com/en/ranking/population/): population, density, change, wages, unemployment, income, trade, investment, elevation
 - [Open data, API and MCP](https://cenpo.com/en/data/): downloads, method, citation
-- [Interactive map](https://cenpo.com/)
+- [Interactive map](https://cenpo.com/): ?lang=az, en, tr or zh
 
 ## Data
-- [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ and EN names, page URLs
+- [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ and EN names, page URLs in four languages
 - [cenpo-regions.csv](https://cenpo.com/data/cenpo-regions.csv)
 - [units.json](https://cenpo.com/data/units.json), [sources.json](https://cenpo.com/data/sources.json)
 - [Raw inputs with SHA-256](https://github.com/CENPO-CenterOfPower/cenpo-data)

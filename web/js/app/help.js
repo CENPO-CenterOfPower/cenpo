@@ -1,5 +1,6 @@
 // Keyboard & mouse cheat-sheet.
 import { icon } from "../ui/icon.js";
+import { t } from "../i18n.js";
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
 const MOD = isMac ? "⌘" : "Ctrl";
@@ -31,13 +32,13 @@ export function initHelp() {
   const card = modal.querySelector(".help-card");
   let restore = null;
   card.innerHTML = `
-    <button class="icon-btn help-close" data-close aria-label="Köməyi bağla">${icon("close", "✕", { size: 13 })}</button>
-    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>İdarəetmə</span></h2>
+    <button class="icon-btn help-close" data-close aria-label="${t("Köməyi bağla")}">${icon("close", "✕", { size: 13 })}</button>
+    <h2 id="help-title">${icon("help", "?", { size: 22 })}<span>${t("İdarəetmə")}</span></h2>
     <div class="help-cols">${ROWS.map(([title, rows]) => `
-      <section><h3>${title}</h3>${rows.map(([keys, what]) => `
-        <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
+      <section><h3>${t(title)}</h3>${rows.map(([keys, what]) => `
+        <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${t(k)}</kbd>`).join("")}</span><span>${t(what)}</span></div>`).join("")}
       </section>`).join("")}</div>
-    <p class="help-foot">Hər rəqəmin mənbəyi var: <b>Mənbələr</b> bölməsinə baxın. Xəritə mühərriki: usaciv (MIT).</p>`;
+    <p class="help-foot">${t("Hər rəqəmin mənbəyi var: <b>Mənbələr</b> bölməsinə baxın. Xəritə mühərriki: usaciv (MIT).")}</p>`;
 
   const close = () => {
     if (modal.hidden) return;
