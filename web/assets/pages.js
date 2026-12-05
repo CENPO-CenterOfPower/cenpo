@@ -24,3 +24,33 @@
     });
   });
 })();
+
+// Language menu (<details class="langmenu">): close it on a click elsewhere or on Escape; when the header wraps and the
+// menu sits near the left edge (phones), the list opens to the right instead of off the screen.
+(function () {
+  document.querySelectorAll("details.langmenu").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      var ul = d.querySelector("ul");
+      var r = d.getBoundingClientRect();
+      var w = ul.offsetWidth || 190;
+      var left = r.right - w < 8;
+      ul.style.left = left ? "0" : "";
+      ul.style.right = left ? "auto" : "";
+    });
+  });
+  function closeAll(except) {
+    document.querySelectorAll("details.langmenu[open]").forEach(function (d) { if (d !== except) d.removeAttribute("open"); });
+  }
+  document.addEventListener("click", function (e) {
+    var d = e.target.closest ? e.target.closest("details.langmenu") : null;
+    closeAll(d);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var open = document.querySelector("details.langmenu[open]");
+    if (!open) return;
+    open.removeAttribute("open");
+    open.querySelector("summary").focus();
+  });
+})();

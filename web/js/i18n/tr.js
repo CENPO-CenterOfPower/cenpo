@@ -229,5 +229,6 @@ export default {
  "Hesabat": "Rapor",
  "Mənbələri bağla": "Kaynakları kapat",
  "Mənbələr səhifələri": "Kaynak sayfaları",
- "Xəritə hazırlanır…": "Harita hazırlanıyor…"
+ "Xəritə hazırlanır…": "Harita hazırlanıyor…",
+ "Dil": "Dil"
 };

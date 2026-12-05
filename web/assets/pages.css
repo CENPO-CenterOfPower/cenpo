@@ -30,10 +30,22 @@ a:hover { text-decoration: underline; }
 .top nav { display: flex; gap: 4px 16px; flex-wrap: wrap; font-size: 14px; margin-left: auto; align-items: center; }
 .top nav a { color: var(--ink); opacity: .86; }
 .top nav a:hover { opacity: 1; }
-.top nav .langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.top nav .langs a { padding: 2px 9px; opacity: .72; }
-.top nav .langs a + a { border-left: 1px solid var(--line); }
-.top nav .langs a[aria-current] { background: rgba(4, 100, 221, .42); opacity: 1; }
+/* language menu: the current language; a click lists all of them (pages.js closes it on an outside click or Esc) */
+.langmenu { position: relative; }
+.langmenu > summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; user-select: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px 3px 9px; color: var(--ink); }
+.langmenu > summary::-webkit-details-marker { display: none; }
+.langmenu > summary:hover, .langmenu[open] > summary { border-color: #3a83f0; }
+.langmenu > summary:focus-visible { outline: 2px solid #65a1fe; outline-offset: 2px; }
+.langmenu .ic { color: #65a1fe; flex: none; }
+.langmenu .chev { color: var(--dim); transition: transform .15s; }
+.langmenu[open] .chev { transform: rotate(180deg); }
+.langmenu ul { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 190px; margin: 0; padding: 6px; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+.top nav .langmenu li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 10px; border-radius: 6px; opacity: 1; }
+.top nav .langmenu li a:hover, .top nav .langmenu li a:focus-visible { background: rgba(58, 131, 240, .16); text-decoration: none; }
+.top nav .langmenu li a[aria-current] { color: #9cc3ff; }
+.top nav .langmenu li a[aria-current]::after { content: "✓"; color: #65a1fe; }
 /* Chinese pages: Noto Sans SC (Google Fonts, loaded only there) after the Latin brand faces */
 html:lang(zh) {
   --serif: "Montserrat", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;

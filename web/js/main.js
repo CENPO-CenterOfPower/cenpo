@@ -749,18 +749,11 @@ async function main() {
   const searchIc = document.querySelector(".search-ic");
   if (searchIc) searchIc.innerHTML = icon("search", "🔍", { size: 14 });
   document.querySelector(".search-kbd")?.setAttribute("title", t("Axtarış üçün / və ya Ctrl K"));
-  // Static pages in the map's language, and the language picker (a change reloads the map with ?lang=, same view).
+  // Static pages in the map's language, and the language menu: the button shows the current language; a click lists
+  // all of them, and picking one reloads the map with ?lang=, same view.
   const pagesBtn = document.getElementById("btn-pages");
   if (pagesBtn) pagesBtn.href = PAGES_INDEX[LANG];
-  const langSel = document.getElementById("lang-select");
-  if (langSel) {
-    langSel.innerHTML = LANGS.map((l) => `<option value="${l}" lang="${HTML_LANG[l]}" title="${LANG_NAME[l]}"${l === LANG ? " selected" : ""}>${LANG_LABEL[l]}</option>`).join("");
-    langSel.value = LANG;
-    langSel.onchange = () => {
-      url.flush?.();
-      setLang(langSel.value);
-    };
-  }
+  initLangMenu(document.getElementById("btn-lang"), document.getElementById("lang-pop"), () => url.flush?.());
 
   const search = initSearch({
     cities,
@@ -1374,6 +1367,60 @@ async function main() {
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
   installExtensions(app);
+}
+
+const GLOBE = '<svg class="ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg>';
+const CHEV = '<svg class="chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+/** Language menu in the top bar: a button with the current language, a fixed popover (the bar itself scrolls on phones). */
+function initLangMenu(btn, pop, beforeLeave) {
+  if (!btn || !pop) return;
+  btn.innerHTML = `${GLOBE}<span class="lbl">${LANG_NAME[LANG]}</span><span class="code">${LANG_LABEL[LANG]}</span>${CHEV}`;
+  btn.setAttribute("aria-label", `${t("Dil")}: ${LANG_NAME[LANG]}`);
+  pop.innerHTML = LANGS.map((l) => `<a class="sp-item lang-item" role="menuitemradio" aria-checked="${l === LANG}" href="?lang=${l}" lang="${HTML_LANG[l]}" hreflang="${HTML_LANG[l]}" data-lang="${l}"><span>${LANG_NAME[l]}</span>${l === LANG ? '<span class="check" aria-hidden="true">✓</span>' : ""}</a>`).join("");
+  const position = () => {
+    const r = btn.getBoundingClientRect();
+    const w = pop.offsetWidth || 200;
+    pop.style.top = r.bottom + 8 + "px";
+    pop.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + "px";
+  };
+  const open = () => {
+    pop.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    position();
+    (pop.querySelector('[aria-checked="true"]') || pop.querySelector("a"))?.focus();
+  };
+  const close = (focus = false) => {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (focus) btn.focus();
+  };
+  btn.addEventListener("click", () => (pop.hidden ? open() : close()));
+  document.addEventListener("pointerdown", (e) => {
+    if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close();
+  });
+  // Escape closes the menu first (capture phase, before the map's own Escape handling)
+  document.addEventListener("keydown", (e) => {
+    if (pop.hidden) return;
+    if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); close(true); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const items = [...pop.querySelectorAll("a")];
+      const i = items.indexOf(document.activeElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length]?.focus();
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  window.addEventListener("resize", () => !pop.hidden && position());
+  pop.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-lang]");
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.lang === LANG) return close(true);
+    beforeLeave?.();
+    setLang(a.dataset.lang);
+  });
 }
 
 main().catch((err) => {

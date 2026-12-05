@@ -585,11 +585,20 @@ def tag(kind, lang):
     return f'<span class="tag tag-{kind}" title="{esc(t["tag_" + kind])}">{t[kind]}</span>'
 
 
+GLOBE = ('<svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" '
+         'stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 '
+         '9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg>')
+CHEV = ('<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" '
+        'stroke="currentColor" stroke-width="1.6"/></svg>')
+
+
 def lang_links(lang, alts):
-    links = "".join(
-        f'<a href="{alts[l]}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}" title="{esc(LANG_NAME[l])}"'
-        + (' aria-current="true"' if l == lang else "") + f">{LANG_LABEL[l]}</a>" for l in LANGS)
-    return f'<span class="langs" role="group" aria-label="{esc(T[lang]["lang_aria"])}">{links}</span>'
+    """Language menu: the current language with a globe; a click lists every language, each linking to this page."""
+    items = "".join(
+        f'<li><a href="{alts[l]}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"' + (' aria-current="true"' if l == lang else "")
+        + f">{esc(LANG_NAME[l])}</a></li>" for l in LANGS)
+    return (f'<details class="langmenu"><summary aria-label="{esc(T[lang]["lang_aria"])}: {esc(LANG_NAME[lang])}">{GLOBE}'
+            f'<span>{esc(LANG_NAME[lang])}</span>{CHEV}</summary><ul>{items}</ul></details>')
 
 
 def nav(lang, alts):
