@@ -107,3 +107,7 @@ python3 pipeline/tests/test_official.py data_raw --build
 ## Lisenziya
 
 Kod: MIT (`LICENSE`). Data: mənbələrin lisenziyaları (`DATA-SOURCES.md`); CenPo-nun hesabladığı data CC BY 4.0. CenPo adı və loqosu lisenziyaya daxil deyil. Xəritə mühərriki [usaciv](https://github.com/karpathy/usaciv) əsasındadır (© 2026 Andrej Karpathy, MIT, `LICENSE-usaciv.txt`).
+
+## Mənbə nəzarəti
+
+`python3 -I pipeline/check_sources.py` investisiya rəqəmlərinin (`pipeline/invest.json`) və data mənbələrinin (`sources.json`) quruluşunu və köhnəlməsini yoxlayır; `--online` hər mənbə ünvanının cavabını da yoxlayır. Xəta olsa çıxış kodu 1-dir.

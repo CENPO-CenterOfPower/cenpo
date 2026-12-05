@@ -188,6 +188,15 @@ const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "get_investment_figures",
+    title: "Infrastructure and investment figures",
+    description: "Official figures with source and date: rail and Baku Metro annual totals (DSK), Karabakh and East Zangezur reconstruction funding, " +
+      "foreign direct investment, ADB / World Bank / EBRD commitments. Items marked plan are draft budgets or plans, not executed figures. " +
+      "Optional group filter: transport, karabakh, investment, ifi.",
+    inputSchema: { type: "object", properties: { group: { type: "string", enum: ["transport", "karabakh", "investment", "ifi"], description: "Only this group (default: all)." } } },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
     name: "list_indicators",
     title: "Indicators, definitions and sources",
     description: "Definitions, units, official/estimate tags and source tables of every indicator, the national totals, and the data sources with licences.",
@@ -241,6 +250,14 @@ async function callTool(ctx, name, args = {}) {
       region: regionName, count_with_data: rows.length,
       results: rows.slice(0, limit).map(([v, u], i) => ({ rank: i + 1, code: u.code, name_en: enFull(u), name_az: u.full, value: v, page: unitPage(u, "en") })),
     });
+  }
+  if (name === "get_investment_figures") {
+    const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/invest.json", ctx.request.url)));
+    if (!r.ok) return toolError("The investment figures are not available right now.");
+    const inv = await r.json();
+    const g = args.group ? String(args.group) : null;
+    if (g && !Object.hasOwn(inv.groups, g)) return toolError(`Unknown group. Use one of: ${Object.keys(inv.groups).join(", ")}.`);
+    return result({ ...inv, items: g ? inv.items.filter((i) => i.group === g) : inv.items, page: `${SITE}/en/investment/` });
   }
   if (name === "list_indicators") {
     const n = d.nation;
