@@ -84,7 +84,7 @@ export async function onRequestGet({ request, waitUntil }) {
   const hit = await cache.match(key);
   if (hit) return hit;
 
-  let events, source;
+  let events, source, note = null;
   try {
     events = await fromEmsc(r);
     source = SOURCES.emsc;
@@ -92,6 +92,7 @@ export async function onRequestGet({ request, waitUntil }) {
     try {
       events = await fromUsgs(r);
       source = SOURCES.usgs;
+      note = `EMSC did not answer (${String(e1.message || e1).slice(0, 120)}); this is the USGS catalogue, which lists fewer small earthquakes.`;
     } catch (e2) {
       return reply({ error: "The earthquake catalogues did not answer; please try again in a few minutes.",
                      detail: [String(e1.message || e1), String(e2.message || e2)], official: OFFICIAL }, 502, 0);
@@ -102,7 +103,7 @@ export async function onRequestGet({ request, waitUntil }) {
     .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
   const body = {
     range, days: r.days, minmag: r.minmag, bbox: [BOX.minlon, BOX.minlat, BOX.maxlon, BOX.maxlat],
-    source, official: OFFICIAL, fetched: new Date().toISOString(), count: events.length, events,
+    source, note, official: OFFICIAL, fetched: new Date().toISOString(), count: events.length, events,
   };
   const res = reply(body, 200, r.ttl);
   waitUntil(cache.put(key, res.clone()));
