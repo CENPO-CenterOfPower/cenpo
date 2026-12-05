@@ -140,3 +140,28 @@ code { font-family: var(--mono); font-size: .92em; }
   .btn-2 { margin-left: 0; margin-top: 8px; }
   th, td { padding: 8px; }
 }
+
+/* downloadable maps (/az/xeriteler/, /en/maps/ …) */
+.mapfig { margin: 6px 0 0; }
+.mapfig a { display: block; }
+.mapfig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.mapfig figcaption { font-size: 13px; margin-top: 8px; }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
+.dl a { display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 16px; min-width: 170px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--panel); color: var(--ink); }
+.dl a:hover { border-color: #3a83f0; text-decoration: none; }
+.dl a b { font-family: var(--serif); font-size: 16px; }
+.dl a span { font-size: 12.5px; color: var(--dim); }
+.dl a.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.dl a.primary span { color: rgba(255, 255, 255, .82); }
+.cite { font-family: var(--mono); font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; overflow-wrap: anywhere; }
+.mapgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 14px 0 8px; }
+.mapcard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.mapcard img { display: block; width: 100%; height: auto; background: #fff; }
+.mapcard .b { padding: 12px 14px 14px; }
+.mapcard h2 { font-size: 17px; margin: 0 0 4px; line-height: 1.3; }
+.mapcard h2 a { color: var(--ink); }
+.mapcard p { margin: 0 0 8px; font-size: 14px; color: var(--dim); }
+.mapcard .fmt { margin: 0; font-size: 13.5px; }
+.chips li span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 14px; }
