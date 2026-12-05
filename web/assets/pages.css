@@ -165,3 +165,48 @@ code { font-family: var(--mono); font-size: .92em; }
 .mapcard p { margin: 0 0 8px; font-size: 14px; color: var(--dim); }
 .mapcard .fmt { margin: 0; font-size: 13.5px; }
 .chips li span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; font-size: 14px; }
+
+/* earthquakes (/az/zelzeleler/, /en/earthquakes/ …; web/assets/quakes.js draws the dots) */
+.live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--od); margin-right: 8px; vertical-align: 1px; animation: qpulse 2s infinite; }
+@keyframes qpulse { 0% { box-shadow: 0 0 0 0 rgba(245, 93, 26, .6); } 70% { box-shadow: 0 0 0 8px rgba(245, 93, 26, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 93, 26, 0); } }
+@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
+.qwrap { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 8px; }
+.qfig { margin: 0; min-width: 0; }
+.qbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.qbar button { font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.qbar button small { color: var(--dim); margin-left: 4px; }
+.qbar button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.qbar button[aria-pressed="true"] small { color: rgba(255, 255, 255, .8); }
+.qbar button:focus-visible { outline: 2px solid #65a1fe; outline-offset: 2px; }
+.qmapbox { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #0b1d4a; }
+#qmap { display: block; width: 100%; height: auto; }
+#qmap .sea { fill: #0b1d4a; }
+#qmap .nb path { fill: #1a2650; stroke: #2a3766; stroke-width: .6; }
+#qmap .az path { fill: #26356b; stroke: #4a5a92; stroke-width: .5; }
+#qmap .lk path { fill: #0b1d4a; stroke: none; }
+#qmap .ol { fill: none; stroke: #8fb1f0; stroke-width: 1.2; }
+#qmap .lb text { font: 500 10px "IBM Plex Sans", system-ui, sans-serif; fill: #8a96b8; pointer-events: none; }
+#qmap .lb .lb-n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; fill: #5d6a8f; text-anchor: middle; }
+#qmap .lb .lb-s { font-size: 13px; font-style: italic; fill: #5878b8; text-anchor: middle; letter-spacing: .06em; }
+#qmap .lb .lb-t { fill: #c3cde6; font-size: 10px; }
+#qmap .town { fill: #c3cde6; }
+#qmap .dot { fill-opacity: .55; stroke-width: 1.2; cursor: pointer; }
+#qmap .dot:focus-visible { outline: none; stroke: #fff; stroke-width: 2; }
+#qmap .dot.a0 { fill: #f55d1a; stroke: #ffb08a; fill-opacity: .8; }
+#qmap .dot.a1 { fill: #f5a21a; stroke: #ffd48a; }
+#qmap .dot.a2 { fill: #3a83f0; stroke: #9cc3ff; }
+.qtip { position: absolute; z-index: 3; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 22px rgba(0, 0, 0, .5); max-width: min(280px, 80%); }
+.qtip strong, .qtip span { display: block; }
+.qtip span { color: var(--dim); }
+.qleg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--dim); margin-top: 10px; align-items: center; }
+.qleg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.qleg .a0 i { background: #f55d1a; } .qleg .a1 i { background: #f5a21a; } .qleg .a2 i { background: #3a83f0; }
+.qleg .sz i { background: transparent; border: 1.5px solid var(--dim); margin-right: 3px; }
+.qleg .sz i.s1 { width: 6px; height: 6px; } .qleg .sz i.s2 { width: 10px; height: 10px; } .qleg .sz i.s3 { width: 15px; height: 15px; margin-right: 8px; }
+.qlatest .v { font-size: clamp(36px, 5vw, 52px); color: var(--od-text); }
+.qlatest .qp { font-size: 17px; font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+.qsum { font-size: 16px; margin: 14px 0 6px; }
+.qupd { font-size: 13px; margin: 0; }
+.qtable td { white-space: normal; }
+.qtable td.n { white-space: nowrap; }
+@media (max-width: 860px) { .qwrap { grid-template-columns: 1fr; } }
