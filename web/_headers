@@ -7,3 +7,7 @@
 # Open data: other sites and apps may read the JSON files directly
 /data/*
   Access-Control-Allow-Origin: *
+
+# Brand fonts (pipeline/fonts.py): the files only change with a new font version, so browsers keep them for a month
+/fonts/*
+  Cache-Control: public, max-age=2592000

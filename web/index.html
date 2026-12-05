@@ -26,9 +26,10 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/">
   <link rel="alternate" hreflang="ru" href="https://cenpo.com/ru/">
   <link rel="alternate" type="text/csv" title="CenPo: cities and districts" href="https://cenpo.com/data/cenpo-units.csv">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Montserrat:wght@500;600;700&display=swap">
+  <!-- brand fonts from our own origin (pipeline/fonts.py): a Google Fonts stylesheet held the map back where Google is slow -->
+  <link rel="preload" href="fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>

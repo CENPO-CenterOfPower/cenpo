@@ -62,12 +62,14 @@ Xəritə JavaScript ilə çəkilir; axtarış sistemləri və AI botları (onlar
 
 ```
 python3 -I pipeline/build_pages.py web
-npm i --prefix build @fontsource/montserrat@5.1.0 @fontsource/ibm-plex-sans@5.1.0   # brend şriftləri, bir dəfə
+npm i --prefix build @fontsource/montserrat@5.1.0 @fontsource/ibm-plex-sans@5.1.0 @fontsource/ibm-plex-mono@5.1.0   # brend şriftləri, bir dəfə
+python3 -I pipeline/fonts.py web          # şriftlər saytın özündən: web/fonts/
 node pipeline/og_cards.mjs web            # və ya yalnız bəzi dillər: node pipeline/og_cards.mjs web ru
 node pipeline/posters.mjs web
 ```
 
 - `build_pages.py` `web/data/*.json`-dan yazır: hər şəhər və rayon (75) və iqtisadi rayon (13; Bakı şəhər səhifəsindədir) üçün beş dildə səhifə (`/az/seki/`, `/en/shaki/`, `/tr/seki/`, `/zh/shaki/`, `/ru/shaki/`), indekslər, 9 sıralama, faktlar (`/az/bilirdinizmi/`, `/en/facts/`, `/tr/biliyor-muydunuz/`, `/zh/facts/`, `/ru/facts/`), açıq data səhifəsi, `web/data/cenpo-units.csv` və `cenpo-regions.csv`, `sitemap.xml` (beş dilin hreflang-ı ilə, 500 səhifə), `robots.txt` (Content-Signal: search, ai-input, ai-train açıqdır), `llms.txt`. Rəqəmlər xəritədəki ilə eynidir, "Rəsmi" və "Təxmin" etiketləri saxlanılır; hər səhifədə schema.org JSON-LD var.
+- `fonts.py` brend şriftlərini (Montserrat, IBM Plex Sans, IBM Plex Mono; OFL) `web/fonts/`-a köçürür və `fonts.css` yazır: xəritə və səhifələr şrifti Google-dan yox, cenpo.com-un özündən alır. Google Fonts stilinin gözlənilməsi ilk görüntünü saxlayırdı: Google-un ləng və ya bağlı olduğu şəbəkədə səhifə ~30 saniyə boş qalırdı. Yalnız çin səhifələri Noto Sans SC-ni Google-dan, gözləmədən yükləyir.
 - `og_cards.mjs` hər səhifə və fakt üçün 1200×630 paylaşım şəkli çəkir (`web/og/<lang>/`, Playwright); çin mətni sistemin Noto Sans CJK SC şrifti ilə, rus mətni brend şriftlərinin kiril dəsti ilə.
 - `functions/mcp.js`: `https://cenpo.com/mcp`, AI agentlər üçün MCP serveri (Cloudflare Pages Function, Streamable HTTP, açarsız, yalnız oxuma). Alətlər: `search_places`, `get_place`, `rank`, `list_indicators`. Qoşmaq: `claude mcp add --transport http cenpo https://cenpo.com/mcp`.
 - Xəritədə `#unit=AZ-SAK` rayonu açır; panellərdən statik səhifəyə keçid var.

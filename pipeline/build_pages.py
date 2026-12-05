@@ -710,8 +710,12 @@ T = {
     },
 }
 
-FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600"
-         "&family=Montserrat:wght@600;700{}&display=swap")
+# Brand fonts come from our own origin (pipeline/fonts.py): a Google Fonts stylesheet blocks the first paint, and where
+# Google is slow or blocked the page stayed blank. Chinese adds Noto Sans SC from Google without blocking (media=print
+# until it loads); PingFang SC or Microsoft YaHei shows meanwhile.
+FONT_LINKS = ('<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+              '<link rel="stylesheet" href="/fonts/fonts.css">')
+ZH_FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
 
 
 def tag(kind, lang):
@@ -756,7 +760,8 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
         crumbs_html = f'<nav class="crumbs" aria-label="breadcrumb">{" › ".join(items)}</nav>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     alt_links = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{SITE + alts[l]}">' for l in LANGS)
-    fonts = FONTS.format("&family=Noto+Sans+SC:wght@400;500;700" if lang == "zh" else "")
+    fonts = FONT_LINKS + (f'\n<link rel="stylesheet" href="{ZH_FONT}" media="print" onload="this.media=\'all\'">'
+                          f'<noscript><link rel="stylesheet" href="{ZH_FONT}"></noscript>' if lang == "zh" else "")
     return f"""<!doctype html>
 <html lang="{HREFLANG[lang]}">
 <head>
@@ -780,9 +785,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+{fonts}
 <link rel="stylesheet" href="/assets/pages.css">
 {ld}
 </head>
