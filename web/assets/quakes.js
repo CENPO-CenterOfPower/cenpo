@@ -175,6 +175,35 @@
     tr.appendChild(td); rows.appendChild(tr);
   }
 
+  // EMSC-CSEM's FDSN service answers the visitor's browser directly (CORS is open); its edge refuses requests that come from
+  // Cloudflare's servers, so /api/quakes (USGS when EMSC is out of reach) is only the fallback.
+  var RANGES = { "30d": [30, 2], "1y": [365, 3], "10y": [3653, 4] };
+  var EQ = { ke: 1, se: 1, ue: 1, "": 1 };
+  function fromEmsc(range) {
+    var r = RANGES[range];
+    var qs = "format=json&orderby=time&limit=3000&minlat=37.8&maxlat=42.6&minlon=44&maxlon=51.8&minmag=" + r[1] +
+      "&starttime=" + new Date(Date.now() - r[0] * 864e5).toISOString().slice(0, 19);
+    return fetch("https://www.seismicportal.eu/fdsnws/event/1/query?" + qs, { headers: { accept: "application/json" } })
+      .then(function (res) { if (res.status === 204) return { features: [] }; if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (j) {
+        if (!Array.isArray(j.features)) throw new Error("shape");
+        var ev = j.features.filter(function (f) { return EQ[String((f.properties || {}).evtype || "").toLowerCase()]; }).map(function (f) {
+          var p = f.properties || {}, c = (f.geometry || {}).coordinates || [];
+          var id = String(p.unid || f.id || "");
+          var t = Date.parse(p.time);
+          return { id: id, time: isNaN(t) ? null : new Date(t).toISOString(), lat: +(p.lat != null ? p.lat : c[1]), lon: +(p.lon != null ? p.lon : c[0]),
+            depth: p.depth != null ? +p.depth : (c[2] != null ? -c[2] : null), mag: +p.mag, magtype: p.magtype || null,
+            url: "https://www.seismicportal.eu/eventdetails.html?unid=" + encodeURIComponent(id) };
+        }).filter(function (e) { return e.time && isFinite(e.mag) && isFinite(e.lat) && isFinite(e.lon); });
+        ev.sort(function (a, b) { return Date.parse(b.time) - Date.parse(a.time); });
+        return { range: range, source: { id: "emsc", name: "EMSC-CSEM SeismicPortal", license: "CC BY 4.0" }, fetched: new Date().toISOString(), events: ev };
+      });
+  }
+  function fromApi(range) {
+    return fetch("/api/quakes?range=" + range, { headers: { accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
   function load(range) {
     current = range;
     hideTip();
@@ -183,8 +212,7 @@
     });
     if (cache[range]) { render(cache[range]); return; }
     document.getElementById("qld").textContent = T.loading;
-    fetch("/api/quakes?range=" + range, { headers: { accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    fromEmsc(range).catch(function () { return fromApi(range); })
       .then(function (d) { cache[range] = d; if (current === range) render(d); })
       .catch(function () { if (current === range) fail(); });
   }

@@ -31,12 +31,9 @@ const since = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(
 const iso = (t) => { const d = new Date(t); return Number.isNaN(d.getTime()) ? null : d.toISOString(); };
 const num = (x, d) => (x === null || x === undefined || x === "" || !Number.isFinite(+x) ? null : Math.round(+x * 10 ** d) / 10 ** d);
 
-// Several ways to ask: the catalogue's edge has refused some of Cloudflare's request shapes (HTTP 502), so each is tried in turn.
-const WAYS = [
-  (ttl) => ({ headers: { accept: "application/json" } }),
-  (ttl) => ({ headers: { accept: "application/json", "user-agent": UA }, cf: { cacheTtl: ttl, cacheEverything: true } }),
-  (ttl) => ({}),
-];
+// EMSC's edge answers 502 to every request that comes from Cloudflare's servers (checked with three request shapes), so this
+// usually ends at USGS; the page asks EMSC directly from the visitor's browser (web/assets/quakes.js) and uses this only as a fallback.
+const WAYS = [(ttl) => ({ headers: { accept: "application/json" } })];
 
 async function getJson(url, ttl) {
   const why = [];
