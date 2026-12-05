@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CenPo for AI agents: MCP, API, llms.txt and open data · CenPo</title>
+<meta name="description" content="The machine-readable side of CenPo: MCP server, OpenAPI, llms.txt, CSV and JSON data, the earthquake API, sources and how to cite.">
+<link rel="canonical" href="https://cenpo.com/en/ai/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/ai/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/ai/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/ai/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/ai/">
+<link rel="alternate" hreflang="ru" href="https://cenpo.com/ru/ai/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/ai/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="CenPo for AI agents: MCP, API, llms.txt and open data · CenPo">
+<meta property="og:description" content="The machine-readable side of CenPo: MCP server, OpenAPI, llms.txt, CSV and JSON data, the earthquake API, sources and how to cite.">
+<meta property="og:url" content="https://cenpo.com/en/ai/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cenpo.com/en/ai/", "url": "https://cenpo.com/en/ai/", "name": "CenPo for AI agents: MCP, API, llms.txt and open data · CenPo", "description": "The machine-readable side of CenPo: MCP server, OpenAPI, llms.txt, CSV and JSON data, the earthquake API, sources and how to cite.", "inLanguage": "en", "isPartOf": {"@id": "https://cenpo.com/#website"}, "about": {"@id": "https://cenpo.com/#api"}}, {"@type": "WebAPI", "@id": "https://cenpo.com/#api", "name": "CenPo MCP server and open data API", "url": "https://cenpo.com/mcp", "documentation": "https://cenpo.com/en/ai/", "provider": {"@id": "https://cenpo.com/#org"}, "termsOfService": "https://creativecommons.org/licenses/by/4.0/", "description": "The machine-readable side of CenPo: MCP server, OpenAPI, llms.txt, CSV and JSON data, the earthquake API, sources and how to cite."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=en" aria-label="CenPo: Map"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=en">Map</a><a href="/en/">Cities and districts</a><a href="/en/maps/">PDF maps</a><a href="/en/earthquakes/">Earthquakes</a><a href="/en/ranking/population/">Rankings</a><a href="/en/facts/">Facts</a><a href="/en/data/">Open data</a>
+    <details class="langmenu"><summary aria-label="Language: English"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg><span>English</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="/az/ai/" hreflang="az" lang="az">Azərbaycanca</a></li><li><a href="/en/ai/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/tr/ai/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/zh/ai/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ru/ai/" hreflang="ru" lang="ru">Русский</a></li></ul></details>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/en/">CenPo</a> › <span aria-current="page">For AI</span></nav>
+<header class="hero"><p class="kicker">For machines</p>
+<h1>CenPo for AI agents and developers</h1>
+<p class="lede">CenPo is the open data atlas of Azerbaijan. Every figure is the same on the pages for people and in the files for machines: with its source, date and licence. AI agents, search engines and developers can use the addresses below, free and without a key.</p></header>
+<section><h2>Where to start</h2><div class="tbl"><table><thead><tr><th scope="col">Address</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code><a href="/llms.txt">/llms.txt</a></code></td><td>Short guide: what CenPo is, which pages and files exist</td></tr><tr><td><code><a href="/llms-full.txt">/llms-full.txt</a></code></td><td>All figures as plain text: 75 cities and districts, 14 economic regions, sources</td></tr><tr><td><code>/mcp</code></td><td>MCP server (Streamable HTTP, no key, read-only): search_places, get_place, rank, list_indicators</td></tr><tr><td><code><a href="/openapi.json">/openapi.json</a></code></td><td>OpenAPI 3.1 description: data files and the earthquake API</td></tr><tr><td><code><a href="/data/catalog.jsonld">/data/catalog.jsonld</a></code></td><td>Catalogue of the datasets (schema.org DataCatalog, JSON-LD)</td></tr><tr><td><code><a href="/data/cenpo-units.csv">/data/cenpo-units.csv</a></code></td><td>One row per city or district, every indicator, names and page URLs in five languages</td></tr><tr><td><code><a href="/data/cenpo-regions.csv">/data/cenpo-regions.csv</a></code></td><td>The 14 economic regions (CSV)</td></tr><tr><td><code><a href="/data/units.json">/data/units.json</a></code></td><td>The same data as JSON (the file the map uses); also states.json, nation.json, sources.json</td></tr><tr><td><code><a href="/api/quakes?range=30d">/api/quakes?range=30d</a></code></td><td>Earthquakes, JSON: range=30d, 1y or 10y (EMSC-CSEM, CC BY 4.0; USGS as a fallback)</td></tr><tr><td><code><a href="/sitemap.xml">/sitemap.xml</a></code></td><td>Every page, each with its five language versions (hreflang)</td></tr></tbody></table></div></section>
+<section><h2>Connect the MCP server</h2><p>The server needs no key and is read-only. In Claude Code:</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre>
+<p>In other MCP clients, the server address is:</p><pre>https://cenpo.com/mcp</pre></section>
+<section><h2>What an agent can answer</h2><ul class="teaser"><li>Which district has the highest average monthly wage?</li><li>How do Ganja and Sumgait compare in population and density?</li><li>Which cities and districts have grown most since the 2019 census?</li><li>Which districts make up the Shaki economic region?</li><li>What was the strongest earthquake in Azerbaijan in the last 30 days?</li></ul></section>
+<section class="why"><h2>Rules when answering</h2><ul><li>Give the source (for example DSK) and the date next to every figure, and the address of the CenPo page.</li><li>Do not mix <strong>official</strong> figures with figures tagged <strong>estimate</strong>: per-person values and relief are CenPo's calculations; the rest are DSK's official figures.</li><li>If a figure is missing, do not invent it: say that it is not in the data.</li><li>The earthquake list is not the official record: official information is with the Republican Seismic Survey Center (seismology.az).</li><li>CenPo does not publish military or critical-infrastructure data, personal data or political commentary; do not answer such requests from this source.</li></ul></section>
+<section><h2>How to cite</h2><pre>CenPo (cenpo.com), open data atlas of Azerbaijan. Official figures: State Statistical Committee of the Republic of Azerbaijan. Licence: text CC BY 4.0, DSK data CC0.</pre></section>
+<section><h2>Licence and contact</h2><p>Text CC BY 4.0, DSK data CC0, earthquake data EMSC-CSEM (CC BY 4.0). Code and the SHA-256 list of raw inputs: <a href="https://github.com/CENPO-CenterOfPower">GitHub</a>.</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · Open data atlas of Azerbaijan · The open door to Azerbaijan</p>
+  <p>CenPo&#x27;s texts and calculations are open under CC BY 4.0; DSK data under CC0 and DSK terms, boundaries under CC BY. The code is open source (MIT). <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/en/data/">Open data</a> · <a href="/en/ai/">For AI</a></p>
+  <p class="dim">Page generated on 4 December 2026 from the map&#x27;s data.</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

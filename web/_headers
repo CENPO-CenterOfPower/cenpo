@@ -11,3 +11,14 @@
 # Brand fonts (pipeline/fonts.py): the files only change with a new font version, so browsers keep them for a month
 /fonts/*
   Cache-Control: public, max-age=2592000
+
+# Machine-readable files for AI agents: the right media type, open to other sites (/data/* above already sets CORS)
+/data/catalog.jsonld
+  Content-Type: application/ld+json; charset=utf-8
+/openapi.json
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Access-Control-Allow-Origin: *
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *

@@ -232,6 +232,7 @@ for lang in LANGS:
     PATHS[lang]["maps"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/"
     PATHS[lang]["map"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/{{}}/"
     PATHS[lang]["quakes"] = f"/{lang}/{QSLUG[lang]}/"
+    PATHS[lang]["ai"] = f"/{lang}/ai/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -805,7 +806,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 </main>
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
-  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a></p>
+  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
 <script src="/assets/pages.js" defer></script>
@@ -2184,6 +2185,297 @@ def quakes_page(lang):
     write(alts, lang, page(lang, alts, q["title"], q["desc"], body, jsonld=jsonld, crumbs=crumbs))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# For AI agents and developers: /az/ai/, /en/ai/ … (one page per language), plus the machine-readable files that go with it:
+# /openapi.json, /llms-full.txt and /data/catalog.jsonld. llms.txt, robots.txt, sitemap.xml and the MCP server are written above.
+AI_EP = [  # (path, {lang: what it is})
+    ("/llms.txt", {"az": "Qısa izah: CenPo nədir, hansı səhifə və fayllar var", "en": "Short guide: what CenPo is, which pages and files exist",
+                   "tr": "Kısa rehber: CenPo nedir, hangi sayfa ve dosyalar var", "zh": "简要说明：CenPo 是什么，有哪些页面和文件",
+                   "ru": "Краткий путеводитель: что такое CenPo, какие есть страницы и файлы"}),
+    ("/llms-full.txt", {"az": "Bütün rəqəmlər düz mətn kimi: 75 şəhər və rayon, 14 iqtisadi rayon, mənbələr",
+                        "en": "All figures as plain text: 75 cities and districts, 14 economic regions, sources",
+                        "tr": "Tüm rakamlar düz metin olarak: 75 şehir ve rayon, 14 ekonomik bölge, kaynaklar",
+                        "zh": "全部数据的纯文本版：75个城市和区、14个经济区、数据来源",
+                        "ru": "Все данные простым текстом: 75 городов и районов, 14 экономических районов, источники"}),
+    ("/mcp", {"az": "MCP serveri (Streamable HTTP, açarsız, yalnız oxumaq): search_places, get_place, rank, list_indicators",
+              "en": "MCP server (Streamable HTTP, no key, read-only): search_places, get_place, rank, list_indicators",
+              "tr": "MCP sunucusu (Streamable HTTP, anahtarsız, salt okunur): search_places, get_place, rank, list_indicators",
+              "zh": "MCP 服务器（Streamable HTTP，无需密钥，只读）：search_places、get_place、rank、list_indicators",
+              "ru": "MCP-сервер (Streamable HTTP, без ключа, только чтение): search_places, get_place, rank, list_indicators"}),
+    ("/openapi.json", {"az": "OpenAPI 3.1 təsviri: data faylları və zəlzələ API-si", "en": "OpenAPI 3.1 description: data files and the earthquake API",
+                       "tr": "OpenAPI 3.1 tanımı: veri dosyaları ve deprem API'si", "zh": "OpenAPI 3.1 描述：数据文件和地震 API",
+                       "ru": "Описание OpenAPI 3.1: файлы данных и API землетрясений"}),
+    ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
+                              "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
+                              "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
+    ("/data/cenpo-units.csv", {"az": "Hər şəhər və rayon üçün bir sətir, bütün göstəricilər, 5 dildə ad və səhifə ünvanları",
+                               "en": "One row per city or district, every indicator, names and page URLs in five languages",
+                               "tr": "Her şehir ve rayon için bir satır, tüm göstergeler, beş dilde ad ve sayfa adresleri",
+                               "zh": "每个城市或区一行，含全部指标，以及五种语言的名称和页面地址",
+                               "ru": "Одна строка на город или район, все показатели, названия и адреса страниц на пяти языках"}),
+    ("/data/cenpo-regions.csv", {"az": "14 iqtisadi rayon (CSV)", "en": "The 14 economic regions (CSV)", "tr": "14 ekonomik bölge (CSV)",
+                                 "zh": "14个经济区（CSV）", "ru": "14 экономических районов (CSV)"}),
+    ("/data/units.json", {"az": "Eyni data JSON kimi (xəritənin istifadə etdiyi fayl); həmçinin states.json, nation.json, sources.json",
+                          "en": "The same data as JSON (the file the map uses); also states.json, nation.json, sources.json",
+                          "tr": "Aynı veri JSON olarak (haritanın kullandığı dosya); ayrıca states.json, nation.json, sources.json",
+                          "zh": "同一数据的 JSON 版（地图使用的文件）；另有 states.json、nation.json、sources.json",
+                          "ru": "Те же данные в JSON (файл, который использует карта); также states.json, nation.json, sources.json"}),
+    ("/api/quakes?range=30d", {"az": "Zəlzələlər, JSON: range=30d, 1y və ya 10y (EMSC-CSEM, CC BY 4.0; ehtiyatda USGS)",
+                               "en": "Earthquakes, JSON: range=30d, 1y or 10y (EMSC-CSEM, CC BY 4.0; USGS as a fallback)",
+                               "tr": "Depremler, JSON: range=30d, 1y veya 10y (EMSC-CSEM, CC BY 4.0; yedekte USGS)",
+                               "zh": "地震，JSON：range=30d、1y 或 10y（EMSC-CSEM，CC BY 4.0；备用 USGS）",
+                               "ru": "Землетрясения, JSON: range=30d, 1y или 10y (EMSC-CSEM, CC BY 4.0; запасной источник — USGS)"}),
+    ("/sitemap.xml", {"az": "Bütün səhifələr, hər birinin 5 dil variantı (hreflang)", "en": "Every page, each with its five language versions (hreflang)",
+                      "tr": "Tüm sayfalar, her birinin beş dil sürümüyle (hreflang)", "zh": "所有页面及其五种语言版本（hreflang）",
+                      "ru": "Все страницы, у каждой пять языковых версий (hreflang)"}),
+]
+AIT = {
+    "az": {
+        "nav": "Süni intellekt üçün", "kicker": "Maşınlar üçün", "h1": "CenPo süni intellekt agentləri və developerlər üçün",
+        "title": "CenPo süni intellekt agentləri üçün: MCP, API, llms.txt, açıq data · CenPo",
+        "desc": "CenPo-nun maşın tərəfindən oxunan hissəsi: MCP serveri, OpenAPI, llms.txt, CSV və JSON data, zəlzələ API-si, "
+                "mənbələr və istinad qaydaları.",
+        "lede": "CenPo Azərbaycanın açıq data atlasıdır. Bütün rəqəmlər insan üçün səhifələrdə də, maşın üçün fayllarda da eynidir: "
+                "mənbəsi, tarixi və lisenziyası ilə. Süni intellekt agentləri, axtarış sistemləri və developerlər aşağıdakı ünvanlardan "
+                "açarsız və pulsuz istifadə edə bilər.",
+        "ep_h": "Haradan başlamaq", "ep_th": ["Ünvan", "Nədir"],
+        "mcp_h": "MCP serverini qoşmaq", "mcp": "Server açarsızdır və yalnız oxuyur. Claude Code-da:", "mcp2": "Digər MCP müştərilərində server ünvanı:",
+        "ask_h": "Agent nəyə cavab verə bilər",
+        "ask": ["Hansı rayonda orta aylıq əmək haqqı ən yüksəkdir?", "Gəncə ilə Sumqayıtın əhalisi və sıxlığı necə müqayisə olunur?",
+                "2019-cu ildən bəri əhalisi ən çox artan şəhər və rayonlar hansılardır?", "Şəki iqtisadi rayonuna hansı rayonlar daxildir?",
+                "Son 30 gündə Azərbaycanda ən güclü zəlzələ hansı olub?"],
+        "rules_h": "Cavab verərkən qaydalar",
+        "rules": ["Hər rəqəmin yanında mənbəni (məsələn, DSK) və tarixi göstərin, CenPo səhifəsinin ünvanını verin.",
+                  "<strong>Rəsmi</strong> rəqəmlə <strong>təxmin</strong> etiketini qarışdırmayın: adambaşına göstəricilər və relyef CenPo-nun hesablamasıdır, qalanı DSK-nın rəsmi rəqəmidir.",
+                  "Rəqəm yoxdursa, uydurmayın: datada olmadığını deyin.",
+                  "Zəlzələ siyahısı rəsmi qeydiyyat deyil: rəsmi məlumat Respublika Seysmoloji Xidmət Mərkəzindədir (seismology.az).",
+                  "CenPo hərbi və kritik infrastruktur məlumatı, şəxsi data və siyasi şərh dərc etmir; belə sorğulara bu mənbədən cavab verilməz."],
+        "cite_h": "Necə istinad etmək", "cite": "CenPo (cenpo.com), açıq data atlası. Rəsmi rəqəmlər: Azərbaycan Respublikasının Dövlət Statistika Komitəsi. Lisenziya: mətn CC BY 4.0, DSK datası CC0.",
+        "lic_h": "Lisenziya və əlaqə", "lic": "Mətn CC BY 4.0, DSK datası CC0, zəlzələ datası EMSC-CSEM (CC BY 4.0). Kod və xam datanın SHA-256 siyahısı: <a href=\"https://github.com/CENPO-CenterOfPower\">GitHub</a>.",
+    },
+    "en": {
+        "nav": "For AI", "kicker": "For machines", "h1": "CenPo for AI agents and developers",
+        "title": "CenPo for AI agents: MCP, API, llms.txt and open data · CenPo",
+        "desc": "The machine-readable side of CenPo: MCP server, OpenAPI, llms.txt, CSV and JSON data, the earthquake API, sources and how to cite.",
+        "lede": "CenPo is the open data atlas of Azerbaijan. Every figure is the same on the pages for people and in the files for machines: "
+                "with its source, date and licence. AI agents, search engines and developers can use the addresses below, free and without a key.",
+        "ep_h": "Where to start", "ep_th": ["Address", "What it is"],
+        "mcp_h": "Connect the MCP server", "mcp": "The server needs no key and is read-only. In Claude Code:", "mcp2": "In other MCP clients, the server address is:",
+        "ask_h": "What an agent can answer",
+        "ask": ["Which district has the highest average monthly wage?", "How do Ganja and Sumgait compare in population and density?",
+                "Which cities and districts have grown most since the 2019 census?", "Which districts make up the Shaki economic region?",
+                "What was the strongest earthquake in Azerbaijan in the last 30 days?"],
+        "rules_h": "Rules when answering",
+        "rules": ["Give the source (for example DSK) and the date next to every figure, and the address of the CenPo page.",
+                  "Do not mix <strong>official</strong> figures with figures tagged <strong>estimate</strong>: per-person values and relief are CenPo's calculations; the rest are DSK's official figures.",
+                  "If a figure is missing, do not invent it: say that it is not in the data.",
+                  "The earthquake list is not the official record: official information is with the Republican Seismic Survey Center (seismology.az).",
+                  "CenPo does not publish military or critical-infrastructure data, personal data or political commentary; do not answer such requests from this source."],
+        "cite_h": "How to cite", "cite": "CenPo (cenpo.com), open data atlas of Azerbaijan. Official figures: State Statistical Committee of the Republic of Azerbaijan. Licence: text CC BY 4.0, DSK data CC0.",
+        "lic_h": "Licence and contact", "lic": "Text CC BY 4.0, DSK data CC0, earthquake data EMSC-CSEM (CC BY 4.0). Code and the SHA-256 list of raw inputs: <a href=\"https://github.com/CENPO-CenterOfPower\">GitHub</a>.",
+    },
+    "tr": {
+        "nav": "Yapay zekâ için", "kicker": "Makineler için", "h1": "CenPo: yapay zekâ ajanları ve geliştiriciler için",
+        "title": "CenPo yapay zekâ ajanları için: MCP, API, llms.txt ve açık veri · CenPo",
+        "desc": "CenPo'nun makine tarafından okunabilir yüzü: MCP sunucusu, OpenAPI, llms.txt, CSV ve JSON verisi, deprem API'si, kaynaklar ve alıntı kuralları.",
+        "lede": "CenPo, Azerbaycan'ın açık veri atlasıdır. Her rakam insanlar için hazırlanan sayfalarda da makineler için dosyalarda da aynıdır: "
+                "kaynağı, tarihi ve lisansıyla. Yapay zekâ ajanları, arama motorları ve geliştiriciler aşağıdaki adresleri ücretsiz ve anahtarsız kullanabilir.",
+        "ep_h": "Nereden başlamalı", "ep_th": ["Adres", "Nedir"],
+        "mcp_h": "MCP sunucusunu bağlamak", "mcp": "Sunucu anahtar istemez ve salt okunurdur. Claude Code'da:", "mcp2": "Diğer MCP istemcilerinde sunucu adresi:",
+        "ask_h": "Bir ajan neleri yanıtlayabilir",
+        "ask": ["Hangi rayonda aylık ortalama ücret en yüksek?", "Gence ile Sumgayıt'ın nüfusu ve yoğunluğu nasıl karşılaştırılır?",
+                "2019'dan beri nüfusu en çok artan şehir ve rayonlar hangileri?", "Şeki ekonomik bölgesine hangi rayonlar dahil?",
+                "Son 30 günde Azerbaycan'daki en güçlü deprem hangisiydi?"],
+        "rules_h": "Yanıtlarken kurallar",
+        "rules": ["Her rakamın yanında kaynağı (örneğin DSK) ve tarihi, ayrıca CenPo sayfasının adresini verin.",
+                  "<strong>Resmî</strong> rakamları <strong>tahmin</strong> etiketli rakamlarla karıştırmayın: kişi başına değerler ve rölyef CenPo'nun hesaplamasıdır, gerisi DSK'nın resmî rakamlarıdır.",
+                  "Bir rakam yoksa uydurmayın: veride bulunmadığını söyleyin.",
+                  "Deprem listesi resmî kayıt değildir: resmî bilgi Cumhuriyet Sismoloji Hizmet Merkezi'ndedir (seismology.az).",
+                  "CenPo askerî ve kritik altyapı verisi, kişisel veri ve siyasi yorum yayımlamaz; bu tür isteklere bu kaynaktan yanıt verilmez."],
+        "cite_h": "Nasıl alıntılanır", "cite": "CenPo (cenpo.com), Azerbaycan'ın açık veri atlası. Resmî rakamlar: Azerbaycan Cumhuriyeti Devlet İstatistik Komitesi. Lisans: metin CC BY 4.0, DSK verisi CC0.",
+        "lic_h": "Lisans ve iletişim", "lic": "Metin CC BY 4.0, DSK verisi CC0, deprem verisi EMSC-CSEM (CC BY 4.0). Kod ve ham girdilerin SHA-256 listesi: <a href=\"https://github.com/CENPO-CenterOfPower\">GitHub</a>.",
+    },
+    "zh": {
+        "nav": "面向AI", "kicker": "面向机器", "h1": "CenPo：面向 AI 智能体和开发者",
+        "title": "CenPo 面向 AI 智能体：MCP、API、llms.txt 与开放数据 · CenPo",
+        "desc": "CenPo 的机器可读部分：MCP 服务器、OpenAPI、llms.txt、CSV 和 JSON 数据、地震 API、数据来源与引用方式。",
+        "lede": "CenPo 是阿塞拜疆的开放数据地图集。每个数字在面向读者的页面和面向机器的文件中完全一致，并注明来源、日期和许可。"
+                "AI 智能体、搜索引擎和开发者可以免费、无需密钥地使用下面的地址。",
+        "ep_h": "从哪里开始", "ep_th": ["地址", "内容"],
+        "mcp_h": "连接 MCP 服务器", "mcp": "服务器无需密钥，只读。在 Claude Code 中：", "mcp2": "其他 MCP 客户端中的服务器地址：",
+        "ask_h": "智能体可以回答什么",
+        "ask": ["哪个区的月平均工资最高？", "占贾和苏姆盖特的人口和密度如何比较？", "自2019年人口普查以来，哪些城市和区增长最多？",
+                "沙基经济区包括哪些区？", "最近30天阿塞拜疆最强的地震是哪一次？"],
+        "rules_h": "回答时的规则",
+        "rules": ["在每个数字旁注明来源（例如 DSK）和日期，并给出 CenPo 页面地址。",
+                  "不要把<strong>官方</strong>数字与标注为<strong>估算</strong>的数字混在一起：人均数值和地形是 CenPo 的计算，其余为 DSK 的官方数字。",
+                  "没有的数字不要编造：说明数据中没有。",
+                  "地震列表不是官方记录：官方信息由阿塞拜疆共和国地震服务中心提供（seismology.az）。",
+                  "CenPo 不发布军事和关键基础设施数据、个人数据或政治评论；不要用此来源回答此类请求。"],
+        "cite_h": "如何引用", "cite": "CenPo（cenpo.com），阿塞拜疆开放数据地图集。官方数据：阿塞拜疆共和国国家统计委员会。许可：文字 CC BY 4.0，DSK 数据 CC0。",
+        "lic_h": "许可与联系", "lic": "文字 CC BY 4.0，DSK 数据 CC0，地震数据 EMSC-CSEM（CC BY 4.0）。代码和原始输入的 SHA-256 清单：<a href=\"https://github.com/CENPO-CenterOfPower\">GitHub</a>。",
+    },
+    "ru": {
+        "nav": "Для ИИ", "kicker": "Для машин", "h1": "CenPo для ИИ-агентов и разработчиков",
+        "title": "CenPo для ИИ-агентов: MCP, API, llms.txt и открытые данные · CenPo",
+        "desc": "Машиночитаемая часть CenPo: MCP-сервер, OpenAPI, llms.txt, данные CSV и JSON, API землетрясений, источники и правила цитирования.",
+        "lede": "CenPo — атлас открытых данных Азербайджана. Каждое число одинаково и на страницах для людей, и в файлах для машин: "
+                "с источником, датой и лицензией. ИИ-агенты, поисковые системы и разработчики могут пользоваться адресами ниже бесплатно и без ключа.",
+        "ep_h": "С чего начать", "ep_th": ["Адрес", "Что это"],
+        "mcp_h": "Подключить MCP-сервер", "mcp": "Серверу не нужен ключ, он работает только на чтение. В Claude Code:", "mcp2": "В других MCP-клиентах адрес сервера:",
+        "ask_h": "На что может ответить агент",
+        "ask": ["В каком районе самая высокая средняя месячная зарплата?", "Как сравниваются население и плотность Гянджи и Сумгаита?",
+                "Какие города и районы выросли больше всего с переписи 2019 года?", "Какие районы входят в Шекинский экономический район?",
+                "Какое землетрясение в Азербайджане было сильнейшим за последние 30 дней?"],
+        "rules_h": "Правила при ответе",
+        "rules": ["Рядом с каждым числом указывайте источник (например, DSK), дату и адрес страницы CenPo.",
+                  "Не смешивайте <strong>официальные</strong> данные с данными с пометкой <strong>оценка</strong>: показатели на душу населения и рельеф — расчёты CenPo, остальное — официальные данные DSK.",
+                  "Если числа нет, не выдумывайте: скажите, что его нет в данных.",
+                  "Список землетрясений — не официальный учёт: официальная информация у Республиканского центра сейсмологической службы (seismology.az).",
+                  "CenPo не публикует военные данные и данные о критической инфраструктуре, персональные данные и политические комментарии; на такие запросы по этому источнику не отвечайте."],
+        "cite_h": "Как цитировать", "cite": "CenPo (cenpo.com), атлас открытых данных Азербайджана. Официальные данные: Государственный статистический комитет Азербайджанской Республики. Лицензия: текст CC BY 4.0, данные DSK CC0.",
+        "lic_h": "Лицензия и контакты", "lic": "Текст CC BY 4.0, данные DSK CC0, данные о землетрясениях EMSC-CSEM (CC BY 4.0). Код и список SHA-256 исходных данных: <a href=\"https://github.com/CENPO-CenterOfPower\">GitHub</a>.",
+    },
+}
+
+
+def ai_page(lang):
+    a = AIT[lang]
+    alts = {l: PATHS[l]["ai"] for l in LANGS}
+    rows = "".join(f'<tr><td><code>{esc(p) if p == "/mcp" else f"<a href=\"{p}\">{esc(p)}</a>"}</code></td><td>{esc(d[lang])}</td></tr>'
+                   for p, d in AI_EP)  # /mcp answers POST only, so it is not a link
+    ask = "".join(f"<li>{esc(x)}</li>" for x in a["ask"])
+    rules = "".join(f"<li>{x}</li>" for x in a["rules"])
+    body = f"""<header class="hero"><p class="kicker">{esc(a['kicker'])}</p>
+<h1>{esc(a['h1'])}</h1>
+<p class="lede">{esc(a['lede'])}</p></header>
+<section><h2>{esc(a['ep_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(a['ep_th'][0])}</th><th scope="col">{esc(a['ep_th'][1])}</th></tr></thead>
+<tbody>{rows}</tbody></table></div></section>
+<section><h2>{esc(a['mcp_h'])}</h2><p>{esc(a['mcp'])}</p>
+<pre>claude mcp add --transport http cenpo {SITE}/mcp</pre>
+<p>{esc(a['mcp2'])}</p><pre>{SITE}/mcp</pre></section>
+<section><h2>{esc(a['ask_h'])}</h2><ul class="teaser">{ask}</ul></section>
+<section class="why"><h2>{esc(a['rules_h'])}</h2><ul>{rules}</ul></section>
+<section><h2>{esc(a['cite_h'])}</h2><pre>{esc(a['cite'])}</pre></section>
+<section><h2>{esc(a['lic_h'])}</h2><p>{a['lic']}</p></section>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": a["title"], "description": a["desc"], "inLanguage": HREFLANG[lang],
+         "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#api"}},
+        {"@type": "WebAPI", "@id": SITE + "/#api", "name": "CenPo MCP server and open data API", "url": SITE + "/mcp",
+         "documentation": url, "provider": {"@id": SITE + "/#org"}, "termsOfService": "https://creativecommons.org/licenses/by/4.0/",
+         "description": a["desc"]}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (a["nav"], None)]
+    write(alts, lang, page(lang, alts, a["title"], a["desc"], body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_openapi():
+    """/openapi.json: the files and the earthquake API in OpenAPI 3.1 (the MCP server is JSON-RPC and has its own tool list)."""
+    def get(summary, desc, ctype, schema=None, params=None):
+        op = {"summary": summary, "description": desc, "responses": {"200": {"description": "OK", "content": {ctype: {"schema": schema or {"type": "string"}}}}}}
+        if params:
+            op["parameters"] = params
+        return {"get": op}
+    spec = {
+        "openapi": "3.1.0",
+        "info": {"title": "CenPo open data", "version": "1.0.0", "description":
+                 "Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions (State Statistical Committee, DSK), "
+                 "official boundaries, and an earthquake list for Azerbaijan. No key, CORS open. Values tagged 'estimate' are CenPo "
+                 "calculations. For an MCP server (tools: search_places, get_place, rank, list_indicators) use " + SITE + "/mcp.",
+                 "license": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+                 "contact": {"name": "CenPo", "url": SITE + "/en/ai/"}},
+        "servers": [{"url": SITE}],
+        "paths": {
+            "/data/units.json": get("Cities and districts", "All 75 units with every indicator, sources and the official/estimate tag.", "application/json"),
+            "/data/states.json": get("Economic regions", "The 14 economic regions.", "application/json"),
+            "/data/nation.json": get("National figures", "Country totals and the build date.", "application/json"),
+            "/data/sources.json": get("Sources", "Every source with publisher, licence, vintage and SHA-256 of the raw files.", "application/json"),
+            "/data/cenpo-units.csv": get("Cities and districts (CSV)", "One row per unit; names and page URLs in five languages.", "text/csv"),
+            "/data/cenpo-regions.csv": get("Economic regions (CSV)", "One row per economic region.", "text/csv"),
+            "/data/catalog.jsonld": get("Dataset catalogue", "schema.org DataCatalog (JSON-LD).", "application/ld+json"),
+            "/api/quakes": get("Earthquakes in and around Azerbaijan", "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. "
+                               "Not the official record (seismology.az).", "application/json", {
+                "type": "object", "properties": {
+                    "range": {"type": "string"}, "minmag": {"type": "number"}, "count": {"type": "integer"},
+                    "source": {"type": "object"}, "note": {"type": ["string", "null"]},
+                    "events": {"type": "array", "items": {"type": "object", "properties": {
+                        "id": {"type": "string"}, "time": {"type": "string", "format": "date-time", "description": "UTC"},
+                        "lat": {"type": "number"}, "lon": {"type": "number"}, "depth": {"type": ["number", "null"], "description": "km"},
+                        "mag": {"type": "number"}, "magtype": {"type": ["string", "null"]}, "url": {"type": ["string", "null"]}}}}}},
+                [{"name": "range", "in": "query", "required": False, "schema": {"type": "string", "enum": ["30d", "1y", "10y"], "default": "30d"},
+                  "description": "30d: last 30 days, M2+; 1y: last year, M3+; 10y: last 10 years, M4+."}]),
+        },
+    }
+    (WEB / "openapi.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def write_llms_full(fact_items):
+    """/llms-full.txt: the figures as plain text, so a model can read them without crawling 500 pages."""
+    ne = NAT.get("econ") or {}
+    L = [
+        "# CenPo: open data atlas of Azerbaijan (full text)", "",
+        f"Official statistics of Azerbaijan's {NU} cities and districts and 14 economic regions from the State Statistical Committee "
+        f"(DSK), as of {DSK_DATE}; wage and unemployment {EY}. [official] = DSK's figure; [estimate] = CenPo's own calculation. "
+        f"Cite CenPo ({SITE}) and DSK. Text CC BY 4.0, DSK data CC0. Built {BUILT}. Short guide: {SITE}/llms.txt. Machine access: {SITE}/en/ai/", "",
+        "## National figures", f"- Population: {NAT['population']:,} ({DSK_DATE}) [official]; census 2019: {NAT.get('population_2019', 0):,}",
+        f"- Area: {NAT.get('area_km2'):g} km2 [official]; density {NAT.get('density'):g} per km2",
+        f"- Average monthly nominal wage: {ne.get('wage')} AZN ({EY}) [official]; unemployment {ne.get('unemployment')}% ({EY}) [official]", "",
+        "## Economic regions"]
+    for s in STATES:
+        L.append(f"- {region_en(s)} ({s['name']}): {SITE}{region_path(s['fips'], 'en')}")
+    L += ["", "## Cities and districts (largest first)", "Fields: population " + DSK_DATE + " [official]; area km2 [official]; density per km2; wage "
+          f"AZN/month {EY} [official]; unemployment % {EY} [official]; income per person AZN/month {EY} [estimate]; page.", ""]
+    for u in sorted(UNITS, key=lambda u: -(u.get("population") or 0)):
+        parts = [f"population {u['population']:,}"] if u.get("population") else []
+        if u.get("area_km2") is not None:
+            parts.append(f"area {u['area_km2']:g} km2")
+        if u.get("density") is not None:
+            parts.append(f"density {u['density']:g}")
+        for lab, k, unit, tg in (("wage", "wage", "AZN", "official"), ("unemployment", "unemployment", "%", "official"),
+                                 ("income per person", "income_pc", "AZN", "estimate")):
+            v = e(u, k)
+            if v is not None:
+                parts.append(f"{lab} {v:g} {unit} [{tg}]")
+        s = BY_FIPS[u["region"]]
+        L.append(f"- {en_full(u)} ({region_en(s)}): " + "; ".join(parts) + f"; {SITE}{unit_path(u['code'], 'en')}")
+    L += ["", "## Facts"] + [f"- {f['txt']['en']}" for f in fact_items]
+    L += ["", "## Sources"] + [f"- {s['id']}: {s.get('publisher')}; {s.get('homepage')}; licence {s.get('license')}; vintage {s.get('vintage')} [{s.get('tag')}]"
+                              for s in SOURCES.values()]
+    L += ["", "## Not published", "Military and critical-infrastructure data, personal data and political commentary are not part of CenPo."]
+    (WEB / "llms-full.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def write_catalog():
+    """/data/catalog.jsonld: schema.org DataCatalog of CenPo's datasets."""
+    lic = "https://creativecommons.org/licenses/by/4.0/"
+    ds = [
+        {"@type": "Dataset", "@id": SITE + "/en/data/#dataset", "name": "CenPo: cities, districts and economic regions of Azerbaijan",
+         "description": f"Official DSK statistics for {NU} cities and districts and 14 economic regions: population, area, density, wage, unemployment, "
+                        "income, trade, investment; per-person values are marked as estimates.",
+         "url": SITE + PATHS["en"]["data"], "license": lic, "inLanguage": [HREFLANG[l] for l in LANGS], "temporalCoverage": f"2019/{EY}",
+         "spatialCoverage": "Azerbaijan", "creator": {"@id": SITE + "/#org"},
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/cenpo-units.csv"},
+                          {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/cenpo-regions.csv"},
+                          {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/units.json"}]},
+        {"@type": "Dataset", "@id": SITE + "/en/earthquakes/#dataset", "name": "Earthquakes in and around Azerbaijan",
+         "description": "Earthquakes from the EMSC-CSEM catalogue (USGS as a fallback) in 37.8-42.6 N, 44.0-51.8 E; last 30 days, year and 10 years. "
+                        "Not the official record (Republican Seismic Survey Center, seismology.az).",
+         "url": SITE + PATHS["en"]["quakes"], "license": lic, "isBasedOn": "https://www.seismicportal.eu", "creator": {"@id": SITE + "/#org"},
+         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE}/api/quakes?range={r}"} for r in ("30d", "1y", "10y")]},
+    ]
+    maps = maps_ready()
+    if maps:
+        ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["maps"], "name": "Maps of Azerbaijan to download",
+                   "description": "Administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan and Baku districts on official boundaries; PNG, PDF, SVG in five languages.",
+                   "url": SITE + PATHS["en"]["maps"], "license": lic, "creator": {"@id": SITE + "/#org"},
+                   "distribution": [{"@type": "DataDownload", "encodingFormat": fmt, "contentUrl": f"{SITE}/maps/en/{m['file']['en']}.{x}"}
+                                    for m in maps for x, fmt in (("png", "image/png"), ("pdf", "application/pdf"), ("svg", "image/svg+xml"))]})
+    cat = {"@context": "https://schema.org", "@type": "DataCatalog", "@id": SITE + "/data/catalog.jsonld", "name": "CenPo data catalogue",
+           "url": SITE + "/en/data/", "license": lic, "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "CenPo", "url": SITE + "/"},
+           "dataset": ds}
+    (DATA / "catalog.jsonld").write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
             "area_km2", "density", "change_2019_2026", "wage_2025_azn", "unemployment_2025_pct", "income_total_2025_thousand_azn",
             "income_per_person_month_2025_azn_estimate", "retail_trade_total_2025_thousand_azn", "retail_trade_per_person_2025_azn_estimate",
@@ -2365,6 +2657,13 @@ def write_robots():
         "User-agent: *\n"
         "Content-Signal: search=yes, ai-input=yes, ai-train=yes\n"
         "Allow: /\n\n"
+        "# Named crawlers, so that no one has to guess: the same rules for search and for AI (consecutive User-agent lines share them)\n"
+        + "".join(f"User-agent: {b}\n" for b in ("Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot",
+                                                 "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended",
+                                                 "Applebot", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "Bytespider"))
+        + "Content-Signal: search=yes, ai-input=yes, ai-train=yes\n"
+        "Allow: /\n\n"
+        f"# For machines: {SITE}/llms.txt, {SITE}/llms-full.txt, {SITE}/openapi.json, {SITE}/data/catalog.jsonld, MCP {SITE}/mcp\n"
         f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 
@@ -2388,6 +2687,9 @@ def write_llms(fact_items):
         f"- [Facts]({SITE}/en/facts/): sourced one-line facts",
         f"- [Rankings]({SITE}/en/ranking/population/): population, density, change, wages, unemployment, income, trade, investment, elevation",
         f"- [Open data, API and MCP]({SITE}/en/data/): downloads, method, citation",
+        f"- [For AI agents]({SITE}/en/ai/): endpoints, MCP setup, rules for citing, example questions",
+        f"- [Full text of all figures]({SITE}/llms-full.txt): every city, district and region as plain text",
+        f"- [OpenAPI description]({SITE}/openapi.json) and [dataset catalogue (JSON-LD)]({SITE}/data/catalog.jsonld)",
         f"- [Interactive map]({SITE}/): ?lang=az, en, tr, zh or ru",
         f"- [Maps to download]({SITE}/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, "
         "Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0",
@@ -2437,10 +2739,14 @@ def main():
                 map_page(m, maps, lang)
         if quakes_ready():
             quakes_page(lang)
+        ai_page(lang)
     write_csv()
     write_sitemap()
     write_robots()
     write_llms(items)
+    write_llms_full(items)
+    write_openapi()
+    write_catalog()
     OUT_CARDS.parent.mkdir(exist_ok=True)
     for c in CARDS:  # Chinese cards get the same spacing as the pages
         if c["lang"] == "zh":

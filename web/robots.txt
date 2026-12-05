@@ -3,4 +3,25 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
+# Named crawlers, so that no one has to guess: the same rules for search and for AI (consecutive User-agent lines share them)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# For machines: https://cenpo.com/llms.txt, https://cenpo.com/llms-full.txt, https://cenpo.com/openapi.json, https://cenpo.com/data/catalog.jsonld, MCP https://cenpo.com/mcp
 Sitemap: https://cenpo.com/sitemap.xml

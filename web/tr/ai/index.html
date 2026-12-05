@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CenPo yapay zekâ ajanları için: MCP, API, llms.txt ve açık veri · CenPo</title>
+<meta name="description" content="CenPo&#x27;nun makine tarafından okunabilir yüzü: MCP sunucusu, OpenAPI, llms.txt, CSV ve JSON verisi, deprem API&#x27;si, kaynaklar ve alıntı kuralları.">
+<link rel="canonical" href="https://cenpo.com/tr/ai/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/ai/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/ai/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/ai/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/ai/">
+<link rel="alternate" hreflang="ru" href="https://cenpo.com/ru/ai/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/ai/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="CenPo yapay zekâ ajanları için: MCP, API, llms.txt ve açık veri · CenPo">
+<meta property="og:description" content="CenPo&#x27;nun makine tarafından okunabilir yüzü: MCP sunucusu, OpenAPI, llms.txt, CSV ve JSON verisi, deprem API&#x27;si, kaynaklar ve alıntı kuralları.">
+<meta property="og:url" content="https://cenpo.com/tr/ai/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cenpo.com/tr/ai/", "url": "https://cenpo.com/tr/ai/", "name": "CenPo yapay zekâ ajanları için: MCP, API, llms.txt ve açık veri · CenPo", "description": "CenPo'nun makine tarafından okunabilir yüzü: MCP sunucusu, OpenAPI, llms.txt, CSV ve JSON verisi, deprem API'si, kaynaklar ve alıntı kuralları.", "inLanguage": "tr", "isPartOf": {"@id": "https://cenpo.com/#website"}, "about": {"@id": "https://cenpo.com/#api"}}, {"@type": "WebAPI", "@id": "https://cenpo.com/#api", "name": "CenPo MCP server and open data API", "url": "https://cenpo.com/mcp", "documentation": "https://cenpo.com/tr/ai/", "provider": {"@id": "https://cenpo.com/#org"}, "termsOfService": "https://creativecommons.org/licenses/by/4.0/", "description": "CenPo'nun makine tarafından okunabilir yüzü: MCP sunucusu, OpenAPI, llms.txt, CSV ve JSON verisi, deprem API'si, kaynaklar ve alıntı kuralları."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=tr" aria-label="CenPo: Harita"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=tr">Harita</a><a href="/tr/">Şehirler ve rayonlar</a><a href="/tr/haritalar/">PDF haritalar</a><a href="/tr/depremler/">Depremler</a><a href="/tr/siralama/nufus/">Sıralamalar</a><a href="/tr/biliyor-muydunuz/">Biliyor muydunuz?</a><a href="/tr/acik-veri/">Açık veri</a>
+    <details class="langmenu"><summary aria-label="Dil: Türkçe"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg><span>Türkçe</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="/az/ai/" hreflang="az" lang="az">Azərbaycanca</a></li><li><a href="/en/ai/" hreflang="en" lang="en">English</a></li><li><a href="/tr/ai/" hreflang="tr" lang="tr" aria-current="true">Türkçe</a></li><li><a href="/zh/ai/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="/ru/ai/" hreflang="ru" lang="ru">Русский</a></li></ul></details>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/tr/">CenPo</a> › <span aria-current="page">Yapay zekâ için</span></nav>
+<header class="hero"><p class="kicker">Makineler için</p>
+<h1>CenPo: yapay zekâ ajanları ve geliştiriciler için</h1>
+<p class="lede">CenPo, Azerbaycan&#x27;ın açık veri atlasıdır. Her rakam insanlar için hazırlanan sayfalarda da makineler için dosyalarda da aynıdır: kaynağı, tarihi ve lisansıyla. Yapay zekâ ajanları, arama motorları ve geliştiriciler aşağıdaki adresleri ücretsiz ve anahtarsız kullanabilir.</p></header>
+<section><h2>Nereden başlamalı</h2><div class="tbl"><table><thead><tr><th scope="col">Adres</th><th scope="col">Nedir</th></tr></thead>
+<tbody><tr><td><code><a href="/llms.txt">/llms.txt</a></code></td><td>Kısa rehber: CenPo nedir, hangi sayfa ve dosyalar var</td></tr><tr><td><code><a href="/llms-full.txt">/llms-full.txt</a></code></td><td>Tüm rakamlar düz metin olarak: 75 şehir ve rayon, 14 ekonomik bölge, kaynaklar</td></tr><tr><td><code>/mcp</code></td><td>MCP sunucusu (Streamable HTTP, anahtarsız, salt okunur): search_places, get_place, rank, list_indicators</td></tr><tr><td><code><a href="/openapi.json">/openapi.json</a></code></td><td>OpenAPI 3.1 tanımı: veri dosyaları ve deprem API&#x27;si</td></tr><tr><td><code><a href="/data/catalog.jsonld">/data/catalog.jsonld</a></code></td><td>Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)</td></tr><tr><td><code><a href="/data/cenpo-units.csv">/data/cenpo-units.csv</a></code></td><td>Her şehir ve rayon için bir satır, tüm göstergeler, beş dilde ad ve sayfa adresleri</td></tr><tr><td><code><a href="/data/cenpo-regions.csv">/data/cenpo-regions.csv</a></code></td><td>14 ekonomik bölge (CSV)</td></tr><tr><td><code><a href="/data/units.json">/data/units.json</a></code></td><td>Aynı veri JSON olarak (haritanın kullandığı dosya); ayrıca states.json, nation.json, sources.json</td></tr><tr><td><code><a href="/api/quakes?range=30d">/api/quakes?range=30d</a></code></td><td>Depremler, JSON: range=30d, 1y veya 10y (EMSC-CSEM, CC BY 4.0; yedekte USGS)</td></tr><tr><td><code><a href="/sitemap.xml">/sitemap.xml</a></code></td><td>Tüm sayfalar, her birinin beş dil sürümüyle (hreflang)</td></tr></tbody></table></div></section>
+<section><h2>MCP sunucusunu bağlamak</h2><p>Sunucu anahtar istemez ve salt okunurdur. Claude Code&#x27;da:</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre>
+<p>Diğer MCP istemcilerinde sunucu adresi:</p><pre>https://cenpo.com/mcp</pre></section>
+<section><h2>Bir ajan neleri yanıtlayabilir</h2><ul class="teaser"><li>Hangi rayonda aylık ortalama ücret en yüksek?</li><li>Gence ile Sumgayıt&#x27;ın nüfusu ve yoğunluğu nasıl karşılaştırılır?</li><li>2019&#x27;dan beri nüfusu en çok artan şehir ve rayonlar hangileri?</li><li>Şeki ekonomik bölgesine hangi rayonlar dahil?</li><li>Son 30 günde Azerbaycan&#x27;daki en güçlü deprem hangisiydi?</li></ul></section>
+<section class="why"><h2>Yanıtlarken kurallar</h2><ul><li>Her rakamın yanında kaynağı (örneğin DSK) ve tarihi, ayrıca CenPo sayfasının adresini verin.</li><li><strong>Resmî</strong> rakamları <strong>tahmin</strong> etiketli rakamlarla karıştırmayın: kişi başına değerler ve rölyef CenPo'nun hesaplamasıdır, gerisi DSK'nın resmî rakamlarıdır.</li><li>Bir rakam yoksa uydurmayın: veride bulunmadığını söyleyin.</li><li>Deprem listesi resmî kayıt değildir: resmî bilgi Cumhuriyet Sismoloji Hizmet Merkezi'ndedir (seismology.az).</li><li>CenPo askerî ve kritik altyapı verisi, kişisel veri ve siyasi yorum yayımlamaz; bu tür isteklere bu kaynaktan yanıt verilmez.</li></ul></section>
+<section><h2>Nasıl alıntılanır</h2><pre>CenPo (cenpo.com), Azerbaycan&#x27;ın açık veri atlası. Resmî rakamlar: Azerbaycan Cumhuriyeti Devlet İstatistik Komitesi. Lisans: metin CC BY 4.0, DSK verisi CC0.</pre></section>
+<section><h2>Lisans ve iletişim</h2><p>Metin CC BY 4.0, DSK verisi CC0, deprem verisi EMSC-CSEM (CC BY 4.0). Kod ve ham girdilerin SHA-256 listesi: <a href="https://github.com/CENPO-CenterOfPower">GitHub</a>.</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · Azerbaycan&#x27;ın açık veri atlası · Azerbaycan&#x27;a açık kapı</p>
+  <p>CenPo&#x27;nun metinleri ve hesaplamaları CC BY 4.0 lisansıyla açıktır; DSK verisi CC0 ve DSK koşulları, sınırlar CC BY ile kullanılır. Kod açık kaynaklıdır (MIT). <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/tr/acik-veri/">Açık veri</a> · <a href="/tr/ai/">Yapay zekâ için</a></p>
+  <p class="dim">Sayfa 4 Aralık 2026 tarihinde haritanın verisinden oluşturuldu.</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

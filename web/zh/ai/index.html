@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CenPo 面向 AI 智能体：MCP、API、llms.txt 与开放数据 · CenPo</title>
+<meta name="description" content="CenPo 的机器可读部分：MCP 服务器、OpenAPI、llms.txt、CSV 和 JSON 数据、地震 API、数据来源与引用方式。">
+<link rel="canonical" href="https://cenpo.com/zh/ai/">
+<link rel="alternate" hreflang="az" href="https://cenpo.com/az/ai/">
+<link rel="alternate" hreflang="en" href="https://cenpo.com/en/ai/">
+<link rel="alternate" hreflang="tr" href="https://cenpo.com/tr/ai/">
+<link rel="alternate" hreflang="zh-Hans" href="https://cenpo.com/zh/ai/">
+<link rel="alternate" hreflang="ru" href="https://cenpo.com/ru/ai/">
+<link rel="alternate" hreflang="x-default" href="https://cenpo.com/en/ai/">
+<meta name="theme-color" content="#010928">
+<link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CenPo">
+<meta property="og:title" content="CenPo 面向 AI 智能体：MCP、API、llms.txt 与开放数据 · CenPo">
+<meta property="og:description" content="CenPo 的机器可读部分：MCP 服务器、OpenAPI、llms.txt、CSV 和 JSON 数据、地震 API、数据来源与引用方式。">
+<meta property="og:url" content="https://cenpo.com/zh/ai/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="az_AZ"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://cenpo.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cenpo.com/zh/ai/", "url": "https://cenpo.com/zh/ai/", "name": "CenPo 面向 AI 智能体：MCP、API、llms.txt 与开放数据 · CenPo", "description": "CenPo 的机器可读部分：MCP 服务器、OpenAPI、llms.txt、CSV 和 JSON 数据、地震 API、数据来源与引用方式。", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://cenpo.com/#website"}, "about": {"@id": "https://cenpo.com/#api"}}, {"@type": "WebAPI", "@id": "https://cenpo.com/#api", "name": "CenPo MCP server and open data API", "url": "https://cenpo.com/mcp", "documentation": "https://cenpo.com/zh/ai/", "provider": {"@id": "https://cenpo.com/#org"}, "termsOfService": "https://creativecommons.org/licenses/by/4.0/", "description": "CenPo 的机器可读部分：MCP 服务器、OpenAPI、llms.txt、CSV 和 JSON 数据、地震 API、数据来源与引用方式。"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/?lang=zh" aria-label="CenPo: 地图"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <nav aria-label="CenPo">
+    <a href="/?lang=zh">地图</a><a href="/zh/">城市与区</a><a href="/zh/maps/">PDF 地图</a><a href="/zh/earthquakes/">地震</a><a href="/zh/ranking/population/">排名</a><a href="/zh/facts/">你知道吗？</a><a href="/zh/data/">开放数据</a>
+    <details class="langmenu"><summary aria-label="语言: 简体中文"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.5 8.1 12s1.3 6.6 3.9 9.2"/></g></svg><span>简体中文</span><svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary><ul><li><a href="/az/ai/" hreflang="az" lang="az">Azərbaycanca</a></li><li><a href="/en/ai/" hreflang="en" lang="en">English</a></li><li><a href="/tr/ai/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/zh/ai/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a></li><li><a href="/ru/ai/" hreflang="ru" lang="ru">Русский</a></li></ul></details>
+  </nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/zh/">CenPo</a> › <span aria-current="page">面向 AI</span></nav>
+<header class="hero"><p class="kicker">面向机器</p>
+<h1>CenPo：面向 AI 智能体和开发者</h1>
+<p class="lede">CenPo 是阿塞拜疆的开放数据地图集。每个数字在面向读者的页面和面向机器的文件中完全一致，并注明来源、日期和许可。AI 智能体、搜索引擎和开发者可以免费、无需密钥地使用下面的地址。</p></header>
+<section><h2>从哪里开始</h2><div class="tbl"><table><thead><tr><th scope="col">地址</th><th scope="col">内容</th></tr></thead>
+<tbody><tr><td><code><a href="/llms.txt">/llms.txt</a></code></td><td>简要说明：CenPo 是什么，有哪些页面和文件</td></tr><tr><td><code><a href="/llms-full.txt">/llms-full.txt</a></code></td><td>全部数据的纯文本版：75个城市和区、14个经济区、数据来源</td></tr><tr><td><code>/mcp</code></td><td>MCP 服务器（Streamable HTTP，无需密钥，只读）：search_places、get_place、rank、list_indicators</td></tr><tr><td><code><a href="/openapi.json">/openapi.json</a></code></td><td>OpenAPI 3.1 描述：数据文件和地震 API</td></tr><tr><td><code><a href="/data/catalog.jsonld">/data/catalog.jsonld</a></code></td><td>数据集目录（schema.org DataCatalog，JSON-LD）</td></tr><tr><td><code><a href="/data/cenpo-units.csv">/data/cenpo-units.csv</a></code></td><td>每个城市或区一行，含全部指标，以及五种语言的名称和页面地址</td></tr><tr><td><code><a href="/data/cenpo-regions.csv">/data/cenpo-regions.csv</a></code></td><td>14个经济区（CSV）</td></tr><tr><td><code><a href="/data/units.json">/data/units.json</a></code></td><td>同一数据的 JSON 版（地图使用的文件）；另有 states.json、nation.json、sources.json</td></tr><tr><td><code><a href="/api/quakes?range=30d">/api/quakes?range=30d</a></code></td><td>地震，JSON：range=30d、1y 或 10y（EMSC-CSEM，CC BY 4.0；备用 USGS）</td></tr><tr><td><code><a href="/sitemap.xml">/sitemap.xml</a></code></td><td>所有页面及其五种语言版本（hreflang）</td></tr></tbody></table></div></section>
+<section><h2>连接 MCP 服务器</h2><p>服务器无需密钥，只读。在 Claude Code 中：</p>
+<pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre>
+<p>其他 MCP 客户端中的服务器地址：</p><pre>https://cenpo.com/mcp</pre></section>
+<section><h2>智能体可以回答什么</h2><ul class="teaser"><li>哪个区的月平均工资最高？</li><li>占贾和苏姆盖特的人口和密度如何比较？</li><li>自2019年人口普查以来，哪些城市和区增长最多？</li><li>沙基经济区包括哪些区？</li><li>最近30天阿塞拜疆最强的地震是哪一次？</li></ul></section>
+<section class="why"><h2>回答时的规则</h2><ul><li>在每个数字旁注明来源（例如 DSK）和日期，并给出 CenPo 页面地址。</li><li>不要把<strong>官方</strong>数字与标注为<strong>估算</strong>的数字混在一起：人均数值和地形是 CenPo 的计算，其余为 DSK 的官方数字。</li><li>没有的数字不要编造：说明数据中没有。</li><li>地震列表不是官方记录：官方信息由阿塞拜疆共和国地震服务中心提供（seismology.az）。</li><li>CenPo 不发布军事和关键基础设施数据、个人数据或政治评论；不要用此来源回答此类请求。</li></ul></section>
+<section><h2>如何引用</h2><pre>CenPo（cenpo.com），阿塞拜疆开放数据地图集。官方数据：阿塞拜疆共和国国家统计委员会。许可：文字 CC BY 4.0，DSK 数据 CC0。</pre></section>
+<section><h2>许可与联系</h2><p>文字 CC BY 4.0，DSK 数据 CC0，地震数据 EMSC-CSEM（CC BY 4.0）。代码和原始输入的 SHA-256 清单：<a href="https://github.com/CENPO-CenterOfPower">GitHub</a>。</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>CenPo</strong> · 阿塞拜疆开放数据地图集 · 通往阿塞拜疆的开放之门</p>
+  <p>CenPo 的文字与计算以 CC BY 4.0许可开放；DSK 数据适用 CC0及 DSK 条款，边界数据为 CC BY。代码开源（MIT）。 <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="/zh/data/">开放数据</a> · <a href="/zh/ai/">面向 AI</a></p>
+  <p class="dim">本页于2026年12月4日根据地图数据生成。</p>
+</div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
