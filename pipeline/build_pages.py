@@ -227,6 +227,7 @@ PATHS = {
 }
 INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
 LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
+LAWSLUG = {"az": "qanunlar", "en": "laws", "tr": "yasalar", "zh": "laws", "ru": "laws"}
 QSLUG = {"az": "zelzeleler", "en": "earthquakes", "tr": "depremler", "zh": "earthquakes", "ru": "earthquakes"}  # earthquake page
 # downloadable maps (pipeline/maps_spec.json; the files come from pipeline/maps.mjs)
 MAPSPEC = json.loads((Path(__file__).resolve().parent / "maps_spec.json").read_text(encoding="utf-8"))
@@ -237,6 +238,7 @@ for lang in LANGS:
     PATHS[lang]["ai"] = f"/{lang}/ai/"
     PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
     PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
+    PATHS[lang]["laws"] = f"/{lang}/{LAWSLUG[lang]}/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -810,7 +812,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 </main>
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
-  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
+  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
@@ -1685,6 +1687,7 @@ def index_page(lang, fact_items):
 {quakes_teaser(lang)}
 {invest_teaser(lang)}
 {lay_teaser(lang) if lay_ready() else ""}
+{laws_teaser(lang)}
 {extra}
 <section><h2>{h_facts}</h2><ul class="teaser">{teaser}</ul><p><a href="{PATHS[lang]['facts']}">{more_txt}</a></p></section>
 <section><h2>{h_ranks}</h2>{rank_links(lang)}</section>
@@ -2380,6 +2383,130 @@ def write_layers_json():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# Register of key laws and documents (/az/qanunlar/, /en/laws/ …): links to the official texts on e-qanun.az (Ministry of Justice),
+# not copies of them: a copy goes out of date at the next amendment, the official database is the authoritative and current text.
+# pipeline/laws.json is the source; every entry was opened on the official page on the check date; web/data/laws.json is the open copy.
+LAW = json.loads((Path(__file__).resolve().parent / "laws.json").read_text(encoding="utf-8"))
+LAW_SLUG = {"az": "qanunlar", "en": "laws", "tr": "yasalar", "zh": "laws", "ru": "laws"}
+LAWT = {
+    "az": {"nav": "Əsas qanunlar", "kicker": "Rəsmi mətnlərə keçidlər", "h1": "Azərbaycanın əsas qanunları və sənədləri",
+           "title": "Azərbaycanın əsas qanunları və sənədləri: rəsmi mətnlərə keçidlər · CenPo",
+           "desc": "İnvestisiya, vergi, torpaq, maliyyə, xüsusi zonalar və rəqəmsal sahə üzrə əsas qanunlar: nömrə, qəbul tarixi, status və rəsmi mətnə keçid.",
+           "lede": "Bu, qanunların surəti deyil, rəsmi mətnlərin siyahısıdır. Hər qanunun cari və etibarlı mətni rəsmi bazada (e-qanun.az, Ədliyyə Nazirliyi) saxlanır; surət növbəti dəyişiklikdə köhnəlir. Burada ad, nömrə, tarix və yoxlanmış status var.",
+           "areas": {"basic": "Əsas qanunvericilik", "investment": "İnvestisiya və sahibkarlıq", "tax": "Vergi", "property": "Torpaq və əmlak", "finance": "Maliyyə", "zones": "Xüsusi zonalar", "digital": "Rəqəmsal sahə"},
+           "types": {"constitution": "Konstitusiya", "code": "Məcəllə", "law": "Qanun", "decree": "Fərman", "order": "Sərəncam"},
+           "status": {"inforce": "Qüvvədədir", "unchecked": "e-qanun-da yoxlanmayıb"}, "th": ["Rəsmi ad", "İngiliscə ad", "Növ", "Nömrə", "Tarix", "Status", "Mətn"],
+           "open": "Rəsmi mətn", "checked": "Siyahı {d} tarixində rəsmi səhifələrlə yoxlanıb.", "date_ref": "referendum",
+           "notes_h": "Qeydlər", "notes": ["«Qüvvədədir» statusu həmin tarixdə e-qanun.az səhifəsində göstərilən statusdur. «e-qanun-da yoxlanmayıb» olan sənədlərin mətni parlamentin və ya nazirliyin saytından verilib.",
+                   "Tarix qanunun qəbul tarixidir, sonrakı dəyişikliklər nəzərə alınmayıb: cari redaksiya üçün rəsmi mətnə baxın.",
+                   "Siyahıya yalnız rəsmi səhifədə təsdiqlənmiş sənədlər daxildir. {nl}", "CenPo hüquqi məsləhət vermir. Açıq data: {json}."],
+           "teaser": "Əsas qanunlar: nömrə, tarix, status və rəsmi mətnə keçid.", "open_p": "Siyahıya bax →"},
+    "en": {"nav": "Key laws", "kicker": "Links to official texts", "h1": "Azerbaijan's key laws and documents",
+           "title": "Azerbaijan's key laws and documents: links to the official texts · CenPo",
+           "desc": "Key laws on investment, tax, land, finance, special zones and the digital sector: number, adoption date, status and a link to the official text.",
+           "lede": "This is a register of official texts, not a copy of the laws. The current and authoritative text of each law is kept in the official database (e-qanun.az, Ministry of Justice); a copy goes out of date at the next amendment. Here: title, number, date and the status we checked.",
+           "areas": {"basic": "Basic legislation", "investment": "Investment and business", "tax": "Tax", "property": "Land and property", "finance": "Finance", "zones": "Special zones", "digital": "Digital sector"},
+           "types": {"constitution": "Constitution", "code": "Code", "law": "Law", "decree": "Decree", "order": "Order"},
+           "status": {"inforce": "In force", "unchecked": "not checked on e-qanun"}, "th": ["Official title", "English title", "Type", "Number", "Date", "Status", "Text"],
+           "open": "Official text", "checked": "Register checked against the official pages on {d}.", "date_ref": "referendum",
+           "notes_h": "Notes", "notes": ["'In force' is the status the e-qanun.az page showed on that date. For entries marked 'not checked on e-qanun' the text is given from the parliament's or a ministry's site.",
+                   "The date is the adoption date; later amendments are not reflected: use the official text for the current wording.",
+                   "Only acts confirmed on an official page are listed. {nl}", "CenPo gives no legal advice. Open data: {json}."],
+           "teaser": "Key laws: number, date, status and a link to the official text.", "open_p": "See the register →"},
+    "tr": {"nav": "Temel yasalar", "kicker": "Resmî metinlere bağlantılar", "h1": "Azerbaycan'ın temel yasaları ve belgeleri",
+           "title": "Azerbaycan'ın temel yasaları ve belgeleri: resmî metinlere bağlantılar · CenPo",
+           "desc": "Yatırım, vergi, arazi, finans, özel bölgeler ve dijital alanda temel yasalar: numara, kabul tarihi, durum ve resmî metne bağlantı.",
+           "lede": "Bu, yasaların kopyası değil, resmî metinlerin listesidir. Her yasanın güncel ve geçerli metni resmî veri tabanında (e-qanun.az, Adalet Bakanlığı) tutulur; kopya bir sonraki değişiklikte eskir. Burada ad, numara, tarih ve kontrol edilmiş durum yer alır.",
+           "areas": {"basic": "Temel mevzuat", "investment": "Yatırım ve girişimcilik", "tax": "Vergi", "property": "Arazi ve mülk", "finance": "Finans", "zones": "Özel bölgeler", "digital": "Dijital alan"},
+           "types": {"constitution": "Anayasa", "code": "Kanun (Mecelle)", "law": "Yasa", "decree": "Kararname", "order": "Emir"},
+           "status": {"inforce": "Yürürlükte", "unchecked": "e-qanun'da kontrol edilmedi"}, "th": ["Resmî ad", "İngilizce ad", "Tür", "Numara", "Tarih", "Durum", "Metin"],
+           "open": "Resmî metin", "checked": "Liste {d} tarihinde resmî sayfalarla kontrol edildi.", "date_ref": "referandum",
+           "notes_h": "Notlar", "notes": ["'Yürürlükte', o tarihte e-qanun.az sayfasında görünen durumdur. 'e-qanun'da kontrol edilmedi' olanların metni parlamento veya bakanlık sitesinden verilmiştir.",
+                   "Tarih kabul tarihidir, sonraki değişiklikler yansıtılmamıştır: güncel metin için resmî metne bakın.",
+                   "Yalnızca resmî sayfada doğrulanan belgeler listelenmiştir. {nl}", "CenPo hukuki danışmanlık vermez. Açık veri: {json}."],
+           "teaser": "Temel yasalar: numara, tarih, durum ve resmî metne bağlantı.", "open_p": "Listeye bak →"},
+    "zh": {"nav": "主要法律", "kicker": "官方文本链接", "h1": "阿塞拜疆的主要法律和文件",
+           "title": "阿塞拜疆的主要法律和文件：官方文本链接 · CenPo",
+           "desc": "投资、税收、土地、金融、特殊区域和数字领域的主要法律：编号、通过日期、状态和官方文本链接。",
+           "lede": "这是官方文本的名录，不是法律的副本。每部法律的现行有效文本保存在官方数据库（e-qanun.az，司法部）；副本会在下次修订时过时。这里列出名称、编号、日期和已核对的状态。",
+           "areas": {"basic": "基本立法", "investment": "投资与创业", "tax": "税收", "property": "土地与不动产", "finance": "金融", "zones": "特殊区域", "digital": "数字领域"},
+           "types": {"constitution": "宪法", "code": "法典", "law": "法律", "decree": "总统令", "order": "总统指令"},
+           "status": {"inforce": "有效", "unchecked": "未在 e-qanun 核对"}, "th": ["官方名称", "英文名称", "类型", "编号", "日期", "状态", "文本"],
+           "open": "官方文本", "checked": "名录已于{d}与官方页面核对。", "date_ref": "全民公投",
+           "notes_h": "说明", "notes": ["“有效”是当日 e-qanun.az 页面显示的状态。标注“未在 e-qanun 核对”的文件，文本来自议会或部委网站。",
+                   "日期为通过日期，不反映后续修订：现行表述请查官方文本。",
+                   "只列出在官方页面上得到确认的文件。{nl}", "CenPo 不提供法律意见。开放数据：{json}。"],
+           "teaser": "主要法律：编号、日期、状态和官方文本链接。", "open_p": "查看名录 →"},
+    "ru": {"nav": "Основные законы", "kicker": "Ссылки на официальные тексты", "h1": "Основные законы и документы Азербайджана",
+           "title": "Основные законы и документы Азербайджана: ссылки на официальные тексты · CenPo",
+           "desc": "Основные законы по инвестициям, налогам, земле, финансам, особым зонам и цифровой сфере: номер, дата принятия, статус и ссылка на официальный текст.",
+           "lede": "Это реестр официальных текстов, а не копии законов. Действующий и достоверный текст каждого закона хранится в официальной базе (e-qanun.az, Министерство юстиции); копия устаревает при очередном изменении. Здесь: название, номер, дата и проверенный статус.",
+           "areas": {"basic": "Основное законодательство", "investment": "Инвестиции и предпринимательство", "tax": "Налоги", "property": "Земля и имущество", "finance": "Финансы", "zones": "Особые зоны", "digital": "Цифровая сфера"},
+           "types": {"constitution": "Конституция", "code": "Кодекс", "law": "Закон", "decree": "Указ", "order": "Распоряжение"},
+           "status": {"inforce": "Действует", "unchecked": "не проверено на e-qanun"}, "th": ["Официальное название", "Название по-английски", "Вид", "Номер", "Дата", "Статус", "Текст"],
+           "open": "Официальный текст", "checked": "Реестр проверен по официальным страницам {d}.", "date_ref": "референдум",
+           "notes_h": "Примечания", "notes": ["«Действует» — статус, который показывала страница e-qanun.az в эту дату. Для записей «не проверено на e-qanun» текст дан с сайта парламента или министерства.",
+                   "Дата — дата принятия; последующие изменения не учтены: актуальную редакцию смотрите в официальном тексте.",
+                   "В список включены только документы, подтверждённые на официальной странице. {nl}", "CenPo не даёт юридических консультаций. Открытые данные: {json}."],
+           "teaser": "Основные законы: номер, дата, статус и ссылка на официальный текст.", "open_p": "Смотреть реестр →"},
+}
+LAW_NL = {"az": "Hələ təsdiqlənməyənlər (cari Gömrük Məcəlləsi, ictimai-özəl tərəfdaşlıq, xüsusi iqtisadi zonalar, sənaye parkları və müəllif hüququ qanunları) siyahıda yoxdur. 1992 və 1995-ci il investisiya qanunları 2022-ci ildə ləğv olunub.",
+          "en": "Not yet confirmed and therefore not listed: the current Customs Code and the laws on public-private partnership, special economic zones, industrial parks and copyright. The 1992 and 1995 investment laws were repealed in 2022.",
+          "tr": "Henüz doğrulanmadığı için listelenmeyenler: güncel Gümrük Kanunu ile kamu-özel ortaklığı, özel ekonomik bölgeler, sanayi parkları ve telif hakkı yasaları. 1992 ve 1995 tarihli yatırım yasaları 2022'de yürürlükten kaldırıldı.",
+          "zh": "尚未确认因而未列入：现行海关法典，以及公私合作、特殊经济区、工业园区和版权方面的法律。1992年和1995年的投资法已于2022年废止。",
+          "ru": "Пока не подтверждены и потому не включены: действующий Таможенный кодекс и законы о ГЧП, особых экономических зонах, индустриальных парках и об авторском праве. Инвестиционные законы 1992 и 1995 годов отменены в 2022 году."}
+
+
+def law_date(d, lang, note=None):
+    y, m, dd = d.split("-")
+    return date_l(f"{dd}.{m}.{y}", lang)
+
+
+def laws_teaser(lang):
+    t = LAWT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["laws"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["laws"]}">{t["open_p"]}</a></p></section>'
+
+
+def laws_page(lang):
+    t = LAWT[lang]
+    alts = {l: PATHS[l]["laws"] for l in LANGS}
+    th = "".join(f'<th scope="col">{esc(h)}</th>' for h in t["th"])
+    sections = []
+    for area in t["areas"]:
+        rows = []
+        for it in (i for i in LAW["items"] if i["area"] == area):
+            st = t["status"][it["status"]]
+            stc = "tag tag-official" if it["status"] == "inforce" else "tag tag-estimate"
+            d = law_date(it["date"], lang) + (f' ({esc(t["date_ref"])})' if it.get("date_note") else "")
+            rows.append(f'<tr><td>{esc(it["az"])}</td><td>{esc(it["en"])}</td><td>{esc(t["types"][it["type"]])}</td><td>{esc(it["number"] or "–")}</td>'
+                        f'<td>{d}</td><td><span class="{stc}">{esc(st)}</span></td><td><a href="{esc(it["url"])}" rel="noopener">{esc(t["open"])}</a></td></tr>')
+        if rows:
+            sections.append(f'<section><h2>{esc(t["areas"][area])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></section>')
+    nl = LAW_NL[lang]
+    notes = "".join("<li>" + esc(n).replace("{nl}", esc(nl)).replace("{json}", '<a href="/data/laws.json"><code>/data/laws.json</code></a>') + "</li>" for n in t["notes"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1><p class="lede">{esc(t['lede'])}</p>
+<p class="dim">{esc(t['checked'].format(d=date_l(LAW['checked'], lang)))} <a href="https://e-qanun.az" rel="noopener">e-qanun.az</a></p></header>
+{"".join(sections)}
+<section><h2>{esc(t['notes_h'])}</h2><ul class="src">{notes}</ul></section>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": t["desc"], "url": url, "inLanguage": HREFLANG[lang],
+              "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/", "spatialCoverage": "Azerbaijan",
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": "2026-12-06", "isBasedOn": "https://e-qanun.az",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/laws.json"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], t["desc"], body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_laws_json():
+    items = [{"id": i["id"], "area": i["area"], "type": i["type"], "title": {"az": i["az"], "en": i["en"]}, "number": i["number"], "adopted": i["date"],
+              "status": "in force (e-qanun.az, checked)" if i["status"] == "inforce" else "not checked on e-qanun.az (text from parliament or ministry site)",
+              "official_text": i["url"]} for i in LAW["items"]]
+    (DATA / "laws.json").write_text(json.dumps({"title": "CenPo: register of key laws and documents of Azerbaijan (links to official texts)", "checked": LAW["checked"],
+                                                 "license": "CC BY 4.0 (the register; the legal texts are official documents on e-qanun.az)", "note": LAW["note"],
+                                                 "not_listed": LAW["not_listed"], "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # For AI agents and developers: /az/ai/, /en/ai/ … (one page per language), plus the machine-readable files that go with it:
 # /openapi.json, /llms-full.txt and /data/catalog.jsonld. llms.txt, robots.txt, sitemap.xml and the MCP server are written above.
 AI_EP = [  # (path, {lang: what it is})
@@ -2410,6 +2537,9 @@ AI_EP = [  # (path, {lang: what it is})
     ("/data/education.json", {"az": "42 mülki ali təhsil müəssisəsi: ad, şəhər, tabelik, ünvan; rəsmi siyahılar", "en": "42 civilian higher-education institutions: name, city, subordination, address; official lists",
                               "tr": "42 sivil yükseköğretim kurumu: ad, şehir, bağlılık, adres; resmî listeler", "zh": "42所民用高等院校：名称、城市、隶属、地址；官方名单",
                               "ru": "42 гражданских вуза: название, город, подчинение, адрес; официальные списки"}),
+    ("/data/laws.json", {"az": "17 əsas qanun və sənəd: nömrə, tarix, status, e-qanun.az-a keçid", "en": "17 key laws and documents: number, date, status, link to e-qanun.az",
+                         "tr": "17 temel yasa ve belge: numara, tarih, durum, e-qanun.az bağlantısı", "zh": "17部主要法律和文件：编号、日期、状态、e-qanun.az 链接",
+                         "ru": "17 основных законов и документов: номер, дата, статус, ссылка на e-qanun.az"}),
     ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
                               "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
                               "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
@@ -2600,6 +2730,7 @@ def write_openapi():
             "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
             "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
             "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
+            "/data/laws.json": get("Key laws and documents", "Register of 17 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
             "/data/catalog.jsonld": get("Dataset catalogue", "schema.org DataCatalog (JSON-LD).", "application/ld+json"),
             "/api/quakes": get("Earthquakes in and around Azerbaijan", "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. "
                                "Not the official record (seismology.az).", "application/json", {
@@ -2689,6 +2820,10 @@ def write_catalog():
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
                "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["laws"] + "#dataset", "name": "Key laws and documents of Azerbaijan (register of links)",
+               "description": LAWT["en"]["desc"], "url": SITE + PATHS["en"]["laws"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
+               "isBasedOn": "https://e-qanun.az",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/laws.json"}]})
     maps = maps_ready()
     if maps:
         ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["maps"], "name": "Maps of Azerbaijan to download",
@@ -3110,6 +3245,8 @@ def write_llms(fact_items):
         "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
         f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
         "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
+        f"- [Key laws and documents]({SITE}/en/laws/): register of 17 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
+        "also /az/qanunlar/, /tr/yasalar/, /zh/laws/, /ru/laws/; data: /data/laws.json",
         "",
         "## Data",
         f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
@@ -3157,6 +3294,7 @@ def main():
         invest_page(lang)
         if lay_ready():
             layers_page(lang)
+        laws_page(lang)
     write_csv()
     write_sitemap()
     write_robots()
@@ -3167,6 +3305,7 @@ def main():
     write_invest_json()
     if lay_ready():
         write_layers_json()
+    write_laws_json()
     OUT_CARDS.parent.mkdir(exist_ok=True)
     for c in CARDS:  # Chinese cards get the same spacing as the pages
         if c["lang"] == "zh":
