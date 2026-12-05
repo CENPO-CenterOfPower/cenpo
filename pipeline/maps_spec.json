@@ -1,0 +1,166 @@
+{
+  "_comment": "Downloadable maps: one entry per map. pipeline/maps.mjs draws them into web/maps/<lang>/<file>.{png,pdf,svg,jpg}; pipeline/build_pages.py writes one page per map and language under index.slug/<slug>/. {n} is the number of cities and districts on the map.",
+  "year": 2026,
+  "index": {
+    "slug": {"az": "xeriteler", "en": "maps", "tr": "haritalar", "zh": "maps", "ru": "maps"},
+    "title": {
+      "az": "Azərbaycanın xəritələri: inzibati, iqtisadi rayonlar, Bakı",
+      "en": "Maps of Azerbaijan: administrative, economic regions, Baku",
+      "tr": "Azerbaycan haritaları: idari, ekonomik bölgeler, Bakı",
+      "zh": "阿塞拜疆地图：行政区划、经济区、巴库",
+      "ru": "Карты Азербайджана: административная, экономические районы, Баку"
+    },
+    "desc": {
+      "az": "Azərbaycanın rəsmi sərhədlərlə xəritələri: inzibati xəritə (75 şəhər və rayon), 14 iqtisadi rayon, Qarabağ və Şərqi Zəngəzur, Naxçıvan, Bakının rayonları. Pulsuz yüklə: PNG, PDF, SVG.",
+      "en": "Maps of Azerbaijan with official boundaries: administrative map (75 cities and districts), 14 economic regions, Karabakh and East Zangezur, Nakhchivan, the districts of Baku. Free download: PNG, PDF, SVG.",
+      "tr": "Resmî sınırlarla Azerbaycan haritaları: idari harita (75 şehir ve rayon), 14 ekonomik bölge, Karabağ ve Doğu Zengezur, Nahçıvan, Bakı'nın rayonları. Ücretsiz indir: PNG, PDF, SVG.",
+      "zh": "采用官方边界的阿塞拜疆地图：行政区划图（75 个城市和区）、14 个经济区、Karabakh 和 East Zangezur、纳希切万、巴库各区。免费下载：PNG、PDF、SVG。",
+      "ru": "Карты Азербайджана с официальными границами: административная карта (75 городов и районов), 14 экономических районов, Карабах и Восточный Зангезур, Нахчыван, районы Баку. Скачать бесплатно: PNG, PDF, SVG."
+    }
+  },
+  "maps": [
+    {
+      "id": "admin",
+      "slug": {"az": "inzibati", "en": "administrative", "tr": "idari", "zh": "administrative", "ru": "administrative"},
+      "file": {"az": "azerbaycan-inzibati-xeritesi", "en": "azerbaijan-administrative-map", "tr": "azerbaycan-idari-haritasi", "zh": "azerbaijan-administrative-map", "ru": "azerbaijan-administrative-map"},
+      "title": {
+        "az": "Azərbaycan Respublikasının inzibati xəritəsi",
+        "en": "Administrative map of the Republic of Azerbaijan",
+        "tr": "Azerbaycan Cumhuriyeti idari haritası",
+        "zh": "阿塞拜疆共和国行政区划图",
+        "ru": "Административная карта Азербайджанской Республики"
+      },
+      "subtitle": {
+        "az": "75 şəhər və rayon · 14 iqtisadi rayon · rəsmi sərhədlər",
+        "en": "75 cities and districts · 14 economic regions · official boundaries",
+        "tr": "75 şehir ve rayon · 14 ekonomik bölge · resmî sınırlar",
+        "zh": "75 个城市和区 · 14 个经济区 · 官方边界",
+        "ru": "75 городов и районов · 14 экономических районов · официальные границы"
+      },
+      "desc": {
+        "az": "Azərbaycanın inzibati xəritəsi: 75 şəhər və rayon adları ilə, iqtisadi rayonlar üzrə rənglənib, rəsmi sərhədlər (Ekologiya və Təbii Sərvətlər Nazirliyi). Pulsuz yüklə: PNG, PDF (A4), SVG.",
+        "en": "Administrative map of Azerbaijan: all 75 cities and districts named, coloured by economic region, official boundaries (Ministry of Ecology and Natural Resources). Free download: PNG, PDF (A4), SVG.",
+        "tr": "Azerbaycan idari haritası: 75 şehir ve rayon adlarıyla, ekonomik bölgelere göre renklendirilmiş, resmî sınırlar (Ekoloji ve Doğal Kaynaklar Bakanlığı). Ücretsiz indir: PNG, PDF (A4), SVG.",
+        "zh": "阿塞拜疆行政区划图：标注全部 75 个城市和区，按经济区着色，采用官方边界（生态与自然资源部）。免费下载：PNG、PDF（A4）、SVG。",
+        "ru": "Административная карта Азербайджана: все 75 городов и районов с названиями, раскраска по экономическим районам, официальные границы (Министерство экологии и природных ресурсов). Скачать бесплатно: PNG, PDF (A4), SVG."
+      }
+    },
+    {
+      "id": "regions",
+      "slug": {"az": "iqtisadi-rayonlar", "en": "economic-regions", "tr": "ekonomik-bolgeler", "zh": "economic-regions", "ru": "economic-regions"},
+      "file": {"az": "azerbaycan-iqtisadi-rayonlar-xeritesi", "en": "azerbaijan-economic-regions-map", "tr": "azerbaycan-ekonomik-bolgeler-haritasi", "zh": "azerbaijan-economic-regions-map", "ru": "azerbaijan-economic-regions-map"},
+      "title": {
+        "az": "Azərbaycan Respublikasının iqtisadi rayonları",
+        "en": "Economic regions of the Republic of Azerbaijan",
+        "tr": "Azerbaycan Cumhuriyeti'nin ekonomik bölgeleri",
+        "zh": "阿塞拜疆共和国经济区",
+        "ru": "Экономические районы Азербайджанской Республики"
+      },
+      "subtitle": {
+        "az": "14 iqtisadi rayon · Prezidentin 07.07.2021 tarixli Fərmanı · rəsmi sərhədlər",
+        "en": "14 economic regions · Presidential Decree of 7 July 2021 · official boundaries",
+        "tr": "14 ekonomik bölge · 7 Temmuz 2021 tarihli Cumhurbaşkanlığı Kararnamesi · resmî sınırlar",
+        "zh": "14 个经济区 · 2021年7月7日总统令 · 官方边界",
+        "ru": "14 экономических районов · Указ Президента от 7 июля 2021 г. · официальные границы"
+      },
+      "desc": {
+        "az": "Azərbaycanın 14 iqtisadi rayonunun xəritəsi (Prezidentin 07.07.2021 tarixli Fərmanı): hər iqtisadi rayon və onun şəhər və rayonları, rəsmi sərhədlər. Pulsuz yüklə: PNG, PDF (A4), SVG.",
+        "en": "Map of Azerbaijan's 14 economic regions (Presidential Decree of 7 July 2021): every region with its cities and districts, official boundaries. Free download: PNG, PDF (A4), SVG.",
+        "tr": "Azerbaycan'ın 14 ekonomik bölgesinin haritası (7 Temmuz 2021 tarihli Cumhurbaşkanlığı Kararnamesi): her bölge ve şehir ve rayonları, resmî sınırlar. Ücretsiz indir: PNG, PDF (A4), SVG.",
+        "zh": "阿塞拜疆 14 个经济区地图（2021年7月7日总统令）：各经济区及其城市和区，官方边界。免费下载：PNG、PDF（A4）、SVG。",
+        "ru": "Карта 14 экономических районов Азербайджана (Указ Президента от 7 июля 2021 г.): каждый район с его городами и районами, официальные границы. Скачать бесплатно: PNG, PDF (A4), SVG."
+      }
+    },
+    {
+      "id": "karabakh",
+      "focus": ["06", "13"],
+      "slug": {"az": "qarabag-serqi-zengezur", "en": "karabakh-east-zangezur", "tr": "karabag-dogu-zengezur", "zh": "karabakh-east-zangezur", "ru": "karabakh-east-zangezur"},
+      "file": {"az": "qarabag-serqi-zengezur-xeritesi", "en": "karabakh-east-zangezur-map", "tr": "karabag-dogu-zengezur-haritasi", "zh": "karabakh-east-zangezur-map", "ru": "karabakh-east-zangezur-map"},
+      "title": {
+        "az": "Qarabağ və Şərqi Zəngəzur iqtisadi rayonları",
+        "en": "Karabakh and East Zangezur economic regions",
+        "tr": "Karabağ ve Doğu Zengezur ekonomik bölgeleri",
+        "zh": "Karabakh 和 East Zangezur 经济区",
+        "ru": "Карабахский и Восточно-Зангезурский экономические районы"
+      },
+      "subtitle": {
+        "az": "{n} şəhər və rayon · rəsmi sərhədlər",
+        "en": "{n} cities and districts · official boundaries",
+        "tr": "{n} şehir ve rayon · resmî sınırlar",
+        "zh": "{n} 个城市和区 · 官方边界",
+        "ru": "Городов и районов: {n} · официальные границы"
+      },
+      "desc": {
+        "az": "Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının xəritəsi: Xankəndi, Şuşa, Ağdam, Kəlbəcər, Laçın və digər {n} şəhər və rayon, rəsmi sərhədlər. Pulsuz yüklə: PNG, PDF (A4), SVG.",
+        "en": "Map of the Karabakh and East Zangezur economic regions: Khankendi, Shusha, Aghdam, Kalbajar, Lachin and the other cities and districts ({n} in all), official boundaries. Free download: PNG, PDF (A4), SVG.",
+        "tr": "Karabağ ve Doğu Zengezur ekonomik bölgelerinin haritası: Xankəndi, Şuşa, Ağdam, Kəlbəcər, Laçın ve diğer şehir ve rayonlar (toplam {n}), resmî sınırlar. Ücretsiz indir: PNG, PDF (A4), SVG.",
+        "zh": "Karabakh 和 East Zangezur 经济区地图：Khankendi、Shusha、Aghdam、Kalbajar、Lachin 等共 {n} 个城市和区，官方边界。免费下载：PNG、PDF（A4）、SVG。",
+        "ru": "Карта Карабахского и Восточно-Зангезурского экономических районов: Ханкенди, Шуша, Агдам, Кельбаджар, Лачин и другие города и районы (всего {n}), официальные границы. Скачать бесплатно: PNG, PDF (A4), SVG."
+      }
+    },
+    {
+      "id": "nakhchivan",
+      "focus": ["02"],
+      "slug": {"az": "naxcivan", "en": "nakhchivan", "tr": "nahcivan", "zh": "nakhchivan", "ru": "nakhchivan"},
+      "file": {"az": "naxcivan-xeritesi", "en": "nakhchivan-map", "tr": "nahcivan-haritasi", "zh": "nakhchivan-map", "ru": "nakhchivan-map"},
+      "title": {
+        "az": "Naxçıvan Muxtar Respublikası",
+        "en": "Nakhchivan Autonomous Republic",
+        "tr": "Nahçıvan Özerk Cumhuriyeti",
+        "zh": "纳希切万自治共和国",
+        "ru": "Нахчыванская Автономная Республика"
+      },
+      "subtitle": {
+        "az": "{n} şəhər və rayon · rəsmi sərhədlər",
+        "en": "{n} cities and districts · official boundaries",
+        "tr": "{n} şehir ve rayon · resmî sınırlar",
+        "zh": "{n} 个城市和区 · 官方边界",
+        "ru": "Городов и районов: {n} · официальные границы"
+      },
+      "desc": {
+        "az": "Naxçıvan Muxtar Respublikasının xəritəsi: Naxçıvan şəhəri və 7 rayon (Babək, Culfa, Kəngərli, Ordubad, Sədərək, Şahbuz, Şərur), rəsmi sərhədlər. Pulsuz yüklə: PNG, PDF (A4), SVG.",
+        "en": "Map of the Nakhchivan Autonomous Republic: the city of Nakhchivan and its 7 districts (Babek, Julfa, Kangarli, Ordubad, Sadarak, Shahbuz, Sharur), official boundaries. Free download: PNG, PDF (A4), SVG.",
+        "tr": "Nahçıvan Özerk Cumhuriyeti haritası: Naxçıvan şehri ve 7 rayon (Babək, Culfa, Kəngərli, Ordubad, Sədərək, Şahbuz, Şərur), resmî sınırlar. Ücretsiz indir: PNG, PDF (A4), SVG.",
+        "zh": "纳希切万自治共和国地图：纳希切万市及 7 个区（Babek、Julfa、Kangarli、Ordubad、Sadarak、Shahbuz、Sharur），官方边界。免费下载：PNG、PDF（A4）、SVG。",
+        "ru": "Карта Нахчыванской Автономной Республики: город Нахчыван и 7 районов (Бабек, Джульфа, Кенгерли, Ордубад, Садарак, Шахбуз, Шарур), официальные границы. Скачать бесплатно: PNG, PDF (A4), SVG."
+      }
+    },
+    {
+      "id": "baku",
+      "slug": {"az": "baki", "en": "baku", "tr": "baki", "zh": "baku", "ru": "baku"},
+      "file": {"az": "baki-rayonlari-xeritesi", "en": "baku-districts-map", "tr": "baki-rayonlari-haritasi", "zh": "baku-districts-map", "ru": "baku-districts-map"},
+      "title": {
+        "az": "Bakı şəhərinin rayonları",
+        "en": "Districts of Baku",
+        "tr": "Bakı şehrinin rayonları",
+        "zh": "巴库市各区",
+        "ru": "Районы Баку"
+      },
+      "subtitle": {
+        "az": "12 şəhər rayonu · rəsmi sərhədlər",
+        "en": "12 city districts · official boundaries",
+        "tr": "12 şehir rayonu · resmî sınırlar",
+        "zh": "12 个城区 · 官方边界",
+        "ru": "12 районов · официальные границы"
+      },
+      "desc": {
+        "az": "Bakı şəhərinin 12 rayonunun xəritəsi: Binəqədi, Xətai, Xəzər, Qaradağ, Nərimanov, Nəsimi, Nizami, Pirallahı, Sabunçu, Səbail, Suraxanı, Yasamal; rəsmi sərhədlər. Pulsuz yüklə: PNG, PDF (A4), SVG.",
+        "en": "Map of Baku's 12 districts: Binagadi, Khatai, Khazar, Garadagh, Narimanov, Nasimi, Nizami, Pirallahi, Sabunchu, Sabail, Surakhani, Yasamal; official boundaries. Free download: PNG, PDF (A4), SVG.",
+        "tr": "Bakı şehrinin 12 rayonunun haritası: Binəqədi, Xətai, Xəzər, Qaradağ, Nərimanov, Nəsimi, Nizami, Pirallahı, Sabunçu, Səbail, Suraxanı, Yasamal; resmî sınırlar. Ücretsiz indir: PNG, PDF (A4), SVG.",
+        "zh": "巴库 12 个区的地图：Binagadi、Khatai、Khazar、Garadagh、Narimanov、Nasimi、Nizami、Pirallahi、Sabunchu、Sabail、Surakhani、Yasamal；官方边界。免费下载：PNG、PDF（A4）、SVG。",
+        "ru": "Карта 12 районов Баку: Бинагади, Хатаи, Хазар, Гарадаг, Нариманов, Насими, Низами, Пираллахи, Сабунчу, Сабаил, Сураханы, Ясамал; официальные границы. Скачать бесплатно: PNG, PDF (A4), SVG."
+      }
+    }
+  ],
+  "text": {
+    "legend": {"az": "İqtisadi rayonlar", "en": "Economic regions", "tr": "Ekonomik bölgeler", "zh": "经济区", "ru": "Экономические районы"},
+    "km": {"az": "km", "en": "km", "tr": "km", "zh": "公里", "ru": "км"},
+    "footer": {
+      "az": "Sərhədlər: Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi, {date}. Qonşu ölkələr, çaylar və göllər: Natural Earth. Proyeksiya: Albers, bərabər sahəli. CenPo · cenpo.com · CC BY 4.0",
+      "en": "Boundaries: Ministry of Ecology and Natural Resources of the Republic of Azerbaijan, {date}. Neighbouring countries, rivers and lakes: Natural Earth. Projection: Albers equal-area. CenPo · cenpo.com · CC BY 4.0",
+      "tr": "Sınırlar: Azerbaycan Cumhuriyeti Ekoloji ve Doğal Kaynaklar Bakanlığı, {date}. Komşu ülkeler, nehirler ve göller: Natural Earth. Projeksiyon: Albers eşit alanlı. CenPo · cenpo.com · CC BY 4.0",
+      "zh": "边界：阿塞拜疆共和国生态与自然资源部，{date}。邻国、河流和湖泊：Natural Earth。投影：Albers 等积投影。CenPo · cenpo.com · CC BY 4.0",
+      "ru": "Границы: Министерство экологии и природных ресурсов Азербайджанской Республики, {date}. Соседние страны, реки и озёра: Natural Earth. Проекция: равновеликая Альберса. CenPo · cenpo.com · CC BY 4.0"
+    }
+  }
+}

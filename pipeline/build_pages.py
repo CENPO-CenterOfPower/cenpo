@@ -20,6 +20,7 @@ names are used.
 from __future__ import annotations
 
 import csv
+import functools
 import html
 import json
 import math
@@ -224,6 +225,11 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+# downloadable maps (pipeline/maps_spec.json; the files come from pipeline/maps.mjs)
+MAPSPEC = json.loads((Path(__file__).resolve().parent / "maps_spec.json").read_text(encoding="utf-8"))
+for lang in LANGS:
+    PATHS[lang]["maps"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/"
+    PATHS[lang]["map"] = f"/{lang}/{MAPSPEC['index']['slug'][lang]}/{{}}/"
 for lang in LANGS:
     assert len(set(UNIT_SLUG[lang].values())) == NU, f"duplicate {lang} unit slugs"
     assert len(set(REGION_SLUG[lang].values())) == len(STATES), f"duplicate {lang} region slugs"
@@ -744,12 +750,12 @@ def nav(lang, alts):
     return f"""<header class="top"><div class="wrap">
   <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
   <nav aria-label="CenPo">
-    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
+    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
     {lang_links(lang, alts)}
   </nav></div></header>"""
 
 
-def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, crumbs=None):
+def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, crumbs=None, og_size=(1200, 630)):
     t = T[lang]
     path = alts[lang]
     url = SITE + path
@@ -782,8 +788,8 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 <meta property="og:locale" content="{LOCALE[lang]}">
 {"".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in LANGS if l != lang)}
 <meta property="og:image" content="{og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="{og_size[0]}">
+<meta property="og:image:height" content="{og_size[1]}">
 <meta name="twitter:card" content="summary_large_image">
 {fonts}
 <link rel="stylesheet" href="/assets/pages.css">
@@ -1133,7 +1139,7 @@ def unit_page(u, lang):
     <p class="kicker">{kicker} · <a href="{region_link}">{esc(region_name)}</a></p>
     <h1>{esc(name)}</h1>
     <p class="lede">{esc(t['lede_unit'] + official)}</p>
-    <p><a class="btn" href="{map_href(lang, map_frag_unit(u))}">{t['open_map']} →</a></p>
+    <p><a class="btn" href="{map_href(lang, map_frag_unit(u))}">{t['open_map']} →</a>{unit_map_link(u, lang)}</p>
   </header>
   <div class="grid2">
     <figure class="hexmap"><img src="/assets/az-hex.svg" alt="" width="{MAP_W}" height="{MAP_H}" loading="lazy">{map_svg([code], members, name)}
@@ -1667,6 +1673,7 @@ def index_page(lang, fact_items):
 <p class="lede">{esc(intro)}</p>
 <p><a class="btn" href="{map_href(lang)}">{t['open_map']} →</a> <a class="btn btn-2" href="{PATHS[lang]['data']}">{t['data']}</a></p></header>
 {national_cards(lang)}
+{maps_chips(lang)}
 {extra}
 <section><h2>{h_facts}</h2><ul class="teaser">{teaser}</ul><p><a href="{PATHS[lang]['facts']}">{more_txt}</a></p></section>
 <section><h2>{h_ranks}</h2>{rank_links(lang)}</section>
@@ -1682,6 +1689,191 @@ def index_page(lang, fact_items):
         {"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": title, "inLanguage": HREFLANG[lang], "description": desc},
     ]}
     write(alts, lang, page(lang, alts, title, desc, body, og_image=f"{SITE}/og/{lang}/landing.jpg", jsonld=jsonld, crumbs=None))
+
+
+MAPT = {
+    "az": {"nav": "PDF xəritələr", "dl": "Yüklə", "png": "2400 × 1697 piksel", "pdf": "A4, vektor, çap üçün", "svg": "vektor, redaktə üçün",
+           "use_h": "İstifadə", "use": "Pulsuz: dərs, təqdimat, məqalə, kitab. Lisenziya CC BY 4.0 — mənbəni göstərin:",
+           "cite": "Xəritə: CenPo (cenpo.com); sərhədlər: Ekologiya və Təbii Sərvətlər Nazirliyi",
+           "src_h": "Mənbələr", "bound": "Sərhədlər: {pub}, {date} (rəsmi, ETSN-in açıq datası).",
+           "ne": "Qonşu ölkələr, çaylar və göllər: Natural Earth 1:10m (ictimai mülkiyyət).",
+           "decree": "İqtisadi rayonlar: Prezidentin 07.07.2021 tarixli Fərmanı.",
+           "other": "Digər xəritələr", "units_h": "Xəritədəki şəhər və rayonlar", "by_region": "Şəhər və rayonlar iqtisadi rayonlar üzrə",
+           "baku_h": "Bakının 12 rayonu", "baku_more": "Bakı: əhali və statistika →", "interactive": "İnteraktiv xəritədə aç →",
+           "mb": "MB", "kb": "KB", "img_alt": "{title}, rəsmi sərhədlər ({year})", "fig": "Böyütmək üçün klikləyin (PNG)."},
+    "en": {"nav": "PDF maps", "dl": "Download", "png": "2400 × 1697 pixels", "pdf": "A4, vector, for print", "svg": "vector, for editing",
+           "use_h": "Use", "use": "Free for lessons, slides, articles and books. Licence CC BY 4.0 — please credit:",
+           "cite": "Map: CenPo (cenpo.com); boundaries: Ministry of Ecology and Natural Resources of Azerbaijan",
+           "src_h": "Sources", "bound": "Boundaries: {pub}, {date} (official, open data of the ministry).",
+           "ne": "Neighbouring countries, rivers and lakes: Natural Earth 1:10m (public domain).",
+           "decree": "Economic regions: Presidential Decree of 7 July 2021.",
+           "other": "Other maps", "units_h": "Cities and districts on this map", "by_region": "Cities and districts by economic region",
+           "baku_h": "The 12 districts of Baku", "baku_more": "Baku: population and statistics →", "interactive": "Open the interactive map →",
+           "mb": "MB", "kb": "KB", "img_alt": "{title}, official boundaries ({year})", "fig": "Click to enlarge (PNG)."},
+    "tr": {"nav": "PDF haritalar", "dl": "İndir", "png": "2400 × 1697 piksel", "pdf": "A4, vektör, baskı için", "svg": "vektör, düzenleme için",
+           "use_h": "Kullanım", "use": "Ders, sunum, makale ve kitap için ücretsiz. Lisans CC BY 4.0 — lütfen kaynak gösterin:",
+           "cite": "Harita: CenPo (cenpo.com); sınırlar: Azerbaycan Ekoloji ve Doğal Kaynaklar Bakanlığı",
+           "src_h": "Kaynaklar", "bound": "Sınırlar: {pub}, {date} (resmî, bakanlığın açık verisi).",
+           "ne": "Komşu ülkeler, nehirler ve göller: Natural Earth 1:10m (kamu malı).",
+           "decree": "Ekonomik bölgeler: 7 Temmuz 2021 tarihli Cumhurbaşkanlığı Kararnamesi.",
+           "other": "Diğer haritalar", "units_h": "Haritadaki şehirler ve rayonlar", "by_region": "Ekonomik bölgelere göre şehirler ve rayonlar",
+           "baku_h": "Bakı'nın 12 rayonu", "baku_more": "Bakı: nüfus ve istatistikler →", "interactive": "Etkileşimli haritada aç →",
+           "mb": "MB", "kb": "KB", "img_alt": "{title}, resmî sınırlar ({year})", "fig": "Büyütmek için tıklayın (PNG)."},
+    "zh": {"nav": "PDF 地图", "dl": "下载", "png": "2400 × 1697 像素", "pdf": "A4，矢量，适合打印", "svg": "矢量，可编辑",
+           "use_h": "使用", "use": "可免费用于课堂、演示、文章和书籍。许可：CC BY 4.0，请注明出处：",
+           "cite": "地图：CenPo（cenpo.com）；边界：阿塞拜疆生态与自然资源部",
+           "src_h": "来源", "bound": "边界：{pub}，{date}（官方，该部的开放数据）。",
+           "ne": "邻国、河流和湖泊：Natural Earth 1:10m（公有领域）。",
+           "decree": "经济区：2021年7月7日总统令。",
+           "other": "其他地图", "units_h": "本图中的城市和区", "by_region": "按经济区列出的城市和区",
+           "baku_h": "巴库的 12 个区", "baku_more": "巴库：人口与统计 →", "interactive": "打开交互式地图 →",
+           "mb": "MB", "kb": "KB", "img_alt": "{title}，官方边界（{year}）", "fig": "点击放大（PNG）。"},
+    "ru": {"nav": "PDF-карты", "dl": "Скачать", "png": "2400 × 1697 пикселей", "pdf": "A4, вектор, для печати", "svg": "вектор, для правки",
+           "use_h": "Использование", "use": "Бесплатно для уроков, презентаций, статей и книг. Лицензия CC BY 4.0 — укажите источник:",
+           "cite": "Карта: CenPo (cenpo.com); границы: Министерство экологии и природных ресурсов Азербайджана",
+           "src_h": "Источники", "bound": "Границы: {pub}, {date} (официальные, открытые данные министерства).",
+           "ne": "Соседние страны, реки и озёра: Natural Earth 1:10m (общественное достояние).",
+           "decree": "Экономические районы: Указ Президента от 7 июля 2021 г.",
+           "other": "Другие карты", "units_h": "Города и районы на карте", "by_region": "Города и районы по экономическим районам",
+           "baku_h": "12 районов Баку", "baku_more": "Баку: население и статистика →", "interactive": "Открыть интерактивную карту →",
+           "mb": "МБ", "kb": "КБ", "img_alt": "{title}, официальные границы ({year})", "fig": "Нажмите, чтобы увеличить (PNG)."},
+}
+MAP_FOCUS = {"karabakh": ("06", "13"), "nakhchivan": ("02",)}
+BOUND_PUB = {"az": "Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi",
+             "en": "Ministry of Ecology and Natural Resources of the Republic of Azerbaijan",
+             "tr": "Azerbaycan Cumhuriyeti Ekoloji ve Doğal Kaynaklar Bakanlığı", "zh": "阿塞拜疆共和国生态与自然资源部",
+             "ru": "Министерство экологии и природных ресурсов Азербайджанской Республики"}
+
+
+@functools.lru_cache(maxsize=1)
+def maps_ready():
+    """The maps whose files maps.mjs has drawn for every language."""
+    return [m for m in MAPSPEC["maps"]
+            if all((WEB / "maps" / l / f"{m['file'][l]}.{x}").exists() for l in LANGS for x in ("png", "pdf", "svg", "jpg"))]
+
+
+def maps_chips(lang):
+    ms = maps_ready()
+    if not ms:
+        return ""
+    li = "".join(f'<li><a href="{PATHS[lang]["map"].format(m["slug"][lang])}">{esc(m["title"][lang])}</a></li>' for m in ms)
+    return f'<section><h2><a href="{PATHS[lang]["maps"]}">{MAPT[lang]["nav"]}</a></h2><ul class="chips">{li}</ul></section>'
+
+
+UNIT_MAP_BTN = {"az": "Rəsmi xəritə (PDF)", "en": "Official map (PDF)", "tr": "Resmî harita (PDF)", "zh": "官方地图（PDF）",
+                "ru": "Официальная карта (PDF)"}
+
+
+def unit_map_link(u, lang):
+    """A second button on a city or district page: the printable map that shows it best."""
+    ids = {m["id"]: m for m in maps_ready()}
+    mid = "baku" if u["code"] == "AZ-BA" else next((k for k, regs in MAP_FOCUS.items() if u["region"] in regs), "admin")
+    m = ids.get(mid) or ids.get("admin")
+    if not m:
+        return ""
+    return f' <a class="btn btn-2" href="{PATHS[lang]["map"].format(m["slug"][lang])}">{UNIT_MAP_BTN[lang]}</a>'
+
+
+def fsize(path, lang):
+    b = (WEB / path.lstrip("/")).stat().st_size
+    m = MAPT[lang]
+    return f"{num(b / 1e6, lang, 1)}{NBSP}{m['mb']}" if b >= 1e6 else f"{num(round(b / 1e3), lang)}{NBSP}{m['kb']}"
+
+
+def map_units(m):
+    if m["id"] in MAP_FOCUS:
+        return [u for u in UNITS if u["region"] in MAP_FOCUS[m["id"]]]
+    return [] if m["id"] == "baku" else UNITS
+
+
+def map_texts(m, lang):
+    n = len(map_units(m)) or 12
+    sub = m["subtitle"][lang].replace("{n}", str(n))
+    return m["title"][lang], sub, m["desc"][lang].replace("{n}", str(n))
+
+
+def map_page(m, maps, lang):
+    t, mt = T[lang], MAPT[lang]
+    alts = {l: PATHS[l]["map"].format(m["slug"][l]) for l in LANGS}
+    title, sub, desc = map_texts(m, lang)
+    base = f"/maps/{lang}/{m['file'][lang]}"
+    year = MAPSPEC["year"]
+    alt = mt["img_alt"].format(title=title, year=year)
+    dl = (f'<a class="primary" href="{base}.pdf" download><b>PDF</b><span>{mt["pdf"]} · {fsize(base + ".pdf", lang)}</span></a>'
+          f'<a href="{base}.png" download><b>PNG</b><span>{mt["png"]} · {fsize(base + ".png", lang)}</span></a>'
+          f'<a href="{base}.svg" download><b>SVG</b><span>{mt["svg"]} · {fsize(base + ".svg", lang)}</span></a>')
+    units = map_units(m)
+    if m["id"] in ("admin", "regions"):
+        rows = []
+        for s in STATES:
+            mem = [u for u in UNITS if u["region"] == s["fips"]]
+            head = f'<a href="{region_path(s["fips"], lang)}">{esc(rname(s, lang))}</a>'
+            rows.append(f"<li><strong>{head}</strong>: " + ", ".join(
+                f'<a href="{unit_path(u["code"], lang)}">{esc(uname(u, lang))}</a>' for u in mem) + "</li>")
+        listing = f'<section><h2>{mt["by_region"]}</h2><ul class="src">{"".join(rows)}</ul></section>'
+    elif units:
+        listing = (f'<section><h2>{mt["units_h"]}</h2><ul class="chips">' + "".join(
+            f'<li><a href="{unit_path(u["code"], lang)}">{esc(uname(u, lang))}</a></li>' for u in units) + "</ul></section>")
+    else:
+        names = json.loads((ROOT / "build" / "maps" / "geo.json").read_text(encoding="utf-8"))["names"][lang]["baku"]
+        listing = (f'<section><h2>{mt["baku_h"]}</h2><ul class="chips">' + "".join(
+            f'<li><span>{esc(names[b["name"]])}</span></li>' for b in sorted(U["baku_districts"], key=lambda b: -b["population"]))
+            + f'</ul><p><a href="{unit_path("AZ-BA", lang)}">{mt["baku_more"]}</a></p></section>')
+    srcs = [mt["bound"].format(pub=BOUND_PUB[lang], date=date_l(BOUND.get("date", ""), lang)), mt["ne"]]
+    if m["id"] in ("admin", "regions", "karabakh"):
+        srcs.append(mt["decree"])
+    srcs = [s.replace(" г..", " г.") for s in srcs]
+    others = "".join(map_card(o, lang) for o in maps if o["id"] != m["id"])
+    body = f"""<header class="hero"><p class="kicker"><a href="{PATHS[lang]['maps']}">{mt['nav']}</a></p>
+<h1>{esc(title)}</h1>
+<p class="lede">{esc(desc)}</p></header>
+<figure class="mapfig"><a href="{base}.png"><img src="{base}.jpg" alt="{esc(alt)}" width="1200" height="848"></a>
+<figcaption class="dim">{esc(sub)}, {year}. {mt['fig']}</figcaption></figure>
+<section><h2>{mt['dl']}</h2><div class="dl">{dl}</div></section>
+<section><h2>{mt['use_h']}</h2><p>{mt['use']}</p><p class="cite">{esc(mt['cite'])}</p>
+<p><a href="{map_href(lang)}">{mt['interactive']}</a></p></section>
+{listing}
+<section><h2>{mt['src_h']}</h2><ul class="src">{"".join(f"<li>{esc(s)}</li>" for s in srcs)}</ul></section>
+<section><h2>{mt['other']}</h2><div class="mapgrid">{others}</div></section>"""
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "ImageObject", "name": title, "description": desc, "caption": f"{sub}, {year}",
+              "contentUrl": SITE + base + ".png", "thumbnailUrl": SITE + base + ".jpg", "encodingFormat": "image/png",
+              "width": 2400, "height": 1697, "inLanguage": HREFLANG[lang], "url": url,
+              "license": "https://creativecommons.org/licenses/by/4.0/", "acquireLicensePage": SITE + PATHS[lang]["maps"],
+              "creditText": "CenPo (cenpo.com)", "copyrightNotice": "CenPo, CC BY 4.0",
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"},
+              "associatedMedia": [{"@type": "MediaObject", "contentUrl": SITE + base + ".pdf", "encodingFormat": "application/pdf"},
+                                  {"@type": "MediaObject", "contentUrl": SITE + base + ".svg", "encodingFormat": "image/svg+xml"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (mt["nav"], PATHS[lang]["maps"]), (title, None)]
+    write(alts, lang, page(lang, alts, f"{title} ({year}) · PNG, PDF · CenPo", desc, body, og_image=SITE + base + ".jpg",
+                           og_size=(1200, 848), jsonld=jsonld, crumbs=crumbs))
+
+
+def map_card(m, lang):
+    title, sub, _ = map_texts(m, lang)
+    base = f"/maps/{lang}/{m['file'][lang]}"
+    href = PATHS[lang]["map"].format(m["slug"][lang])
+    return (f'<article class="mapcard"><a href="{href}"><img src="{base}.jpg" alt="{esc(title)}" width="1200" height="848" loading="lazy"></a>'
+            f'<div class="b"><h2><a href="{href}">{esc(title)}</a></h2><p>{esc(sub)}</p>'
+            f'<p class="fmt"><a href="{base}.pdf" download>PDF</a> · <a href="{base}.png" download>PNG</a> · '
+            f'<a href="{base}.svg" download>SVG</a></p></div></article>')
+
+
+def maps_index(maps, lang):
+    mt = MAPT[lang]
+    alts = {l: PATHS[l]["maps"] for l in LANGS}
+    title, desc = MAPSPEC["index"]["title"][lang], MAPSPEC["index"]["desc"][lang]
+    body = f"""<header class="hero"><h1>{esc(title)}</h1><p class="lede">{esc(desc)}</p></header>
+<div class="mapgrid">{"".join(map_card(m, lang) for m in maps)}</div>
+<section><h2>{mt['use_h']}</h2><p>{mt['use']}</p><p class="cite">{esc(mt['cite'])}</p></section>"""
+    first = maps[0]
+    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": desc, "url": SITE + alts[lang],
+              "inLanguage": HREFLANG[lang], "hasPart": [{"@type": "ImageObject", "name": map_texts(m, lang)[0],
+              "contentUrl": f"{SITE}/maps/{lang}/{m['file'][lang]}.png", "license": "https://creativecommons.org/licenses/by/4.0/",
+              "acquireLicensePage": SITE + alts[lang], "creditText": "CenPo (cenpo.com)"} for m in maps]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (mt["nav"], None)]
+    write(alts, lang, page(lang, alts, f"{title} · CenPo", desc, body, og_image=f"{SITE}/maps/{lang}/{first['file'][lang]}.jpg",
+                           og_size=(1200, 848), jsonld=jsonld, crumbs=crumbs))
 
 
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
@@ -1889,6 +2081,8 @@ def write_llms(fact_items):
         f"- [Rankings]({SITE}/en/ranking/population/): population, density, change, wages, unemployment, income, trade, investment, elevation",
         f"- [Open data, API and MCP]({SITE}/en/data/): downloads, method, citation",
         f"- [Interactive map]({SITE}/): ?lang=az, en, tr, zh or ru",
+        f"- [Maps to download]({SITE}/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, "
+        "Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0",
         "",
         "## Data",
         f"- [cenpo-units.csv]({SITE}/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages",
@@ -1920,10 +2114,15 @@ def main():
         for lang in LANGS:
             ranking_page(key, lang)
     items = facts()
+    maps = maps_ready()
     for lang in LANGS:
         facts_page(lang, items)
         index_page(lang, items)
         data_page(lang)
+        if maps:
+            maps_index(maps, lang)
+            for m in maps:
+                map_page(m, maps, lang)
     write_csv()
     write_sitemap()
     write_robots()
