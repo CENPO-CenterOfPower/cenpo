@@ -809,6 +809,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
   <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
+  {official_footer(lang)}
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
 <script src="/assets/pages.js" defer></script>
@@ -2586,6 +2587,25 @@ def inv_source(it, lang):
     s = it["source"]
     via = f' <span class="dim">({INVT[lang]["via"]}: {esc(it["via"])})</span>' if it.get("via") else ""
     return f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a>{via}'
+
+
+OFFICIAL_SITES = [("President of the Republic of Azerbaijan", "https://president.az"), ("State Statistical Committee (DSK)", "https://www.stat.gov.az"),
+                  ("Open Data Portal", "https://opendata.az"), ("AZPROMO", "https://azpromo.az"), ("Central Bank of Azerbaijan", "https://www.cbar.az")]
+OFFICIAL_H = {"az": "Rəsmi mənbələr", "en": "Official sources", "tr": "Resmî kaynaklar", "zh": "官方来源", "ru": "Официальные источники"}
+OFFICIAL_NOTE = {"az": "CenPo müstəqil layihədir, dövlət saytı deyil.", "en": "CenPo is an independent project, not a state website.",
+                 "tr": "CenPo bağımsız bir projedir, devlet sitesi değildir.", "zh": "CenPo 是独立项目，不是政府网站。",
+                 "ru": "CenPo — независимый проект, а не государственный сайт."}
+OFFICIAL_NAMES = {"az": ["Azərbaycan Respublikasının Prezidenti", "Dövlət Statistika Komitəsi (DSK)", "Açıq Data Portalı", "AZPROMO", "Azərbaycan Mərkəzi Bankı"],
+                  "en": None,
+                  "tr": ["Azerbaycan Cumhurbaşkanı", "Devlet İstatistik Komitesi (DSK)", "Açık Veri Portalı", "AZPROMO", "Azerbaycan Merkez Bankası"],
+                  "zh": ["阿塞拜疆共和国总统", "国家统计委员会（DSK）", "开放数据门户", "AZPROMO", "阿塞拜疆中央银行"],
+                  "ru": ["Президент Азербайджанской Республики", "Государственный комитет по статистике (ГКС)", "Портал открытых данных", "AZPROMO", "Центральный банк Азербайджана"]}
+
+
+def official_footer(lang):
+    names = OFFICIAL_NAMES.get(lang) or [n for n, _ in OFFICIAL_SITES]
+    links = " · ".join(f'<a href="{u}" rel="noopener">{esc(n)}</a>' for n, (_, u) in zip(names, OFFICIAL_SITES))
+    return f'<p>{esc(OFFICIAL_H[lang])}: {links}. <span class="dim">{esc(OFFICIAL_NOTE[lang])}</span></p>'
 
 
 def invest_ready():
