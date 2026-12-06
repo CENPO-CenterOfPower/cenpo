@@ -25,7 +25,8 @@ ECON = dsk_econ.load(Path(sys.argv[2]).parent) if len(sys.argv) > 2 else None
 EY = (max(y for y, v in ECON["nation"].get("wage", {}).items() if v is not None) if ECON else None)  # latest year
 
 
-PER_CAPITA = {"income": 12, "trade": 1, "investment": 1, "industry": 1, "firms": 0.1, "pupils": 1}  # DSK totals in thousand manat; income per month, the rest per year
+PER_CAPITA = {"income": 12, "trade": 1, "investment": 1, "industry": 1, "firms": 0.1, "pupils": 1, "agri": 1}  # DSK totals in thousand manat; income per month, the rest per year
+KEY_YEAR = {"agri": 2024, "crop": 2024, "livestock": 2024}  # DSK yearbook table 2.2 stops at 2024
 
 
 def econ_of(slot, population=None, pc=True):
@@ -41,10 +42,12 @@ def econ_of(slot, population=None, pc=True):
            "wage_series": {str(k): v for k, v in sorted(w.items())},
            "unemployment_series": {str(k): v for k, v in sorted(u.items())}}
     for key, months in PER_CAPITA.items():
-        total = (slot.get(key) or {}).get(EY)
+        total = (slot.get(key) or {}).get(KEY_YEAR.get(key, EY))
         out[key] = total
         out[key + "_pc"] = (round(total * 1000 / population / months, 1)
                             if pc and total is not None and population else None)
+    for key in ("crop", "livestock"):  # agriculture: totals only (shares, not per capita)
+        out[key] = (slot.get(key) or {}).get(KEY_YEAR[key])
     out["pc"] = bool(pc and population)
     return out
 
@@ -317,6 +320,8 @@ if ECON:
                "adambaşına rəqəm hesablanmır: DSK-nın əhali rəqəmi orada rayona aid edilən əhalidir və faktiki yaşayanların "
                "sayından çox fərqlənə bilər.")
     nat_econ = nation["nation"]["econ"] or {}
+    _ua = [(u["econ"] or {}).get("agri") for u in units]
+    UNALLOC = (fmt1(round((1 - sum(v for v in _ua if v) / nat_econ["agri"]) * 100, 1)) if nat_econ.get("agri") else None)
 
     def nice(v, scale):
         if scale == "log":  # two significant figures
@@ -324,7 +329,8 @@ if ECON:
         return round(v, -2 if v >= 1000 else -1)
 
     def pc_lens(key, lid, name, icon, emoji, per, scale, higher, head, method, extra="", group="prosperity", fmt="int",
-                unit_txt=None, noun="manatla", sym=" ₼", dec=0):
+                unit_txt=None, noun="manatla", sym=" ₼", dec=0, year=None, src="dsk_open_data", lead=None):
+        Y = year or EY
         vals = [None] * N
         for i in range(N):
             if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
@@ -338,16 +344,16 @@ if ECON:
         nat_v = nat_econ.get(key + "_pc")
         lenses.append({
             "id": lid, "group": group, "name": name, "icon": icon, "emoji": emoji,
-            "unit": unit_txt or f"₼ {per}, {EY}", "format": fmt, "scale": scale,
+            "unit": unit_txt or f"₼ {per}, {Y}", "format": fmt, "scale": scale,
             "domain": [lo_, hi_] if dec else [int(lo_), int(hi_)], "ramp": OD_DARK,
-            "higher_is": higher, "source": "dsk_open_data", "tag": "estimate",
-            "description": (f"{head}, {EY}, {noun}. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({DSK_DATE})"
+            "higher_is": higher, "source": src, "tag": "estimate", **({"year": Y} if year else {}),
+            "description": (f"{head}, {Y}, {noun}. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({DSK_DATE})"
                             + (" ÷ 12" if PER_CAPITA[key] == 12 else "") + "; DSK-nın açıq datasında şəhər və rayonlar üzrə "
                             "adambaşına rəqəm yoxdur."
                             + (f" Ölkə üzrə {fv(nat_v)}{sym}." if nat_v else "") + extra
                             + f" Rənglər şəhər və rayonların 5–95 faizil aralığını ({fv(lo_)}–{fv(hi_)}{sym}) "
                             "əhatə edir" + (f"; daha yüksək olanlar ({', '.join(over)}) son rənglə çəkilir." if over else ".")),
-            "note": nmr + pc_note,
+            "note": (nmr if lead is None else lead) + pc_note,
             "values": vals,
         })
 
@@ -378,6 +384,34 @@ if ECON:
                 "Ümumi təhsil müəssisələrində təhsilalanlar 1000 nəfərə",
                 "DSK-nın təhsilalanların sayı (açıq data, cədvəl DT_AC_127, T002; tədris ilinin əvvəlinə)", group="knowledge",
                 unit_txt=f"nəfər 1000 nəfərə, {EY}", noun="nəfərlə", sym="")
+    if "agri" in ECON["extra_keys"]:
+        AY = KEY_YEAR["agri"]
+        AGRI_GAP = "DSK Xankəndi üçün kənd təsərrüfatı rəqəmi vermir; Ağdərə üçün 2023-cü il rəqəmi yoxdur, 2024-cü il rəqəmi var."
+        pc_lens("agri", "agri", "Adambaşına kənd təsərrüfatı məhsulu", "i-agriculture", "🌾", "ildə", "log", "neutral",
+                "Kənd təsərrüfatının ümumi məhsulu (bitkiçilik və heyvandarlıq) adambaşına",
+                "DSK-nın kənd təsərrüfatı ümumi məhsulu cəmi (faktiki qiymətlərlə; \"Azərbaycanın kənd təsərrüfatı\" məcmuəsi, 2025, cədvəl 2.2)",
+                group="agri", year=AY, src="dsk_agriculture", lead=AGRI_GAP,
+                extra=f" Ölkə rəqəminə şəhər və rayonlara aid edilməyən məhsul da daxildir (təxminən {UNALLOC} faiz); ona görə şəhər və rayonların cəmi ölkə cəmindən azdır."
+                      " Bakı və şəhərlərdə rəqəm kiçikdir, çünki əhali çoxdur, torpaq azdır; şkala loqarifmikdir.")
+        cv = [None] * N
+        for i in range(N):
+            if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
+                e = ((U.get(CODES[county[i]]) or {}).get("econ") or {})
+                if e.get("agri") and e.get("crop") is not None:
+                    cv[i] = round(e["crop"] / e["agri"] * 100, 1)
+        uc = [round(u["econ"]["crop"] / u["econ"]["agri"] * 100, 1) for u in units if (u["econ"] or {}).get("agri") and u["econ"].get("crop") is not None]
+        clo, chi = int(math.floor(pct(uc, 0.05) / 5) * 5), int(math.ceil(pct(uc, 0.95) / 5) * 5)
+        nat_c = round(nat_econ["crop"] / nat_econ["agri"] * 100, 1)
+        lenses.append({
+            "id": "cropshare", "group": "agri", "name": "Bitkiçiliyin payı", "icon": "l-farmland", "emoji": "🌱",
+            "unit": f"%, {AY}", "format": "rate", "scale": "linear", "domain": [clo, chi], "ramp": OD_DARK,
+            "higher_is": "neutral", "source": "dsk_agriculture", "tag": "estimate", "year": AY,
+            "description": (f"Kənd təsərrüfatının ümumi məhsulunda bitkiçiliyin payı, {AY}, faizlə; qalanı heyvandarlıqdır. CenPo hesablamasıdır: "
+                            "DSK-nın bitkiçilik məhsulu ÷ ümumi məhsul (\"Azərbaycanın kənd təsərrüfatı\" məcmuəsi, 2025, cədvəl 2.2); "
+                            f"hər iki rəqəm DSK-nındır. Ölkə üzrə {fmt1(nat_c)}%. Rənglər şəhər və rayonların 5–95 faizil aralığını "
+                            f"({clo}–{chi}%) əhatə edir."),
+            "note": AGRI_GAP.strip(), "values": cv,
+        })
 ev = [elev[i] if (owner[i] >= 0 and water[i] == 0) else None for i in range(N)]
 lenses.append({
     "id": "elev", "group": "land", "name": "Hündürlük", "icon": "l-elev", "emoji": "⛰️", "unit": "m",
@@ -388,7 +422,7 @@ lenses.append({
     "values": ev,
 })
 groups = ([{"id": "people", "name": "Əhali"}] + ([{"id": "prosperity", "name": "İqtisadiyyat"}] if ECON else [])
-          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil")) if any(l["group"] == g for l in lenses)]
+          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı")) if any(l["group"] == g for l in lenses)]
           + [{"id": "land", "name": "Torpaq"}])
 json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
           open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -424,6 +458,20 @@ sources = [
         "files": [{"file": f"api/{f.name}", "url": dsk_econ.url(k), "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
                    "retrieved": "2026-12-06" if k in ("industry", "firms", "pupils") else "2026-12-04"} for k, f in zip(ECON["keys"], ECON["files"])]}]
       if ECON else []),
+    *([{"id": "dsk_agriculture",
+        "title": "Azərbaycanın kənd təsərrüfatı, 2025 (DSK illik statistik məcmuəsi), cədvəl 2.2: kənd təsərrüfatının ümumi məhsulu, şəhər və rayonlar üzrə",
+        "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi", "homepage": dsk_econ.AGRI_PDF,
+        "license": "DSK rəsmi statistik nəşri", "vintage": f"{min(KEY_YEAR.values()) - 1}–{KEY_YEAR['agri']}; 06.12.2026-da götürülüb",
+        "description": ("DSK-nın məcmuəsinin (PDF) \"Regionlar üzrə data\" bölməsindəki cədvəl 2.2, \"Kənd təsərrüfatının ümumi məhsulu, faktiki "
+                        "qiymətlərlə, min manat\": cəmi, bitkiçilik və heyvandarlıq, 2023 və 2024, 75 şəhər və rayon, 13 iqtisadi rayon, ölkə. "
+                        "Bu cədvəl DSK-nın açıq data API-sində yoxdur. Üç sütun PDF-dən CSV-yə köçürülüb, rəqəmlər dəyişməyib; hər sətirdə "
+                        "cəmi = bitkiçilik + heyvandarlıq, hər iqtisadi rayonun cəmi onun şəhər və rayonlarının cəminə bərabərdir "
+                        "(yoxlanılıb). Şəhər və rayonların cəmi ölkə cəmindən azdır: fərq ərazi vahidlərinə aid edilməyən məhsuldur. "
+                        "Xankəndi üçün DSK rəqəm vermir (…), Ağdərə üçün 2023 yoxdur."),
+        "used_for": ["Adambaşına kənd təsərrüfatı məhsulu", "Bitkiçiliyin payı"], "tag": "official",
+        "files": [{"file": f"api/{f.name}", "url": dsk_econ.AGRI_PDF, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                   "retrieved": "2026-12-06"} for f in ECON["extra_files"]]}]
+      if ECON and "agri" in ECON["extra_keys"] else []),
     *([{"id": "cenpo_per_capita", "title": "Adambaşına gəlir, ticarət, investisiya, sənaye və təhsil göstəriciləri (CenPo hesablaması)",
         "publisher": "CenPo", "homepage": "https://github.com/CENPO-CenterOfPower/cenpo", "license": "CC BY 4.0",
         "vintage": f"{EY}; əhali {DSK_DATE}",
@@ -436,7 +484,8 @@ sources = [
                         + (" Sənaye məhsulu (DT_BC_019) adambaşına, sənaye müəssisələrinin sayı (DT_BC_018) 10 000 nəfərə, ümumi təhsildə "
                            "təhsilalanlar (DT_AC_127) 1000 nəfərə hesablanır; onlar da illikdir." if "industry" in ECON["keys"] else "")),
         "used_for": ["Adambaşına gəlir", "Adambaşına pərakəndə ticarət", "Adambaşına investisiya", "Adambaşına sənaye məhsulu",
-                     "Sənaye müəssisələri", "Şagirdlər, 1000 nəfərə"], "tag": "estimate",
+                     "Sənaye müəssisələri", "Şagirdlər, 1000 nəfərə"]
+                    + (["Adambaşına kənd təsərrüfatı məhsulu"] if "agri" in ECON["extra_keys"] else []), "tag": "estimate",
         "files": []}]
       if ECON and "investment" in ECON["keys"] else []),
     *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
