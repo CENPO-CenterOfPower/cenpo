@@ -39,6 +39,7 @@ export default {
  "“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı": "“{q}” için şehir, rayon veya ekonomik bölge bulunamadı",
  "Mənbə": "Kaynak",
  "Azərbaycan": "Azerbaycan",
+ "Güc Mərkəzi": "Güç Merkezi",
  "açıq data xəritəsi": "açık veri haritası",
  "Qat": "Katman",
  "Relyef": "Rölyef",

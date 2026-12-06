@@ -39,6 +39,7 @@ export default {
  "“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı": "没有找到与“{q}”匹配的城市、区或经济区",
  "Mənbə": "来源",
  "Azərbaycan": "阿塞拜疆",
+ "Güc Mərkəzi": "力量中心",
  "açıq data xəritəsi": "开放数据地图",
  "Qat": "图层",
  "Relyef": "地形",

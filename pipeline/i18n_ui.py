@@ -56,6 +56,7 @@ UI = [
     # --- share ------------------------------------------------------------------------------------------------------
     ("Mənbə", "Source", "Kaynak", "来源"),
     ("Azərbaycan", "Azerbaijan", "Azerbaycan", "阿塞拜疆"),
+    ("Güc Mərkəzi", "Center of Power", "Güç Merkezi", "力量中心"),
     ("açıq data xəritəsi", "open data map", "açık veri haritası", "开放数据地图"),
     ("Qat", "Layer", "Katman", "图层"),
     ("Relyef", "Terrain", "Rölyef", "地形"),
@@ -412,6 +413,7 @@ RU = {
     "“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı": "По запросу «{q}» не найдено ни города, ни района, ни экономического района",
     "Mənbə": "Источник",
     "Azərbaycan": "Азербайджан",
+    "Güc Mərkəzi": "Центр силы",
     "açıq data xəritəsi": "карта открытых данных",
     "Qat": "Слой",
     "Relyef": "Рельеф",
