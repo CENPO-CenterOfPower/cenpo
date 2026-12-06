@@ -43,8 +43,16 @@
     });
     root.appendChild(k);
     if (s.perDay.length > 1) root.appendChild(chart(s.perDay));
+    var lang = document.documentElement.lang || "en", rn = null;
+    try { rn = new Intl.DisplayNames([lang], { type: "region" }); } catch (e) {}
+    var countries = (s.countries || []).map(function (c) {
+      var n = c.name; try { if (rn && /^[A-Za-z]{2}$/.test(n)) n = rn.of(n.toUpperCase()) || n; } catch (e) {}
+      return { name: n, views: c.views };
+    });
+    // visits that come from the site itself (moving between its own pages) are not "where visitors came from"
+    var refs = (s.referrers || []).filter(function (r) { return !/(^|\.)cenpo\.com$/i.test(r.name); });
     var g = el("div", "st-grid");
-    [list(T.countries, s.countries), list(T.pages, s.pages), list(T.referrers, s.referrers), list(T.devices, s.devices)].forEach(function (b) { if (b) g.appendChild(b); });
+    [list(T.countries, countries), list(T.pages, s.pages), list(T.referrers, refs), list(T.devices, s.devices)].forEach(function (b) { if (b) g.appendChild(b); });
     root.appendChild(g);
     root.appendChild(el("p", "st-note", T.note.replace("{d}", s.updated.slice(0, 10))));
   }).catch(function () { root.textContent = ""; root.appendChild(el("p", "st-note", T.soon)); });
