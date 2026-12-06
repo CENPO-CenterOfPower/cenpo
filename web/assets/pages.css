@@ -228,3 +228,18 @@ code { font-family: var(--mono); font-size: .92em; }
 #lmap .lyr-edu .mk circle { fill: #4d94ff; stroke: #fff; stroke-width: 1.2; fill-opacity: .92; }
 #lmap .mk text { fill: #fff; font: 600 11px "IBM Plex Sans", sans-serif; text-anchor: middle; pointer-events: none; }
 #lmap .lyr[hidden] { display: none; }
+
+/* visit statistics (data page) */
+#stats .st-kpi { display: flex; flex-wrap: wrap; gap: 28px; margin: 6px 0 14px; }
+#stats .st-kpi strong { display: block; font: 600 34px/1.1 "Montserrat", system-ui, sans-serif; color: inherit; }
+#stats .st-kpi span, #stats .st-note { color: var(--dim); font-size: 14px; }
+#stats .st-chart { width: 100%; height: auto; display: block; margin: 4px 0 18px; }
+#stats .st-chart rect { fill: var(--link); }
+#stats .st-chart text { font: 12px "IBM Plex Mono", monospace; fill: var(--dim); }
+#stats .st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px; }
+#stats .st-list h3 { font-size: 15px; margin: 0 0 8px; }
+#stats .st-list ul { list-style: none; margin: 0; padding: 0; }
+#stats .st-list li { display: grid; grid-template-columns: minmax(0, 1.3fr) 1fr auto; gap: 8px; align-items: center; padding: 3px 0; font-size: 14px; }
+#stats .st-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#stats .st-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--link) var(--w), rgba(121,174,254,.14) var(--w)); }
+#stats .st-v { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
