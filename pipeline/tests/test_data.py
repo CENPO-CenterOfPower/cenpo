@@ -162,3 +162,15 @@ def test_time_axis_series_match_latest_values(lenses, units):
             if last is not None and arr[-1] is not None:
                 assert math.isclose(arr[-1], last, rel_tol=1e-9, abs_tol=1e-9), (l["id"], code, arr[-1], last)
     assert seen >= 5
+
+
+def test_preload_list_is_current():
+    """index.html preloads every module main.js reaches; run pipeline/build_preload.py after adding or moving a JS file."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import build_preload
+
+    web = ROOT / "web"
+    html = (web / "index.html").read_text(encoding="utf-8")
+    assert build_preload.block(web) in html

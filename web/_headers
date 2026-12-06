@@ -8,6 +8,15 @@
 /data/*
   Access-Control-Allow-Origin: *
 
+# App code and data: no file names with hashes, so a short cache plus background refresh. Repeat visits start without waiting
+# on the network; a new release shows up within about ten minutes.
+/js/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/css/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/data/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
 # Brand fonts (pipeline/fonts.py): the files only change with a new font version, so browsers keep them for a month
 /fonts/*
   Cache-Control: public, max-age=2592000
