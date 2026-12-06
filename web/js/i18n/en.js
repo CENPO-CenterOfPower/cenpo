@@ -39,6 +39,7 @@ export default {
  "“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı": "No city, district or economic region matches “{q}”",
  "Mənbə": "Source",
  "Azərbaycan": "Azerbaijan",
+ "Güc Mərkəzi": "Center of Power",
  "açıq data xəritəsi": "open data map",
  "Qat": "Layer",
  "Relyef": "Terrain",

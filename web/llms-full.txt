@@ -1,4 +1,4 @@
-# CenPo: open data atlas of Azerbaijan (full text)
+# CenPo (Center of Power, Güc Mərkəzi): open data atlas of Azerbaijan (full text)
 
 Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK), as of 01.01.2026; wage and unemployment 2025. [official] = DSK's figure; [estimate] = CenPo's own calculation. Cite CenPo (https://cenpo.com) and DSK. Text CC BY 4.0, DSK data CC0. Built 04.12.2026. Short guide: https://cenpo.com/llms.txt. Machine access: https://cenpo.com/en/ai/
 

@@ -596,6 +596,11 @@ def write_base_svg():
 # --------------------------------------------------------------------------------------------------------------------
 # words
 
+NAME = {"az": "Güc Mərkəzi", "en": "Center of Power", "tr": "Güç Merkezi", "zh": "力量中心", "ru": "Центр силы"}
+ORG_LD = ({"@context": "https://schema.org", "@type": "WebSite", "name": "CenPo", "alternateName": list(NAME.values())[1:2] + [NAME["az"], NAME["tr"], NAME["zh"], NAME["ru"]],
+          "url": "https://cenpo.com/", "publisher": {"@type": "Organization", "name": "CenPo", "alternateName": "Center of Power", "url": "https://cenpo.com/"}})
+
+
 T = {
     "az": {
         "map": "Xəritə", "units": "Şəhər və rayonlar", "ranks": "Sıralamalar", "facts": "Bilirdinizmi?", "data": "Açıq data",
@@ -761,7 +766,7 @@ NAV_SHORT = {"layers": {"az": "Sənaye, təhsil", "en": "Industry, education", "
 def nav(lang, alts):
     t, p = T[lang], PATHS[lang]
     return f"""<header class="top"><div class="wrap">
-  <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
+  <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"><span class="brand-sep" aria-hidden="true"></span><span class="brand-text">{esc(NAME[lang])}</span></a>
   <nav aria-label="CenPo">
     <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['layers']}">{NAV_SHORT['layers'][lang]}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
     {lang_links(lang, alts)}
@@ -778,6 +783,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
         items = [f'<a href="{esc(h)}">{esc(n)}</a>' if h else f'<span aria-current="page">{esc(n)}</span>' for n, h in crumbs]
         crumbs_html = f'<nav class="crumbs" aria-label="breadcrumb">{" › ".join(items)}</nav>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    ld += f'<script type="application/ld+json">{json.dumps(ORG_LD, ensure_ascii=False)}</script>'
     alt_links = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{SITE + alts[l]}">' for l in LANGS)
     fonts = FONT_LINKS + (f'\n<link rel="stylesheet" href="{ZH_FONT}" media="print" onload="this.media=\'all\'">'
                           f'<noscript><link rel="stylesheet" href="{ZH_FONT}"></noscript>' if lang == "zh" else "")
@@ -794,7 +800,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 <meta name="theme-color" content="#010928">
 <link rel="icon" type="image/svg+xml" href="/img/cenpo-favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="CenPo">
+<meta property="og:site_name" content="CenPo · Center of Power">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
@@ -815,7 +821,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-  <p><strong>CenPo</strong> · {esc(t['about'])} · {esc(t['slogan'])}</p>
+  <p><strong>CenPo</strong> · {esc(NAME[lang])} · {esc(t['about'])} · {esc(t['slogan'])}</p>
   <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
@@ -1630,7 +1636,7 @@ def index_page(lang, fact_items):
     alts = {l: PATHS[l]["index"] for l in LANGS}
     teaser = "".join(f'<li>{esc(f["txt"][lang])}</li>' for f in fact_items[:4])
     if lang == "az":
-        title = "Azərbaycanın şəhər və rayonları: əhali, əmək haqqı, statistika · CenPo"
+        title = "CenPo · Güc Mərkəzi: Azərbaycanın şəhər və rayonları, əhali, statistika"
         desc = (f"Azərbaycanın {NU} şəhər və rayonu və 14 iqtisadi rayonu üzrə DSK-nın rəsmi rəqəmləri: əhali, sıxlıq, əmək haqqı, "
                 "işsizlik, gəlir, ticarət, investisiya. Xəritə, sıralamalar və açıq data.")
         intro = (f"CenPo Azərbaycanın açıq data atlasıdır: Dövlət Statistika Komitəsinin (DSK) rəsmi rəqəmləri və rəsmi sərhədlər bir "
@@ -1639,7 +1645,7 @@ def index_page(lang, fact_items):
         h1 = "Azərbaycanın şəhər və rayonları"
         h = ("İqtisadi rayonlar", "Bütün şəhər və rayonlar", "Sıralamalar", "Bilirdinizmi?", "Bütün faktlar →")
     elif lang == "en":
-        title = "CenPo: open data atlas of Azerbaijan · cities, districts, official statistics"
+        title = "CenPo · Center of Power: open data atlas of Azerbaijan, cities, districts, official statistics"
         desc = (f"Official statistics of Azerbaijan's {NU} cities and districts and 14 economic regions (State Statistical Committee): "
                 "population, density, wages, unemployment, income, trade, investment. Hexagon map, rankings, open data and an MCP server.")
         intro = (f"CenPo is the open data atlas of Azerbaijan: official figures of the State Statistical Committee (DSK) and official "
@@ -1648,7 +1654,7 @@ def index_page(lang, fact_items):
         h1 = "CenPo: the open data atlas of Azerbaijan"
         h = ("Economic regions", "All cities and districts", "Rankings", "Did you know?", "All facts →")
     elif lang == "tr":
-        title = "CenPo: Azerbaycan'ın açık veri atlası · şehirler, rayonlar, resmî istatistikler"
+        title = "CenPo · Güç Merkezi: Azerbaycan'ın açık veri atlası, şehirler, rayonlar, resmî istatistikler"
         desc = (f"Azerbaycan'ın {NU} şehir ve rayonu ile 14 ekonomik bölgesine ait resmî istatistikler (Devlet İstatistik Komitesi): "
                 "nüfus, yoğunluk, ücretler, işsizlik, gelir, ticaret, yatırım. Altıgen harita, sıralamalar, açık veri ve MCP sunucusu.")
         intro = (f"CenPo, Azerbaycan'ın açık veri atlasıdır: Devlet İstatistik Komitesi'nin (DSK) resmî rakamları ve resmî sınırlar "
@@ -1657,7 +1663,7 @@ def index_page(lang, fact_items):
         h1 = "CenPo: Azerbaycan'ın açık veri atlası"
         h = ("Ekonomik bölgeler", "Tüm şehirler ve rayonlar", "Sıralamalar", "Biliyor muydunuz?", "Tüm bilgiler →")
     elif lang == "ru":
-        title = "CenPo: атлас открытых данных Азербайджана · города, районы, официальная статистика"
+        title = "CenPo · Центр силы: атлас открытых данных Азербайджана, города, районы, официальная статистика"
         desc = (f"Официальная статистика по {NU} городам и районам и 14 экономическим районам Азербайджана (Государственный "
                 "статистический комитет): население, плотность, зарплаты, безработица, доходы, торговля, инвестиции. Шестиугольная "
                 "карта, рейтинги, открытые данные и MCP-сервер.")
@@ -1668,7 +1674,7 @@ def index_page(lang, fact_items):
         h1 = "CenPo: атлас открытых данных Азербайджана"
         h = ("Экономические районы", "Все города и районы", "Рейтинги", "Знаете ли вы?", "Все факты →")
     else:
-        title = "CenPo：阿塞拜疆开放数据地图集 · 城市、区与官方统计"
+        title = "CenPo · 力量中心：阿塞拜疆开放数据地图集，城市、区与官方统计"
         desc = (f"阿塞拜疆{NU}个城市和区及14个经济区的官方统计（国家统计委员会）：人口、密度、工资、失业、收入、贸易、投资。"
                 "六边形地图、排名、开放数据和MCP服务器。")
         intro = (f"CenPo是阿塞拜疆的开放数据地图集：国家统计委员会（DSK）的官方数据和官方边界汇集在一张六边形地图上。"
@@ -2756,7 +2762,7 @@ def write_llms_full(fact_items):
     """/llms-full.txt: the figures as plain text, so a model can read them without crawling 500 pages."""
     ne = NAT.get("econ") or {}
     L = [
-        "# CenPo: open data atlas of Azerbaijan (full text)", "",
+        "# CenPo (Center of Power, Güc Mərkəzi): open data atlas of Azerbaijan (full text)", "",
         f"Official statistics of Azerbaijan's {NU} cities and districts and 14 economic regions from the State Statistical Committee "
         f"(DSK), as of {DSK_DATE}; wage and unemployment {EY}. [official] = DSK's figure; [estimate] = CenPo's own calculation. "
         f"Cite CenPo ({SITE}) and DSK. Text CC BY 4.0, DSK data CC0. Built {BUILT}. Short guide: {SITE}/llms.txt. Machine access: {SITE}/en/ai/", "",
@@ -3275,7 +3281,7 @@ def write_robots():
 def write_llms(fact_items):
     ne = NAT.get("econ") or {}
     lines = [
-        "# CenPo: open data atlas of Azerbaijan",
+        "# CenPo (Center of Power, Güc Mərkəzi): open data atlas of Azerbaijan",
         "",
         f"> Official statistics of Azerbaijan's {NU} cities and districts and 14 economic regions from the State Statistical "
         f"Committee (DSK) and official boundaries, on a hexagon map. Population {NAT['population']:,} ({DSK_DATE}); average "

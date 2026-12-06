@@ -1,4 +1,4 @@
-# CenPo: open data atlas of Azerbaijan
+# CenPo (Center of Power, Güc Mərkəzi): open data atlas of Azerbaijan
 
 > Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions from the State Statistical Committee (DSK) and official boundaries, on a hexagon map. Population 10,262,400 (01.01.2026); average monthly nominal wage 1103.2 AZN and unemployment 5.2% (2025). Every figure has a source, date and licence; CenPo's own calculations are marked as estimates. Text CC BY 4.0, DSK data CC0. Pages in Azerbaijani, English, Turkish, Chinese and Russian.
 

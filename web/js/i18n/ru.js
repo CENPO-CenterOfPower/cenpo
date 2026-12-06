@@ -39,6 +39,7 @@ export default {
  "“{q}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı": "По запросу «{q}» не найдено ни города, ни района, ни экономического района",
  "Mənbə": "Источник",
  "Azərbaycan": "Азербайджан",
+ "Güc Mərkəzi": "Центр силы",
  "açıq data xəritəsi": "карта открытых данных",
  "Qat": "Слой",
  "Relyef": "Рельеф",

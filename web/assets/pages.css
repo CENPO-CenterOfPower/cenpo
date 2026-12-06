@@ -243,3 +243,9 @@ code { font-family: var(--mono); font-size: .92em; }
 #stats .st-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #stats .st-bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--link) var(--w), rgba(121,174,254,.14) var(--w)); }
 #stats .st-v { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+
+/* project name next to the logo (CenPo · Center of Power) */
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-sep { width: 1px; height: 20px; background: #2c3548; }
+.brand-text { font: 500 15px "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink); }
+@media (max-width: 700px) { .brand-sep, .brand-text { display: none; } }

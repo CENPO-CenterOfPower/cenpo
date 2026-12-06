@@ -1,4 +1,4 @@
-# CenPo
+# CenPo · Center of Power · Güc Mərkəzi
 
 **Azərbaycana açıq qapı.** Azərbaycanın açıq data atlası: ölkənin relyefi, suları, iqtisadi rayonları və rəsmi statistikası bir altıbucaqlı xəritədə, hər rəqəm mənbəyi və tarixi ilə. Sayt: [cenpo.com](https://cenpo.com).
 
