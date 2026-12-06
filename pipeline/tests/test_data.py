@@ -143,3 +143,22 @@ def test_land_cells_filled(lenses):
         # per-person lenses leave out the Karabakh and East Zangezur units whose population DSK attributes to the district
         assert filled > (0.8 if l["tag"] == "estimate" else 0.9) * land, l["id"]
         assert filled > 0.7 * land, l["id"]
+
+
+def test_time_axis_series_match_latest_values(lenses, units):
+    """A lens with a time axis ends on the year the map shows, and every year array has one value per year."""
+    by_code = {u["code"]: u for u in units["units"]}
+    seen = 0
+    for l in lenses["lenses"]:
+        s = l.get("series")
+        if not s:
+            continue
+        seen += 1
+        assert s["years"] == sorted(s["years"]) and len(s["years"]) >= 2, l["id"]
+        for code, arr in s["units"].items():
+            assert len(arr) == len(s["years"]), (l["id"], code)
+            u = by_code.get(code)
+            last = (u or {}).get("econ", {}).get(l["id"]) if u else None
+            if last is not None and arr[-1] is not None:
+                assert math.isclose(arr[-1], last, rel_tol=1e-9, abs_tol=1e-9), (l["id"], code, arr[-1], last)
+    assert seen >= 5
