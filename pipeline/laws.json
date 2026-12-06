@@ -227,12 +227,12 @@
    "id": "customs",
    "area": "trade",
    "type": "code",
-   "az": "Azərbaycan Respublikası Gömrük Məcəlləsi (təsdiq edilməsi haqqında Qanunla)",
-   "en": "Customs Code (approved by Law 164-IVQ)",
+   "az": "Azərbaycan Respublikasının Gömrük Məcəlləsi",
+   "en": "Customs Code (approved by Law 164-IVQ of 24.06.2011)",
    "number": "164-IVQ",
    "date": "2011-06-24",
    "status": "inforce",
-   "url": "https://e-qanun.az/framework/22248"
+   "url": "https://e-qanun.az/framework/46957"
   },
   {
    "id": "copyright",
@@ -244,7 +244,18 @@
    "date": "1996-06-05",
    "status": "inforce",
    "url": "https://e-qanun.az/framework/4167"
+  },
+  {
+   "id": "karabakh",
+   "area": "karabakh",
+   "type": "order",
+   "az": "Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərinə Böyük Qayıdışa dair I Dövlət Proqramının təsdiq edilməsi haqqında",
+   "en": "Order approving the First State Programme on the Great Return to the liberated territories",
+   "number": "3587",
+   "date": "2022-11-16",
+   "status": "inforce",
+   "url": "https://e-qanun.az/framework/52757"
   }
  ],
- "not_listed": "Not listed because not confirmed on an official page: the Karabakh and East Zangezur state programmes. Azerbaijan has no single industrial parks law: they are governed by presidential decrees (one is listed). The 1992 Law on Protection of Foreign Investments and the 1995 Law on Investment Activity were repealed in 2022 and replaced by Law 551-VIQ."
+ "not_listed": "The Second State Programme on the Great Return was not found as an adopted act on e-qanun.az (only the order of 30.05.2025 on its preparation, No. 611). Azerbaijan has no single industrial parks law: parks are governed by presidential decrees (one is listed). The 1992 Law on Protection of Foreign Investments and the 1995 Law on Investment Activity were repealed in 2022 and replaced by Law 551-VIQ."
 }

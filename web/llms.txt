@@ -19,7 +19,7 @@
 - [Latest earthquakes](https://cenpo.com/en/earthquakes/): live map and list for Azerbaijan and the neighbouring regions (EMSC-CSEM, CC BY 4.0), place named by official boundaries, Baku time; also /az/zelzeleler/, /tr/depremler/, /zh/earthquakes/, /ru/earthquakes/
 - [Infrastructure and investment](https://cenpo.com/en/investment/): rail and metro annual totals, Karabakh reconstruction funding, foreign investment, ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json
 - [Industry and education map](https://cenpo.com/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json
-- [Key laws and documents](https://cenpo.com/en/laws/): register of 22 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); also /az/qanunlar/, /tr/yasalar/, /zh/laws/, /ru/laws/; data: /data/laws.json
+- [Key laws and documents](https://cenpo.com/en/laws/): register of 23 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); also /az/qanunlar/, /tr/yasalar/, /zh/laws/, /ru/laws/; data: /data/laws.json
 
 ## Data
 - [cenpo-units.csv](https://cenpo.com/data/cenpo-units.csv): one row per city/district, all indicators, AZ, EN and RU names, page URLs in five languages

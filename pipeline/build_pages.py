@@ -2393,7 +2393,7 @@ LAWT = {
            "title": "Azərbaycanın əsas qanunları və sənədləri: rəsmi mətnlərə keçidlər · CenPo",
            "desc": "İnvestisiya, vergi, torpaq, maliyyə, xüsusi zonalar və rəqəmsal sahə üzrə əsas qanunlar: nömrə, qəbul tarixi, status və rəsmi mətnə keçid.",
            "lede": "Bu, qanunların surəti deyil, rəsmi mətnlərin siyahısıdır. Hər qanunun cari və etibarlı mətni rəsmi bazada (e-qanun.az, Ədliyyə Nazirliyi) saxlanır; surət növbəti dəyişiklikdə köhnəlir. Burada ad, nömrə, tarix və yoxlanmış status var.",
-           "areas": {"basic": "Əsas qanunvericilik", "investment": "İnvestisiya və sahibkarlıq", "tax": "Vergi", "property": "Torpaq və əmlak", "finance": "Maliyyə", "zones": "Xüsusi zonalar", "digital": "Rəqəmsal sahə", "trade": "Gömrük və ticarət", "ip": "Əqli mülkiyyət"},
+           "areas": {"basic": "Əsas qanunvericilik", "investment": "İnvestisiya və sahibkarlıq", "tax": "Vergi", "property": "Torpaq və əmlak", "finance": "Maliyyə", "zones": "Xüsusi zonalar", "digital": "Rəqəmsal sahə", "trade": "Gömrük və ticarət", "ip": "Əqli mülkiyyət", "karabakh": "Böyük Qayıdış"},
            "types": {"constitution": "Konstitusiya", "code": "Məcəllə", "law": "Qanun", "decree": "Fərman", "order": "Sərəncam"},
            "status": {"inforce": "Qüvvədədir", "unchecked": "e-qanun-da yoxlanmayıb"}, "th": ["Rəsmi ad", "İngiliscə ad", "Növ", "Nömrə", "Tarix", "Status", "Mətn"],
            "open": "Rəsmi mətn", "checked": "Siyahı {d} tarixində rəsmi səhifələrlə yoxlanıb.", "date_ref": "referendum",
@@ -2405,7 +2405,7 @@ LAWT = {
            "title": "Azerbaijan's key laws and documents: links to the official texts · CenPo",
            "desc": "Key laws on investment, tax, land, finance, special zones and the digital sector: number, adoption date, status and a link to the official text.",
            "lede": "This is a register of official texts, not a copy of the laws. The current and authoritative text of each law is kept in the official database (e-qanun.az, Ministry of Justice); a copy goes out of date at the next amendment. Here: title, number, date and the status we checked.",
-           "areas": {"basic": "Basic legislation", "investment": "Investment and business", "tax": "Tax", "property": "Land and property", "finance": "Finance", "zones": "Special zones", "digital": "Digital sector", "trade": "Customs and trade", "ip": "Intellectual property"},
+           "areas": {"basic": "Basic legislation", "investment": "Investment and business", "tax": "Tax", "property": "Land and property", "finance": "Finance", "zones": "Special zones", "digital": "Digital sector", "trade": "Customs and trade", "ip": "Intellectual property", "karabakh": "Great Return"},
            "types": {"constitution": "Constitution", "code": "Code", "law": "Law", "decree": "Decree", "order": "Order"},
            "status": {"inforce": "In force", "unchecked": "not checked on e-qanun"}, "th": ["Official title", "English title", "Type", "Number", "Date", "Status", "Text"],
            "open": "Official text", "checked": "Register checked against the official pages on {d}.", "date_ref": "referendum",
@@ -2417,7 +2417,7 @@ LAWT = {
            "title": "Azerbaycan'ın temel yasaları ve belgeleri: resmî metinlere bağlantılar · CenPo",
            "desc": "Yatırım, vergi, arazi, finans, özel bölgeler ve dijital alanda temel yasalar: numara, kabul tarihi, durum ve resmî metne bağlantı.",
            "lede": "Bu, yasaların kopyası değil, resmî metinlerin listesidir. Her yasanın güncel ve geçerli metni resmî veri tabanında (e-qanun.az, Adalet Bakanlığı) tutulur; kopya bir sonraki değişiklikte eskir. Burada ad, numara, tarih ve kontrol edilmiş durum yer alır.",
-           "areas": {"basic": "Temel mevzuat", "investment": "Yatırım ve girişimcilik", "tax": "Vergi", "property": "Arazi ve mülk", "finance": "Finans", "zones": "Özel bölgeler", "digital": "Dijital alan", "trade": "Gümrük ve ticaret", "ip": "Fikri mülkiyet"},
+           "areas": {"basic": "Temel mevzuat", "investment": "Yatırım ve girişimcilik", "tax": "Vergi", "property": "Arazi ve mülk", "finance": "Finans", "zones": "Özel bölgeler", "digital": "Dijital alan", "trade": "Gümrük ve ticaret", "ip": "Fikri mülkiyet", "karabakh": "Büyük Dönüş"},
            "types": {"constitution": "Anayasa", "code": "Kanun (Mecelle)", "law": "Yasa", "decree": "Kararname", "order": "Emir"},
            "status": {"inforce": "Yürürlükte", "unchecked": "e-qanun'da kontrol edilmedi"}, "th": ["Resmî ad", "İngilizce ad", "Tür", "Numara", "Tarih", "Durum", "Metin"],
            "open": "Resmî metin", "checked": "Liste {d} tarihinde resmî sayfalarla kontrol edildi.", "date_ref": "referandum",
@@ -2429,7 +2429,7 @@ LAWT = {
            "title": "阿塞拜疆的主要法律和文件：官方文本链接 · CenPo",
            "desc": "投资、税收、土地、金融、特殊区域和数字领域的主要法律：编号、通过日期、状态和官方文本链接。",
            "lede": "这是官方文本的名录，不是法律的副本。每部法律的现行有效文本保存在官方数据库（e-qanun.az，司法部）；副本会在下次修订时过时。这里列出名称、编号、日期和已核对的状态。",
-           "areas": {"basic": "基本立法", "investment": "投资与创业", "tax": "税收", "property": "土地与不动产", "finance": "金融", "zones": "特殊区域", "digital": "数字领域", "trade": "海关与贸易", "ip": "知识产权"},
+           "areas": {"basic": "基本立法", "investment": "投资与创业", "tax": "税收", "property": "土地与不动产", "finance": "金融", "zones": "特殊区域", "digital": "数字领域", "trade": "海关与贸易", "ip": "知识产权", "karabakh": "大回归"},
            "types": {"constitution": "宪法", "code": "法典", "law": "法律", "decree": "总统令", "order": "总统指令"},
            "status": {"inforce": "有效", "unchecked": "未在 e-qanun 核对"}, "th": ["官方名称", "英文名称", "类型", "编号", "日期", "状态", "文本"],
            "open": "官方文本", "checked": "名录已于{d}与官方页面核对。", "date_ref": "全民公投",
@@ -2441,7 +2441,7 @@ LAWT = {
            "title": "Основные законы и документы Азербайджана: ссылки на официальные тексты · CenPo",
            "desc": "Основные законы по инвестициям, налогам, земле, финансам, особым зонам и цифровой сфере: номер, дата принятия, статус и ссылка на официальный текст.",
            "lede": "Это реестр официальных текстов, а не копии законов. Действующий и достоверный текст каждого закона хранится в официальной базе (e-qanun.az, Министерство юстиции); копия устаревает при очередном изменении. Здесь: название, номер, дата и проверенный статус.",
-           "areas": {"basic": "Основное законодательство", "investment": "Инвестиции и предпринимательство", "tax": "Налоги", "property": "Земля и имущество", "finance": "Финансы", "zones": "Особые зоны", "digital": "Цифровая сфера", "trade": "Таможня и торговля", "ip": "Интеллектуальная собственность"},
+           "areas": {"basic": "Основное законодательство", "investment": "Инвестиции и предпринимательство", "tax": "Налоги", "property": "Земля и имущество", "finance": "Финансы", "zones": "Особые зоны", "digital": "Цифровая сфера", "trade": "Таможня и торговля", "ip": "Интеллектуальная собственность", "karabakh": "Великое возвращение"},
            "types": {"constitution": "Конституция", "code": "Кодекс", "law": "Закон", "decree": "Указ", "order": "Распоряжение"},
            "status": {"inforce": "Действует", "unchecked": "не проверено на e-qanun"}, "th": ["Официальное название", "Название по-английски", "Вид", "Номер", "Дата", "Статус", "Текст"],
            "open": "Официальный текст", "checked": "Реестр проверен по официальным страницам {d}.", "date_ref": "референдум",
@@ -2450,11 +2450,11 @@ LAWT = {
                    "В список включены только документы, подтверждённые на официальной странице. {nl}", "CenPo не даёт юридических консультаций. Открытые данные: {json}."],
            "teaser": "Основные законы: номер, дата, статус и ссылка на официальный текст.", "open_p": "Смотреть реестр →"},
 }
-LAW_NL = {"az": "Qarabağ və Şərqi Zəngəzur dövlət proqramları rəsmi səhifədə təsdiqlənmədiyi üçün siyahıda yoxdur. Azərbaycanda vahid sənaye parkları qanunu yoxdur, parklar prezident fərmanları ilə idarə olunur. 1992 və 1995-ci il investisiya qanunları 2022-ci ildə ləğv olunub.",
-          "en": "The Karabakh and East Zangezur state programmes are not listed because they were not confirmed on an official page. Azerbaijan has no single industrial parks law: parks are governed by presidential decrees. The 1992 and 1995 investment laws were repealed in 2022.",
-          "tr": "Karabağ ve Doğu Zengezur devlet programları resmî sayfada doğrulanmadığı için listelenmemiştir. Azerbaycan'da tek bir sanayi parkları yasası yoktur, parklar cumhurbaşkanlığı kararnameleriyle yönetilir. 1992 ve 1995 tarihli yatırım yasaları 2022'de yürürlükten kaldırıldı.",
-          "zh": "卡拉巴赫和东扎恩格祖尔国家计划未在官方页面上得到确认，因此未列入。阿塞拜疆没有统一的工业园区法，园区由总统令管理。1992年和1995年的投资法已于2022年废止。",
-          "ru": "Государственные программы по Карабаху и Восточному Зангезуру не включены, так как не подтверждены на официальной странице. Единого закона об индустриальных парках в Азербайджане нет, парки регулируются указами президента. Инвестиционные законы 1992 и 1995 годов отменены в 2022 году."}
+LAW_NL = {"az": "Böyük Qayıdışa dair II Dövlət Proqramı qəbul edilmiş akt kimi e-qanun.az-da tapılmadığı üçün siyahıda yoxdur (yalnız hazırlanması haqqında 30.05.2025-ci il tarixli 611 nömrəli Sərəncam var). Azərbaycanda vahid sənaye parkları qanunu yoxdur, parklar prezident fərmanları ilə idarə olunur. 1992 və 1995-ci il investisiya qanunları 2022-ci ildə ləğv olunub.",
+          "en": "The Second State Programme on the Great Return is not listed because no adopted act was found on e-qanun.az (only the order of 30.05.2025, No. 611, on its preparation). Azerbaijan has no single industrial parks law: parks are governed by presidential decrees. The 1992 and 1995 investment laws were repealed in 2022.",
+          "tr": "Büyük Dönüş'e dair II. Devlet Programı, e-qanun.az'da kabul edilmiş bir metin olarak bulunamadığı için listelenmemiştir (yalnızca hazırlanmasına ilişkin 30.05.2025 tarihli 611 sayılı Emir vardır). Azerbaycan'da tek bir sanayi parkları yasası yoktur, parklar cumhurbaşkanlığı kararnameleriyle yönetilir. 1992 ve 1995 tarihli yatırım yasaları 2022'de yürürlükten kaldırıldı.",
+          "zh": "《大回归第二国家计划》未在 e-qanun.az 找到已通过的文件（只有2025年5月30日关于其编制的第611号指令），因此未列入。阿塞拜疆没有统一的工业园区法，园区由总统令管理。1992年和1995年的投资法已于2022年废止。",
+          "ru": "II Государственная программа Великого возвращения не включена: принятый акт на e-qanun.az не найден (есть только распоряжение № 611 от 30.05.2025 о её подготовке). Единого закона об индустриальных парках в Азербайджане нет, парки регулируются указами президента. Инвестиционные законы 1992 и 1995 годов отменены в 2022 году."}
 
 
 def law_date(d, lang, note=None):
@@ -2537,9 +2537,9 @@ AI_EP = [  # (path, {lang: what it is})
     ("/data/education.json", {"az": "42 mülki ali təhsil müəssisəsi: ad, şəhər, tabelik, ünvan; rəsmi siyahılar", "en": "42 civilian higher-education institutions: name, city, subordination, address; official lists",
                               "tr": "42 sivil yükseköğretim kurumu: ad, şehir, bağlılık, adres; resmî listeler", "zh": "42所民用高等院校：名称、城市、隶属、地址；官方名单",
                               "ru": "42 гражданских вуза: название, город, подчинение, адрес; официальные списки"}),
-    ("/data/laws.json", {"az": "22 əsas qanun və sənəd: nömrə, tarix, status, e-qanun.az-a keçid", "en": "22 key laws and documents: number, date, status, link to e-qanun.az",
-                         "tr": "22 temel yasa ve belge: numara, tarih, durum, e-qanun.az bağlantısı", "zh": "22部主要法律和文件：编号、日期、状态、e-qanun.az 链接",
-                         "ru": "22 основных законов и документов: номер, дата, статус, ссылка на e-qanun.az"}),
+    ("/data/laws.json", {"az": "23 əsas qanun və sənəd: nömrə, tarix, status, e-qanun.az-a keçid", "en": "23 key laws and documents: number, date, status, link to e-qanun.az",
+                         "tr": "23 temel yasa ve belge: numara, tarih, durum, e-qanun.az bağlantısı", "zh": "23部主要法律和文件：编号、日期、状态、e-qanun.az 链接",
+                         "ru": "23 основных законов и документов: номер, дата, статус, ссылка на e-qanun.az"}),
     ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
                               "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
                               "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
@@ -2730,7 +2730,7 @@ def write_openapi():
             "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
             "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
             "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
-            "/data/laws.json": get("Key laws and documents", "Register of 22 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
+            "/data/laws.json": get("Key laws and documents", "Register of 23 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
             "/data/catalog.jsonld": get("Dataset catalogue", "schema.org DataCatalog (JSON-LD).", "application/ld+json"),
             "/api/quakes": get("Earthquakes in and around Azerbaijan", "Area 37.8-42.6 N, 44.0-51.8 E. Source EMSC-CSEM (CC BY 4.0), USGS as a fallback. "
                                "Not the official record (seismology.az).", "application/json", {
@@ -3245,7 +3245,7 @@ def write_llms(fact_items):
         "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
         f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
         "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
-        f"- [Key laws and documents]({SITE}/en/laws/): register of 22 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
+        f"- [Key laws and documents]({SITE}/en/laws/): register of 23 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
         "also /az/qanunlar/, /tr/yasalar/, /zh/laws/, /ru/laws/; data: /data/laws.json",
         "",
         "## Data",

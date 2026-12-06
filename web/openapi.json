@@ -184,7 +184,7 @@
   "/data/laws.json": {
    "get": {
     "summary": "Key laws and documents",
-    "description": "Register of 22 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.",
+    "description": "Register of 23 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.",
     "responses": {
      "200": {
       "description": "OK",

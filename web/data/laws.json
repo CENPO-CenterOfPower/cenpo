@@ -3,7 +3,7 @@
  "checked": "06.12.2026",
  "license": "CC BY 4.0 (the register; the legal texts are official documents on e-qanun.az)",
  "note": "A register of links to official texts, not a copy of them: the authoritative and current text of each act is on the official database e-qanun.az (Ministry of Justice). Entries marked in force were opened on e-qanun.az on the check date and carried the status 'Qüvvədədir' (in force). CenPo gives no legal advice.",
- "not_listed": "Not listed because not confirmed on an official page: the Karabakh and East Zangezur state programmes. Azerbaijan has no single industrial parks law: they are governed by presidential decrees (one is listed). The 1992 Law on Protection of Foreign Investments and the 1995 Law on Investment Activity were repealed in 2022 and replaced by Law 551-VIQ.",
+ "not_listed": "The Second State Programme on the Great Return was not found as an adopted act on e-qanun.az (only the order of 30.05.2025 on its preparation, No. 611). Azerbaijan has no single industrial parks law: parks are governed by presidential decrees (one is listed). The 1992 Law on Protection of Foreign Investments and the 1995 Law on Investment Activity were repealed in 2022 and replaced by Law 551-VIQ.",
  "items": [
   {
    "id": "constitution",
@@ -270,13 +270,13 @@
    "area": "trade",
    "type": "code",
    "title": {
-    "az": "Azərbaycan Respublikası Gömrük Məcəlləsi (təsdiq edilməsi haqqında Qanunla)",
-    "en": "Customs Code (approved by Law 164-IVQ)"
+    "az": "Azərbaycan Respublikasının Gömrük Məcəlləsi",
+    "en": "Customs Code (approved by Law 164-IVQ of 24.06.2011)"
    },
    "number": "164-IVQ",
    "adopted": "2011-06-24",
    "status": "in force (e-qanun.az, checked)",
-   "official_text": "https://e-qanun.az/framework/22248"
+   "official_text": "https://e-qanun.az/framework/46957"
   },
   {
    "id": "copyright",
@@ -290,6 +290,19 @@
    "adopted": "1996-06-05",
    "status": "in force (e-qanun.az, checked)",
    "official_text": "https://e-qanun.az/framework/4167"
+  },
+  {
+   "id": "karabakh",
+   "area": "karabakh",
+   "type": "order",
+   "title": {
+    "az": "Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərinə Böyük Qayıdışa dair I Dövlət Proqramının təsdiq edilməsi haqqında",
+    "en": "Order approving the First State Programme on the Great Return to the liberated territories"
+   },
+   "number": "3587",
+   "adopted": "2022-11-16",
+   "status": "in force (e-qanun.az, checked)",
+   "official_text": "https://e-qanun.az/framework/52757"
   }
  ]
 }
