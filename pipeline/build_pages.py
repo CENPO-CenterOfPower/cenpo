@@ -3176,10 +3176,30 @@ for _l in LANGS:
     DATA_PAGE[_l].update(FIX[_l])
 
 
+STATS = {
+    "az": dict(h="İstifadə statistikası", lede="Sayt ziyarətçi izləmir: yalnız ümumi rəqəmlər, çərəzsiz və botlar çıxarılmaqla. IP, axtarış sorğusu və ya tək ziyarətçi göstərilmir; 5-dən az olan qruplar atılır.",
+        soon="Statistika tezliklə burada olacaq.", visits="son {n} gündə ziyarət", views="son {n} gündə səhifə baxışı", perday="Günlər üzrə səhifə baxışları",
+        countries="Ölkələr", pages="Səhifələr", referrers="Haradan gəliblər", devices="Cihazlar", note="Mənbə: Cloudflare Web Analytics. Yenilənib: {d}. Açıq JSON: /api/stats"),
+    "en": dict(h="Visit statistics", lede="The site does not track visitors: only totals, cookie-free, with bots removed. No IP addresses, search queries or single visitors are shown; groups under 5 are dropped.",
+        soon="Statistics will appear here soon.", visits="visits in the last {n} days", views="page views in the last {n} days", perday="Page views per day",
+        countries="Countries", pages="Pages", referrers="Where visitors came from", devices="Devices", note="Source: Cloudflare Web Analytics. Updated: {d}. Open JSON: /api/stats"),
+    "tr": dict(h="Ziyaret istatistikleri", lede="Site ziyaretçileri izlemez: yalnızca toplamlar, çerezsiz ve botlar çıkarılmış olarak. IP adresi, arama sorgusu veya tek tek ziyaretçi gösterilmez; 5'ten az olan gruplar atılır.",
+        soon="İstatistikler yakında burada olacak.", visits="son {n} günde ziyaret", views="son {n} günde sayfa görüntüleme", perday="Günlük sayfa görüntüleme",
+        countries="Ülkeler", pages="Sayfalar", referrers="Nereden geldiler", devices="Cihazlar", note="Kaynak: Cloudflare Web Analytics. Güncelleme: {d}. Açık JSON: /api/stats"),
+    "zh": dict(h="访问统计", lede="本站不追踪访客：仅显示汇总数字，不使用 Cookie，已排除机器人。不显示 IP 地址、搜索词或单个访客；少于 5 次的分组会被舍去。",
+        soon="统计数据即将在此显示。", visits="近 {n} 天访问次数", views="近 {n} 天页面浏览量", perday="每日页面浏览量",
+        countries="国家", pages="页面", referrers="访客来源", devices="设备", note="来源：Cloudflare Web Analytics。更新：{d}。开放 JSON：/api/stats"),
+    "ru": dict(h="Статистика посещений", lede="Сайт не отслеживает посетителей: только итоговые цифры, без cookie и без ботов. IP-адреса, поисковые запросы и отдельные посетители не показываются; группы меньше 5 отбрасываются.",
+        soon="Статистика скоро появится здесь.", visits="посещений за последние {n} дн.", views="просмотров страниц за последние {n} дн.", perday="Просмотры страниц по дням",
+        countries="Страны", pages="Страницы", referrers="Откуда пришли", devices="Устройства", note="Источник: Cloudflare Web Analytics. Обновлено: {d}. Открытый JSON: /api/stats"),
+}
+
+
 def data_page(lang):
     t = T[lang]
     alts = {l: PATHS[l]["data"] for l in LANGS}
     D = DATA_PAGE[lang]
+    ST = STATS[lang]
     method = D["method"].format(ey=EY, d=date_l(DSK_DATE, lang)) if D["method"] else (
         "Rəsmi rəqəmlər DSK-nın cədvəllərindən dəyişdirilmədən götürülür. " + SOURCES.get("cenpo_per_capita", {}).get("description", ""))
     body = f"""<header class="hero"><p class="kicker">{t['data']}</p><h1>{D['h1']}</h1>
@@ -3196,7 +3216,10 @@ def data_page(lang):
 <p>{D['details']}: <a href="https://github.com/CENPO-CenterOfPower/cenpo/blob/main/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p></section>
 <section><h2>{D['fix_h']}</h2><ul>{"".join(f"<li>{x}</li>" for x in D['fix'])}</ul>
 <p><a href="https://github.com/CENPO-CenterOfPower/cenpo/commits/main">{D['fix_link']}</a> · <a href="https://github.com/CENPO-CenterOfPower/cenpo/issues?q=label%3Adata">label: data</a></p></section>
-<section><h2>{D['cite_h']}</h2><pre>{esc(D['cite'])}</pre></section>"""
+<section><h2>{D['cite_h']}</h2><pre>{esc(D['cite'])}</pre></section>
+<section><h2>{ST['h']}</h2><p>{esc(ST['lede'])}</p><div id="stats"><p class="st-note">…</p></div></section>
+<script type="application/json" id="stext">{json.dumps(ST, ensure_ascii=False)}</script>
+<script src="/assets/stats.js" defer></script>"""
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "@id": SITE + "/en/data/#dataset",
               "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions",
               "alternateName": ["Azərbaycanın şəhər və rayonları üzrə rəsmi statistika",
