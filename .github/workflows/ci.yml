@@ -1,0 +1,21 @@
+name: CI
+# Gate for every pull request: the data tests and the offline source check must pass before a merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - name: Data tests
+        run: python3 -I -m pytest -q pipeline/tests/test_data.py
+      - name: Offline source check
+        run: python3 -I pipeline/check_sources.py
