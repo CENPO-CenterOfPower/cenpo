@@ -26,7 +26,7 @@ EY = (max(y for y, v in ECON["nation"].get("wage", {}).items() if v is not None)
 
 
 PER_CAPITA = {"income": 12, "trade": 1, "investment": 1, "industry": 1, "firms": 0.1, "pupils": 1, "agri": 1}  # DSK totals in thousand manat; income per month, the rest per year
-KEY_YEAR = {"agri": 2024, "crop": 2024, "livestock": 2024}  # DSK yearbook table 2.2 stops at 2024
+KEY_YEAR = {"agri": 2024, "crop": 2024, "livestock": 2024, "doctors": 2026, "nurses": 2026, "beds": 2026}  # DSK yearbook table 2.2 stops at 2024
 
 
 def econ_of(slot, population=None, pc=True):
@@ -46,6 +46,8 @@ def econ_of(slot, population=None, pc=True):
         out[key] = total
         out[key + "_pc"] = (round(total * 1000 / population / months, 1)
                             if pc and total is not None and population else None)
+    for key in ("doctors", "nurses", "beds"):  # health: DSK's own rates per 10,000 residents
+        out[key] = (slot.get(key) or {}).get(KEY_YEAR[key])
     for key in ("crop", "livestock"):  # agriculture: totals only (shares, not per capita)
         out[key] = (slot.get(key) or {}).get(KEY_YEAR[key])
     out["pc"] = bool(pc and population)
@@ -384,6 +386,35 @@ if ECON:
                 "Ümumi təhsil müəssisələrində təhsilalanlar 1000 nəfərə",
                 "DSK-nın təhsilalanların sayı (açıq data, cədvəl DT_AC_127, T002; tədris ilinin əvvəlinə)", group="knowledge",
                 unit_txt=f"nəfər 1000 nəfərə, {EY}", noun="nəfərlə", sym="")
+    if "doctors" in ECON["extra_keys"]:
+        HY = KEY_YEAR["doctors"]
+        HEALTH_GAP = ("Qarabağ və Şərqi Zəngəzurda əhali azdır və DSK-nın rəqəmi rayona aid edilən əhaliyə görə hesablanıb, ona görə "
+                      "rəqəm kəskin dəyişə bilər. Xankəndi üçün çarpayı rəqəmi yoxdur, Ağdərə üçün heç bir rəqəm yoxdur.")
+        for key, lid, nm, icon, emoji, what, unit_noun in (
+                ("doctors", "doctors", "Həkimlər, 10 000 nəfərə", "i-health", "🩺", "Həkimlərin sayı", "nəfər"),
+                ("nurses", "nurses", "Orta tibb işçiləri, 10 000 nəfərə", "i-health", "💉", "Orta tibb işçilərinin sayı", "nəfər"),
+                ("beds", "beds", "Xəstəxana çarpayıları, 10 000 nəfərə", "i-health", "🛏️", "Xəstəxana çarpayılarının sayı", "çarpayı")):
+            hv = [None] * N
+            for i in range(N):
+                if owner[i] >= 0 and water[i] == 0 and county[i] >= 0:
+                    hv[i] = (((U.get(CODES[county[i]]) or {}).get("econ") or {}).get(key))
+            uvals = [(u["econ"] or {}).get(key) for u in units]
+            uvals = [v for v in uvals if v is not None]
+            hlo, hhi = math.floor(pct(uvals, 0.05)), math.ceil(pct(uvals, 0.95))
+            nat_h = nat_econ.get(key)
+            over_h = [u for u in units if (u["econ"] or {}).get(key) is not None and u["econ"][key] > hhi]
+            over_h = ", ".join(u["name"] for u in sorted(over_h, key=lambda u: -u["econ"][key])[:5])
+            fh = lambda x: f"{x:.1f}".replace(".", ",") if x < 10 else fmt_int(round(x))  # noqa: E731
+            lenses.append({
+                "id": lid, "group": "health", "name": nm, "icon": icon, "emoji": emoji,
+                "unit": f"{unit_noun} 10 000 nəfərə, {HY}", "format": "float", "scale": "linear", "domain": [hlo, hhi], "ramp": OD_DARK,
+                "higher_is": "neutral", "source": "dsk_health", "tag": "official", "year": HY,
+                "description": (f"{what} əhalinin 10 000 nəfərinə, 01.01.{HY} vəziyyətinə. Rəqəm DSK-nındır (açıq data, cədvəl DT_AF_045); "
+                                "CenPo özü hesablamır. " + (f"Ölkə üzrə {fh(nat_h)}. " if nat_h else "")
+                                + f"Rənglər şəhər və rayonların 5–95 faizil aralığını ({hlo}–{hhi}) əhatə edir"
+                                + (f"; daha yüksək olanlar ({over_h}) son rənglə çəkilir." if over_h else ".")),
+                "note": HEALTH_GAP, "values": hv,
+            })
     if "agri" in ECON["extra_keys"]:
         AY = KEY_YEAR["agri"]
         AGRI_GAP = "DSK Xankəndi üçün kənd təsərrüfatı rəqəmi vermir; Ağdərə üçün 2023-cü il rəqəmi yoxdur, 2024-cü il rəqəmi var."
@@ -422,7 +453,7 @@ lenses.append({
     "values": ev,
 })
 groups = ([{"id": "people", "name": "Əhali"}] + ([{"id": "prosperity", "name": "İqtisadiyyat"}] if ECON else [])
-          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı")) if any(l["group"] == g for l in lenses)]
+          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı"), ("health", "Səhiyyə")) if any(l["group"] == g for l in lenses)]
           + [{"id": "land", "name": "Torpaq"}])
 json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
           open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -470,8 +501,17 @@ sources = [
                         "Xankəndi üçün DSK rəqəm vermir (…), Ağdərə üçün 2023 yoxdur."),
         "used_for": ["Adambaşına kənd təsərrüfatı məhsulu", "Bitkiçiliyin payı"], "tag": "official",
         "files": [{"file": f"api/{f.name}", "url": dsk_econ.AGRI_PDF, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
-                   "retrieved": "2026-12-06"} for f in ECON["extra_files"]]}]
+                   "retrieved": "2026-12-06"} for f in ECON["extra_files"] if f.name.startswith("AGRI")]}]
       if ECON and "agri" in ECON["extra_keys"] else []),
+    *([{"id": "dsk_health", "title": dsk_econ.HEALTH_TABLE[2], "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi",
+        "homepage": dsk_econ.HEALTH_TABLE[1], "license": "CC0 (opendata.az)", "vintage": f"2025–{KEY_YEAR['doctors']}; 06.12.2026-da endirilib",
+        "description": ("DSK açıq data API-si, cədvəl DT_AF_045: həkimlər, orta tibb işçiləri, xəstəxana çarpayıları, əhalinin 10 000 nəfərinə düşən "
+                        "göstəricilər, 01.01.2025 və 01.01.2026, 75 şəhər və rayon, 14 iqtisadi rayon, ölkə. DSK hesablanmış rəqəmi özü verir, CenPo "
+                        "dəyişmir. Xankəndi üçün çarpayı rəqəmi, Ağdərə üçün heç bir rəqəm yoxdur."),
+        "used_for": ["Həkimlər, 10 000 nəfərə", "Orta tibb işçiləri, 10 000 nəfərə", "Xəstəxana çarpayıları, 10 000 nəfərə"], "tag": "official",
+        "files": [{"file": f"api/{f.name}", "url": dsk_econ.HEALTH_TABLE[1], "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                   "retrieved": "2026-12-06"} for f in ECON["extra_files"] if f.name.startswith("DT_AF_045")]}]
+      if ECON and "doctors" in ECON["extra_keys"] else []),
     *([{"id": "cenpo_per_capita", "title": "Adambaşına gəlir, ticarət, investisiya, sənaye və təhsil göstəriciləri (CenPo hesablaması)",
         "publisher": "CenPo", "homepage": "https://github.com/CENPO-CenterOfPower/cenpo", "license": "CC BY 4.0",
         "vintage": f"{EY}; əhali {DSK_DATE}",

@@ -58,7 +58,14 @@ EXTRA_FILES = {
     "agri": "AGRI_2025_T2.2_total.csv",
     "crop": "AGRI_2025_T2.2_crop.csv",
     "livestock": "AGRI_2025_T2.2_livestock.csv",
+    # DSK open data DT_AF_045 "Main indicators of health care" by city, district and economic region; DSK itself gives the
+    # per-10,000-residents rates, so no CenPo calculation is involved. 2025 and 2026 are the 1 January values.
+    "doctors": "DT_AF_045_doctors_per10000.csv",
+    "nurses": "DT_AF_045_nurses_per10000.csv",
+    "beds": "DT_AF_045_beds_per10000.csv",
 }
+HEALTH_TABLE = ("DT_AF_045", "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AF_045&lang=az",
+                "Ölkənin iqtisadi rayonları və inzibati ərazi vahidləri üzrə səhiyyənin əsas göstəriciləri (2013–2026-cı illər)")
 KEYS = list(FILES)
 TABLES = {k: v[1] for k, v in FILES.items()}
 TITLES = {v[1]: v[2] for v in FILES.values()}
