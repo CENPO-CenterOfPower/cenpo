@@ -754,12 +754,16 @@ def lang_links(lang, alts):
             f'<span>{esc(LANG_NAME[lang])}</span>{CHEV}</summary><ul>{items}</ul></details>')
 
 
+NAV_SHORT = {"layers": {"az": "Sənaye, təhsil", "en": "Industry, education", "tr": "Sanayi, eğitim", "zh": "产业与教育", "ru": "Промышленность, вузы"},
+             "laws": {"az": "Qanunlar", "en": "Laws", "tr": "Yasalar", "zh": "法律", "ru": "Законы"}}
+
+
 def nav(lang, alts):
     t, p = T[lang], PATHS[lang]
     return f"""<header class="top"><div class="wrap">
   <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"></a>
   <nav aria-label="CenPo">
-    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
+    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['layers']}">{NAV_SHORT['layers'][lang]}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
     {lang_links(lang, alts)}
   </nav></div></header>"""
 
