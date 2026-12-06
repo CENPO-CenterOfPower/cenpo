@@ -512,6 +512,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   .legend .desc { display: none; }
   .lens-picker { width: auto; margin: 0 8px; max-height: 60vh; }
   .lp-body { grid-template-columns: 1fr; }
+  .lp-tiles { grid-template-columns: 1fr; } /* full names on a phone instead of cut-off ones */
 
   #minimap-wrap { display: none; bottom: 64px; left: 8px; }
   body.minimap-on #minimap-wrap { display: block; }
