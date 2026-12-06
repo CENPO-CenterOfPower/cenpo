@@ -63,7 +63,14 @@ EXTRA_FILES = {
     "doctors": "DT_AF_045_doctors_per10000.csv",
     "nurses": "DT_AF_045_nurses_per10000.csv",
     "beds": "DT_AF_045_beds_per10000.csv",
+    # DSK open data DT_AE_045 (public libraries: number, holdings in thousand copies) and DT_AE_046 (club institutions), by city,
+    # district and economic region, 31 December 2024 and 2025. Counts as DSK publishes them (whitespace in names normalised).
+    "libraries": "DT_AE_045_libraries.csv",
+    "bookfund": "DT_AE_045_bookfund.csv",
+    "clubs": "DT_AE_046_clubs.csv",
 }
+CULTURE_TABLE = ("DT_AE_045, DT_AE_046", "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AE_045&lang=az",
+                 "Kütləvi kitabxanalar və klub müəssisələri, iqtisadi rayonlar və inzibati ərazi vahidləri üzrə (2022–2025-ci illər)")
 HEALTH_TABLE = ("DT_AF_045", "https://www.azstat.gov.az/AsisOpenDataApi/data?table_id=DT_AF_045&lang=az",
                 "Ölkənin iqtisadi rayonları və inzibati ərazi vahidləri üzrə səhiyyənin əsas göstəriciləri (2013–2026-cı illər)")
 KEYS = list(FILES)
