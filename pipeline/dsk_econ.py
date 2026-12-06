@@ -43,6 +43,12 @@ FILES = {
     "investment": ("DT_BE_039-118_002001.csv", "DT_BE_039…DT_BE_118",
                    "Ərazilər üzrə əsas kapitala yönəldilmiş investisiyalar və tikinti işlərinin dəyəri, 80 cədvəl; "
                    "götürülən bənd 002001: investisiyalar, min manat (2016–2025)"),
+    "industry": ("DT_BC_019.csv", "DT_BC_019",
+                 "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə sənaye məhsulunun (işlərin, xidmətlərin) həcmi, min manat (2022–2025)"),
+    "firms": ("DT_BC_018.csv", "DT_BC_018",
+              "İqtisadi rayonlar və inzibati ərazi vahidləri üzrə fəaliyyət göstərən sənaye müəssisələrinin sayı, vahid (2022–2025)"),
+    "pupils": ("DT_AC_127_T002.csv", "DT_AC_127",
+               "Ərazilər üzrə ümumi təhsil müəssisələrində təhsilalanların sayı, nəfər, tədris ilinin əvvəlinə (2024–2025; cədvəl DT_AC_127, T002)"),
 }
 KEYS = list(FILES)
 TABLES = {k: v[1] for k, v in FILES.items()}

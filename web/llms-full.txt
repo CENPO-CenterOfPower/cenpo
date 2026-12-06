@@ -191,7 +191,7 @@ Fields: population 01.01.2026 [official]; area km2 [official]; density per km2; 
 ## Sources
 - dsk: Azərbaycan Respublikasının Dövlət Statistika Komitəsi; https://www.stat.gov.az/source/demoqraphy/ap/; licence DSK-nın istifadə şərtləri; vintage 01.01.2026; 2019-cu il siyahıyaalması [official]
 - decree_2021: Azərbaycan Respublikasının Prezidenti; https://www.taxes.gov.az/az/post/1447; licence Rəsmi sənəd; vintage 07.07.2021 [official]
-- dsk_open_data: Azərbaycan Respublikasının Dövlət Statistika Komitəsi; https://opendata.az/; licence CC0 (opendata.az); vintage 2015–2025; 04.12.2026-da endirilib [official]
+- dsk_open_data: Azərbaycan Respublikasının Dövlət Statistika Komitəsi; https://opendata.az/; licence CC0 (opendata.az); vintage 2015–2025; 04–06.12.2026-da endirilib [official]
 - cenpo_per_capita: CenPo; https://github.com/CENPO-CenterOfPower/cenpo; licence CC BY 4.0; vintage 2025; əhali 01.01.2026 [estimate]
 - official_boundaries: Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi; https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-rayonlari; licence CC BY (opendata.az); vintage 22.07.2025 [official]
 - etsn_places: Azərbaycan Respublikasının Ekologiya və Təbii Sərvətlər Nazirliyi; https://opendata.az/@azerbaycan-respublikasinin-ekologiya-ve-tebii-servetler-nazirliyi/azerbaycanin-seherleri-ve-inzibati-erazi-vahidleri; licence CC BY (opendata.az); vintage 22.07.2025 [official]
