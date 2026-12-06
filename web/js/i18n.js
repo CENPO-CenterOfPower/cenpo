@@ -1,7 +1,10 @@
 // CenPo in five languages: Azerbaijani (the source text), English, Turkish, Chinese and Russian.
 //
-// The language: ?lang=az|en|tr|zh|ru wins and is remembered; then the remembered choice; then Baku's time zone (az); then
-// the first of the browser's languages CenPo has; else English. Changing it reloads the page with ?lang=.
+// The language: ?lang=az|en|tr|zh|ru wins and is remembered; then the remembered choice; then the visitor's country
+// (/api/geo, see COUNTRY_LANG): Azerbaijan az, Russia and the CIS ru, China zh, Türkiye tr, every other country en. If the
+// country is unknown (offline, slow, blocked) the old fallback applies: Baku's time zone (az), then the browser's languages,
+// else English. The automatic pick is cached under its own key and never overrides a choice made in the language menu.
+// Changing the language reloads the page with ?lang=.
 //
 // UI text: t("Əhali") looks the Azerbaijani string up in js/i18n/<lang>.js and falls back to it; "{name}" placeholders
 // are filled from the second argument. Data text (place names, lens and source descriptions, notes) comes translated
@@ -19,8 +22,27 @@ export const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru"
 export const PAGES_INDEX = { az: "/az/", en: "/en/", tr: "/tr/", zh: "/zh/", ru: "/ru/" };
 export const PAGES_LAYERS = { az: "/az/senaye-ve-tehsil/", en: "/en/industry-and-education/", tr: "/tr/sanayi-ve-egitim/", zh: "/zh/industry-and-education/", ru: "/ru/industry-and-education/" };
 const KEY = "cenpo.lang";
+const AUTO = "cenpo.lang.auto";
+/** First-visit language by country (ISO 3166-1). Ukraine, Georgia, Moldova and the Baltics left the CIS or do not want Russian by default: English. */
+const COUNTRY_LANG = {
+  AZ: "az", TR: "tr", CN: "zh",
+  RU: "ru", BY: "ru", KZ: "ru", KG: "ru", TJ: "ru", UZ: "ru", TM: "ru", AM: "ru",
+};
 
-function detect() {
+/** The visitor's country from /api/geo, or "" when it cannot be had within a second. */
+async function country() {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 1000);
+    const r = await fetch("/api/geo", { signal: ctl.signal, cache: "no-store" });
+    clearTimeout(timer);
+    if (!r.ok) return "";
+    const c = (await r.json()).country;
+    return /^[A-Z]{2}$/.test(c) ? c : "";
+  } catch { return ""; }
+}
+
+async function detect() {
   let q = null;
   try { q = new URLSearchParams(location.search).get("lang"); } catch { /* no URL */ }
   if (LANGS.includes(q)) {
@@ -31,6 +53,16 @@ function detect() {
     const s = localStorage.getItem(KEY);
     if (LANGS.includes(s)) return s;
   } catch { /* storage blocked */ }
+  try {
+    const a = localStorage.getItem(AUTO);
+    if (LANGS.includes(a)) return a;
+  } catch { /* storage blocked */ }
+  const c = await country();
+  if (c) {
+    const l = COUNTRY_LANG[c] || "en";
+    try { localStorage.setItem(AUTO, l); } catch { /* private mode */ }
+    return l;
+  }
   let tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { /* old browser */ }
   if (tz === "Asia/Baku") return "az";
@@ -41,7 +73,7 @@ function detect() {
   return "en";
 }
 
-export const LANG = detect();
+export const LANG = await detect();
 /** List separator inside a sentence (Chinese uses the full-width comma). */
 export const COMMA = LANG === "zh" ? "，" : ", ";
 /** Locale for upper-casing names: Azerbaijani and Turkish turn i into İ, English and Chinese names must not. */
