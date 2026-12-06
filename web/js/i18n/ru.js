@@ -220,6 +220,8 @@ export default {
  "Mənbələri aç": "Открыть источники",
  "Hər rəqəmin mənası və mənbəyi": "Что означает каждая цифра и откуда она",
  "Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data": "Страницы всех городов и районов, рейтинги и открытые данные",
+ "Sənaye, təhsil": "Промышленность, вузы",
+ "Sənaye parkları və universitetlər xəritədə": "Индустриальные парки и университеты на карте",
  "Rayonlar": "Районы",
  "Qat seç": "Выбрать слой",
  "Qatın legendi": "Легенда слоя",

@@ -17,6 +17,7 @@ export const LANG_NAME = { az: "Azərbaycanca", en: "English", tr: "Türkçe", z
 export const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru" };
 /** Index of the static pages (cities and districts) in each language. */
 export const PAGES_INDEX = { az: "/az/", en: "/en/", tr: "/tr/", zh: "/zh/", ru: "/ru/" };
+export const PAGES_LAYERS = { az: "/az/senaye-ve-tehsil/", en: "/en/industry-and-education/", tr: "/tr/sanayi-ve-egitim/", zh: "/zh/industry-and-education/", ru: "/ru/industry-and-education/" };
 const KEY = "cenpo.lang";
 
 function detect() {
