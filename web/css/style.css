@@ -348,6 +348,10 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 .legend .lg-unit { display: none; margin-top: 1px; color: var(--ink-dim); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lg-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 5px; color: var(--ink-dim); font-size: 10.5px; }
 .hib { font-weight: 600; }
+.lg-year { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.lg-year .lg-play { flex: none; width: 26px; height: 26px; font-size: 11px; }
+.lg-year .lg-yr { flex: 1; min-width: 0; accent-color: var(--gold-bright, #F55D1A); }
+.lg-year .lg-yl { flex: none; min-width: 3.2em; text-align: right; font: 600 13px "IBM Plex Mono", monospace; color: var(--gold-bright, #fff); }
 .lg-hint { margin-top: 4px; font-size: 10.5px; color: rgba(185,171,136,.75); font-style: italic; }
 .lg-hint.on { color: var(--gold-bright); font-style: normal; }
 /* A lens's caveat (lens.note), e.g. what a religion count does and does not measure. Shown everywhere, even on phones. */

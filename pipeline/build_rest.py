@@ -468,6 +468,20 @@ lenses.append({
 groups = ([{"id": "people", "name": "Əhali"}] + ([{"id": "prosperity", "name": "İqtisadiyyat"}] if ECON else [])
           + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı"), ("health", "Səhiyyə"), ("culture", "Mədəniyyət")) if any(l["group"] == g for l in lenses)]
           + [{"id": "land", "name": "Torpaq"}])
+# Time axis: only for lenses whose figure is DSK's own level or rate for each year (wage, unemployment, health rates), so a
+# past year needs no population estimate. Per-person lenses are CenPo calculations on the 2026 population and get no axis.
+SERIES_KEYS = {"wage": "wage", "unemployment": "unemployment", "doctors": "doctors", "nurses": "nurses", "beds": "beds"}
+if ECON:
+    for _l in lenses:
+        _k = SERIES_KEYS.get(_l["id"])
+        if not _k:
+            continue
+        _yrs = sorted({int(y) for e in ECON["units"].values() for y in (e.get(_k) or {})})
+        if len(_yrs) < 2:
+            continue
+        _l["series"] = {"years": _yrs, "units": {c: [(e.get(_k) or {}).get(y) for y in _yrs]
+                                                 for c, e in ECON["units"].items() if e.get(_k)}}
+        assert _l["series"]["units"], _l["id"]
 json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
           open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 

@@ -84,6 +84,62 @@ export function initLensDock(opts) {
   const legend = document.getElementById("legend");
   let active = null;
   let band = null;
+  // Time axis (lenses with `series`: DSK's own yearly levels or rates per unit). The selected year per lens, and a play timer.
+  const yearIdx = new Map();
+  let playTimer = null;
+  const stopPlay = () => { if (playTimer) { clearInterval(playTimer); playTimer = null; } };
+  const curYear = (l) => yearIdx.get(l.id) ?? l.series.years.length - 1;
+  function applyYear(l, yi) {
+    const s = l.series;
+    if (!l._v0) { l._v0 = l.values; l._u0 = l.unit; l._d0 = l.description; }
+    if (yi === s.years.length - 1) l.values = l._v0;
+    else {
+      const v = l._v0.slice();
+      for (const [code, cells] of w.cp.cellsOf) {
+        const x = s.units[code]?.[yi];
+        for (const c of cells) v[c] = x == null ? null : x;
+      }
+      l.values = v;
+    }
+    yearIdx.set(l.id, yi);
+    l._rev = yi; // part of the map cache key (main.js), so the map redraws for the new year
+    histCache.delete(l.id);
+    const yr = s.years[yi], last = yi === s.years.length - 1;
+    l.unit = l._u0.replace(/\b(19|20)\d\d\b/, String(yr));
+    opts.onBand(band);
+    const box = legend.querySelector(".lg-year");
+    if (!box) return;
+    box.querySelector(".lg-yl").textContent = String(yr);
+    box.querySelector(".lg-yr").value = String(yi);
+    const u = legend.querySelector(".lg-unit"); if (u) u.textContent = l.unit;
+    const d = legend.querySelector(".desc"); if (d) d.textContent = last ? l._d0 : yearNote(l, yr);
+    drawHist();
+  }
+  const yearNote = (l, yr) => t("{year}: şkala bütün illər üçün eynidir, ona görə rənglər illər arasında müqayisə olunur.", { year: yr })
+    + (l.id === "wage" ? " " + t("Əmək haqqı nominaldır: qiymət dəyişməsi nəzərə alınmayıb.") : "");
+  function yearRow(l) {
+    const yi = curYear(l), n = l.series.years.length;
+    return `<div class="lg-year"><button class="icon-btn lg-play" aria-label="${esc(t("Zamanı oynat"))}" title="${esc(t("Zamanı oynat"))}">▶</button>
+      <input class="lg-yr" type="range" min="0" max="${n - 1}" step="1" value="${yi}" aria-label="${esc(t("İl"))}">
+      <span class="lg-yl" aria-live="polite">${l.series.years[yi]}</span></div>`;
+  }
+  function wireYear(l) {
+    const box = legend.querySelector(".lg-year");
+    if (!box) return;
+    const n = l.series.years.length;
+    box.querySelector(".lg-yr").oninput = (e) => { stopPlay(); box.querySelector(".lg-play").textContent = "▶"; applyYear(l, +e.target.value); };
+    box.querySelector(".lg-play").onclick = (e) => {
+      if (playTimer) { stopPlay(); e.currentTarget.textContent = "▶"; return; }
+      let yi = curYear(l) >= n - 1 ? -1 : curYear(l);
+      e.currentTarget.textContent = "⏸";
+      const tick = () => {
+        yi += 1; applyYear(l, yi);
+        if (yi >= n - 1) { stopPlay(); const b = legend.querySelector(".lg-play"); if (b) b.textContent = "▶"; }
+      };
+      tick(); playTimer = setInterval(tick, 900);
+    };
+    if (curYear(l) !== n - 1) { const d = legend.querySelector(".desc"); if (d) d.textContent = yearNote(l, l.series.years[curYear(l)]); }
+  }
   let recent = (loadRecent() || DEFAULT_RECENT).filter((id) => byId.has(id));
   for (const l of lenses) if (recent.length < 3 && !recent.includes(l.id)) recent.push(l.id);
   recent = recent.slice(0, 3);
@@ -280,6 +336,7 @@ export function initLensDock(opts) {
 
   let legendExpanded = false;
   function renderLegend() {
+    stopPlay();
     if (!active) {
       legend.hidden = true;
       legend.innerHTML = "";
@@ -300,6 +357,7 @@ export function initLensDock(opts) {
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="${esc(t("Legendi tam göstər"))}" title="${esc(t("Ətraflı"))}">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="${esc(t("Qatı bağla (relyefə qayıt)"))}" title="${esc(t("Relyefə qayıt"))}">${icon("close", "✕", { size: 11 })}</button></div>
       <div class="desc">${esc(l.description || l.unit || "")}</div>
+      ${l.series ? yearRow(l) : ""}
       ${noteHtml(l)}
       <div class="lg-scale" role="slider" tabindex="0" aria-label="${esc(l.name)}: ${esc(t("qiymət aralığını seçin. Üzərinə gətirin və ya sürüşdürün; oxlar aralığı dəyişir, Escape təmizləyir."))}"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -318,6 +376,7 @@ export function initLensDock(opts) {
       renderLegend();
     };
     wireScale(legend.querySelector(".lg-scale"));
+    if (l.series) wireYear(l);
     drawHist();
   }
 
