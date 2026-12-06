@@ -141,11 +141,10 @@
    "type": "decree",
    "az": "\"Araz Vadisi İqtisadi Zonası\" Sənaye Parkının yaradılması haqqında Azərbaycan Respublikası Prezidentinin Fərmanı",
    "en": "Presidential Decree on the creation of the Araz Valley Economic Zone Industrial Park",
-   "number": null,
+   "number": "1453",
    "date": "2021-10-04",
-   "status": "unchecked",
-   "url": "https://www.taxes.gov.az/az/post/1571",
-   "source": "ministry"
+   "status": "inforce",
+   "url": "https://e-qanun.az/framework/48328"
   },
   {
    "id": "personal",
@@ -186,11 +185,10 @@
    "type": "order",
    "az": "Azərbaycan Respublikasının 2025–2028-ci illər üçün süni intellekt Strategiyası (Prezident Sərəncamı ilə təsdiq edilib)",
    "en": "Artificial Intelligence Strategy of Azerbaijan for 2025–2028 (approved by Presidential Order)",
-   "number": null,
+   "number": "530",
    "date": "2025-03-19",
-   "status": "unchecked",
-   "url": "https://mincom.gov.az/storage/pages/3533/azerbaycan-respublikasinin-2025-2028-ci-iller-ucun-suni-intellekt-strategiyasinin-tesdiq-edilmesi-haqqinda.pdf",
-   "source": "ministry"
+   "status": "inforce",
+   "url": "https://e-qanun.az/framework/59218"
   },
   {
    "id": "ppp",
