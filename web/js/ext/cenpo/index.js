@@ -226,10 +226,12 @@ export function install(app) {
         ? esc(t("Sərhədlər: {src}.", { src: bnd.short || bnd.publisher || t("rəsmi mənbə") }))
         : esc(t("Sərhədlər rəsmi deyil; 2023-də bərpa olunan Ağdərə rayonu hələ çəkilməyib."))}</span>
       <button class="icon-btn" aria-label="${esc(t("Bildirişi bağla"))}" title="${esc(t("Bağla"))}">✕</button>`;
-    el.querySelector("button").onclick = () => {
+    const dismiss = () => {
       el.remove();
       try { localStorage.setItem(KEY, "1"); } catch { /* fine */ }
     };
+    el.querySelector("button").onclick = dismiss;
     document.body.appendChild(el);
+    setTimeout(() => { if (el.isConnected) dismiss(); }, 9000); // read once, then out of the way
   }
 }

@@ -85,6 +85,7 @@ export function initLensDock(opts) {
   let active = null;
   let band = null;
   // Time axis (lenses with `series`: DSK's own yearly levels or rates per unit). The selected year per lens, and a play timer.
+  const pickerOpen = new Set(); // groups the person opened in the picker
   const yearIdx = new Map();
   let playTimer = null;
   const stopPlay = () => { if (playTimer) { clearInterval(playTimer); playTimer = null; } };
@@ -175,8 +176,13 @@ export function initLensDock(opts) {
         <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
         ${l.ramp ? `<i class="lp-ramp" style="background:linear-gradient(90deg, ${rampStops(l)})"></i>` : `<i class="lp-ramp terrain"></i>`}
       </button>`;
-    const sec = (g, items) => !items.length ? "" : `<section class="lp-group"><h4>${icon(g.icon || `g-${g.id}`, "", { size: 14 })}${esc(g.name)}</h4>
-        <div class="lp-tiles">${items.map(tile).join("")}</div></section>`;
+    // One group open at a time would hide too much; the base map and the group of the active lens start open, the rest folded.
+    const sec = (g, items) => {
+      if (!items.length) return "";
+      const open = pickerOpen.has(g.id) || g.id === "base" || items.some(isActive);
+      return `<details class="lp-group" data-g="${esc(g.id)}" ${open ? "open" : ""}><summary><h4>${icon(g.icon || `g-${g.id}`, "", { size: 14 })}${esc(g.name)}</h4></summary>
+        <div class="lp-tiles">${items.map(tile).join("")}</div></details>`;
+    };
     picker.innerHTML = `<div class="lp-head"><span>${esc(t("Qat seçin"))}</span><button class="icon-btn lp-close" aria-label="${esc(t("Qat seçimini bağla"))}">${icon("close", "✕", { size: 12 })}</button></div>
       <div class="lp-body">
       ${sec({ id: "base", name: t("Əsas xəritə"), icon: "terrain" }, [TERRAIN])}
@@ -208,8 +214,12 @@ export function initLensDock(opts) {
   document.addEventListener("pointerdown", (e) => {
     if (!picker.hidden && !picker.contains(e.target) && !moreBtn.contains(e.target)) closePicker(false);
   });
+  picker.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (d.matches?.("details.lp-group")) d.open ? pickerOpen.add(d.dataset.g) : pickerOpen.delete(d.dataset.g);
+  }, true);
   picker.addEventListener("keydown", (e) => {
-    const tiles = [...picker.querySelectorAll(".lp-tile")];
+    const tiles = [...picker.querySelectorAll("details[open] .lp-tile")];
     const i = tiles.indexOf(document.activeElement);
     if (i < 0) return;
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
