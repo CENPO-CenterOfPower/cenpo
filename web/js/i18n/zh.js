@@ -147,6 +147,8 @@ export default {
  "{name} qatı": "“{name}”图层",
  "{year}: şkala bütün illər üçün eynidir, ona görə rənglər illər arasında müqayisə olunur.": "{year}年：各年份使用同一色标，因此颜色可以跨年份比较。",
  "Əmək haqqı nominaldır: qiymət dəyişməsi nəzərə alınmayıb.": "工资为名义工资，未剔除价格变动。",
+ "Səhv var?": "发现错误？",
+ "Rəqəmdə səhv görürsünüzsə, açıq forma ilə bildirin": "如果数字看起来有误，请通过公开表单报告",
  "Zamanı oynat": "按年份播放",
  "İl": "年份",
  "{name} (əsas xəritə)": "{name}（底图）",

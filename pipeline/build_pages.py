@@ -3145,6 +3145,37 @@ DATA_PAGE = {
 }
 
 
+FIX = {
+    "az": dict(fix_h="Dəqiqlik və düzəlişlər", fix=[
+        "<strong>Rəsmi</strong> etiketi DSK-nın rəqəminin dəyişdirilmədən götürüldüyünü, <strong>təxmin</strong> etiketi isə CenPo-nun hesabladığını (məsələn, adambaşına) bildirir.",
+        "Hər qatın altında mənbə və data tarixi yazılır. Xam fayllar sha256 ilə saxlanır, hər dəyişiklik açıq tarixçədə və avtomatik testlərdən keçir.",
+        "Səhv görsəniz, xəritədə qatın altındakı <em>Səhv var?</em> keçidi ilə açıq forma açılır: rəqəmi rəsmi mənbə ilə yoxlayıb düzəldirik."],
+        fix_link="Tarixçə və bildirişlər"),
+    "en": dict(fix_h="Accuracy and corrections", fix=[
+        "The <strong>official</strong> tag means DSK's figure is used unchanged; the <strong>estimate</strong> tag means CenPo calculated it (for example per person).",
+        "Under every map layer the source and the data date are written. Raw files are kept with sha256, and every change is in a public history and passes automatic tests.",
+        "If you see a mistake, the <em>Spot an error?</em> link under the layer on the map opens a public form: we check the figure against the official source and correct it."],
+        fix_link="History and reports"),
+    "tr": dict(fix_h="Doğruluk ve düzeltmeler", fix=[
+        "<strong>Resmî</strong> etiketi DSK'nın rakamının değiştirilmeden alındığını, <strong>tahmin</strong> etiketi ise CenPo'nun hesapladığını (örneğin kişi başına) gösterir.",
+        "Her katmanın altında kaynak ve veri tarihi yazılır. Ham dosyalar sha256 ile saklanır, her değişiklik açık bir geçmişte yer alır ve otomatik testlerden geçer.",
+        "Bir hata görürseniz, haritada katmanın altındaki <em>Hata mı var?</em> bağlantısı açık bir form açar: rakamı resmî kaynakla kontrol edip düzeltiriz."],
+        fix_link="Geçmiş ve bildirimler"),
+    "zh": dict(fix_h="准确性与更正", fix=[
+        "<strong>官方</strong>标签表示直接采用 DSK 的数字；<strong>估算</strong>标签表示由 CenPo 计算（例如人均值）。",
+        "每个图层下方都写明来源和数据日期。原始文件附 sha256 保存，每次修改都有公开记录并通过自动测试。",
+        "如发现错误，地图上图层下方的<em>发现错误？</em>链接会打开公开表单：我们会对照官方来源核实并更正。"],
+        fix_link="历史与报告"),
+    "ru": dict(fix_h="Точность и исправления", fix=[
+        "Метка <strong>официально</strong> означает, что цифра DSK взята без изменений; метка <strong>оценка</strong> — что её рассчитал CenPo (например, на душу населения).",
+        "Под каждым слоем карты указаны источник и дата данных. Исходные файлы хранятся с sha256, каждое изменение остаётся в открытой истории и проходит автоматические тесты.",
+        "Если вы видите ошибку, ссылка <em>Ошибка?</em> под слоем на карте открывает открытую форму: мы сверим цифру с официальным источником и исправим."],
+        fix_link="История и сообщения"),
+}
+for _l in LANGS:
+    DATA_PAGE[_l].update(FIX[_l])
+
+
 def data_page(lang):
     t = T[lang]
     alts = {l: PATHS[l]["data"] for l in LANGS}
@@ -3163,6 +3194,8 @@ def data_page(lang):
 <pre>claude mcp add --transport http cenpo https://cenpo.com/mcp</pre></section>
 <section><h2>{D['method_h']}</h2><p>{esc(method)}</p>
 <p>{D['details']}: <a href="https://github.com/CENPO-CenterOfPower/cenpo/blob/main/DATA-SOURCES.md">DATA-SOURCES.md</a>.</p></section>
+<section><h2>{D['fix_h']}</h2><ul>{"".join(f"<li>{x}</li>" for x in D['fix'])}</ul>
+<p><a href="https://github.com/CENPO-CenterOfPower/cenpo/commits/main">{D['fix_link']}</a> · <a href="https://github.com/CENPO-CenterOfPower/cenpo/issues?q=label%3Adata">label: data</a></p></section>
 <section><h2>{D['cite_h']}</h2><pre>{esc(D['cite'])}</pre></section>"""
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "@id": SITE + "/en/data/#dataset",
               "name": "CenPo: official statistics of Azerbaijan's cities, districts and economic regions",

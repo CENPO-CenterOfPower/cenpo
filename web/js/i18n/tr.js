@@ -147,6 +147,8 @@ export default {
  "{name} qatı": "{name} katmanı",
  "{year}: şkala bütün illər üçün eynidir, ona görə rənglər illər arasında müqayisə olunur.": "{year}: ölçek tüm yıllar için aynıdır, bu yüzden renkler yıllar arasında karşılaştırılabilir.",
  "Əmək haqqı nominaldır: qiymət dəyişməsi nəzərə alınmayıb.": "Ücretler nominaldir: fiyat değişimi dikkate alınmamıştır.",
+ "Səhv var?": "Hata mı var?",
+ "Rəqəmdə səhv görürsünüzsə, açıq forma ilə bildirin": "Bir rakam yanlış görünüyorsa, açık form ile bildirin",
  "Zamanı oynat": "Yılları oynat",
  "İl": "Yıl",
  "{name} (əsas xəritə)": "{name} (temel harita)",

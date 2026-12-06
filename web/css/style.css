@@ -356,6 +356,8 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 .lg-year .lg-play { flex: none; width: 26px; height: 26px; font-size: 11px; }
 .lg-year .lg-yr { flex: 1; min-width: 0; accent-color: var(--gold-bright, #F55D1A); }
 .lg-year .lg-yl { flex: none; min-width: 3.2em; text-align: right; font: 600 13px "IBM Plex Mono", monospace; color: var(--gold-bright, #fff); }
+.lg-err { margin-left: 6px; font-size: 10.5px; color: var(--gold); text-decoration: underline dotted; white-space: nowrap; }
+.lg-err:hover { color: var(--gold-bright); }
 .lg-hint { margin-top: 4px; font-size: 10.5px; color: rgba(185,171,136,.75); font-style: italic; }
 .lg-hint.on { color: var(--gold-bright); font-style: normal; }
 /* A lens's caveat (lens.note), e.g. what a religion count does and does not measure. Shown everywhere, even on phones. */

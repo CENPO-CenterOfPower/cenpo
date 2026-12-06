@@ -266,6 +266,12 @@ export function initLensDock(opts) {
     return h;
   }
 
+  // "Report an error": opens a prefilled public GitHub form; nothing is sent from here and no personal data goes in the link.
+  const ISSUES = "https://github.com/CENPO-CenterOfPower/cenpo/issues/new";
+  function errorLink(lens) {
+    const q = new URLSearchParams({ template: "data-error.yml", title: `${lens.name}: `, where: location.href, lens: lens.id || "" });
+    return `<a class="lg-err" href="${esc(ISSUES + "?" + q)}" target="_blank" rel="noopener" title="${esc(t("Rəqəmdə səhv görürsünüzsə, açıq forma ilə bildirin"))}">${esc(t("Səhv var?"))}</a>`;
+  }
   function sourceLine(lens) {
     const src = sources.find((s) => s.id === lens.source);
     const name = src ? src.publisher && src.title.length > 44 ? src.publisher : src.title : lens.source;
@@ -311,7 +317,7 @@ export function initLensDock(opts) {
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="${esc(l.name)}: ${esc(t("yalnız birini göstərmək üçün klikləyin"))}">${sw}</div>
-      <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
+      <div class="lg-meta"><span class="src">${sourceLine(l)}</span> ${errorLink(l)}</div>
       <div class="lg-hint" aria-live="polite">${esc(t("Yalnız birini göstərmək üçün klikləyin"))}</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);
@@ -376,7 +382,7 @@ export function initLensDock(opts) {
       </div>
       <div class="ticks">${ticks}</div>
       ${l.unit ? `<div class="lg-unit">${esc(l.unit)}</div>` : ""}
-      <div class="lg-meta">${hib}<span class="src">${esc(t("Mənbə"))}: ${sourceLine(l)}</span></div>
+      <div class="lg-meta">${hib}<span class="src">${esc(t("Mənbə"))}: ${sourceLine(l)}</span> ${errorLink(l)}</div>
       <div class="lg-hint" aria-live="polite">${esc(t("Yalnız o aralığı göstərmək üçün şkalanın üzərinə gətirin və ya sürüşdürün"))}</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);

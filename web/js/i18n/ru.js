@@ -147,6 +147,8 @@ export default {
  "{name} qatı": "Слой «{name}»",
  "{year}: şkala bütün illər üçün eynidir, ona görə rənglər illər arasında müqayisə olunur.": "{year}: шкала одинакова для всех лет, поэтому цвета можно сравнивать между годами.",
  "Əmək haqqı nominaldır: qiymət dəyişməsi nəzərə alınmayıb.": "Зарплата номинальная: изменение цен не учтено.",
+ "Səhv var?": "Ошибка?",
+ "Rəqəmdə səhv görürsünüzsə, açıq forma ilə bildirin": "Если цифра кажется неверной, сообщите через открытую форму",
  "Zamanı oynat": "Проиграть по годам",
  "İl": "Год",
  "{name} (əsas xəritə)": "{name} (основная карта)",
