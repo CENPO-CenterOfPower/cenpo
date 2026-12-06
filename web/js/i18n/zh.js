@@ -220,6 +220,8 @@ export default {
  "Mənbələri aç": "打开来源",
  "Hər rəqəmin mənası və mənbəyi": "每个数字的含义与来源",
  "Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data": "所有城市和区的页面、排名与开放数据",
+ "Sənaye, təhsil": "产业与教育",
+ "Sənaye parkları və universitetlər xəritədə": "产业园区和大学地图",
  "Rayonlar": "各区",
  "Qat seç": "选择图层",
  "Qatın legendi": "图层图例",

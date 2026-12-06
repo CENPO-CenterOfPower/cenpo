@@ -689,3 +689,6 @@ html:lang(zh) {
   .yields::-webkit-scrollbar { display: none; }
   .yields.clipped { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
 }
+
+/* CenPo: the industry and education link is hidden on narrow screens (the header has no room); the /az/ pages carry it in their menu. */
+@media (max-width: 900px) { #btn-layers { display: none; } }

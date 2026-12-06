@@ -19,7 +19,7 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
-import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, t, setLang, localizeData, localizeDocument } from "./i18n.js";
+import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -753,6 +753,8 @@ async function main() {
   // all of them, and picking one reloads the map with ?lang=, same view.
   const pagesBtn = document.getElementById("btn-pages");
   if (pagesBtn) pagesBtn.href = PAGES_INDEX[LANG];
+  const layersBtn = document.getElementById("btn-layers");
+  if (layersBtn) layersBtn.href = PAGES_LAYERS[LANG];
   initLangMenu(document.getElementById("btn-lang"), document.getElementById("lang-pop"), () => url.flush?.());
 
   const search = initSearch({

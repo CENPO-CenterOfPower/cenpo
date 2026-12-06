@@ -220,6 +220,8 @@ export default {
  "Mənbələri aç": "Kaynakları aç",
  "Hər rəqəmin mənası və mənbəyi": "Her rakamın anlamı ve kaynağı",
  "Bütün şəhər və rayonların səhifələri, sıralamalar və açıq data": "Tüm şehir ve rayonların sayfaları, sıralamalar ve açık veri",
+ "Sənaye, təhsil": "Sanayi, eğitim",
+ "Sənaye parkları və universitetlər xəritədə": "Sanayi parkları ve üniversiteler haritada",
  "Rayonlar": "Rayonlar",
  "Qat seç": "Katman seç",
  "Qatın legendi": "Katman lejantı",
