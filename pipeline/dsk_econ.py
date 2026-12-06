@@ -50,6 +50,15 @@ FILES = {
     "pupils": ("DT_AC_127_T002.csv", "DT_AC_127",
                "Ərazilər üzrə ümumi təhsil müəssisələrində təhsilalanların sayı, nəfər, tədris ilinin əvvəlinə (2024–2025; cədvəl DT_AC_127, T002)"),
 }
+# Not in the open data API: DSK's yearbook "The Agriculture of Azerbaijan" (2025 edition, PDF), table 2.2 "Gross output of
+# agriculture, actual prices, thousand manats", 2023–2024. The three columns were copied from the PDF into these CSVs
+# (pipeline/ag_from_pdf.md says how) and are checked against the table's own totals. Kept apart from FILES: they have no API URL.
+AGRI_PDF = "https://www.stat.gov.az/menu/6/statistical_yearbooks/source/agriculture_2025.pdf"
+EXTRA_FILES = {
+    "agri": "AGRI_2025_T2.2_total.csv",
+    "crop": "AGRI_2025_T2.2_crop.csv",
+    "livestock": "AGRI_2025_T2.2_livestock.csv",
+}
 KEYS = list(FILES)
 TABLES = {k: v[1] for k, v in FILES.items()}
 TITLES = {v[1]: v[2] for v in FILES.values()}
@@ -117,15 +126,18 @@ def load(raw_dir: Path):
     api = Path(raw_dir) / "api"
     if not all((api / FILES[k][0]).exists() for k in ("wage", "unemployment")):
         return None
-    out = {"nation": {}, "regions": {}, "units": {}, "files": [], "keys": [], "years": set(), "unmatched": []}
-    for key, (fname, _, _) in FILES.items():
+    out = {"nation": {}, "regions": {}, "units": {}, "files": [], "keys": [], "years": set(), "unmatched": [],
+           "extra_keys": [], "extra_files": []}
+    sources = [(k, v[0], False) for k, v in FILES.items()] + [(k, f, True) for k, f in EXTRA_FILES.items()]
+    for key, fname, extra in sources:
         path = api / fname
         if not path.exists():
             continue
-        out["files"].append(path)
-        out["keys"].append(key)
+        out["extra_files" if extra else "files"].append(path)
+        out["extra_keys" if extra else "keys"].append(key)
         for name, series in read_table(path):
-            out["years"].update(series)
+            if not extra:
+                out["years"].update(series)
             targets = match(name)
             if not targets:
                 out["unmatched"].append(f"{fname}: {name}")
@@ -139,7 +151,7 @@ def load(raw_dir: Path):
         if u[3] != "02":
             continue
         slot = out["units"].setdefault(u[0], {})
-        for key in out["keys"]:
+        for key in out["keys"] + out["extra_keys"]:
             if not slot.get(key):
                 slot[key] = nmr.get(key, {})
                 slot["scope"] = "nmr"

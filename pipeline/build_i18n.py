@@ -341,6 +341,98 @@ def lens_texts(lens, lang):
                     + f"颜色覆盖各城市和区的第5至95百分位（{rng}）"
                     + (f"；更高的（{ov}）以最末端的颜色绘制。" if over else "。"))
         return dict(name=name, unit=unit, description=desc, note=NMR[lang] + pc_note(lang))
+    if lid in ("agri", "cropshare"):
+        AY = lens["year"]
+        GAP = {"az": "DSK Xankəndi üçün kənd təsərrüfatı rəqəmi vermir; Ağdərə üçün 2023-cü il rəqəmi yoxdur, 2024-cü il rəqəmi var.",
+               "en": "DSK gives no agriculture figure for Khankandi; for Aghdara there is no 2023 figure, only 2024.",
+               "tr": "DSK Xankəndi için tarım rakamı vermez; Ağdərə için 2023 rakamı yoktur, yalnızca 2024 vardır.",
+               "zh": "DSK 未公布 Khankandi 的农业数字；Aghdara 没有2023年的数字，只有2024年。",
+               "ru": "По Ханкенди DSK не приводит данные по сельскому хозяйству; по Агдере нет цифры за 2023 год, есть только за 2024-й."}[lang]
+        if lid == "agri":
+            nat_v = ne.get("agri_pc")
+            _ua = [(u.get("econ") or {}).get("agri") for u in P.UNITS]
+            ua = round((1 - sum(v for v in _ua if v) / ne["agri"]) * 100, 1)
+            uas = {"az": f"{ua:.1f}".replace(".", ","), "en": f"{ua:.1f}", "tr": f"{ua:.1f}".replace(".", ","),
+                   "zh": f"{ua:.1f}", "ru": f"{ua:.1f}".replace(".", ",")}[lang]
+            rng = f"{n(round(lo), lang)}–{n(round(hi), lang)} ₼"
+            ov = names(above("agri_pc", hi), lang)
+            T = {
+                "az": ("Adambaşına kənd təsərrüfatı məhsulu", f"₼ ildə, {AY}"),
+                "en": ("Agricultural output per person", f"₼ a year, {AY}"),
+                "tr": ("Kişi başına tarımsal üretim", f"₼ yıllık, {AY}"),
+                "zh": ("人均农业产值", f"₼/年, {AY}年"),
+                "ru": ("Сельскохозяйственная продукция на душу населения", f"₼ в год, {AY}"),
+            }[lang]
+            src = {"az": "DSK-nın kənd təsərrüfatı ümumi məhsulu cəmi (faktiki qiymətlərlə; \"Azərbaycanın kənd təsərrüfatı\" məcmuəsi, 2025, cədvəl 2.2)",
+                   "en": "DSK's gross agricultural output total (actual prices; yearbook \"The Agriculture of Azerbaijan\", 2025, table 2.2)",
+                   "tr": "DSK'nın tarımsal brüt üretim toplamı (cari fiyatlarla; \"Azərbaycanın kənd təsərrüfatı\" yıllığı, 2025, tablo 2.2)",
+                   "zh": "DSK 的农业总产值（现价；《阿塞拜疆农业》统计年鉴2025，表2.2）",
+                   "ru": "итог валовой продукции сельского хозяйства по DSK (в фактических ценах; сборник «Сельское хозяйство Азербайджана», 2025, таблица 2.2)"}[lang]
+            if lang == "az":
+                desc = (f"Kənd təsərrüfatının ümumi məhsulu (bitkiçilik və heyvandarlıq) adambaşına, {AY}, manatla. CenPo hesablamasıdır: {src} ÷ DSK-nın əhalisi ({d}); "
+                        "DSK-nın açıq datasında şəhər və rayonlar üzrə adambaşına rəqəm yoxdur."
+                        + (f" Ölkə üzrə {n(round(nat_v), lang)} ₼." if nat_v else "")
+                        + f" Ölkə rəqəminə şəhər və rayonlara aid edilməyən məhsul da daxildir (təxminən {uas} faiz); ona görə şəhər və rayonların cəmi ölkə cəmindən azdır."
+                        " Bakı və şəhərlərdə rəqəm kiçikdir, çünki əhali çoxdur, torpaq azdır; şkala loqarifmikdir."
+                        + f" Rənglər şəhər və rayonların 5–95 faizil aralığını ({rng}) əhatə edir"
+                        + (f"; daha yüksək olanlar ({ov}) son rənglə çəkilir." if ov else "."))
+            elif lang == "en":
+                desc = (f"Gross agricultural output (crops and livestock) per person, {AY}, in manat. A CenPo calculation: {src} ÷ DSK's population ({d}); "
+                        "DSK's open data has no per-person figures by city and district."
+                        + (f" National: {n(round(nat_v), lang)} ₼." if nat_v else "")
+                        + f" The national figure includes output not attributed to any city or district (about {uas}%), so the cities and districts add up to less than the national total."
+                        " The figure is small in Baku and the cities because there are many people and little farmland; the scale is logarithmic."
+                        + f" The colours span the 5th–95th percentile of cities and districts ({rng})"
+                        + (f"; higher ones ({ov}) are drawn in the end colour." if ov else "."))
+            elif lang == "tr":
+                desc = (f"Tarımsal brüt üretim (bitkisel ve hayvansal) kişi başına, {AY}, manat olarak. CenPo hesaplamasıdır: {src} ÷ DSK'nın nüfusu ({d}); "
+                        "DSK'nın açık verisinde şehir ve rayon bazında kişi başına rakam yoktur."
+                        + (f" Ülke geneli {n(round(nat_v), lang)} ₼." if nat_v else "")
+                        + f" Ülke rakamına şehir ve rayonlara atfedilmeyen üretim de dahildir (yaklaşık %{uas}); bu yüzden şehir ve rayonların toplamı ülke toplamından azdır."
+                        " Bakü ve şehirlerde rakam küçüktür, çünkü nüfus çok, tarım arazisi azdır; ölçek logaritmiktir."
+                        + f" Renkler şehir ve rayonların %5–95 yüzdelik aralığını ({rng}) kapsar"
+                        + (f"; daha yüksek olanlar ({ov}) uç renkle çizilir." if ov else "."))
+            elif lang == "ru":
+                desc = (f"Валовая продукция сельского хозяйства (растениеводство и животноводство) на душу населения, {AY}\u00a0г., в манатах. Расчёт CenPo: {src} ÷ население по DSK (на {d}); "
+                        "в открытых данных DSK нет показателей на душу населения по городам и районам."
+                        + (f" По стране — {n(round(nat_v), lang)} ₼." if nat_v else "")
+                        + f" В показатель по стране входит продукция, не отнесённая ни к одному городу или району (около {uas}%), поэтому сумма по городам и районам меньше итога по стране."
+                        " В Баку и городах показатель мал, потому что много людей и мало земли; шкала логарифмическая."
+                        + f" Цвета охватывают диапазон от 5-го до 95-го процентиля городов и районов ({rng})"
+                        + (f"; более высокие значения ({ov}) рисуются крайним цветом." if ov else "."))
+            else:
+                desc = (f"人均农业总产值（种植业和畜牧业），{AY}年，单位为马纳特。CenPo 的计算：{src} ÷ DSK 的人口（{d}）；DSK 开放数据中没有按城市和区划分的人均数字。"
+                        + (f"全国为{n(round(nat_v), lang)} ₼。" if nat_v else "")
+                        + f"全国数字包含未归属于任何城市或区的产值（约{uas}%），因此各城市和区之和小于全国总数。巴库和城市的数字较小，因为人口多、农地少；色标为对数刻度。"
+                        + f"颜色覆盖各城市和区的第5至95百分位（{rng}）"
+                        + (f"；更高的（{ov}）以最末端的颜色绘制。" if ov else "。"))
+            return dict(name=T[0], unit=T[1], description=desc, note=GAP + pc_note(lang))
+        nat_c = round(ne["crop"] / ne["agri"] * 100, 1)
+        nc = {"az": f"{nat_c:.1f}".replace(".", ","), "en": f"{nat_c:.1f}", "tr": f"{nat_c:.1f}".replace(".", ","),
+              "zh": f"{nat_c:.1f}", "ru": f"{nat_c:.1f}".replace(".", ",")}[lang]
+        T = {
+            "az": ("Bitkiçiliyin payı", f"%, {AY}",
+                   f"Kənd təsərrüfatının ümumi məhsulunda bitkiçiliyin payı, {AY}, faizlə; qalanı heyvandarlıqdır. CenPo hesablamasıdır: "
+                   "DSK-nın bitkiçilik məhsulu ÷ ümumi məhsul (\"Azərbaycanın kənd təsərrüfatı\" məcmuəsi, 2025, cədvəl 2.2); "
+                   f"hər iki rəqəm DSK-nındır. Ölkə üzrə {nc}%. Rənglər şəhər və rayonların 5–95 faizil aralığını ({lo}–{hi}%) əhatə edir."),
+            "en": ("Crop share of agriculture", f"%, {AY}",
+                   f"Crop farming's share of gross agricultural output, {AY}, in percent; the rest is livestock. A CenPo calculation: "
+                   "DSK's crop output ÷ total output (yearbook \"The Agriculture of Azerbaijan\", 2025, table 2.2); both figures are DSK's. "
+                   f"National: {nc}%. The colours span the 5th–95th percentile of cities and districts ({lo}–{hi}%)."),
+            "tr": ("Bitkisel üretimin payı", f"%, {AY}",
+                   f"Tarımsal brüt üretimde bitkisel üretimin payı, {AY}, yüzde olarak; kalanı hayvancılıktır. CenPo hesaplamasıdır: "
+                   "DSK'nın bitkisel üretimi ÷ toplam üretim (\"Azərbaycanın kənd təsərrüfatı\" yıllığı, 2025, tablo 2.2); "
+                   f"her iki rakam da DSK'nındır. Ülke geneli %{nc}. Renkler şehir ve rayonların %5–95 yüzdelik aralığını (%{lo}–{hi}) kapsar."),
+            "zh": ("种植业占比", f"%, {AY}年",
+                   f"种植业在农业总产值中的占比，{AY}年，百分比；其余为畜牧业。CenPo 的计算：DSK 的种植业产值 ÷ 总产值"
+                   "（《阿塞拜疆农业》统计年鉴2025，表2.2）；两个数字均来自 DSK。"
+                   f"全国为{nc}%。颜色覆盖各城市和区的第5至95百分位（{lo}–{hi}%）。"),
+            "ru": ("Доля растениеводства", f"%, {AY}",
+                   f"Доля растениеводства в валовой продукции сельского хозяйства, {AY}\u00a0г., в процентах; остальное — животноводство. Расчёт CenPo: "
+                   "продукция растениеводства по DSK ÷ валовая продукция (сборник «Сельское хозяйство Азербайджана», 2025, таблица 2.2); "
+                   f"обе цифры — DSK. По стране — {nc}%. Цвета охватывают диапазон от 5-го до 95-го процентиля городов и районов ({lo}–{hi}%)."),
+        }[lang]
+        return dict(name=T[0], unit=T[1], description=T[2], note=GAP)
     if lid == "elev":
         return {
             "az": dict(name="Hündürlük", unit="m",
@@ -364,7 +456,8 @@ def lens_texts(lens, lang):
 
 GROUPS = {"people": ("Population", "Nüfus", "人口", "Население"), "prosperity": ("Economy", "Ekonomi", "经济", "Экономика"),
           "land": ("Land", "Arazi", "地形", "Территория"),
-          "industry": ("Industry", "Sanayi", "工业", "Промышленность"), "knowledge": ("Education", "Eğitim", "教育", "Образование")}
+          "industry": ("Industry", "Sanayi", "工业", "Промышленность"), "knowledge": ("Education", "Eğitim", "教育", "Образование"),
+          "agri": ("Agriculture", "Tarım", "农业", "Сельское хозяйство")}
 
 # ---------------------------------------------------------------------------------------------------------------------
 # terrain tables (world.json), by id; rivers by name
@@ -500,6 +593,20 @@ def source_texts(s, i):
                  "DSK'nın açık veri API'sinden: DT_AB_080 — ekonomik bölgeler ve idari-bölgesel birimler bazında ortalama aylık nominal ücret, manat (2015–2025); DT_AB_076 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun işsizlik oranı, yüzde (2015–2025); DT_BA_362 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun gelirleri, bin manat (2015–2025 alındı); DT_BG_025 — ekonomik bölgeler ve idari-bölgesel birimler bazında perakende ticaret hacmi, bin manat (2015–2025 alındı); DT_BE_039…DT_BE_118 — bölgelere göre sabit sermaye yatırımları ve inşaat işlerinin değeri, 80 tablo; alınan kalem 002001: yatırımlar, bin manat (2016–2025). API'nin JSON yanıtı rakamlar değiştirilmeden CSV'ye dönüştürüldü: her DSK kalemi bir satırdır (ad ve yıllara göre değer); yatırım için her bölgenin tablosundan bir satır. Naxçıvan Özerk Cumhuriyeti yalnızca toplam rakamla verilir. Sanayi ve eğitim tabloları (06.12.2026'da indirildi): DT_BC_019 — ekonomik bölgeler ve idari-bölgesel birimler bazında sanayi üretimi (iş ve hizmetler), bin manat (2022–2025); DT_BC_018 — faaliyet gösteren sanayi işletmeleri, adet (2022–2025); DT_AC_127 (T002) — bölgelere göre genel eğitimdeki öğrenciler, kişi, öğretim yılı başında (2024–2025).",
                  "来自 DSK 开放数据 API：DT_AB_080 — 按经济区和行政区划单位的月均名义工资，马纳特（2015–2025）；DT_AB_076 — 按经济区和行政区划单位的人口失业率，百分比（2015–2025）；DT_BA_362 — 按经济区和行政区划单位的居民收入，千马纳特（采用2015–2025）；DT_BG_025 — 按经济区和行政区划单位的零售贸易额，千马纳特（采用2015–2025）；DT_BE_039…DT_BE_118 — 按地区的固定资产投资和建筑工程价值，共80张表；采用项目002001：投资，千马纳特（2016–2025）。API 的 JSON 响应已转换为 CSV，数字未作改动：每个 DSK 项目一行（名称及各年数值）；投资取每个地区表中的一行。纳希切万自治共和国只有总数。工业和教育表（2026年12月6日下载）：DT_BC_019 — 按经济区和行政区划单位的工业产值（工作和服务），千马纳特（2022–2025）；DT_BC_018 — 在营工业企业数，家（2022–2025）；DT_AC_127（T002）— 按地区的普通教育在校学生数，人，学年初（2024–2025）。",
                  "Из API открытых данных DSK: DT_AB_080 — средняя месячная номинальная заработная плата по экономическим районам и административно-территориальным единицам, в манатах (2015–2025); DT_AB_076 — уровень безработицы населения по экономическим районам и административно-территориальным единицам, в процентах (2015–2025); DT_BA_362 — доходы населения по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BG_025 — оборот розничной торговли по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BE_039…DT_BE_118 — инвестиции в основной капитал и стоимость строительных работ по территориям, 80 таблиц; использована позиция 002001: инвестиции, тыс. манатов (2016–2025). JSON-ответ API преобразован в CSV без изменения чисел: одна строка на каждую позицию DSK (название и значение за каждый год); для инвестиций — по одной строке из таблицы каждой территории. Нахчыванская Автономная Республика дана только общим итогом. Таблицы по промышленности и образованию (загружены 06.12.2026): DT_BC_019 — объём промышленной продукции (работ и услуг) по экономическим районам и административно-территориальным единицам, тыс. манатов (2022–2025); DT_BC_018 — действующие промышленные предприятия, единиц (2022–2025); DT_AC_127 (T002) — учащиеся общеобразовательных учреждений по территориям, человек, на начало учебного года (2024–2025).")[i])
+    if sid == "dsk_agriculture":
+        ay = 2024
+        return (("The Agriculture of Azerbaijan, 2025 (DSK statistical yearbook), table 2.2: gross agricultural output by city and district",
+                 "Azərbaycanın kənd təsərrüfatı, 2025 (DSK istatistik yıllığı), tablo 2.2: şehir ve rayonlara göre tarımsal brüt üretim",
+                 "《阿塞拜疆农业》2025（DSK 统计年鉴），表2.2：按城市和区划分的农业总产值",
+                 "Сельское хозяйство Азербайджана, 2025 (статистический сборник DSK), таблица 2.2: валовая продукция сельского хозяйства по городам и районам")[i],
+                DSK_PUB[i],
+                ("Official DSK statistical publication", "DSK'nın resmî istatistik yayını", "DSK 官方统计出版物", "Официальное статистическое издание DSK")[i],
+                (f"2023–{ay}; taken {date('06.12.2026', L)}", f"2023–{ay}; {date('06.12.2026', L)} tarihinde alındı",
+                 f"2023–{ay}；{date('06.12.2026', L)}获取", f"2023–{ay}; получено {date('06.12.2026', L)}")[i],
+                ("Table 2.2 of the yearbook (PDF), section \"The data on regions\", \"Gross output of agriculture, actual prices, thousand manats\": total, crop farming and livestock, 2023 and 2024, 75 cities and districts, 13 economic regions and the country. This table is not in DSK's open data API. The three columns were copied from the PDF into CSV with the numbers unchanged; in every row total = crop farming + livestock, and each economic region's total equals the sum of its cities and districts (checked). The cities and districts add up to less than the national total: the difference is output not attributed to any territorial unit. DSK gives no figure for Khankandi (…) and none for Aghdara in 2023.",
+                 "Yıllığın (PDF) \"Bölgeler verileri\" bölümündeki tablo 2.2, \"Tarımsal brüt üretim, cari fiyatlarla, bin manat\": toplam, bitkisel üretim ve hayvancılık, 2023 ve 2024, 75 şehir ve rayon, 13 ekonomik bölge ve ülke. Bu tablo DSK'nın açık veri API'sinde yoktur. Üç sütun PDF'den CSV'ye rakamlar değiştirilmeden aktarıldı; her satırda toplam = bitkisel üretim + hayvancılık, her ekonomik bölgenin toplamı onun şehir ve rayonlarının toplamına eşittir (kontrol edildi). Şehir ve rayonların toplamı ülke toplamından azdır: fark hiçbir idari-bölgesel birime atfedilmeyen üretimdir. DSK Xankəndi için rakam vermez (…), Ağdərə için 2023 yoktur.",
+                 "年鉴（PDF）“地区数据”部分的表2.2，“农业总产值，现价，千马纳特”：总计、种植业和畜牧业，2023年和2024年，75个城市和区、13个经济区及全国。该表不在 DSK 开放数据 API 中。三列数据从 PDF 抄入 CSV，数字未作改动；每一行都满足总计 = 种植业 + 畜牧业，每个经济区的总计等于其城市和区之和（已核对）。各城市和区之和小于全国总数：差额是未归属于任何行政区划单位的产值。DSK 未给出 Khankandi 的数字（…），Aghdara 没有2023年的数字。",
+                 "Таблица 2.2 сборника (PDF), раздел «Данные по регионам», «Валовая продукция сельского хозяйства, в фактических ценах, тыс. манатов»: итог, растениеводство и животноводство, 2023 и 2024 годы, 75 городов и районов, 13 экономических районов и страна. Этой таблицы нет в API открытых данных DSK. Три столбца перенесены из PDF в CSV без изменения цифр; в каждой строке итог = растениеводство + животноводство, а итог каждого экономического района равен сумме его городов и районов (проверено). Сумма по городам и районам меньше итога по стране: разница — продукция, не отнесённая ни к одной территориальной единице. По Ханкенди DSK цифр не приводит (…), по Агдере за 2023 год их нет.")[i])
     if sid == "cenpo_per_capita":
         note = pc_note(L).strip()
         return (("Income, trade, investment, industry and education indicators per person (CenPo calculation)", "Kişi başına gelir, ticaret, yatırım, sanayi ve eğitim göstergeleri (CenPo hesaplaması)",
