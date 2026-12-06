@@ -101,9 +101,10 @@ def main():
     if a.online:
         for u, who in sorted(urls.items()):
             code = None
+            req_url = u.split()[0]  # a range such as '<url of first table> … DT_BE_118' is requested by its first URL
             for m in ("HEAD", "GET"):
                 try:
-                    r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={"User-Agent": "CenPo-source-check/1.0 (+https://cenpo.com)"}), timeout=20)
+                    r = urllib.request.urlopen(urllib.request.Request(req_url, method=m, headers={"User-Agent": "CenPo-source-check/1.0 (+https://cenpo.com)"}), timeout=20)
                     code = r.status
                     break
                 except urllib.error.HTTPError as e:
