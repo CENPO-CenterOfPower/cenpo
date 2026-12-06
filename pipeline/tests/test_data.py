@@ -1,0 +1,144 @@
+"""Data gate: checks the committed files in web/data before they can be merged.
+
+run: python3 -I -m pytest -q pipeline/tests/test_data.py
+Offline only. It reads what is committed, so a wrong figure, a broken lens or a source without a tag fails the PR.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+D = ROOT / "web" / "data"
+RAW = ROOT / "data_raw" / "dsk" / "api"
+LANGS = ("en", "tr", "zh", "ru")
+
+
+def load(name):
+    return json.loads((D / name).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def lenses():
+    return load("lenses.json")
+
+
+@pytest.fixture(scope="module")
+def units():
+    return load("units.json")
+
+
+@pytest.fixture(scope="module")
+def sources():
+    return load("sources.json")
+
+
+def test_unit_count_and_population(units):
+    us = units["units"]
+    assert len(us) == 75
+    pop = sum(u["population"] for u in us)
+    assert 10_000_000 < pop < 10_800_000
+    assert len({u["code"] for u in us}) == 75
+    for u in us:
+        assert u["population"] > 0 and u["area_km2"] > 0
+
+
+def test_lens_structure(lenses):
+    ids = [l["id"] for l in lenses["lenses"]]
+    assert len(ids) == len(set(ids))
+    groups = {g[0] if isinstance(g, (list, tuple)) else g.get("id", g) for g in lenses["groups"]}
+    n = len(lenses["lenses"][0]["values"])
+    for l in lenses["lenses"]:
+        for k in ("id", "group", "name", "unit", "domain", "ramp", "source", "tag", "description", "values"):
+            assert k in l, (l["id"], k)
+        assert len(l["values"]) == n, l["id"]
+        lo, hi = l["domain"]
+        assert lo < hi, l["id"]
+        assert len(l["ramp"]) >= 2
+        assert l["tag"] in ("official", "open", "estimate", "model"), (l["id"], l["tag"])
+        assert l["group"] in groups or not groups, (l["id"], l["group"])
+
+
+def test_lens_sources_exist(lenses, sources):
+    sids = {s["id"] for s in sources}
+    for l in lenses["lenses"]:
+        assert l["source"] in sids, (l["id"], l["source"])
+
+
+def test_sources_have_tag_license_files(sources):
+    for s in sources:
+        assert s.get("tag"), s["id"]
+        assert s.get("license") and s.get("homepage", "").startswith("http"), s["id"]
+        for f in s.get("files", []):
+            assert f.get("file") and f.get("retrieved"), (s["id"], f)
+            if f.get("sha256"):
+                assert re.fullmatch(r"[0-9a-f]{64}", f["sha256"]), (s["id"], f["file"])
+        if s["id"].startswith("dsk_"):
+            assert all(f.get("sha256") for f in s["files"]), s["id"]
+
+
+def test_source_file_hashes_match_disk(sources):
+    import hashlib
+
+    base = ROOT / "data_raw" / "dsk"
+    seen = 0
+    for s in sources:
+        for f in s.get("files", []):
+            p = base / f["file"]
+            if p.exists() and f.get("sha256"):
+                assert hashlib.sha256(p.read_bytes()).hexdigest() == f["sha256"], f["file"]
+                seen += 1
+    assert seen >= 8
+
+
+def test_i18n_lens_texts_complete(lenses):
+    for lang in LANGS:
+        t = load(f"i18n/{lang}.json")
+        txt = t.get("lenses") or t.get("data", {}).get("lenses")
+        assert txt, lang
+        for l in lenses["lenses"]:
+            e = txt.get(l["id"])
+            assert e and e.get("name") and e.get("description"), (lang, l["id"])
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return list(csv.reader(f))
+
+
+def test_health_rates_plausible(units):
+    for key, lo, hi in (("doctors", 0, 150), ("nurses", 0, 250), ("beds", 0, 250)):
+        vals = [u["econ"][key] for u in units["units"] if u.get("econ", {}).get(key) is not None]
+        assert len(vals) >= 70, key
+        assert all(lo <= v <= hi for v in vals), key
+
+
+def test_agri_total_equals_crop_plus_livestock():
+    t, c, l = (dict((r[1], r) for r in _read(RAW / f"AGRI_2025_T2.2_{k}.csv")[1:]) for k in ("total", "crop", "livestock"))
+    checked = 0
+    for name, row in t.items():
+        if name in c and name in l:
+            for i in (2, 3):
+                try:
+                    a, b, d = float(row[i]), float(c[name][i]), float(l[name][i])
+                except ValueError:
+                    continue
+                assert math.isclose(a, b + d, abs_tol=0.25), (name, i, a, b, d)
+                checked += 1
+    assert checked > 100
+
+
+def test_land_cells_filled(lenses):
+    """Empty cells are the sea. Every lens must colour a plausible share of the map and none may be all empty."""
+    n = len(lenses["lenses"][0]["values"])
+    land = max(sum(v is not None for v in l["values"]) for l in lenses["lenses"])
+    assert land > 3000
+    for l in lenses["lenses"]:
+        filled = sum(v is not None for v in l["values"])
+        assert filled > 0.9 * land or l["id"] in ("income", "trade", "investment", "industry", "firms", "pupils", "agri"), l["id"]
+        assert filled > 0.7 * land, l["id"]
