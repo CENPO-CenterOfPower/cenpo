@@ -341,6 +341,60 @@ def lens_texts(lens, lang):
                     + f"颜色覆盖各城市和区的第5至95百分位（{rng}）"
                     + (f"；更高的（{ov}）以最末端的颜色绘制。" if over else "。"))
         return dict(name=name, unit=unit, description=desc, note=NMR[lang] + pc_note(lang))
+    if lid in ("doctors", "nurses", "beds"):
+        HY = lens["year"]
+        nat_h = ne.get(lid)
+        ov = names(above(lid, hi), lang)
+        fh = lambda x: (f"{x:.1f}".replace(".", ",") if lang in ("az", "tr", "ru") else f"{x:.1f}") if x < 10 else n(round(x), lang)  # noqa: E731
+        GAPH = {"az": "Qarabağ və Şərqi Zəngəzurda əhali azdır və DSK-nın rəqəmi rayona aid edilən əhaliyə görə hesablanıb, ona görə rəqəm kəskin dəyişə bilər. Xankəndi üçün çarpayı rəqəmi yoxdur, Ağdərə üçün heç bir rəqəm yoxdur.",
+                "en": "Karabakh and East Zangezur have few residents and DSK's rate is based on the population attributed to the district, so the figure can swing sharply. There is no bed figure for Khankandi and no figure at all for Aghdara.",
+                "tr": "Karabağ ve Doğu Zengezur'da nüfus azdır ve DSK'nın rakamı rayona atfedilen nüfusa göre hesaplanmıştır; bu yüzden rakam sert biçimde dalgalanabilir. Xankəndi için yatak rakamı, Ağdərə için hiçbir rakam yoktur.",
+                "zh": "卡拉巴赫和东扎恩格祖尔居民很少，DSK 的数字按归属于该区的人口计算，因此数字可能剧烈波动。Khankandi 没有床位数字，Aghdara 没有任何数字。",
+                "ru": "В Карабахе и Восточном Зангезуре мало жителей, а показатель DSK рассчитан по населению, отнесённому к району, поэтому цифра может резко колебаться. По Ханкенди нет цифры по койкам, по Агдере нет никаких цифр."}[lang]
+        T = {
+            "doctors": {"az": ("Həkimlər, 10 000 nəfərə", f"nəfər 10 000 nəfərə, {HY}", "Həkimlərin sayı"),
+                        "en": ("Doctors per 10,000 people", f"people per 10,000, {HY}", "Number of doctors"),
+                        "tr": ("Doktorlar, 10.000 kişiye", f"kişi 10.000 kişiye, {HY}", "Doktor sayısı"),
+                        "zh": ("每万人医生数", f"人/万人, {HY}年", "医生人数"),
+                        "ru": ("Врачи на 10 000 жителей", f"чел. на 10 000, {HY}", "Число врачей")},
+            "nurses": {"az": ("Orta tibb işçiləri, 10 000 nəfərə", f"nəfər 10 000 nəfərə, {HY}", "Orta tibb işçilərinin sayı"),
+                       "en": ("Nurses and paramedics per 10,000 people", f"people per 10,000, {HY}", "Number of mid-level medical workers"),
+                       "tr": ("Orta düzey sağlık çalışanları, 10.000 kişiye", f"kişi 10.000 kişiye, {HY}", "Orta düzey sağlık çalışanı sayısı"),
+                       "zh": ("每万人中级医务人员数", f"人/万人, {HY}年", "中级医务人员人数"),
+                       "ru": ("Средний медперсонал на 10 000 жителей", f"чел. на 10 000, {HY}", "Число работников среднего медицинского звена")},
+            "beds": {"az": ("Xəstəxana çarpayıları, 10 000 nəfərə", f"çarpayı 10 000 nəfərə, {HY}", "Xəstəxana çarpayılarının sayı"),
+                     "en": ("Hospital beds per 10,000 people", f"beds per 10,000, {HY}", "Number of hospital beds"),
+                     "tr": ("Hastane yatakları, 10.000 kişiye", f"yatak 10.000 kişiye, {HY}", "Hastane yatağı sayısı"),
+                     "zh": ("每万人医院床位数", f"张/万人, {HY}年", "医院床位数"),
+                     "ru": ("Больничные койки на 10 000 жителей", f"коек на 10 000, {HY}", "Число больничных коек")},
+        }[lid][lang]
+        nm, unit, what = T
+        if lang == "az":
+            desc = (f"{what} əhalinin 10 000 nəfərinə, 01.01.{HY} vəziyyətinə. Rəqəm DSK-nındır (açıq data, cədvəl DT_AF_045); CenPo özü hesablamır. "
+                    + (f"Ölkə üzrə {fh(nat_h)}. " if nat_h else "")
+                    + f"Rənglər şəhər və rayonların 5–95 faizil aralığını ({lo}–{hi}) əhatə edir"
+                    + (f"; daha yüksək olanlar ({ov}) son rənglə çəkilir." if ov else "."))
+        elif lang == "en":
+            desc = (f"{what} per 10,000 residents on 1 January {HY}. The figure is DSK's (open data, table DT_AF_045); CenPo does not calculate it. "
+                    + (f"National: {fh(nat_h)}. " if nat_h else "")
+                    + f"The colours span the 5th–95th percentile of cities and districts ({lo}–{hi})"
+                    + (f"; higher ones ({ov}) are drawn in the end colour." if ov else "."))
+        elif lang == "tr":
+            desc = (f"{what}, nüfusun 10.000 kişisine, 01.01.{HY} itibarıyla. Rakam DSK'nındır (açık veri, tablo DT_AF_045); CenPo kendisi hesaplamaz. "
+                    + (f"Ülke geneli {fh(nat_h)}. " if nat_h else "")
+                    + f"Renkler şehir ve rayonların %5–95 yüzdelik aralığını ({lo}–{hi}) kapsar"
+                    + (f"; daha yüksek olanlar ({ov}) uç renkle çizilir." if ov else "."))
+        elif lang == "ru":
+            desc = (f"{what} на 10 000 жителей на 1 января {HY}\u00a0г. Показатель DSK (открытые данные, таблица DT_AF_045); CenPo его не рассчитывает. "
+                    + (f"По стране — {fh(nat_h)}. " if nat_h else "")
+                    + f"Цвета охватывают диапазон от 5-го до 95-го процентиля городов и районов ({lo}–{hi})"
+                    + (f"; более высокие значения ({ov}) рисуются крайним цветом." if ov else "."))
+        else:
+            desc = (f"{what}，每万名居民，{HY}年1月1日。数字来自 DSK（开放数据，表 DT_AF_045）；CenPo 不自行计算。"
+                    + (f"全国为{fh(nat_h)}。" if nat_h else "")
+                    + f"颜色覆盖各城市和区的第5至95百分位（{lo}–{hi}）"
+                    + (f"；更高的（{ov}）以最末端的颜色绘制。" if ov else "。"))
+        return dict(name=nm, unit=unit, description=desc, note=GAPH)
     if lid in ("agri", "cropshare"):
         AY = lens["year"]
         GAP = {"az": "DSK Xankəndi üçün kənd təsərrüfatı rəqəmi vermir; Ağdərə üçün 2023-cü il rəqəmi yoxdur, 2024-cü il rəqəmi var.",
@@ -457,7 +511,8 @@ def lens_texts(lens, lang):
 GROUPS = {"people": ("Population", "Nüfus", "人口", "Население"), "prosperity": ("Economy", "Ekonomi", "经济", "Экономика"),
           "land": ("Land", "Arazi", "地形", "Территория"),
           "industry": ("Industry", "Sanayi", "工业", "Промышленность"), "knowledge": ("Education", "Eğitim", "教育", "Образование"),
-          "agri": ("Agriculture", "Tarım", "农业", "Сельское хозяйство")}
+          "agri": ("Agriculture", "Tarım", "农业", "Сельское хозяйство"),
+          "health": ("Health", "Sağlık", "医疗卫生", "Здравоохранение")}
 
 # ---------------------------------------------------------------------------------------------------------------------
 # terrain tables (world.json), by id; rivers by name
@@ -593,6 +648,19 @@ def source_texts(s, i):
                  "DSK'nın açık veri API'sinden: DT_AB_080 — ekonomik bölgeler ve idari-bölgesel birimler bazında ortalama aylık nominal ücret, manat (2015–2025); DT_AB_076 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun işsizlik oranı, yüzde (2015–2025); DT_BA_362 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun gelirleri, bin manat (2015–2025 alındı); DT_BG_025 — ekonomik bölgeler ve idari-bölgesel birimler bazında perakende ticaret hacmi, bin manat (2015–2025 alındı); DT_BE_039…DT_BE_118 — bölgelere göre sabit sermaye yatırımları ve inşaat işlerinin değeri, 80 tablo; alınan kalem 002001: yatırımlar, bin manat (2016–2025). API'nin JSON yanıtı rakamlar değiştirilmeden CSV'ye dönüştürüldü: her DSK kalemi bir satırdır (ad ve yıllara göre değer); yatırım için her bölgenin tablosundan bir satır. Naxçıvan Özerk Cumhuriyeti yalnızca toplam rakamla verilir. Sanayi ve eğitim tabloları (06.12.2026'da indirildi): DT_BC_019 — ekonomik bölgeler ve idari-bölgesel birimler bazında sanayi üretimi (iş ve hizmetler), bin manat (2022–2025); DT_BC_018 — faaliyet gösteren sanayi işletmeleri, adet (2022–2025); DT_AC_127 (T002) — bölgelere göre genel eğitimdeki öğrenciler, kişi, öğretim yılı başında (2024–2025).",
                  "来自 DSK 开放数据 API：DT_AB_080 — 按经济区和行政区划单位的月均名义工资，马纳特（2015–2025）；DT_AB_076 — 按经济区和行政区划单位的人口失业率，百分比（2015–2025）；DT_BA_362 — 按经济区和行政区划单位的居民收入，千马纳特（采用2015–2025）；DT_BG_025 — 按经济区和行政区划单位的零售贸易额，千马纳特（采用2015–2025）；DT_BE_039…DT_BE_118 — 按地区的固定资产投资和建筑工程价值，共80张表；采用项目002001：投资，千马纳特（2016–2025）。API 的 JSON 响应已转换为 CSV，数字未作改动：每个 DSK 项目一行（名称及各年数值）；投资取每个地区表中的一行。纳希切万自治共和国只有总数。工业和教育表（2026年12月6日下载）：DT_BC_019 — 按经济区和行政区划单位的工业产值（工作和服务），千马纳特（2022–2025）；DT_BC_018 — 在营工业企业数，家（2022–2025）；DT_AC_127（T002）— 按地区的普通教育在校学生数，人，学年初（2024–2025）。",
                  "Из API открытых данных DSK: DT_AB_080 — средняя месячная номинальная заработная плата по экономическим районам и административно-территориальным единицам, в манатах (2015–2025); DT_AB_076 — уровень безработицы населения по экономическим районам и административно-территориальным единицам, в процентах (2015–2025); DT_BA_362 — доходы населения по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BG_025 — оборот розничной торговли по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BE_039…DT_BE_118 — инвестиции в основной капитал и стоимость строительных работ по территориям, 80 таблиц; использована позиция 002001: инвестиции, тыс. манатов (2016–2025). JSON-ответ API преобразован в CSV без изменения чисел: одна строка на каждую позицию DSK (название и значение за каждый год); для инвестиций — по одной строке из таблицы каждой территории. Нахчыванская Автономная Республика дана только общим итогом. Таблицы по промышленности и образованию (загружены 06.12.2026): DT_BC_019 — объём промышленной продукции (работ и услуг) по экономическим районам и административно-территориальным единицам, тыс. манатов (2022–2025); DT_BC_018 — действующие промышленные предприятия, единиц (2022–2025); DT_AC_127 (T002) — учащиеся общеобразовательных учреждений по территориям, человек, на начало учебного года (2024–2025).")[i])
+    if sid == "dsk_health":
+        return (("Main indicators of health care by economic region and administrative-territorial unit (2013–2026)",
+                 "Ekonomik bölgeler ve idari-bölgesel birimler bazında sağlığın temel göstergeleri (2013–2026)",
+                 "按经济区和行政区划单位的卫生主要指标（2013–2026年）",
+                 "Основные показатели здравоохранения по экономическим районам и административно-территориальным единицам (2013–2026)")[i],
+                DSK_PUB[i],
+                ("CC0 (opendata.az)", "CC0 (opendata.az)", "CC0 (opendata.az)", "CC0 (opendata.az)")[i],
+                (f"2025–2026; downloaded {date('06.12.2026', L)}", f"2025–2026; {date('06.12.2026', L)} tarihinde indirildi",
+                 f"2025–2026；{date('06.12.2026', L)}下载", f"2025–2026; загружено {date('06.12.2026', L)}")[i],
+                ("DSK open data API, table DT_AF_045: doctors, mid-level medical workers and hospital beds per 10,000 residents on 1 January 2025 and 1 January 2026, for 75 cities and districts, 14 economic regions and the country. DSK publishes the calculated rates itself; CenPo does not change them. There is no bed figure for Khankandi and no figure at all for Aghdara.",
+                 "DSK açık veri API'si, tablo DT_AF_045: 1 Ocak 2025 ve 1 Ocak 2026 itibarıyla nüfusun 10.000 kişisine düşen doktor, orta düzey sağlık çalışanı ve hastane yatağı; 75 şehir ve rayon, 14 ekonomik bölge ve ülke. DSK hesaplanmış oranları kendisi yayımlar, CenPo bunları değiştirmez. Xankəndi için yatak rakamı, Ağdərə için hiçbir rakam yoktur.",
+                 "DSK 开放数据 API，表 DT_AF_045：2025年1月1日和2026年1月1日每万名居民的医生、中级医务人员和医院床位，涵盖75个城市和区、14个经济区及全国。DSK 自行发布计算好的比率，CenPo 不作改动。Khankandi 没有床位数字，Aghdara 没有任何数字。",
+                 "API открытых данных DSK, таблица DT_AF_045: врачи, средний медперсонал и больничные койки на 10 000 жителей на 1 января 2025 и 1 января 2026 года, по 75 городам и районам, 14 экономическим районам и стране. DSK публикует рассчитанные показатели сама, CenPo их не меняет. По Ханкенди нет цифры по койкам, по Агдере нет никаких цифр.")[i])
     if sid == "dsk_agriculture":
         ay = 2024
         return (("The Agriculture of Azerbaijan, 2025 (DSK statistical yearbook), table 2.2: gross agricultural output by city and district",
