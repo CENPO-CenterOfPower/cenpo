@@ -1,0 +1,29 @@
+name: Data error / Rəqəmdə səhv
+description: A figure on cenpo.com looks wrong. / cenpo.com-da bir rəqəm səhv görünür.
+labels: ["data"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where / Harada (page address / səhifənin ünvanı)
+    validations:
+      required: true
+  - type: input
+    id: lens
+    attributes:
+      label: Map layer or figure / Qat və ya rəqəm
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looks wrong / Nə səhvdir
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: Correct figure and its official source (link) / Düzgün rəqəm və rəsmi mənbəsi (keçid)
+  - type: markdown
+    attributes:
+      value: |
+        We check the figure against the official source and fix it in a public change. Please do not add personal data.
+        Rəqəmi rəsmi mənbə ilə yoxlayıb açıq dəyişiklikdə düzəldirik. Şəxsi məlumat yazmayın.

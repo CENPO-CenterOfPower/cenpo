@@ -147,6 +147,8 @@ export default {
  "{name} qatı": "{name} layer",
  "{year}: şkala bütün illər üçün eynidir, ona görə rənglər illər arasında müqayisə olunur.": "{year}: the scale is the same for every year, so colours can be compared between years.",
  "Əmək haqqı nominaldır: qiymət dəyişməsi nəzərə alınmayıb.": "Wages are nominal: price changes are not adjusted for.",
+ "Səhv var?": "Spot an error?",
+ "Rəqəmdə səhv görürsünüzsə, açıq forma ilə bildirin": "If a figure looks wrong, report it through a public form",
  "Zamanı oynat": "Play through the years",
  "İl": "Year",
  "{name} (əsas xəritə)": "{name} (base map)",
