@@ -252,8 +252,9 @@ def lens_texts(lens, lang):
                     + (f"；更高的（{ov}）以最末端的颜色绘制。" if over else "。"))
             unit = f"₼/{per[1:] if per.startswith('每') else per}, {EY}年"
         return dict(name=name, unit=unit, description=desc, note=NMR[lang] + pc_note(lang))
-    if lid in ("industry", "firms", "pupils"):
-        dec = 1 if lid == "firms" else 0
+    if lid in ("industry", "firms", "pupils", "libraries", "bookfund", "clubs"):
+        Yr = lens.get("year", EY)
+        dec = 1 if lid in ("firms", "libraries", "bookfund", "clubs") else 0
         nat_v = ne.get(lid + "_pc")
 
         def f(x):
@@ -268,75 +269,111 @@ def lens_texts(lens, lang):
         # name, unit, head, method, extra, noun
         T = {
             "industry": {
-                "az": ("Adambaşına sənaye məhsulu", f"₼ ildə, {EY}", "Sənaye məhsulunun (işlərin, xidmətlərin) həcmi adambaşına",
+                "az": ("Adambaşına sənaye məhsulu", f"₼ ildə, {Yr}", "Sənaye məhsulunun (işlərin, xidmətlərin) həcmi adambaşına",
                        "DSK-nın sənaye məhsulu cəmi (açıq data, cədvəl DT_BC_019)",
                        " Hasilat sənayesi (neft və qaz) rəqəmi kəskin artırır, ona görə şkala loqarifmikdir.", "manatla"),
-                "en": ("Industrial output per person", f"₼ a year, {EY}", "Industrial output (works and services) per person",
+                "en": ("Industrial output per person", f"₼ a year, {Yr}", "Industrial output (works and services) per person",
                        "DSK's industrial output total (open data, table DT_BC_019)",
                        " Extractive industry (oil and gas) multiplies the figure, so the scale is logarithmic.", "in manat"),
-                "tr": ("Kişi başına sanayi üretimi", f"₼ yıllık, {EY}", "Sanayi üretiminin (iş ve hizmetler) hacmi kişi başına",
+                "tr": ("Kişi başına sanayi üretimi", f"₼ yıllık, {Yr}", "Sanayi üretiminin (iş ve hizmetler) hacmi kişi başına",
                        "DSK'nın sanayi üretimi toplamı (açık veri, tablo DT_BC_019)",
                        " Çıkarma sanayisi (petrol ve gaz) rakamı sert biçimde artırır, bu yüzden ölçek logaritmiktir.", "manat olarak"),
-                "zh": ("人均工业产值", f"₼/年, {EY}年", "人均工业产值（含工作和服务）",
+                "zh": ("人均工业产值", f"₼/年, {Yr}年", "人均工业产值（含工作和服务）",
                        "DSK 的工业产值总额（开放数据，表 DT_BC_019）",
                        "采掘业（石油和天然气）会大幅拉高数字，因此色标为对数刻度。", "单位为马纳特"),
-                "ru": ("Промышленная продукция на душу населения", f"₼ в год, {EY}",
+                "ru": ("Промышленная продукция на душу населения", f"₼ в год, {Yr}",
                        "Объём промышленной продукции (работ и услуг) на душу населения",
                        "итог промышленной продукции по DSK (открытые данные, таблица DT_BC_019)",
                        " Добывающая промышленность (нефть и газ) резко увеличивает показатель, поэтому шкала логарифмическая.", "в манатах"),
             },
             "firms": {
-                "az": ("Sənaye müəssisələri", f"10 000 nəfərə, {EY}", "Fəaliyyət göstərən sənaye müəssisələrinin sayı 10 000 nəfərə",
+                "az": ("Sənaye müəssisələri", f"10 000 nəfərə, {Yr}", "Fəaliyyət göstərən sənaye müəssisələrinin sayı 10 000 nəfərə",
                        "DSK-nın müəssisə sayı (açıq data, cədvəl DT_BC_018)", "", "vahidlə"),
-                "en": ("Industrial enterprises", f"per 10,000 people, {EY}", "Operating industrial enterprises per 10,000 people",
+                "en": ("Industrial enterprises", f"per 10,000 people, {Yr}", "Operating industrial enterprises per 10,000 people",
                        "DSK's enterprise count (open data, table DT_BC_018)", "", "in units"),
-                "tr": ("Sanayi işletmeleri", f"10.000 kişiye, {EY}", "Faaliyet gösteren sanayi işletmelerinin sayısı 10.000 kişiye",
+                "tr": ("Sanayi işletmeleri", f"10.000 kişiye, {Yr}", "Faaliyet gösteren sanayi işletmelerinin sayısı 10.000 kişiye",
                        "DSK'nın işletme sayısı (açık veri, tablo DT_BC_018)", "", "adet olarak"),
-                "zh": ("工业企业", f"每万人, {EY}年", "每万人拥有的在营工业企业数",
+                "zh": ("工业企业", f"每万人, {Yr}年", "每万人拥有的在营工业企业数",
                        "DSK 的企业数量（开放数据，表 DT_BC_018）", "", "单位为家"),
-                "ru": ("Промышленные предприятия", f"на 10 000 чел., {EY}", "Число действующих промышленных предприятий на 10 000 человек",
+                "ru": ("Промышленные предприятия", f"на 10 000 чел., {Yr}", "Число действующих промышленных предприятий на 10 000 человек",
                        "число предприятий по DSK (открытые данные, таблица DT_BC_018)", "", "в единицах"),
             },
             "pupils": {
-                "az": ("Şagirdlər, 1000 nəfərə", f"nəfər 1000 nəfərə, {EY}", "Ümumi təhsil müəssisələrində təhsilalanlar 1000 nəfərə",
+                "az": ("Şagirdlər, 1000 nəfərə", f"nəfər 1000 nəfərə, {Yr}", "Ümumi təhsil müəssisələrində təhsilalanlar 1000 nəfərə",
                        "DSK-nın təhsilalanların sayı (açıq data, cədvəl DT_AC_127, T002; tədris ilinin əvvəlinə)", "", "nəfərlə"),
-                "en": ("Pupils per 1,000 people", f"people per 1,000, {EY}", "Pupils in general education per 1,000 people",
+                "en": ("Pupils per 1,000 people", f"people per 1,000, {Yr}", "Pupils in general education per 1,000 people",
                        "DSK's pupil count (open data, table DT_AC_127, T002; at the start of the school year)", "", "in people"),
-                "tr": ("Öğrenciler, 1000 kişiye", f"kişi 1000 kişiye, {EY}", "Genel eğitim kurumlarındaki öğrenciler 1000 kişiye",
+                "tr": ("Öğrenciler, 1000 kişiye", f"kişi 1000 kişiye, {Yr}", "Genel eğitim kurumlarındaki öğrenciler 1000 kişiye",
                        "DSK'nın öğrenci sayısı (açık veri, tablo DT_AC_127, T002; öğretim yılı başında)", "", "kişi olarak"),
-                "zh": ("每千人学生数", f"人/千人, {EY}年", "每千人中普通教育机构的在校学生数",
+                "zh": ("每千人学生数", f"人/千人, {Yr}年", "每千人中普通教育机构的在校学生数",
                        "DSK 的在校学生人数（开放数据，表 DT_AC_127，T002；学年初）", "", "单位为人"),
-                "ru": ("Школьники на 1000 жителей", f"чел. на 1000, {EY}", "Учащиеся общеобразовательных учреждений на 1000 жителей",
+                "ru": ("Школьники на 1000 жителей", f"чел. на 1000, {Yr}", "Учащиеся общеобразовательных учреждений на 1000 жителей",
                        "число учащихся по DSK (открытые данные, таблица DT_AC_127, T002; на начало учебного года)", "", "в людях"),
+            },
+            "libraries": {
+                "az": ("Kütləvi kitabxanalar, 10 000 nəfərə", f"10 000 nəfərə, {Yr}", "Kütləvi kitabxanaların sayı 10 000 nəfərə",
+                       "DSK-nın kitabxana sayı (açıq data, cədvəl DT_AE_045)", "", "vahidlə"),
+                "en": ("Public libraries per 10,000 people", f"per 10,000 people, {Yr}", "Public libraries per 10,000 people",
+                       "DSK's library count (open data, table DT_AE_045)", "", "in units"),
+                "tr": ("Halk kütüphaneleri, 10.000 kişiye", f"10.000 kişiye, {Yr}", "Halk kütüphanelerinin sayısı 10.000 kişiye",
+                       "DSK'nın kütüphane sayısı (açık veri, tablo DT_AE_045)", "", "adet olarak"),
+                "zh": ("每万人公共图书馆数", f"每万人, {Yr}年", "每万人拥有的公共图书馆数",
+                       "DSK 的图书馆数量（开放数据，表 DT_AE_045）", "", "单位为家"),
+                "ru": ("Массовые библиотеки на 10 000 жителей", f"на 10 000 чел., {Yr}", "Число массовых библиотек на 10 000 человек",
+                       "число библиотек по DSK (открытые данные, таблица DT_AE_045)", "", "в единицах"),
+            },
+            "bookfund": {
+                "az": ("Kitabxana fondu, adambaşına", f"nüsxə adambaşına, {Yr}", "Kütləvi kitabxanaların fondu adambaşına",
+                       "DSK-nın kitabxana fondu, min nüsxə (açıq data, cədvəl DT_AE_045, T002)", "", "nüsxə ilə"),
+                "en": ("Library holdings per person", f"copies per person, {Yr}", "Public library holdings per person",
+                       "DSK's library holdings in thousand copies (open data, table DT_AE_045, T002)", "", "in copies"),
+                "tr": ("Kütüphane koleksiyonu, kişi başına", f"nüsha kişi başına, {Yr}", "Halk kütüphanelerinin koleksiyonu kişi başına",
+                       "DSK'nın kütüphane koleksiyonu, bin nüsha (açık veri, tablo DT_AE_045, T002)", "", "nüsha olarak"),
+                "zh": ("人均图书馆藏量", f"册/人, {Yr}年", "公共图书馆人均藏量",
+                       "DSK 的图书馆藏量，单位为千册（开放数据，表 DT_AE_045，T002）", "", "单位为册"),
+                "ru": ("Библиотечный фонд на душу населения", f"экз. на человека, {Yr}", "Фонд массовых библиотек на душу населения",
+                       "фонд библиотек по DSK, тыс. экз. (открытые данные, таблица DT_AE_045, T002)", "", "в экземплярах"),
+            },
+            "clubs": {
+                "az": ("Klub müəssisələri, 10 000 nəfərə", f"10 000 nəfərə, {Yr}", "Klub müəssisələrinin sayı 10 000 nəfərə",
+                       "DSK-nın klub müəssisələrinin sayı (açıq data, cədvəl DT_AE_046, T002)", "", "vahidlə"),
+                "en": ("Club institutions per 10,000 people", f"per 10,000 people, {Yr}", "Club institutions (houses of culture and clubs) per 10,000 people",
+                       "DSK's count of club institutions (open data, table DT_AE_046, T002)", "", "in units"),
+                "tr": ("Kulüp kurumları, 10.000 kişiye", f"10.000 kişiye, {Yr}", "Kulüp kurumlarının sayısı 10.000 kişiye",
+                       "DSK'nın kulüp kurumları sayısı (açık veri, tablo DT_AE_046, T002)", "", "adet olarak"),
+                "zh": ("每万人文化俱乐部数", f"每万人, {Yr}年", "每万人拥有的文化俱乐部机构数",
+                       "DSK 的俱乐部机构数量（开放数据，表 DT_AE_046，T002）", "", "单位为家"),
+                "ru": ("Клубные учреждения на 10 000 жителей", f"на 10 000 чел., {Yr}", "Число клубных учреждений на 10 000 человек",
+                       "число клубных учреждений по DSK (открытые данные, таблица DT_AE_046, T002)", "", "в единицах"),
             },
         }[lid][lang]
         name, unit, head, method, extra, noun = T
         if lang == "az":
-            desc = (f"{head}, {EY}, {noun}. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({d}); DSK-nın açıq datasında şəhər və "
+            desc = (f"{head}, {Yr}, {noun}. CenPo hesablamasıdır: {method} ÷ DSK-nın əhalisi ({d}); DSK-nın açıq datasında şəhər və "
                     "rayonlar üzrə adambaşına rəqəm yoxdur."
                     + (f" Ölkə üzrə {f(nat_v)}{sym}." if nat_v else "") + extra
                     + f" Rənglər şəhər və rayonların 5–95 faizil aralığını ({rng}) əhatə edir"
                     + (f"; daha yüksək olanlar ({ov}) son rənglə çəkilir." if over else "."))
         elif lang == "en":
-            desc = (f"{head}, {EY}, {noun}. A CenPo calculation: {method} ÷ DSK's population ({d}); DSK's open data has no "
+            desc = (f"{head}, {Yr}, {noun}. A CenPo calculation: {method} ÷ DSK's population ({d}); DSK's open data has no "
                     "per-person figures by city and district."
                     + (f" National: {f(nat_v)}{sym}." if nat_v else "") + extra
                     + f" The colours span the 5th–95th percentile of cities and districts ({rng})"
                     + (f"; higher ones ({ov}) are drawn in the end colour." if over else "."))
         elif lang == "tr":
-            desc = (f"{head}, {EY}, {noun}. CenPo hesaplamasıdır: {method} ÷ DSK'nın nüfusu ({d}); DSK'nın açık verisinde şehir ve "
+            desc = (f"{head}, {Yr}, {noun}. CenPo hesaplamasıdır: {method} ÷ DSK'nın nüfusu ({d}); DSK'nın açık verisinde şehir ve "
                     "rayon bazında kişi başına rakam yoktur."
                     + (f" Ülke geneli {f(nat_v)}{sym}." if nat_v else "") + extra
                     + f" Renkler şehir ve rayonların %5–95 yüzdelik aralığını ({rng}) kapsar"
                     + (f"; daha yüksek olanlar ({ov}) uç renkle çizilir." if over else "."))
         elif lang == "ru":
-            desc = (f"{head}, {EY}\u00a0г., {noun}. Расчёт CenPo: {method} ÷ население по DSK (на {d}); в открытых данных DSK нет "
+            desc = (f"{head}, {Yr}\u00a0г., {noun}. Расчёт CenPo: {method} ÷ население по DSK (на {d}); в открытых данных DSK нет "
                     "показателей на душу населения по городам и районам."
                     + (f" По стране — {f(nat_v)}{sym}." if nat_v else "") + extra
                     + f" Цвета охватывают диапазон от 5-го до 95-го процентиля городов и районов ({rng})"
                     + (f"; более высокие значения ({ov}) рисуются крайним цветом." if over else "."))
         else:
-            desc = (f"{head}，{EY}年，{noun}。CenPo 的计算：{method} ÷ DSK 的人口（{d}）；DSK 开放数据中没有按城市和区划分的人均数字。"
+            desc = (f"{head}，{Yr}年，{noun}。CenPo 的计算：{method} ÷ DSK 的人口（{d}）；DSK 开放数据中没有按城市和区划分的人均数字。"
                     + (f"全国为{f(nat_v)}{sym}。" if nat_v else "") + extra
                     + f"颜色覆盖各城市和区的第5至95百分位（{rng}）"
                     + (f"；更高的（{ov}）以最末端的颜色绘制。" if over else "。"))
@@ -512,7 +549,8 @@ GROUPS = {"people": ("Population", "Nüfus", "人口", "Население"), "p
           "land": ("Land", "Arazi", "地形", "Территория"),
           "industry": ("Industry", "Sanayi", "工业", "Промышленность"), "knowledge": ("Education", "Eğitim", "教育", "Образование"),
           "agri": ("Agriculture", "Tarım", "农业", "Сельское хозяйство"),
-          "health": ("Health", "Sağlık", "医疗卫生", "Здравоохранение")}
+          "health": ("Health", "Sağlık", "医疗卫生", "Здравоохранение"),
+          "culture": ("Culture", "Kültür", "文化", "Культура")}
 
 # ---------------------------------------------------------------------------------------------------------------------
 # terrain tables (world.json), by id; rivers by name
@@ -603,6 +641,17 @@ USED = {  # Azerbaijani "used for" labels
     "Aran düzənlikləri": ("Aran lowlands", "Aran ovaları", "Aran 低地", "Низменности Арана"),
     "Şəhərlərin yeri": ("City locations", "Şehirlerin konumu", "城市位置", "Расположение городов"),
     "Xəritə mühərriki": ("Map engine", "Harita motoru", "地图引擎", "Движок карты"),
+    "Adambaşına sənaye məhsulu": ("Industrial output per person", "Kişi başına sanayi üretimi", "人均工业产值", "Промышленная продукция на душу населения"),
+    "Sənaye müəssisələri": ("Industrial enterprises", "Sanayi işletmeleri", "工业企业", "Промышленные предприятия"),
+    "Şagirdlər, 1000 nəfərə": ("Pupils per 1,000 people", "Öğrenciler, 1000 kişiye", "每千人学生数", "Школьники на 1000 жителей"),
+    "Adambaşına kənd təsərrüfatı məhsulu": ("Agricultural output per person", "Kişi başına tarımsal üretim", "人均农业产值", "Сельхозпродукция на душу населения"),
+    "Bitkiçiliyin payı": ("Crop share of agriculture", "Tarımda bitkisel üretimin payı", "种植业占农业比重", "Доля растениеводства в сельском хозяйстве"),
+    "Həkimlər, 10 000 nəfərə": ("Doctors per 10,000 people", "Doktorlar, 10.000 kişiye", "每万人医生数", "Врачи на 10 000 жителей"),
+    "Orta tibb işçiləri, 10 000 nəfərə": ("Nurses and paramedics per 10,000 people", "Orta düzey sağlık çalışanları, 10.000 kişiye", "每万人中级医务人员数", "Средний медперсонал на 10 000 жителей"),
+    "Xəstəxana çarpayıları, 10 000 nəfərə": ("Hospital beds per 10,000 people", "Hastane yatakları, 10.000 kişiye", "每万人医院床位数", "Больничные койки на 10 000 жителей"),
+    "Kütləvi kitabxanalar, 10 000 nəfərə": ("Public libraries per 10,000 people", "Halk kütüphaneleri, 10.000 kişiye", "每万人公共图书馆数", "Массовые библиотеки на 10 000 жителей"),
+    "Kitabxana fondu, adambaşına": ("Library holdings per person", "Kütüphane koleksiyonu, kişi başına", "人均图书馆藏量", "Библиотечный фонд на душу населения"),
+    "Klub müəssisələri, 10 000 nəfərə": ("Club institutions per 10,000 people", "Kulüp kurumları, 10.000 kişiye", "每万人文化俱乐部数", "Клубные учреждения на 10 000 жителей"),
 }
 
 
@@ -648,6 +697,19 @@ def source_texts(s, i):
                  "DSK'nın açık veri API'sinden: DT_AB_080 — ekonomik bölgeler ve idari-bölgesel birimler bazında ortalama aylık nominal ücret, manat (2015–2025); DT_AB_076 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun işsizlik oranı, yüzde (2015–2025); DT_BA_362 — ekonomik bölgeler ve idari-bölgesel birimler bazında nüfusun gelirleri, bin manat (2015–2025 alındı); DT_BG_025 — ekonomik bölgeler ve idari-bölgesel birimler bazında perakende ticaret hacmi, bin manat (2015–2025 alındı); DT_BE_039…DT_BE_118 — bölgelere göre sabit sermaye yatırımları ve inşaat işlerinin değeri, 80 tablo; alınan kalem 002001: yatırımlar, bin manat (2016–2025). API'nin JSON yanıtı rakamlar değiştirilmeden CSV'ye dönüştürüldü: her DSK kalemi bir satırdır (ad ve yıllara göre değer); yatırım için her bölgenin tablosundan bir satır. Naxçıvan Özerk Cumhuriyeti yalnızca toplam rakamla verilir. Sanayi ve eğitim tabloları (06.12.2026'da indirildi): DT_BC_019 — ekonomik bölgeler ve idari-bölgesel birimler bazında sanayi üretimi (iş ve hizmetler), bin manat (2022–2025); DT_BC_018 — faaliyet gösteren sanayi işletmeleri, adet (2022–2025); DT_AC_127 (T002) — bölgelere göre genel eğitimdeki öğrenciler, kişi, öğretim yılı başında (2024–2025).",
                  "来自 DSK 开放数据 API：DT_AB_080 — 按经济区和行政区划单位的月均名义工资，马纳特（2015–2025）；DT_AB_076 — 按经济区和行政区划单位的人口失业率，百分比（2015–2025）；DT_BA_362 — 按经济区和行政区划单位的居民收入，千马纳特（采用2015–2025）；DT_BG_025 — 按经济区和行政区划单位的零售贸易额，千马纳特（采用2015–2025）；DT_BE_039…DT_BE_118 — 按地区的固定资产投资和建筑工程价值，共80张表；采用项目002001：投资，千马纳特（2016–2025）。API 的 JSON 响应已转换为 CSV，数字未作改动：每个 DSK 项目一行（名称及各年数值）；投资取每个地区表中的一行。纳希切万自治共和国只有总数。工业和教育表（2026年12月6日下载）：DT_BC_019 — 按经济区和行政区划单位的工业产值（工作和服务），千马纳特（2022–2025）；DT_BC_018 — 在营工业企业数，家（2022–2025）；DT_AC_127（T002）— 按地区的普通教育在校学生数，人，学年初（2024–2025）。",
                  "Из API открытых данных DSK: DT_AB_080 — средняя месячная номинальная заработная плата по экономическим районам и административно-территориальным единицам, в манатах (2015–2025); DT_AB_076 — уровень безработицы населения по экономическим районам и административно-территориальным единицам, в процентах (2015–2025); DT_BA_362 — доходы населения по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BG_025 — оборот розничной торговли по экономическим районам и административно-территориальным единицам, тыс. манатов (использованы 2015–2025); DT_BE_039…DT_BE_118 — инвестиции в основной капитал и стоимость строительных работ по территориям, 80 таблиц; использована позиция 002001: инвестиции, тыс. манатов (2016–2025). JSON-ответ API преобразован в CSV без изменения чисел: одна строка на каждую позицию DSK (название и значение за каждый год); для инвестиций — по одной строке из таблицы каждой территории. Нахчыванская Автономная Республика дана только общим итогом. Таблицы по промышленности и образованию (загружены 06.12.2026): DT_BC_019 — объём промышленной продукции (работ и услуг) по экономическим районам и административно-территориальным единицам, тыс. манатов (2022–2025); DT_BC_018 — действующие промышленные предприятия, единиц (2022–2025); DT_AC_127 (T002) — учащиеся общеобразовательных учреждений по территориям, человек, на начало учебного года (2024–2025).")[i])
+    if sid == "dsk_culture":
+        return (("Public libraries and club institutions by economic region and administrative-territorial unit (2022–2025)",
+                 "Halk kütüphaneleri ve kulüp kurumları, ekonomik bölgeler ve idari-bölgesel birimler bazında (2022–2025)",
+                 "按经济区和行政区划单位的公共图书馆和俱乐部机构（2022–2025年）",
+                 "Массовые библиотеки и клубные учреждения по экономическим районам и административно-территориальным единицам (2022–2025)")[i],
+                DSK_PUB[i],
+                ("CC0 (opendata.az)", "CC0 (opendata.az)", "CC0 (opendata.az)", "CC0 (opendata.az)")[i],
+                (f"2024–2025; downloaded {date('06.12.2026', L)}", f"2024–2025; {date('06.12.2026', L)} tarihinde indirildi",
+                 f"2024–2025；{date('06.12.2026', L)}下载", f"2024–2025; загружено {date('06.12.2026', L)}")[i],
+                ("DSK open data API, tables DT_AE_045 (public libraries: number and holdings) and DT_AE_046 (club institutions), at year end, for 75 cities and districts, the economic regions and the country. The counts are DSK's; CenPo calculates the per-person figures by dividing by DSK's population. In Karabakh and East Zangezur DSK's figures cover units with few residents or with a population attributed to the district, so no per-person figure is shown there. There is no library figure for Pirallahi and no figure at all for Aghdara.",
+                 "DSK açık veri API'si, tablolar DT_AE_045 (halk kütüphaneleri: sayı ve koleksiyon) ve DT_AE_046 (kulüp kurumları), yıl sonu itibarıyla, 75 şehir ve rayon, ekonomik bölgeler ve ülke. Sayılar DSK'nındır; kişi başına rakamları CenPo, DSK'nın nüfusuna bölerek hesaplar. Karabağ ve Doğu Zengezur'da DSK'nın rakamları nüfusu az olan veya nüfusu rayona atfedilen birimleri kapsar, bu yüzden orada kişi başına rakam gösterilmez. Pirallahı için kütüphane rakamı, Ağdərə için hiçbir rakam yoktur.",
+                 "DSK 开放数据 API，表 DT_AE_045（公共图书馆：数量和藏量）和 DT_AE_046（俱乐部机构），年末数据，涵盖75个城市和区、各经济区及全国。数量来自 DSK；人均数字由 CenPo 除以 DSK 的人口计算。在卡拉巴赫和东扎恩格祖尔，DSK 的数字涵盖居民很少或人口归属于该区的单位，因此那里不显示人均数字。Pirallahi 没有图书馆数字，Aghdara 没有任何数字。",
+                 "API открытых данных DSK, таблицы DT_AE_045 (массовые библиотеки: число и фонд) и DT_AE_046 (клубные учреждения), на конец года, по 75 городам и районам, экономическим районам и стране. Числа принадлежат DSK; показатели на душу населения CenPo рассчитывает делением на население по DSK. В Карабахе и Восточном Зангезуре цифры DSK охватывают единицы с малым числом жителей или с населением, отнесённым к району, поэтому показателя на душу населения там нет. По Пираллахы нет цифры по библиотекам, по Агдере нет никаких цифр.")[i])
     if sid == "dsk_health":
         return (("Main indicators of health care by economic region and administrative-territorial unit (2013–2026)",
                  "Ekonomik bölgeler ve idari-bölgesel birimler bazında sağlığın temel göstergeleri (2013–2026)",

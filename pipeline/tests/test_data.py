@@ -140,5 +140,6 @@ def test_land_cells_filled(lenses):
     assert land > 3000
     for l in lenses["lenses"]:
         filled = sum(v is not None for v in l["values"])
-        assert filled > 0.9 * land or l["id"] in ("income", "trade", "investment", "industry", "firms", "pupils", "agri"), l["id"]
+        # per-person lenses leave out the Karabakh and East Zangezur units whose population DSK attributes to the district
+        assert filled > (0.8 if l["tag"] == "estimate" else 0.9) * land, l["id"]
         assert filled > 0.7 * land, l["id"]

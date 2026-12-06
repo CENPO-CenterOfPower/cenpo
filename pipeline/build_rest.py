@@ -25,8 +25,10 @@ ECON = dsk_econ.load(Path(sys.argv[2]).parent) if len(sys.argv) > 2 else None
 EY = (max(y for y, v in ECON["nation"].get("wage", {}).items() if v is not None) if ECON else None)  # latest year
 
 
-PER_CAPITA = {"income": 12, "trade": 1, "investment": 1, "industry": 1, "firms": 0.1, "pupils": 1, "agri": 1}  # DSK totals in thousand manat; income per month, the rest per year
-KEY_YEAR = {"agri": 2024, "crop": 2024, "livestock": 2024, "doctors": 2026, "nurses": 2026, "beds": 2026}  # DSK yearbook table 2.2 stops at 2024
+PER_CAPITA = {"income": 12, "trade": 1, "investment": 1, "industry": 1, "firms": 0.1, "pupils": 1, "agri": 1,
+              "libraries": 0.1, "bookfund": 1, "clubs": 0.1}  # DSK totals in thousand manat; income per month, the rest per year
+KEY_YEAR = {"agri": 2024, "crop": 2024, "livestock": 2024, "doctors": 2026, "nurses": 2026, "beds": 2026,
+            "libraries": 2025, "bookfund": 2025, "clubs": 2025}  # DSK yearbook table 2.2 stops at 2024
 
 
 def econ_of(slot, population=None, pc=True):
@@ -386,6 +388,17 @@ if ECON:
                 "Ümumi təhsil müəssisələrində təhsilalanlar 1000 nəfərə",
                 "DSK-nın təhsilalanların sayı (açıq data, cədvəl DT_AC_127, T002; tədris ilinin əvvəlinə)", group="knowledge",
                 unit_txt=f"nəfər 1000 nəfərə, {EY}", noun="nəfərlə", sym="")
+    if "libraries" in ECON["extra_keys"]:
+        CY = KEY_YEAR["libraries"]
+        pc_lens("libraries", "libraries", "Kütləvi kitabxanalar, 10 000 nəfərə", "y-culture", "📚", "10 000 nəfərə", "linear", "neutral",
+                "Kütləvi kitabxanaların sayı 10 000 nəfərə", "DSK-nın kitabxana sayı (açıq data, cədvəl DT_AE_045)", group="culture",
+                fmt="float", unit_txt=f"10 000 nəfərə, {CY}", noun="vahidlə", sym="", dec=1, year=CY, src="dsk_culture")
+        pc_lens("bookfund", "bookfund", "Kitabxana fondu, adambaşına", "y-culture", "📖", "adambaşına", "linear", "neutral",
+                "Kütləvi kitabxanaların fondu adambaşına", "DSK-nın kitabxana fondu, min nüsxə (açıq data, cədvəl DT_AE_045, T002)",
+                group="culture", fmt="float", unit_txt=f"nüsxə adambaşına, {CY}", noun="nüsxə ilə", sym="", dec=1, year=CY, src="dsk_culture")
+        pc_lens("clubs", "clubs", "Klub müəssisələri, 10 000 nəfərə", "i-arts", "🎭", "10 000 nəfərə", "linear", "neutral",
+                "Klub müəssisələrinin sayı 10 000 nəfərə", "DSK-nın klub müəssisələrinin sayı (açıq data, cədvəl DT_AE_046, T002)",
+                group="culture", fmt="float", unit_txt=f"10 000 nəfərə, {CY}", noun="vahidlə", sym="", dec=1, year=CY, src="dsk_culture")
     if "doctors" in ECON["extra_keys"]:
         HY = KEY_YEAR["doctors"]
         HEALTH_GAP = ("Qarabağ və Şərqi Zəngəzurda əhali azdır və DSK-nın rəqəmi rayona aid edilən əhaliyə görə hesablanıb, ona görə "
@@ -453,7 +466,7 @@ lenses.append({
     "values": ev,
 })
 groups = ([{"id": "people", "name": "Əhali"}] + ([{"id": "prosperity", "name": "İqtisadiyyat"}] if ECON else [])
-          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı"), ("health", "Səhiyyə")) if any(l["group"] == g for l in lenses)]
+          + [{"id": g, "name": nm} for g, nm in (("industry", "Sənaye"), ("knowledge", "Təhsil"), ("agri", "Kənd təsərrüfatı"), ("health", "Səhiyyə"), ("culture", "Mədəniyyət")) if any(l["group"] == g for l in lenses)]
           + [{"id": "land", "name": "Torpaq"}])
 json.dump({"vintage": dsk["vintage"] if dsk else "Prototip", "groups": groups, "lenses": lenses},
           open(DATA / "lenses.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -512,6 +525,16 @@ sources = [
         "files": [{"file": f"api/{f.name}", "url": dsk_econ.HEALTH_TABLE[1], "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
                    "retrieved": "2026-12-06"} for f in ECON["extra_files"] if f.name.startswith("DT_AF_045")]}]
       if ECON and "doctors" in ECON["extra_keys"] else []),
+    *([{"id": "dsk_culture", "title": dsk_econ.CULTURE_TABLE[2], "publisher": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi",
+        "homepage": dsk_econ.CULTURE_TABLE[1], "license": "CC0 (opendata.az)", "vintage": f"2024–{KEY_YEAR['libraries']}; 06.12.2026-da endirilib",
+        "description": ("DSK açıq data API-si, cədvəllər DT_AE_045 (kütləvi kitabxanalar: sayı, fond) və DT_AE_046 (klub müəssisələri): ilin sonuna, "
+                        "75 şəhər və rayon, iqtisadi rayonlar, ölkə. Say DSK-nındır; adambaşına rəqəmi CenPo DSK-nın əhalisinə bölərək hesablayır. "
+                        "Qarabağ və Şərqi Zəngəzurda DSK-nın rəqəmi əhalisi az olan və ya əhalisi rayona aid edilən vahidləri əhatə edir, "
+                        "ona görə orada adambaşına rəqəm verilmir. Pirallahı kitabxana rəqəmi yoxdur, Ağdərə üçün heç bir rəqəm yoxdur."),
+        "used_for": ["Kütləvi kitabxanalar, 10 000 nəfərə", "Kitabxana fondu, adambaşına", "Klub müəssisələri, 10 000 nəfərə"], "tag": "official",
+        "files": [{"file": f"api/{f.name}", "url": dsk_econ.CULTURE_TABLE[1], "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+                   "retrieved": "2026-12-06"} for f in ECON["extra_files"] if f.name.startswith("DT_AE_")]}]
+      if ECON and "libraries" in ECON["extra_keys"] else []),
     *([{"id": "cenpo_per_capita", "title": "Adambaşına gəlir, ticarət, investisiya, sənaye və təhsil göstəriciləri (CenPo hesablaması)",
         "publisher": "CenPo", "homepage": "https://github.com/CENPO-CenterOfPower/cenpo", "license": "CC BY 4.0",
         "vintage": f"{EY}; əhali {DSK_DATE}",
@@ -525,7 +548,9 @@ sources = [
                            "təhsilalanlar (DT_AC_127) 1000 nəfərə hesablanır; onlar da illikdir." if "industry" in ECON["keys"] else "")),
         "used_for": ["Adambaşına gəlir", "Adambaşına pərakəndə ticarət", "Adambaşına investisiya", "Adambaşına sənaye məhsulu",
                      "Sənaye müəssisələri", "Şagirdlər, 1000 nəfərə"]
-                    + (["Adambaşına kənd təsərrüfatı məhsulu"] if "agri" in ECON["extra_keys"] else []), "tag": "estimate",
+                    + (["Adambaşına kənd təsərrüfatı məhsulu"] if "agri" in ECON["extra_keys"] else [])
+                    + (["Kütləvi kitabxanalar, 10 000 nəfərə", "Kitabxana fondu, adambaşına", "Klub müəssisələri, 10 000 nəfərə"]
+                       if "libraries" in ECON["extra_keys"] else []), "tag": "estimate",
         "files": []}]
       if ECON and "investment" in ECON["keys"] else []),
     *([{"id": "official_boundaries", "title": BOUNDARY.get("title") or "İnzibati-ərazi vahidlərinin sərhədləri",
