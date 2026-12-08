@@ -1,0 +1,44 @@
+name: Sync AZ-Fakt to Hugging Face
+
+# When datasets/az-fakt/ changes on main, publish the same files to https://huggingface.co/datasets/CENPO/az-fakt.
+# Needs the repository secret HF_TOKEN (a fine-grained Hugging Face token with write access to that one dataset only).
+on:
+  push:
+    branches: [main]
+    paths: ["datasets/az-fakt/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-hf
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the data before publishing
+        run: |
+          pip install pytest
+          python -I -m pytest -q pipeline/tests/test_data.py
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "HF_TOKEN is not set, skipping"; exit 0; fi
+          pip install -q huggingface_hub
+          python - <<'PY'
+          import json, pathlib
+          from huggingface_hub import HfApi
+          d = pathlib.Path("datasets/az-fakt")
+          v = json.loads((d / "manifest.json").read_text())["version"]
+          HfApi().upload_folder(repo_id="CENPO/az-fakt", repo_type="dataset", folder_path=str(d),
+                                commit_message=f"Sync from GitHub: AZ-Fakt {v}")
+          print("uploaded version", v)
+          PY
