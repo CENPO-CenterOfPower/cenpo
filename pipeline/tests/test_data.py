@@ -174,3 +174,53 @@ def test_preload_list_is_current():
     web = ROOT / "web"
     html = (web / "index.html").read_text(encoding="utf-8")
     assert build_preload.block(web) in html
+
+
+# --- AZ-Fakt dataset (datasets/az-fakt): the committed files must be whole, checked against their sources and honest ---
+AF = ROOT / "datasets" / "az-fakt"
+
+
+def _af_qa():
+    return [json.loads(l) for l in (AF / "qa.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def test_azfakt_manifest_matches_files():
+    import hashlib
+    man = json.loads((AF / "manifest.json").read_text(encoding="utf-8"))
+    for name, meta in man["files"].items():
+        assert hashlib.sha256((AF / name).read_bytes()).hexdigest() == meta["sha256"], name
+    assert man["counts"]["questions"] == len(_af_qa())
+
+
+def test_azfakt_questions_are_sourced_and_unique():
+    qa = _af_qa()
+    assert len({q["id"] for q in qa}) == len(qa)
+    for q in qa:
+        assert q["tag"] == "official" and q["license"], q["id"]
+        assert q["source"]["url"].startswith("https://") and q["source"]["name"], q["id"]
+        assert q["question_az"] and q["question_en"] and q["answer"] not in ("", None), q["id"]
+        assert q["answer_type"] in ("number", "text"), q["id"]
+
+
+def test_azfakt_answers_match_the_site_data():
+    units = {u["name_az"]: u for u in csv.DictReader((D / "cenpo-units.csv").open(encoding="utf-8"))}
+    key = {"population": "population_2026", "area": "area_km2", "wage": "wage_2025_azn", "unemployment": "unemployment_2025_pct"}
+    seen = 0
+    for q in _af_qa():
+        if q["type"] not in key:
+            continue
+        name = next(n for n in units if q["question_az"].startswith(n + " "))
+        u = units[name]
+        assert float(u[key[q["type"]]]) == float(q["answer"]), q["id"]
+        if q["type"] in ("wage", "unemployment"):
+            assert u["nakhchivan_total"] != "1", q["id"]  # a republic-wide figure is not any one unit's
+        seen += 1
+    assert seen >= 270
+
+
+def test_azfakt_places_are_complete():
+    rows = list(csv.DictReader((AF / "places.csv").open(encoding="utf-8")))
+    assert len(rows) == 4589 and len({r["object_id"] for r in rows}) == 4589
+    for r in rows:
+        assert r["name_az"] and r["name_en"] and r["name_ru"] and r["district_az"], r["object_id"]
+        assert 38.0 < float(r["lat"]) < 42.0 and 44.0 < float(r["lon"]) < 51.0, r["object_id"]
