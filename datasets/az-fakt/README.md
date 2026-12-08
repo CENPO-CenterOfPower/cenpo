@@ -23,7 +23,8 @@ Made by [CenPo / Center of Power](https://cenpo.com) · version 1.0 · prepared 
 | `units.csv` | Cities and districts: names, economic region, population (01.01.2026, 2019), area, average monthly wage (2025), unemployment (2025) | 75 |
 | `qa.jsonl` | Questions, each with one checked answer, in Azerbaijani and English | 745 |
 | `manifest.json` | sha256 and size of each file | |
-| `evaluate.py` | Scores a model's answers (accuracy per question type) | |
+| `run_eval.py` | Asks a model the questions (Anthropic, OpenAI-compatible, Google; no packages needed) | |
+| `evaluate.py` | Scores a model's answers (accuracy, abstentions, wrong answers per question type) | |
 
 Question types (counts): population 75, area 75, economic region 75, wage 67, unemployment 65, ranking 4, village count 84, English place name 150, Russian place name 150.
 
@@ -51,8 +52,15 @@ The compilation is released under **CC BY 4.0**; each part keeps its own terms a
 ## Use
 
 ```bash
-python3 evaluate.py predictions.jsonl     # predictions: one {"id": "azfakt-0001", "answer": ...} per line
+# 1. ask a model (closed book, temperature 0; key from an environment variable, never stored): try 20 questions first
+export ANTHROPIC_API_KEY=...        # or OPENAI_API_KEY / GOOGLE_API_KEY
+python3 run_eval.py --provider anthropic --model MODEL_NAME --lang az --limit 20
+python3 run_eval.py --provider anthropic --model MODEL_NAME --lang az          # all 745; can be stopped and resumed
+# 2. score it
+python3 evaluate.py results/MODEL_NAME__az.jsonl
 ```
+
+`evaluate.py` reports, per question type, accuracy (exact and within 1%), abstentions ("I don't know", reported separately because it is better than a confident wrong answer), wrong answers and missing answers. `run_eval.py --provider echo` and `--provider abstain` are offline tests of the pipeline. Any OpenAI-compatible service works with `--provider openai --base-url URL --key-env VARIABLE`.
 
 ## Citation
 
