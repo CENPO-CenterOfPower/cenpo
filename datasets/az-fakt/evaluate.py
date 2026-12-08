@@ -4,10 +4,10 @@
 predictions.jsonl: one JSON object per line, {"id": "azfakt-0001", "answer": ...}. Missing ids and rows with an "error" count as wrong
 (and are reported as "no answer"). "I don't know" style answers (bilmirəm, I don't know, unknown, n/a) are counted as abstentions:
 wrong for accuracy, but shown separately, because a model that says "I don't know" is better than one that is confidently wrong.
-Text answers match after lower-casing, removing spaces, hyphens and quotation marks and words that only name the kind of place (rayon, şəhər, iqtisadi rayon, district, city); diacritics must be right.
+Text answers match after lower-casing, removing spaces, hyphens and quotation marks and words that only name the kind of place (rayon, şəhər, iqtisadi rayon, district, city); diacritics must be right for the Azerbaijani form, while the English form (answer_en, where given) is compared without diacritics.
 Numbers: "exact" needs the same value; "within 1%" accepts a relative error up to 1% (counts, populations and the like).
 Prints accuracy per question type and overall. Do not train on qa.jsonl if you want the score to mean anything."""
-import json, re, sys
+import json, re, sys, unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -21,7 +21,13 @@ KIND = re.compile(r"\b(iqtisadi\s+rayonu?|şəhəri|şəhər|rayonu|rayon|econom
 
 def norm(s):
     s = KIND.sub(" ", str(s))
-    return re.sub(r"[\s\-\"'“”«».,]", "", s).casefold()
+    return re.sub(r"[\s\-–—\"'“”«».,]", "", s).casefold()
+
+
+def fold(s):
+    """Letters without diacritics (ə, ı, ş, ç, ğ, ö, ü become e, i, s, c, g, o, u): used only against the English form of an answer."""
+    s = norm(s).replace("ə", "e").replace("ı", "i")
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
 
 
 def to_num(x):
@@ -59,7 +65,7 @@ def main():
             s[3] += 1
             continue
         if q["answer_type"] == "text":
-            ok = norm(a) == norm(q["answer"])
+            ok = norm(a) == norm(q["answer"]) or ("answer_en" in q and fold(a) == fold(q["answer_en"]))
             s[1] += ok
             s[2] += ok
         else:

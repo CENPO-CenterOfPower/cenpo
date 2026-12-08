@@ -1,6 +1,6 @@
 {
  "name": "AZ-Fakt",
- "version": "1.0.1",
+ "version": "1.1.0",
  "files": {
   "places.csv": {
    "sha256": "2ed7eb88b547047f6ee57d1fb45978a59112f63e9e8bad803643ef636fc77d57",
@@ -11,8 +11,8 @@
    "bytes": 13083
   },
   "qa.jsonl": {
-   "sha256": "e13ed0aef41301481c7fef80f276d032c96cd64f745ae662e9578b4c60f73f1d",
-   "bytes": 420920
+   "sha256": "e9fad5f7c7d239370399c23fffc9ec5e84f1c7da8832c9a3e0ebf1f16267f035",
+   "bytes": 424507
   }
  },
  "counts": {

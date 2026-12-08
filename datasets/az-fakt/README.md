@@ -21,7 +21,7 @@ configs:
 
 **EN** Official Azerbaijani place names and official statistics as an open dataset, plus a question set for checking how well language models know Azerbaijan. Nothing is invented or estimated: every row comes from an official source and every question carries its source.
 
-Hugging Face: [CENPO/az-fakt](https://huggingface.co/datasets/CENPO/az-fakt) · Made by [CenPo / Center of Power](https://cenpo.com) · version 1.0.1 · prepared 08.12.2026
+Hugging Face: [CENPO/az-fakt](https://huggingface.co/datasets/CENPO/az-fakt) · Made by [CenPo / Center of Power](https://cenpo.com) · version 1.1.0 · prepared 08.12.2026
 
 ## Files
 
@@ -36,7 +36,7 @@ Hugging Face: [CENPO/az-fakt](https://huggingface.co/datasets/CENPO/az-fakt) · 
 
 Question types (counts): population 75, area 75, economic region 75, wage 67, unemployment 65, ranking 4, village count 84, English place name 150, Russian place name 150.
 
-`qa.jsonl` fields: `id`, `type`, `question_az`, `question_en`, `answer`, `answer_type` (`number` or `text`), `unit`, `as_of`, `source` (`name`, `url`), `license`, `tag` (always `official`).
+`qa.jsonl` fields: `id`, `type`, `question_az`, `question_en`, `answer`, `answer_en` (English form of the answer, only for economic regions and rankings), `answer_type` (`number` or `text`), `unit`, `as_of`, `source` (`name`, `url`), `license`, `tag` (always `official`).
 
 ## Sources and licences
 
@@ -72,4 +72,4 @@ python3 evaluate.py results/MODEL_NAME__az.jsonl
 
 ## Citation
 
-CenPo. *AZ-Fakt: official facts about Azerbaijan*, version 1.0.1, 2026. https://cenpo.com
+CenPo. *AZ-Fakt: official facts about Azerbaijan*, version 1.1.0, 2026. https://cenpo.com

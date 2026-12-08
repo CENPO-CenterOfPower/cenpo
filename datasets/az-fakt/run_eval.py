@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N questions (0 = all)")
     ap.add_argument("--base-url")
     ap.add_argument("--key-env")
-    ap.add_argument("--max-tokens", type=int, default=400, help="room for models that think before answering")
+    ap.add_argument("--max-tokens", type=int, default=1000, help="room for models that think before answering; an empty reply counts as unanswered and is asked again")
     ap.add_argument("--pause", type=float, default=0.2, help="seconds between questions")
     ap.add_argument("--out", default=str(HERE / "results"))
     args = ap.parse_args()
@@ -113,7 +113,7 @@ def main():
     path = out_dir / f"{slug}__{args.lang}.jsonl"
     done = set()
     if path.exists():
-        done = {json.loads(l)["id"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not json.loads(l).get("error")}
+        done = {json.loads(l)["id"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not json.loads(l).get("error") and (json.loads(l).get("answer") or "").strip()}
     todo = [q for q in qa if q["id"] not in done]
     print(f"{len(qa)} questions, {len(done)} already answered, {len(todo)} to ask -> {path}")
     errors = 0
