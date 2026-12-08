@@ -34,23 +34,34 @@ def post(url, headers, body, timeout=120):
                 time.sleep(2 ** attempt * 2)
                 continue
             raise RuntimeError(f"HTTP {e.code}: {msg}")
-        except (urllib.error.URLError, TimeoutError) as e:
+        except OSError as e:  # URLError, socket.timeout (not a TimeoutError before Python 3.10), connection reset
             if attempt < 4:
                 time.sleep(2 ** attempt * 2)
                 continue
             raise RuntimeError(f"network: {e}")
 
 
+NO_TEMPERATURE = set()  # hosts that refused `temperature` once: not sent again, so each question costs one request
+
+
+def without_temperature(body):
+    body = {k: v for k, v in body.items() if k != "temperature"}
+    if isinstance(body.get("generationConfig"), dict):
+        body["generationConfig"] = {k: v for k, v in body["generationConfig"].items() if k != "temperature"}
+    return body
+
+
 def post_flex(url, headers, body):
     """Like post(), but if the service refuses `temperature` (some newer models do), asks again without it (the model's own default)."""
+    host = url.split("/")[2]
+    if host in NO_TEMPERATURE:
+        body = without_temperature(body)
     try:
         return post(url, headers, body)
     except RuntimeError as e:
         if "HTTP 400" in str(e) and "temperature" in str(e).lower():
-            body = {k: v for k, v in body.items() if k != "temperature"}
-            if isinstance(body.get("generationConfig"), dict):
-                body["generationConfig"] = {k: v for k, v in body["generationConfig"].items() if k != "temperature"}
-            return post(url, headers, body)
+            NO_TEMPERATURE.add(host)
+            return post(url, headers, without_temperature(body))
         raise
 
 
@@ -88,7 +99,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N questions (0 = all)")
     ap.add_argument("--base-url")
     ap.add_argument("--key-env")
-    ap.add_argument("--max-tokens", type=int, default=400, help="room for models that think before answering")
+    ap.add_argument("--max-tokens", type=int, default=1000, help="room for models that think before answering; an empty reply counts as unanswered and is asked again")
     ap.add_argument("--pause", type=float, default=0.2, help="seconds between questions")
     ap.add_argument("--out", default=str(HERE / "results"))
     args = ap.parse_args()
@@ -102,7 +113,7 @@ def main():
     path = out_dir / f"{slug}__{args.lang}.jsonl"
     done = set()
     if path.exists():
-        done = {json.loads(l)["id"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not json.loads(l).get("error")}
+        done = {json.loads(l)["id"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not json.loads(l).get("error") and (json.loads(l).get("answer") or "").strip()}
     todo = [q for q in qa if q["id"] not in done]
     print(f"{len(qa)} questions, {len(done)} already answered, {len(todo)} to ask -> {path}")
     errors = 0

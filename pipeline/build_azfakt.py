@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "datasets" / "az-fakt"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 
 SRC = {
     "etsn": ("ETSN, Geodeziya və Kartoqrafiya Agentliyi (opendata.az), 22.07.2025",
@@ -69,10 +69,13 @@ def main():
 
     qa = []
 
-    def add(kind, qaz, qen, ans, atype, unit, src, asof):
+    def add(kind, qaz, qen, ans, atype, unit, src, asof, ans_en=None):
         n = SRC[src]
-        qa.append({"id": f"azfakt-{len(qa) + 1:04d}", "type": kind, "question_az": qaz, "question_en": qen, "answer": str(ans), "answer_type": atype,
-                   "unit": unit, "as_of": asof, "source": {"name": n[0], "url": n[1]}, "license": n[2], "tag": "official"})
+        row = {"id": f"azfakt-{len(qa) + 1:04d}", "type": kind, "question_az": qaz, "question_en": qen, "answer": str(ans), "answer_type": atype,
+               "unit": unit, "as_of": asof, "source": {"name": n[0], "url": n[1]}, "license": n[2], "tag": "official"}
+        if ans_en:  # the same answer in English, accepted too (a model asked in English may name the region in English)
+            row["answer_en"] = ans_en
+        qa.append(row)
 
     for u in units:
         az, en = u["name_az"], u["name_en"]
@@ -82,7 +85,7 @@ def main():
         add("area", f"{az} ərazisi neçə kvadratkilometrdir (DSK)?", f"What is the area of {en} in square kilometres (DSK)?",
             num(u["area_km2"]), "number", "km2", "dsk24", "2026-01-01")
         add("economic_region", f"{az} hansı iqtisadi rayona daxildir?", f"Which economic region is {en} part of?",
-            u["region_az"], "text", "", "decree", "2021-07-07")
+            u["region_az"], "text", "", "decree", "2021-07-07", u["region_en"])
         if not shared and u["wage_2025_azn"]:
             add("wage", f"{az} üzrə 2025-ci ildə orta aylıq nominal əmək haqqı neçə manatdır (DSK)?", f"What was the average monthly nominal wage in {en} in 2025, in manat (DSK)?",
                 num(u["wage_2025_azn"]), "number", "AZN", "wage", "2025")
@@ -104,7 +107,7 @@ def main():
          "Which city or district had the highest average monthly nominal wage in 2025 (excluding the units of Nakhchivan AR, DSK)?", "wage", "2025", False),
     ]:
         t = top(col, shared_ok)
-        add(kind, qaz, qen, t["name_az"], "text", "", src, asof)
+        add(kind, qaz, qen, t["name_az"], "text", "", src, asof, t["name_en"])
 
     # places
     by_district = defaultdict(Counter)
