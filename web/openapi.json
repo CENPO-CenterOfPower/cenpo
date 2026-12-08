@@ -10,7 +10,9 @@
   },
   "contact": {
    "name": "CenPo",
-   "url": "https://cenpo.com/en/ai/"
+   "url": "https://cenpo.com/en/ai/",
+   "email": "info@cenpo.com",
+   "telephone": "+994502426462"
   }
  },
  "servers": [

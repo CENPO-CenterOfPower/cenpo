@@ -824,6 +824,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
   <p><strong>CenPo</strong> · {esc(NAME[lang])} · {esc(t['about'])} · {esc(t['slogan'])}</p>
   <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
+  <p class="contact"><a href="mailto:info@cenpo.com">info@cenpo.com</a> · <a href="tel:+994502426462">+994 50 242 64 62</a></p>
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
 <script src="/assets/pages.js" defer></script>
@@ -2733,7 +2734,7 @@ def write_openapi():
                  "official boundaries, and an earthquake list for Azerbaijan. No key, CORS open. Values tagged 'estimate' are CenPo "
                  "calculations. For an MCP server (tools: search_places, get_place, rank, list_indicators, get_investment_figures) use " + SITE + "/mcp.",
                  "license": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
-                 "contact": {"name": "CenPo", "url": SITE + "/en/ai/"}},
+                 "contact": {"name": "CenPo", "url": SITE + "/en/ai/", "email": "info@cenpo.com", "telephone": "+994502426462"}},
         "servers": [{"url": SITE}],
         "paths": {
             "/data/units.json": get("Cities and districts", "All 75 units with every indicator, sources and the official/estimate tag.", "application/json"),
