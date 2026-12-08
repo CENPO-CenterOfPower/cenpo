@@ -4,7 +4,7 @@
 predictions.jsonl: one JSON object per line, {"id": "azfakt-0001", "answer": ...}. Missing ids and rows with an "error" count as wrong
 (and are reported as "no answer"). "I don't know" style answers (bilmirəm, I don't know, unknown, n/a) are counted as abstentions:
 wrong for accuracy, but shown separately, because a model that says "I don't know" is better than one that is confidently wrong.
-Text answers match after lower-casing, removing spaces, hyphens and quotation marks and words that only name the kind of place (rayon, şəhər, iqtisadi rayon, district, city); diacritics must be right for the Azerbaijani form, while the English form (answer_en, where given) is compared without diacritics.
+Economic-region answers may be a whole sentence if it names the right region and no other. Text answers match after lower-casing, removing spaces, hyphens and quotation marks and words that only name the kind of place (rayon, şəhər, iqtisadi rayon, district, city); diacritics must be right for the Azerbaijani form, while the English form (answer_en, where given) is compared without diacritics.
 Numbers: "exact" needs the same value; "within 1%" accepts a relative error up to 1% (counts, populations and the like).
 Prints accuracy per question type and overall. Do not train on qa.jsonl if you want the score to mean anything."""
 import json, re, sys, unicodedata
@@ -24,10 +24,28 @@ def norm(s):
     return re.sub(r"[\s\-–—\"'“”«».,]", "", s).casefold()
 
 
+# Common English spellings of the same name (Quba/Guba, Garabagh/Karabakh, ...): used only against the English form of an answer.
+VARIANTS = [("quba", "guba"), ("qarabag", "karabakh"), ("garabagh", "karabakh"), ("garabag", "karabakh"), ("mugan", "mughan"), ("mughhan", "mughan"),
+            ("sheki", "shaki"), ("zaqatala", "zagatala"), ("eastern", "east"), ("mountainous", "mountain"), ("ganjadashkesen", "ganjadashkasan"),
+            ("gazaxtovuz", "gazakhtovuz"), ("kazakh", "gazakh")]
+
+
 def fold(s):
-    """Letters without diacritics (ə, ı, ş, ç, ğ, ö, ü become e, i, s, c, g, o, u): used only against the English form of an answer."""
+    """Letters without diacritics (ə, ı, ş, ç, ğ, ö, ü become e, i, s, c, g, o, u) and common spelling variants: used only against the English form of an answer."""
     s = norm(s).replace("ə", "e").replace("ı", "i")
-    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
+    for a, b in VARIANTS:
+        s = s.replace(a, b)
+    return s
+
+
+def region_match(a, q, regions):
+    """A reply that is a sentence ("Ordubad District is part of the Nakhchivan Economic Region") is right if it names the correct economic region and no other."""
+    na, nf = norm(a), fold(a)
+    hit = lambda key_n, key_f: key_n in na or key_f in nf
+    if not hit(norm(q["answer"]), fold(q.get("answer_en", q["answer"]))):
+        return False
+    return not any(hit(n, f) for n, f in regions if (n, f) != (norm(q["answer"]), fold(q.get("answer_en", q["answer"]))))
 
 
 def to_num(x):
@@ -46,6 +64,7 @@ def to_num(x):
 
 
 def main():
+    global REGIONS
     pred = {}
     for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -53,6 +72,8 @@ def main():
             pred[o["id"]] = None if o.get("error") else o.get("answer")
     qa_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name("qa.jsonl")
     stat = defaultdict(lambda: [0, 0, 0, 0, 0])  # questions, exact, within 1%, abstained, no answer
+    rq = [json.loads(l) for l in qa_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    REGIONS = sorted({(norm(q["answer"]), fold(q.get("answer_en", q["answer"]))) for q in rq if q["type"] == "economic_region"})
     for line in qa_path.read_text(encoding="utf-8").splitlines():
         q = json.loads(line)
         s = stat[q["type"]]
@@ -66,6 +87,8 @@ def main():
             continue
         if q["answer_type"] == "text":
             ok = norm(a) == norm(q["answer"]) or ("answer_en" in q and fold(a) == fold(q["answer_en"]))
+            if not ok and q["type"] == "economic_region":
+                ok = region_match(a, q, REGIONS)
             s[1] += ok
             s[2] += ok
         else:
