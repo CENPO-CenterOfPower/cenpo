@@ -291,7 +291,7 @@ async function handle(ctx, msg) {
     case "ping":
       return ok({});
     case "tools/list":
-      return ok({ tools: TOOLS });
+      return ok({ tools: TOOLS.map((t) => ({ ...t, annotations: { title: t.title, ...t.annotations, destructiveHint: false, idempotentHint: true } })) });
     case "tools/call": {
       const name = msg.params?.name;
       if (!TOOLS.some((t) => t.name === name)) return err(-32602, `Unknown tool: ${name}`);
