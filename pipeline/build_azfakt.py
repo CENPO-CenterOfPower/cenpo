@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "datasets" / "az-fakt"
-VERSION = "1.0"
+VERSION = "1.0.1"
 
 SRC = {
     "etsn": ("ETSN, Geodeziya və Kartoqrafiya Agentliyi (opendata.az), 22.07.2025",
@@ -71,7 +71,7 @@ def main():
 
     def add(kind, qaz, qen, ans, atype, unit, src, asof):
         n = SRC[src]
-        qa.append({"id": f"azfakt-{len(qa) + 1:04d}", "type": kind, "question_az": qaz, "question_en": qen, "answer": ans, "answer_type": atype,
+        qa.append({"id": f"azfakt-{len(qa) + 1:04d}", "type": kind, "question_az": qaz, "question_en": qen, "answer": str(ans), "answer_type": atype,
                    "unit": unit, "as_of": asof, "source": {"name": n[0], "url": n[1]}, "license": n[2], "tag": "official"})
 
     for u in units:

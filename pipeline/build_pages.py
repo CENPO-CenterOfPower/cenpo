@@ -2553,6 +2553,11 @@ AI_EP = [  # (path, {lang: what it is})
     ("/data/catalog.jsonld", {"az": "Datasetlərin kataloqu (schema.org DataCatalog, JSON-LD)", "en": "Catalogue of the datasets (schema.org DataCatalog, JSON-LD)",
                               "tr": "Veri setlerinin kataloğu (schema.org DataCatalog, JSON-LD)", "zh": "数据集目录（schema.org DataCatalog，JSON-LD）",
                               "ru": "Каталог наборов данных (schema.org DataCatalog, JSON-LD)"}),
+    ("https://huggingface.co/datasets/CENPO/az-fakt", {"az": "AZ-Fakt: rəsmi yer adları və statistika üzrə açıq dataset və 745 suallıq yoxlama dəsti (CC BY 4.0, Hugging Face)",
+            "en": "AZ-Fakt: open dataset of official place names and statistics, plus a 745-question check set for language models (CC BY 4.0, Hugging Face)",
+            "tr": "AZ-Fakt: resmî yer adları ve istatistikler için açık veri seti ve 745 soruluk model sınaması (CC BY 4.0, Hugging Face)",
+            "zh": "AZ-Fakt：官方地名和统计的开放数据集，附745道语言模型测试题（CC BY 4.0，Hugging Face）",
+            "ru": "AZ-Fakt: открытый набор официальных топонимов и статистики и 745 вопросов для проверки моделей (CC BY 4.0, Hugging Face)"}),
     ("/data/cenpo-units.csv", {"az": "Hər şəhər və rayon üçün bir sətir, bütün göstəricilər, 5 dildə ad və səhifə ünvanları",
                                "en": "One row per city or district, every indicator, names and page URLs in five languages",
                                "tr": "Her şehir ve rayon için bir satır, tüm göstergeler, beş dilde ad ve sayfa adresleri",
@@ -2830,6 +2835,12 @@ def write_catalog():
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
                "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
+    ds.append({"@type": "Dataset", "@id": "https://huggingface.co/datasets/CENPO/az-fakt", "name": "AZ-Fakt: official facts about Azerbaijan",
+               "description": "Official place names (4,589 settlements, AZ/EN/RU), DSK statistics for 75 cities and districts, and 745 sourced questions for testing language models.",
+               "url": "https://huggingface.co/datasets/CENPO/az-fakt", "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan", "inLanguage": ["az", "en", "ru"],
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/places.csv"},
+                                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/units.csv"},
+                                {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/qa.jsonl"}]})
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["laws"] + "#dataset", "name": "Key laws and documents of Azerbaijan (register of links)",
                "description": LAWT["en"]["desc"], "url": SITE + PATHS["en"]["laws"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "isBasedOn": "https://e-qanun.az",
@@ -3300,6 +3311,7 @@ def write_llms(fact_items):
         f"- [Open data, API and MCP]({SITE}/en/data/): downloads, method, citation",
         f"- [For AI agents]({SITE}/en/ai/): endpoints, MCP setup, rules for citing, example questions",
         f"- [Full text of all figures]({SITE}/llms-full.txt): every city, district and region as plain text",
+        "- [AZ-Fakt on Hugging Face](https://huggingface.co/datasets/CENPO/az-fakt): open dataset of official Azerbaijani place names and statistics plus 745 sourced questions for testing language models; CC BY 4.0",
         f"- [OpenAPI description]({SITE}/openapi.json) and [dataset catalogue (JSON-LD)]({SITE}/data/catalog.jsonld)",
         f"- [Interactive map]({SITE}/): ?lang=az, en, tr, zh or ru",
         f"- [Maps to download]({SITE}/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, "
