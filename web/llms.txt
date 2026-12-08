@@ -13,6 +13,7 @@
 - [Open data, API and MCP](https://cenpo.com/en/data/): downloads, method, citation
 - [For AI agents](https://cenpo.com/en/ai/): endpoints, MCP setup, rules for citing, example questions
 - [Full text of all figures](https://cenpo.com/llms-full.txt): every city, district and region as plain text
+- [AZ-Fakt on Hugging Face](https://huggingface.co/datasets/CENPO/az-fakt): open dataset of official Azerbaijani place names and statistics plus 745 sourced questions for testing language models; CC BY 4.0
 - [OpenAPI description](https://cenpo.com/openapi.json) and [dataset catalogue (JSON-LD)](https://cenpo.com/data/catalog.jsonld)
 - [Interactive map](https://cenpo.com/): ?lang=az, en, tr, zh or ru
 - [Maps to download](https://cenpo.com/en/maps/): administrative map, economic regions, Karabakh and East Zangezur, Nakhchivan, Baku districts; PNG, PDF and SVG in five languages, official boundaries, CC BY 4.0

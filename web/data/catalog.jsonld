@@ -124,6 +124,40 @@
   },
   {
    "@type": "Dataset",
+   "@id": "https://huggingface.co/datasets/CENPO/az-fakt",
+   "name": "AZ-Fakt: official facts about Azerbaijan",
+   "description": "Official place names (4,589 settlements, AZ/EN/RU), DSK statistics for 75 cities and districts, and 745 sourced questions for testing language models.",
+   "url": "https://huggingface.co/datasets/CENPO/az-fakt",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "spatialCoverage": "Azerbaijan",
+   "inLanguage": [
+    "az",
+    "en",
+    "ru"
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/places.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/units.csv"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/jsonl",
+     "contentUrl": "https://huggingface.co/datasets/CENPO/az-fakt/resolve/main/qa.jsonl"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
    "@id": "https://cenpo.com/en/laws/#dataset",
    "name": "Key laws and documents of Azerbaijan (register of links)",
    "description": "Key laws on investment, tax, land, finance, special zones and the digital sector: number, adoption date, status and a link to the official text.",

@@ -5,6 +5,14 @@ language: [az, en, ru]
 size_categories: [1K<n<10K]
 task_categories: [question-answering]
 tags: [azerbaijan, official-statistics, toponyms, low-resource-language, benchmark]
+configs:
+- config_name: qa
+  default: true
+  data_files: qa.jsonl
+- config_name: places
+  data_files: places.csv
+- config_name: units
+  data_files: units.csv
 ---
 
 # AZ-Fakt: Azərbaycan haqqında rəsmi faktlar / Official facts about Azerbaijan
@@ -13,7 +21,7 @@ tags: [azerbaijan, official-statistics, toponyms, low-resource-language, benchma
 
 **EN** Official Azerbaijani place names and official statistics as an open dataset, plus a question set for checking how well language models know Azerbaijan. Nothing is invented or estimated: every row comes from an official source and every question carries its source.
 
-Made by [CenPo / Center of Power](https://cenpo.com) · version 1.0 · prepared 08.12.2026
+Hugging Face: [CENPO/az-fakt](https://huggingface.co/datasets/CENPO/az-fakt) · Made by [CenPo / Center of Power](https://cenpo.com) · version 1.0.1 · prepared 08.12.2026
 
 ## Files
 
@@ -64,4 +72,4 @@ python3 evaluate.py results/MODEL_NAME__az.jsonl
 
 ## Citation
 
-CenPo. *AZ-Fakt: official facts about Azerbaijan*, version 1.0, 2026. https://cenpo.com
+CenPo. *AZ-Fakt: official facts about Azerbaijan*, version 1.0.1, 2026. https://cenpo.com
