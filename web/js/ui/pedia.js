@@ -43,6 +43,7 @@ export function initPedia(data) {
       <p>${t("<b>Şəhərlər</b> DSK-nın ayrıca inzibati vahid kimi göstərdiyi şəhərlərdir: Bakı, Sumqayıt, Gəncə, Mingəçevir, Naxçıvan, Şirvan, Naftalan və Xankəndi. Onların rəqəmləri şəhərin tabeliyindəki qəsəbələrlə birlikdədir.")}</p>
       <h4>${t("İdarəetmə")}</h4>
       <p>${t("Sürüşdürün və ya ox düymələri / WASD · təkər, +/– və ya iki dəfə klik ilə yaxınlaşdırın · rayona, şəhərə klikləyin · / və ya Ctrl K ilə axtarın · L ilə qatları dəyişin · ? bütün düymələr · Esc bağlayır.")}</p>
+      <p class="cp-contact"><a href="mailto:info@cenpo.com">info@cenpo.com</a> · <a href="tel:+994502426462">+994 50 242 64 62</a></p>
 `,
     "Əhali": () => {
       const n = data.nation.nation || {};
