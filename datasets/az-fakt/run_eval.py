@@ -8,7 +8,7 @@ Needs only Python 3.9+ (no packages). The API key is read from an environment va
   --provider google      GOOGLE_API_KEY         https://generativelanguage.googleapis.com
   --provider echo        none                   test run: answers every question correctly, no network
   --provider abstain     none                   test run: answers "bilmirəm" to everything, no network
-Condition: closed book (the model gets the question and nothing else: no search, no tools). Temperature 0.
+Condition: closed book (the model gets the question and nothing else: no search, no tools). Temperature 0, or the model's default where it no longer accepts the setting.
 Results: results/<model>__<lang>.jsonl, one line per question: id, answer (first line of the reply), raw, error.
 The run can be stopped and started again: questions already answered are skipped. Score it with evaluate.py.
 Try first with --limit 20 to see cost and format."""
@@ -41,6 +41,19 @@ def post(url, headers, body, timeout=120):
             raise RuntimeError(f"network: {e}")
 
 
+def post_flex(url, headers, body):
+    """Like post(), but if the service refuses `temperature` (some newer models do), asks again without it (the model's own default)."""
+    try:
+        return post(url, headers, body)
+    except RuntimeError as e:
+        if "HTTP 400" in str(e) and "temperature" in str(e).lower():
+            body = {k: v for k, v in body.items() if k != "temperature"}
+            if isinstance(body.get("generationConfig"), dict):
+                body["generationConfig"] = {k: v for k, v in body["generationConfig"].items() if k != "temperature"}
+            return post(url, headers, body)
+        raise
+
+
 def ask(provider, model, system, question, args, truth):
     if provider == "echo":
         return str(truth)
@@ -50,17 +63,17 @@ def ask(provider, model, system, question, args, truth):
     if not key:
         sys.exit(f"Set the API key in the environment variable {args.key_env or '(see the top of this file)'} first.")
     if provider == "anthropic":
-        d = post("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"},
+        d = post_flex("https://api.anthropic.com/v1/messages", {"x-api-key": key, "anthropic-version": "2023-06-01"},
                  {"model": model, "max_tokens": args.max_tokens, "temperature": 0, "system": system, "messages": [{"role": "user", "content": question}]})
         return "".join(b.get("text", "") for b in d["content"])
     if provider == "openai":
         base = (args.base_url or "https://api.openai.com/v1").rstrip("/")
         body = {"model": model, "temperature": 0, "messages": [{"role": "system", "content": system}, {"role": "user", "content": question}]}
         body["max_completion_tokens" if base.startswith("https://api.openai.com") else "max_tokens"] = args.max_tokens
-        d = post(base + "/chat/completions", {"authorization": "Bearer " + key}, body)
+        d = post_flex(base + "/chat/completions", {"authorization": "Bearer " + key}, body)
         return d["choices"][0]["message"]["content"] or ""
     if provider == "google":
-        d = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {"x-goog-api-key": key},
+        d = post_flex(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", {"x-goog-api-key": key},
                  {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": question}]}],
                   "generationConfig": {"temperature": 0, "maxOutputTokens": args.max_tokens}})
         return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
