@@ -4,7 +4,7 @@
 predictions.jsonl: one JSON object per line, {"id": "azfakt-0001", "answer": ...}. Missing ids and rows with an "error" count as wrong
 (and are reported as "no answer"). "I don't know" style answers (bilmirəm, I don't know, unknown, n/a) are counted as abstentions:
 wrong for accuracy, but shown separately, because a model that says "I don't know" is better than one that is confidently wrong.
-Text answers match after lower-casing and removing spaces, hyphens and quotation marks (diacritics must be right).
+Text answers match after lower-casing, removing spaces, hyphens and quotation marks and words that only name the kind of place (rayon, şəhər, iqtisadi rayon, district, city); diacritics must be right.
 Numbers: "exact" needs the same value; "within 1%" accepts a relative error up to 1% (counts, populations and the like).
 Prints accuracy per question type and overall. Do not train on qa.jsonl if you want the score to mean anything."""
 import json, re, sys
@@ -15,8 +15,13 @@ from pathlib import Path
 ABSTAIN = re.compile(r"^(bilmir[əe]m|b[iı]lm[iı]r[əe]m|i\s*do(n'?t| not)\s*know|unknown|n/?a|не знаю)\b", re.I)
 
 
+# Words that only say what kind of place it is. "Naxçıvan" and "Naxçıvan iqtisadi rayonu" are the same answer; both sides lose them.
+KIND = re.compile(r"\b(iqtisadi\s+rayonu?|şəhəri|şəhər|rayonu|rayon|economic\s+region|region|district|city|экономический\s+район|район|город)\b", re.I)
+
+
 def norm(s):
-    return re.sub(r"[\s\-\"'“”«».,]", "", str(s)).casefold()
+    s = KIND.sub(" ", str(s))
+    return re.sub(r"[\s\-\"'“”«».,]", "", s).casefold()
 
 
 def to_num(x):
