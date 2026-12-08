@@ -1,0 +1,34 @@
+{
+ "name": "AZ-Fakt",
+ "version": "1.0",
+ "files": {
+  "places.csv": {
+   "sha256": "2ed7eb88b547047f6ee57d1fb45978a59112f63e9e8bad803643ef636fc77d57",
+   "bytes": 479554
+  },
+  "units.csv": {
+   "sha256": "f5cb4f7a8da357c9c03122adaec7ffb6e8128d7d91f3ad42da66927c859d1636",
+   "bytes": 13083
+  },
+  "qa.jsonl": {
+   "sha256": "239f4b37db8479ef9cb6ca28c852bd93387cd6088cb7b5613fe7d85699cbe574",
+   "bytes": 420188
+  }
+ },
+ "counts": {
+  "places": 4589,
+  "units": 75,
+  "questions": 745,
+  "by_type": {
+   "population": 75,
+   "area": 75,
+   "economic_region": 75,
+   "wage": 67,
+   "unemployment": 65,
+   "ranking": 4,
+   "village_count": 84,
+   "place_name_en": 150,
+   "place_name_ru": 150
+  }
+ }
+}
