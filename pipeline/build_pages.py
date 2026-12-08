@@ -3267,7 +3267,8 @@ def write_sitemap():
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-             f"  <url><loc>{SITE}/</loc></url>"]
+             f"  <url><loc>{SITE}/</loc></url>",
+             f"  <url><loc>{SITE}/privacy</loc></url>"]
     for p in PAGES:
         lines.append(f"  <url><loc>{SITE + p}</loc>{links(ALTS[p])}</url>")
     lines.append("</urlset>")
@@ -3335,6 +3336,8 @@ def write_llms(fact_items):
         "",
         "## For AI agents",
         f"- MCP server (Streamable HTTP, no key): {SITE}/mcp — tools: search_places, get_place, rank, list_indicators, get_investment_figures",
+        f"- MCP Registry: io.github.CENPO-CenterOfPower/cenpo · Source: https://github.com/CENPO-CenterOfPower/cenpo",
+        f"- Privacy policy: {SITE}/privacy · Contact: info@cenpo.com",
         f"- Earthquake API (JSON, CORS open, no key): {SITE}/api/quakes?range=30d (also 1y, 10y); source EMSC-CSEM, CC BY 4.0",
         "",
         "## Facts",
