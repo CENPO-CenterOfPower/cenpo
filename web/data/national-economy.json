@@ -38,6 +38,12 @@
    "read": "2026-12-09",
    "sha256": "f8ff46d330847a3fdf48161717e8ade24ea9ede16c050f600f7e091f942e08e7",
    "sha256_of": "data_raw/cbar/BoP_2025_quoted_lines.csv (the lines quoted from the PDF)"
+  },
+  "CU_2026_10": {
+   "url": "https://customs.gov.az/uploads/foreign/2026/2026_10.pdf",
+   "read": "2026-12-09",
+   "sha256": "082b0f8029d46533e2e6190704e17f8363818c9414459121afe8cf9a291dafa9",
+   "sha256_of": "data_raw/customs_2026_10_quoted_lines.csv (the lines quoted from the PDF)"
   }
  },
  "industry_output": {
@@ -232,5 +238,45 @@
   "fdi_net_deficit": 986.4,
   "oil_gas_share_of_fdi_pct": 78.1,
   "note": "Balance of payments (CBAR, Statistics Department), Table 1 on page 8 and section 4.1 on page 15. 'fdi_attracted' is the gross inflow of direct investment into Azerbaijan; the repatriation of attracted investment is deducted from it (6,595.3 - 6,671.5 = -76.2). Exports on the balance-of-payments basis differ from DSK's customs-basis figures. The oil and gas share is CBAR's own figure for direct investment in the economy."
+ },
+ "customs": {
+  "unit": "million US dollars",
+  "period": "2026-01-01..2026-10-31",
+  "cumulative": true,
+  "turnover": 43188.74,
+  "exports": 27920.73,
+  "imports": 15268.0,
+  "balance": 12652.73,
+  "nonoil_exports_excl_hs2709_2715": 7064.83,
+  "oil_gas_exports_hs2709_2715": 20855.9,
+  "nonoil_exports_azerbaijani_origin": 3186.6,
+  "top_azerbaijani_origin_nonoil": [
+   {
+    "goods": "07-08 vegetables and fruit",
+    "value": 751.58,
+    "share_pct": 23.59
+   },
+   {
+    "goods": "2603 copper ores and concentrates",
+    "value": 247.76,
+    "share_pct": 7.78
+   },
+   {
+    "goods": "76 aluminium and articles thereof",
+    "value": 237.11,
+    "share_pct": 7.44
+   },
+   {
+    "goods": "5201-5203 cotton fibre",
+    "value": 156.91,
+    "share_pct": 4.92
+   },
+   {
+    "goods": "3102 nitrogen fertiliser",
+    "value": 142.81,
+    "share_pct": 4.48
+   }
+  ],
+  "note": "State Customs Committee, foreign trade customs statistics, cumulative January-October 2026. 'Non-oil' here means every good except HS 2709-2715 (crude oil, oil products, gas), so it includes re-exports; 'of Azerbaijani origin' (Appendix 3.2) is the smaller figure. Exports plus the two parts add up: 7,064.83 + 20,855.90 = 27,920.73. Customs-basis figures for part of a year are not comparable with DSK's full-year 2025 table XT001."
  }
 }
