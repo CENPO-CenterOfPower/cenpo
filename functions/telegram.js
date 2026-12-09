@@ -43,6 +43,7 @@ const HELP = [
   "/rayon Şəki: bir yerin göstəriciləri (və ya sadəcə adı yazın)",
   "/reytinq əmək haqqı: ən yüksək 10 (əlavə: <code>10</code>, <code>aşağı</code>)",
   "/gostericiler: reytinq üçün göstəricilər",
+  "/investisiya: ölkə üzrə əsas kapitala investisiya (daxili, xarici, neft-qaz)",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
   "Sayt və xəritə: " + SITE,
@@ -102,6 +103,32 @@ function rank(d, args) {
   return out.join("\n");
 }
 
+const mlrd = (v) => (v / 1e6).toFixed(2).replace(".", ",");
+const pct1 = (v) => v.toFixed(1).replace(".", ",");
+const chg = (p) => `${p >= 100 ? "+" : "−"}${pct1(Math.abs(p - 100))} %`;
+
+async function investment(ctx) {
+  const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/national-investment.json", ctx.request.url)));
+  if (!r.ok) throw new Error("investment data");
+  const d = await r.json();
+  const y = Object.keys(d.years).sort().pop();
+  const v = d.years[y];
+  const share = (a) => pct1((a / v.total) * 100);
+  const out = [
+    `<b>Əsas kapitala investisiya, ${y}</b> (ölkə üzrə)`,
+    `Cəmi: <b>${mlrd(v.total)} mlrd manat</b> (əvvəlki ilə görə müqayisəli qiymətlərlə ${chg(v.total_pct)})`,
+    `Daxili mənbələr: ${mlrd(v.domestic)} mlrd manat (${chg(v.domestic_pct)})`,
+    `Xarici mənbələr: ${mlrd(v.foreign)} mlrd manat (${chg(v.foreign_pct)}); cəmin ${share(v.foreign)} %-i (təxmini, CenPo hesablaması)`,
+  ];
+  if (v.oil_gas != null) {
+    out.push(`Neft-qaz sektoru: ${mlrd(v.oil_gas)} mlrd manat (${chg(v.oil_gas_pct)})`);
+    out.push(`Qeyri-neft-qaz sektoru: ${mlrd(v.non_oil_gas)} mlrd manat (${chg(v.non_oil_gas_pct)}); cəmin ${share(v.non_oil_gas)} %-i (təxmini, CenPo hesablaması)`);
+  }
+  out.push("", "Qeyd: bu, il üzrə rəsmi rəqəmdir; il ərzindəki cari rəqəmlər (yanvar–oktyabr və s.) fərqli ola bilər.");
+  out.push(`Mənbə: DSK, cədvəllər DT_BE_029 (yenilənib ${d.tables.DT_BE_029.updated}) və DT_BE_028 (${d.tables.DT_BE_028.updated}). “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`, d.tables.DT_BE_029.url);
+  return out.join("\n");
+}
+
 function indicators() {
   return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`)].join("\n");
 }
@@ -114,6 +141,7 @@ export async function answer(ctx, text) {
   const rest = m ? m[2].trim() : t;
   if (cmd === "start" || cmd === "help" || cmd === "kömək" || cmd === "komek") return HELP;
   if (cmd === "gostericiler") return indicators();
+  if (cmd === "investisiya") return investment(ctx);
   const d = await load(ctx);
   if (cmd === "reytinq" || cmd === "rank") return rank(d, rest.split(/\s+/).filter(Boolean));
   if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
