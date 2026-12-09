@@ -93,7 +93,10 @@ function rank(d, args) {
   if (!key) return "Göstərici tapılmadı. /gostericiler yazın. Məsələn: <code>/reytinq əmək haqqı</code>";
   const rows = d.units.map((u) => [IND[key].get(u), u]).filter(([v]) => v != null).sort((a, b) => (asc ? a[0] - b[0] : b[0] - a[0])).slice(0, limit);
   const out = [`<b>${LABEL[key][0]}</b>, ${asc ? "ən aşağı" : "ən yüksək"} ${rows.length}:`];
-  rows.forEach(([v, u], i) => out.push(`${i + 1}. ${esc(u.full)}: <b>${num(key, v)}</b> ${LABEL[key][1]}`));
+  const SMALL = 20000;
+  const isSmall = (u) => key !== "population" && u.population != null && u.population < SMALL;
+  rows.forEach(([v, u], i) => out.push(`${i + 1}. ${esc(u.full)}: <b>${num(key, v)}</b> ${LABEL[key][1]}${isSmall(u) ? " *" : ""}`));
+  if (rows.some(([, u]) => isSmall(u))) out.push("", "* Əhalisi 20 min nəfərdən azdır: kiçik əhaliyə görə rəqəm yanıltıcı ola bilər.");
   if (IND[key].tag === "estimate") out.push("", "Qeyd: bu göstərici təxminidir (CenPo hesablaması); Qarabağ və Şərqi Zəngəzur üçün hesablanmır.");
   out.push("", FOOT, `${SITE}/az/`);
   return out.join("\n");
