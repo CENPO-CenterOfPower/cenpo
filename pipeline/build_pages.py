@@ -59,7 +59,19 @@ NU = len(UNITS)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cpi as _cpi  # noqa: E402  (consumer price index by city and district, DSK)
 
+import msme as _msme  # noqa: E402  (micro, small and medium enterprises by city and district, DSK)
+
 PRICES = _cpi.build(UNITS)
+MSME = _msme.build(UNITS)
+MSME_L = {
+    "az": ("Mikro, kiçik və orta müəssisələr (aktiv), {y}", "1000 nəfərə düşən mikro, kiçik və orta müəssisə, {y}"),
+    "en": ("Active micro, small and medium enterprises, {y}", "Micro, small and medium enterprises per 1,000 residents, {y}"),
+    "tr": ("Faal mikro, küçük ve orta işletmeler, {y}", "1000 kişiye düşen mikro, küçük ve orta işletme, {y}"),
+    "zh": ("活跃的微型、小型和中型企业，{y}年", "每千居民微型、小型和中型企业数，{y}年"),
+    "ru": ("Действующие микро-, малые и средние предприятия, {y}", "Микро-, малых и средних предприятий на 1000 жителей, {y}"),
+}
+MSME_SRC = {"az": "DSK, sahibkarlıq cədvəli 3", "en": "DSK, small business table 3", "tr": "DSK, girişimcilik tablo 3",
+            "zh": "DSK，小企业表3", "ru": "ГКС, малое предпринимательство, таблица 3"}
 CPI_L = {  # label of the unit-page row, and the title of the national figures
     "az": "Qiymət artımı (istehlak qiymətləri indeksi), {y}", "en": "Consumer price inflation, {y}",
     "tr": "Fiyat artışı (tüketici fiyat endeksi), {y}", "zh": "消费价格涨幅，{y}年", "ru": "Рост потребительских цен, {y}",
@@ -934,6 +946,11 @@ def figures_table(o, lang, code=None):
         cp = PRICES["units"].get(code) if code else None
         if cp:
             row(CPI_L[lang].format(y=PRICES["years"][0]), pct((cp[0] - 100) / 100, lang, 1, signed=True), "official", CPI_SRC[lang], None)
+        ms = MSME["units"].get(code) if code else None
+        if ms:
+            y = MSME["years"][0]
+            row(MSME_L[lang][0].format(y=y), num(ms[0], lang), "official", MSME_SRC[lang], None)
+            row(MSME_L[lang][1].format(y=y), num(MSME["per_1000"][code], lang, 1) if code in MSME["per_1000"] else "–", "estimate", "CenPo", None)
         for key, tid in (("income", "DT_BA_362"), ("trade", "DT_BG_025"), ("investment", "DT_BE_039–118")):
             if key not in ec:
                 continue
@@ -3399,6 +3416,7 @@ def main():
     write_openapi()
     write_catalog()
     write_invest_json()
+    (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if lay_ready():
         write_layers_json()

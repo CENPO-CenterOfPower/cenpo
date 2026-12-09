@@ -1,0 +1,82 @@
+name,type,total2023,micro2023,small2023,medium2023,total2024,micro2024,small2024,medium2024
+Total by country,R,401149,389133,8610,3406,424437,410913,9737,3787
+Baku city-total,R,197043,188635,6156,2252,206225,196713,6958,2554
+Nakhchivan Autonomous Republic-total,R,10124,9786,215,123,12339,11967,240,132
+Absheron-Khizi economic region,E,35682,34852,599,231,36333,35337,745,251
+Sumgayit city,C,19699,19263,310,126,19927,19412,392,123
+Absheron district,D,15596,15216,280,100,15950,15485,343,122
+Khizi district,D,387,373,9,5,456,440,10,6
+Daghlig-Shirvan economic region,E,7727,7606,86,35,8245,8111,93,41
+Aghsu district,D,1719,1691,19,9,1924,1896,18,10
+Ismayilli district,D,2472,2435,28,9,2580,2534,34,12
+Gobustan district,D,886,866,15,5,963,945,13,5
+Shamakhi district,D,2650,2614,24,12,2778,2736,28,14
+Ganja-Dashkasan economic region,E,18912,18620,196,96,20780,20462,212,106
+Ganja city,C,12103,11943,114,46,13489,13316,122,51
+Naftalan city,C,415,393,11,11,439,414,13,12
+Dashkasan district,D,641,630,8,3,696,684,9,3
+Goranboy district,D,2597,2565,15,17,2837,2802,17,18
+Goygol district,D,1923,1889,23,11,1987,1950,24,13
+Samukh district,D,1233,1200,25,8,1332,1296,27,9
+Karabakh economic region,E,15950,15735,145,70,17465,17204,183,78
+Khankandi city,C,3,3,0,0,31,24,5,2
+Aghjabadi district,D,3683,3649,20,14,3791,3755,22,14
+Aghdam district,D,2201,2165,27,9,2715,2668,32,15
+Aghdere district,D,11,10,1,0,13,10,3,0
+Barda district,D,6180,6125,36,19,6375,6308,49,18
+Fuzuli district,D,1756,1718,30,8,2108,2070,29,9
+Khojaly district,D,42,41,1,0,128,124,4,0
+Khojavand district,D,156,150,5,1,159,153,6,0
+Shusha district,D,103,96,4,3,160,146,11,3
+Tartar district,D,1815,1778,21,16,1985,1946,22,17
+Gazakh-Tovuz economic region,E,15294,15047,172,75,15157,14889,194,74
+Aghstafa district,D,1757,1727,22,8,1818,1781,28,9
+Gadabay district,D,1420,1397,16,7,1482,1455,20,7
+Gazakh district,D,2488,2433,38,17,2493,2434,45,14
+Shamkir district,D,3588,3499,65,24,3651,3560,65,26
+Tovuz district,D,6041,5991,31,19,5713,5659,36,18
+Guba-Khachmaz economic region,E,13977,13722,169,86,14174,13888,193,93
+Khachmaz district,D,4175,4100,46,29,3933,3840,62,31
+Guba district,D,5055,4976,60,19,5132,5052,62,18
+Gusar district,D,2362,2308,32,22,2542,2484,36,22
+Siyazan district,D,1024,1000,16,8,1134,1106,18,10
+Shabran district,D,1361,1338,15,8,1433,1406,15,12
+Lankaran-Astara economic region,E,24146,23870,204,72,25750,25453,212,85
+Astara district,D,2401,2371,20,10,2481,2452,16,13
+Jalilabad district,D,5332,5295,26,11,5780,5730,36,14
+Lerik district,D,1347,1330,10,7,1540,1520,13,7
+Lankaran district,D,7230,7140,65,25,7748,7657,69,22
+Masalli district,D,6980,6897,69,14,7210,7120,65,25
+Yardimli district,D,856,837,14,5,991,974,13,4
+Central Aran economic region,E,17931,17656,187,88,19331,19042,202,87
+Mingachevir city,C,4202,4141,42,19,4797,4733,47,17
+Agdash district,D,2043,2010,19,14,2060,2027,21,12
+Goychay district,D,3153,3097,43,13,3248,3184,43,21
+Kurdamir district,D,2139,2083,41,15,2211,2156,44,11
+Ujar district,D,1654,1635,12,7,1626,1609,9,8
+Yevlakh district,D,3518,3483,21,14,4120,4080,27,13
+Zardab district,D,1222,1207,9,6,1269,1253,11,5
+Mil-Mughan economic region,E,11596,11412,119,65,13125,12947,117,61
+Beylagan district,D,2445,2408,22,15,2781,2745,23,13
+Imishli district,D,3319,3254,45,20,3623,3555,48,20
+Saatli district,D,2165,2129,23,13,2526,2494,21,11
+Sabirabad district,D,3667,3621,29,17,4195,4153,25,17
+Shaki-Zaqatala economic region,E,18010,17690,210,110,18994,18657,219,118
+Balakan district,D,2174,2129,31,14,2277,2233,27,17
+Gakh district,D,1553,1515,30,8,1627,1587,31,9
+Gabala district,D,3434,3351,46,37,3736,3652,48,36
+Oghuz district,D,1380,1362,12,6,1426,1397,22,7
+Shaki district,D,6076,6008,49,19,6604,6533,52,19
+Zagatala district,D,3393,3325,42,26,3324,3255,39,30
+Eastern Zangazur economic region,E,1754,1689,46,19,2245,2168,56,21
+Jabrayil district,D,350,335,13,2,421,399,18,4
+Kalbajar district,D,341,335,3,3,487,480,4,3
+Gubadli district,D,323,312,10,1,390,378,10,2
+Lachin district,D,553,527,15,11,685,657,18,10
+Zangilan district,D,187,180,5,2,262,254,6,2
+Shirvan-Salyan economic region,E,13003,12813,106,84,14274,14075,113,86
+Shirvan city,C,2754,2688,42,24,3144,3075,45,24
+Bilasuvar district,D,3346,3312,18,16,3599,3565,18,16
+Hajigabul district,D,1585,1559,12,14,1685,1656,13,16
+Neftchala district,D,2257,2228,13,16,2444,2417,16,11
+Salyan district,D,3061,3026,21,14,3402,3362,21,19

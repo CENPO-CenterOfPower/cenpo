@@ -1,0 +1,17 @@
+table,row,total2023,micro2023,small2023,medium2023,total2024,micro2024,small2024,medium2024
+T2,all_msme,401149,389133,8610,3406,424437,410913,9737,3787
+T2,legal_persons,47794,35778,8610,3406,48363,34839,9737,3787
+T2,individual_entrepreneurs,353355,353355,0,0,376074,376074,0,0
+T5,state_owned,1796,832,385,579,1590,646,376,568
+T5,non_state_owned,399353,388301,8225,2827,422847,410267,9361,3219
+T5,privately_owned,394199,384407,7353,2439,417362,406185,8395,2782
+T5,foreign_owned,4050,3131,641,278,4320,3290,719,311
+T5,jointly_owned,1104,763,231,110,1165,792,247,126
+T1_1,share_value_added,18,6.8,2.9,8.3,18.5,7.7,3,7.8
+T1_1,share_value_added_non_oil_gas,27.2,11.3,4.6,11.3,27.4,11.6,4.5,11.3
+T1_1,share_employees,44,5.6,12.4,26,45.3,5.6,13.2,26.5
+T1_1,share_employees_non_oil_gas,45.3,5.8,12.8,26.7,46.4,5.8,13.5,27.1
+T1_1,share_fixed_capital_investment,19,2.4,6.4,10.2,20.8,2.2,7.4,11.2
+T1_1,share_fixed_capital_investment_non_oil_gas,15.8,2,5.3,8.5,14.2,1.5,5.1,7.6
+T1_1,share_active_enterprises,99.7,96.7,2.1,0.9,99.7,96.5,2.3,0.9
+T12,share_goods_works_services,27.5,9.8,4.6,13.1,28.2,10.6,4.7,12.9
