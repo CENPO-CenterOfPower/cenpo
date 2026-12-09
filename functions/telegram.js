@@ -1,0 +1,132 @@
+// CenPo Telegram bot webhook: POST https://cenpo.com/telegram (Cloudflare Pages Function). No AI, no database, no logging:
+// every answer is a lookup in the same DSK data the map and the MCP server use, with source and date. It replies in the
+// webhook response itself, so the code never needs the bot token. Only the webhook secret is configured:
+//   TELEGRAM_WEBHOOK_SECRET  (Pages secret) = the secret_token given to Telegram's setWebhook.
+// Without it the endpoint answers 503 and does nothing.
+
+import { load, find, IND, enFull, unitPage, regionPage, fold } from "./mcp.js";
+
+const SITE = "https://cenpo.com";
+
+// Azerbaijani words people type for each indicator (folded: no diacritics), mapped to IND keys.
+const WORDS = {
+  population: ["ehali", "ehalinin sayi", "nefer"], area_km2: ["sahe", "erazi"], density: ["sixliq", "ehali sixligi"],
+  change: ["deyisim", "ehali deyisimi", "artim"], wage: ["emek haqqi", "emekhaqqi", "maas", "emek haqi"],
+  unemployment: ["issizlik", "issizlik seviyyesi"], income_total: ["gelir", "gelirler"], income_per_person: ["adambasina gelir", "gelir adambasina"],
+  retail_trade_total: ["ticaret", "perakende ticaret"], retail_trade_per_person: ["adambasina ticaret"],
+  investment_total: ["investisiya"], investment_per_person: ["adambasina investisiya"], elevation_mean: ["hundurluk", "relyef"],
+};
+const LABEL = {
+  population: ["Əhali (01.01.2026)", "nəfər"], population_2019: ["Əhali (2019 siyahıyaalması)", "nəfər"], area_km2: ["Sahə", "km²"],
+  density: ["Əhali sıxlığı", "nəfər/km²"], change: ["Əhali dəyişikliyi 2019→2026", "%"], wage: ["Orta aylıq əmək haqqı (2025)", "AZN"],
+  unemployment: ["İşsizlik səviyyəsi (2025)", "%"], income_total: ["Əhalinin gəlirləri (2025, cəmi)", "min AZN"],
+  income_per_person: ["Adambaşına aylıq gəlir (2025)", "AZN"], retail_trade_total: ["Pərakəndə ticarət (2025, cəmi)", "min AZN"],
+  retail_trade_per_person: ["Adambaşına pərakəndə ticarət (2025)", "AZN/il"], investment_total: ["Əsas kapitala investisiya (2025, cəmi)", "min AZN"],
+  investment_per_person: ["Adambaşına investisiya (2025)", "AZN/il"], elevation_mean: ["Orta hündürlük", "m"],
+};
+const SHOW = ["population", "area_km2", "density", "change", "wage", "unemployment", "income_per_person", "retail_trade_per_person", "investment_per_person"];
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const group = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+function num(key, v) {
+  if (key === "change") return `${v >= 0 ? "+" : ""}${(v * 100).toFixed(1).replace(".", ",")}`;
+  const dec = key === "unemployment" || key === "density" || key === "wage" ? 1 : 0;
+  const [i, f] = Math.abs(v).toFixed(dec).split(".");
+  return `${v < 0 ? "-" : ""}${group(i)}${f && Number(f) ? "," + f : ""}`;
+}
+const line = (key, v) => `${LABEL[key][0]}: <b>${num(key, v)}</b> ${LABEL[key][1]}${IND[key].tag === "estimate" ? " (təxmini, CenPo hesablaması)" : ""}`;
+const FOOT = "Mənbə: DSK (Dövlət Statistika Komitəsi); “təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.";
+
+const HELP = [
+  "<b>CenPo</b>: Azərbaycanın 75 şəhər və rayonu üzrə rəsmi statistika (DSK). Süni intellekt yoxdur: cavab birbaşa rəsmi datadan gəlir.",
+  "",
+  "/rayon Şəki: bir yerin göstəriciləri (və ya sadəcə adı yazın)",
+  "/reytinq əmək haqqı: ən yüksək 10 (əlavə: <code>10</code>, <code>aşağı</code>)",
+  "/gostericiler: reytinq üçün göstəricilər",
+  "",
+  "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
+  "Sayt və xəritə: " + SITE,
+].join("\n");
+
+const reply = (chat_id, text) => ({ method: "sendMessage", chat_id, text, parse_mode: "HTML", disable_web_page_preview: true });
+const clean = (t) => t.replace(/^\/(\w+)(@\w+)?/, "/$1").trim();
+
+function indicatorKey(q) {
+  const f = fold(q);
+  if (IND[f]) return f;
+  const keys = Object.keys(WORDS).sort((a, b) => Math.max(...WORDS[b].map((w) => w.length)) - Math.max(...WORDS[a].map((w) => w.length)));
+  // longest phrase wins ("adambaşına gəlir" before "gəlir")
+  let best = null, bl = 0;
+  for (const k of keys) for (const w of WORDS[k]) if ((f === w || f.includes(w)) && w.length > bl) { best = k; bl = w.length; }
+  return best;
+}
+
+function place(d, q) {
+  const hit = find(d, q, 3);
+  if (!hit.length) return `“${esc(q)}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı. Rayonun adını yazın, məsələn: <code>/rayon Şəki</code>`;
+  const c = hit[0];
+  const o = c.obj;
+  const out = [];
+  if (c.kind === "unit") {
+    const s = d.byFips.get(o.region);
+    out.push(`<b>${esc(o.full)}</b>${s ? `, ${esc(s.full)}` : ""}`);
+  } else out.push(`<b>${esc(o.full)}</b>`);
+  for (const k of SHOW) {
+    const v = IND[k].get(o);
+    if (v != null) out.push(line(k, v));
+  }
+  const e = o.econ || {};
+  if (e.scope === "nmr") out.push("Qeyd: iqtisadi rəqəmlər Naxçıvan MR üzrə cəmidir, DSK onları rayonlara bölmür.");
+  for (const n of o.notes || []) out.push(`Qeyd: ${esc(n)}`);
+  out.push("", `${c.kind === "unit" ? unitPage(o, "az") : regionPage(o, "az")}`, FOOT);
+  const more = hit.slice(1).map((h) => h.obj.full).join(", ");
+  if (more) out.push(`Bənzər: ${esc(more)}`);
+  return out.join("\n");
+}
+
+function rank(d, args) {
+  const asc = args.some((a) => ["asagi", "az", "asc", "en az"].includes(fold(a)));
+  const nArg = args.find((a) => /^\d{1,2}$/.test(a));
+  const limit = Math.max(1, Math.min(25, nArg ? parseInt(nArg, 10) : 10));
+  const words = args.filter((a) => a !== nArg && !["asagi", "az", "asc", "desc", "yuxari"].includes(fold(a)));
+  const key = indicatorKey(words.join(" "));
+  if (!key) return "Göstərici tapılmadı. /gostericiler yazın. Məsələn: <code>/reytinq əmək haqqı</code>";
+  const rows = d.units.map((u) => [IND[key].get(u), u]).filter(([v]) => v != null).sort((a, b) => (asc ? a[0] - b[0] : b[0] - a[0])).slice(0, limit);
+  const out = [`<b>${LABEL[key][0]}</b>, ${asc ? "ən aşağı" : "ən yüksək"} ${rows.length}:`];
+  rows.forEach(([v, u], i) => out.push(`${i + 1}. ${esc(u.full)}: <b>${num(key, v)}</b> ${LABEL[key][1]}`));
+  if (IND[key].tag === "estimate") out.push("", "Qeyd: bu göstərici təxminidir (CenPo hesablaması); Qarabağ və Şərqi Zəngəzur üçün hesablanmır.");
+  out.push("", FOOT, `${SITE}/az/`);
+  return out.join("\n");
+}
+
+function indicators() {
+  return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`)].join("\n");
+}
+
+export async function answer(ctx, text) {
+  const t = clean(String(text || "").slice(0, 200));
+  if (!t) return HELP;
+  const m = t.match(/^\/(\w+)\s*(.*)$/s);
+  const cmd = m ? m[1].toLowerCase() : null;
+  const rest = m ? m[2].trim() : t;
+  if (cmd === "start" || cmd === "help" || cmd === "kömək" || cmd === "komek") return HELP;
+  if (cmd === "gostericiler") return indicators();
+  const d = await load(ctx);
+  if (cmd === "reytinq" || cmd === "rank") return rank(d, rest.split(/\s+/).filter(Boolean));
+  if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
+  return rest ? place(d, rest) : "Rayonun adını yazın, məsələn: <code>/rayon Şəki</code>";
+}
+
+export async function onRequest(ctx) {
+  const { request, env } = ctx;
+  if (request.method !== "POST") return new Response("CenPo Telegram bot webhook", { status: 405, headers: { Allow: "POST" } });
+  if (!env.TELEGRAM_WEBHOOK_SECRET) return new Response("not configured", { status: 503 });
+  if (request.headers.get("x-telegram-bot-api-secret-token") !== env.TELEGRAM_WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
+  let u;
+  try { u = await request.json(); } catch { return new Response("bad request", { status: 400 }); }
+  const msg = u.message || u.edited_message;
+  if (!msg || !msg.chat || typeof msg.text !== "string") return new Response(null, { status: 200 });
+  let text;
+  try { text = await answer(ctx, msg.text); } catch { text = "Data hazırda oxuna bilmir. Bir az sonra yenidən yoxlayın."; }
+  return new Response(JSON.stringify(reply(msg.chat.id, text)), { status: 200, headers: { "Content-Type": "application/json" } });
+}
