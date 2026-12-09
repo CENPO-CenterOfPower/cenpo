@@ -338,3 +338,6 @@ export async function onRequest(ctx) {
   const out = await handle(ctx, body);
   return out ? json(out) : json(null, 202);
 }
+
+// Shared with functions/telegram.js (named exports other than onRequest* are not routed by Pages).
+export { load, find, IND, enFull, unitPage, regionPage, fold };
