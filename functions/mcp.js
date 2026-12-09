@@ -9,7 +9,7 @@
 
 const SITE = "https://cenpo.com";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.0.0" };
+const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.0.1" };
 const INSTRUCTIONS =
   "Official statistics of Azerbaijan's 75 cities and districts (rayonlar) and 14 economic regions from the State Statistical " +
   "Committee (DSK): population (1 Jan 2026, 2019 census), area, density, average monthly nominal wage and unemployment (2025), " +
