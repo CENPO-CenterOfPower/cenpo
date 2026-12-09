@@ -44,6 +44,8 @@ const HELP = [
   "/reytinq əmək haqqı: ən yüksək 10 (əlavə: <code>10</code>, <code>aşağı</code>)",
   "/gostericiler: reytinq üçün göstəricilər",
   "/investisiya: ölkə üzrə əsas kapitala investisiya (daxili, xarici, neft-qaz)",
+  "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
+  "/iqtisadiyyat: ÜDM və onun istifadəsi",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
   "Sayt və xəritə: " + SITE,
@@ -129,6 +131,52 @@ async function investment(ctx) {
   return out.join("\n");
 }
 
+async function economy(ctx) {
+  const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/national-economy.json", ctx.request.url)));
+  if (!r.ok) throw new Error("economy data");
+  return r.json();
+}
+const bn = (v) => (v / 1000).toFixed(1).replace(".", ",");
+const sp = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const trio = (a, f) => `${f(a[0])} (2024: ${f(a[1])}; 2023: ${f(a[2])})`;
+const FOOT2 = (d, ids) => `Mənbə: DSK, cədvəllər ${ids.map((i) => `${i} (yenilənib ${d.tables[i].updated})`).join(", ")}. “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`;
+
+async function industry(ctx) {
+  const d = await economy(ctx);
+  const o = d.industry_output, e = d.industry_enterprises;
+  const share = ((o.manufacturing[0] / o.all[0]) * 100).toFixed(1).replace(".", ",");
+  return [
+    "<b>Sənaye, 2025</b> (ölkə üzrə, cari qiymətlərlə; rəqəmlər mlrd manatla)",
+    `Sənaye buraxılışı: <b>${bn(o.all[0])} mlrd manat</b> (2024: ${bn(o.all[1])}; 2023: ${bn(o.all[2])})`,
+    `Mədən sənayesi: ${trio(o.mining, bn)}; bunun neft və təbii qaz hasilatı: ${trio(o.oil_gas, bn)}`,
+    `Emal sənayesi: ${trio(o.manufacturing, bn)}; sənaye buraxılışında payı ${share} % (təxmini, CenPo hesablaması)`,
+    `Elektrik, qaz və buxar: ${trio(o.energy, bn)}`,
+    `Su təchizatı və tullantılar: ${trio(o.water, bn)}`,
+    `Fəaliyyət göstərən sənaye müəssisələri: <b>${sp(e.all[0])}</b> (2024: ${sp(e.all[1])}; 2023: ${sp(e.all[2])}); bunun ${sp(e.manufacturing[0])} emal sənayesindədir`,
+    "",
+    "Qeyd: rəqəmlər cari qiymətlərlədir, qiymət dəyişikliyi nəzərə alınmayıb, ona görə illərin müqayisəsi real artımı göstərmir.",
+    FOOT2(d, ["DT_BC_003", "DT_BC_002"]),
+    d.tables.DT_BC_003.url,
+  ].join("\n");
+}
+
+async function gdpAnswer(ctx) {
+  const d = await economy(ctx);
+  const g = d.gdp;
+  return [
+    "<b>Ümumi daxili məhsul, 2025</b> (ölkə üzrə, cari qiymətlərlə; rəqəmlər mlrd manatla)",
+    `ÜDM: <b>${bn(g.gdp[0])} mlrd manat</b> (2024: ${bn(g.gdp[1])}; 2023: ${bn(g.gdp[2])})`,
+    `Son istehlak: ${trio(g.consumption, bn)}`,
+    `Ümumi əsas kapital yığımı: ${trio(g.gfcf, bn)}`,
+    `İxrac: ${trio(g.exports, bn)}`,
+    `İdxal: ${trio(g.imports, bn)}`,
+    "",
+    "Qeyd: rəqəmlər cari qiymətlərlədir, real artım tempi bu cavabda yoxdur. Ölkə üzrə investisiya üçün /investisiya, sənaye üçün /senaye.",
+    FOOT2(d, ["DT_BA_001"]),
+    d.tables.DT_BA_001.url,
+  ].join("\n");
+}
+
 function indicators() {
   return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`)].join("\n");
 }
@@ -142,6 +190,8 @@ export async function answer(ctx, text) {
   if (cmd === "start" || cmd === "help" || cmd === "kömək" || cmd === "komek") return HELP;
   if (cmd === "gostericiler") return indicators();
   if (cmd === "investisiya") return investment(ctx);
+  if (cmd === "senaye") return industry(ctx);
+  if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
   const d = await load(ctx);
   if (cmd === "reytinq" || cmd === "rank") return rank(d, rest.split(/\s+/).filter(Boolean));
   if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
