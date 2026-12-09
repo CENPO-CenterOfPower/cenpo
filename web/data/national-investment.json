@@ -1,0 +1,51 @@
+{
+ "source": "Azərbaycan Respublikasının Dövlət Statistika Komitəsi (DSK)",
+ "license": "CC0",
+ "tables": {
+  "DT_BE_029": {
+   "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=az",
+   "updated": "2026-08-31",
+   "sha256": "53caf36fc8d12f2067e3a0a09d656ef2e03ca1032d83fc7000f9825a727f2aca"
+  },
+  "DT_BE_028": {
+   "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=az",
+   "updated": "2026-09-23",
+   "sha256": "7936272589f661599b88325569b54d6a387eda9fc1860382d235f4e66c1f7b95"
+  }
+ },
+ "note": "Mənbə cədvəllərinin mində manatla verilmiş rəqəmləri; faizlər müqayisəli qiymətlərlə əvvəlki ilə nisbətdir (DSK). Paylar CenPo hesablamasıdır.",
+ "years": {
+  "2023": {
+   "total": 21310705.5,
+   "total_pct": 115.2,
+   "domestic": 17409733.9,
+   "domestic_pct": 118.0,
+   "foreign": 3900971.6,
+   "foreign_pct": 104.1
+  },
+  "2024": {
+   "total": 22106334.2,
+   "total_pct": 102.4,
+   "domestic": 18774696.4,
+   "domestic_pct": 106.5,
+   "foreign": 3331637.8,
+   "foreign_pct": 84.3,
+   "oil_gas": 5852061.5,
+   "oil_gas_pct": 91.6,
+   "non_oil_gas": 16254272.7,
+   "non_oil_gas_pct": null
+  },
+  "2025": {
+   "total": 21737938.6,
+   "total_pct": 96.7,
+   "domestic": 17536175.6,
+   "domestic_pct": 91.8,
+   "foreign": 4201763.0,
+   "foreign_pct": 124.0,
+   "oil_gas": 5380356.7,
+   "oil_gas_pct": 90.4,
+   "non_oil_gas": 16357581.9,
+   "non_oil_gas_pct": 99.0
+  }
+ }
+}
