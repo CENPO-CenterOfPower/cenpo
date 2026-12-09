@@ -32,6 +32,7 @@
 - MCP server (Streamable HTTP, no key): https://cenpo.com/mcp — tools: search_places, get_place, rank, list_indicators, get_investment_figures
 - MCP Registry: io.github.CENPO-CenterOfPower/cenpo · Source: https://github.com/CENPO-CenterOfPower/cenpo
 - Privacy policy: https://cenpo.com/privacy · Contact: info@cenpo.com
+- Telegram bot (no AI, answers from the same DSK data): https://t.me/centerofpowerbot — /rayon, /reytinq, /gostericiler
 - Earthquake API (JSON, CORS open, no key): https://cenpo.com/api/quakes?range=30d (also 1y, 10y); source EMSC-CSEM, CC BY 4.0
 
 ## Facts
