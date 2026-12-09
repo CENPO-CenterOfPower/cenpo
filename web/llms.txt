@@ -29,7 +29,7 @@
 - [Raw inputs with SHA-256](https://github.com/CENPO-CenterOfPower/cenpo-data)
 
 ## For AI agents
-- MCP server (Streamable HTTP, no key): https://cenpo.com/mcp — tools: search_places, get_place, rank, list_indicators, get_investment_figures
+- MCP server (Streamable HTTP, no key): https://cenpo.com/mcp — tools: search_places, get_place, rank, list_indicators, get_investment_figures, get_price_index
 - MCP Registry: io.github.CENPO-CenterOfPower/cenpo · Source: https://github.com/CENPO-CenterOfPower/cenpo
 - Privacy policy: https://cenpo.com/privacy · Contact: info@cenpo.com
 - Telegram bot (no AI, answers from the same DSK data): https://t.me/centerofpowerbot — /rayon, /reytinq, /gostericiler
