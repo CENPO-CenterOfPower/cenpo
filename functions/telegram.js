@@ -285,6 +285,16 @@ async function trade(ctx) {
     `Qeyd: rəqəmlər Dövlət Gömrük Komitəsinin məlumatlarına əsaslanır. Gömrük rəsmiləşdirilməsi başa çatmamış xam neft və təbii qazın statistik qiymətləndirmə dəyəri də nəzərə alınanda 2025 ixracı ${mn(t.exports_incl_estimated_crude_gas[0])} mlrd $ olur. “Mineral yanacaq” bölməsi neft məhsullarını da əhatə edir, ona görə o, “qeyri-neft ixracı” deyil.`,
     `Mənbə: DSK, xarici ticarət cədvəlləri XT001 və XT006 (yenilənib ${d.tables.XT001.updated}). “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`,
     d.tables.XT001.url,
+    "",
+    ...(d.customs ? [
+      "Cari il (Dövlət Gömrük Komitəsi, 01.01–31.10.2026, kumulyativ):",
+      `• İxrac ${mn(d.customs.exports)} mlrd $, idxal ${mn(d.customs.imports)} mlrd $, dövriyyə ${mn(d.customs.turnover)} mlrd $`,
+      `• Neft-qaz (HS 2709–2715): ${mn(d.customs.oil_gas_exports_hs2709_2715)} mlrd $`,
+      `• Qeyri-neft ixracı (2709–2715 istisna, yenidən ixrac daxil): ${mn(d.customs.nonoil_exports_excl_hs2709_2715)} mlrd $`,
+      `• Azərbaycan mənşəli qeyri-neft ixracı: ${mn(d.customs.nonoil_exports_azerbaijani_origin)} mlrd $ (ən böyük pay: tərəvəz və meyvə ${d.customs.top_azerbaijani_origin_nonoil[0].share_pct.toFixed(1).replace(".", ",")} %, mis filizləri ${d.customs.top_azerbaijani_origin_nonoil[1].share_pct.toFixed(1).replace(".", ",")} %, alüminium ${d.customs.top_azerbaijani_origin_nonoil[2].share_pct.toFixed(1).replace(".", ",")} %)`,
+      "Qeyd: bu, ilin on ayı üzrə gömrük rəqəmidir, yuxarıdakı DSK-nın 2025 il cədvəli ilə müqayisə olunmur. “Qeyri-neft” iki tərifdə fərqlənir, ona görə ikisi də göstərilir.",
+      d.tables.CU_2026_10.url,
+    ] : []),
   ];
   return lines.join("\n");
 }

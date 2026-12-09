@@ -832,6 +832,31 @@
     "name": "Central Bank of Azerbaijan (CBAR), balance of payments 2025 (Table 1, p. 8, and section 4.1, p. 15)",
     "url": "https://www.cbar.az/page-43/external-sector-statistics"
    }
+  },
+  {
+   "id": "customs_nonoil_exports_2026",
+   "group": "national",
+   "label": {
+    "az": "Qeyri-neft ixracı (yanvar–oktyabr, Gömrük)",
+    "en": "Non-oil exports (January-October, Customs)"
+   },
+   "value": 7.0648,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2026,
+   "asof": "2026-10-31",
+   "detail": {
+    "az": "Dəqiq: 7 064,8 mln $ (2709–2715 mal mövqeləri istisna olmaqla, yenidən ixrac daxil). Azərbaycan mənşəli qeyri-neft ixracı: 3 186,6 mln $; ən böyük pay: tərəvəz və meyvə 23,6 %, mis filizləri 7,8 %, alüminium 7,4 %. Cəmi ixrac 27 920,7 mln $, neft-qaz 20 855,9 mln $. Bu, ilin on ayı üzrə gömrük rəqəmidir, DSK-nın 2025 il cədvəli ilə müqayisə olunmur.",
+    "en": "Exactly: 7,064.8 million USD (all goods except HS 2709-2715, re-exports included). Non-oil exports of Azerbaijani origin: 3,186.6 million USD; largest shares: vegetables and fruit 23.6%, copper ores 7.8%, aluminium 7.4%. Total exports 27,920.7 million USD, oil and gas 20,855.9 million USD. This is a ten-month customs figure and is not comparable with DSK's full-year 2025 table."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Customs Committee, foreign trade customs statistics, January-October 2026 (Appendices 1 and 3.2)",
+    "url": "https://customs.gov.az/uploads/foreign/2026/2026_10.pdf"
+   }
   }
  ]
 }
