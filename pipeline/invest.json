@@ -910,6 +910,58 @@
     "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
     "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
    }
+  },
+  {
+   "id": "fdi_attracted_2025",
+   "group": "national",
+   "value": 6.5953,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "Cəlb olunmuş birbaşa xarici investisiya (axın)",
+    "en": "Direct investment attracted into Azerbaijan (gross inflow)",
+    "tr": "Azerbaycan'a çekilen doğrudan yabancı yatırım (brüt giriş)",
+    "zh": "流入阿塞拜疆的直接投资（总流入）",
+    "ru": "Привлечённые прямые иностранные инвестиции (валовой приток)"
+   },
+   "detail": {
+    "az": "Dəqiq: 6 595,3 mln $. Cəlb olunmuş investisiyanın repatriasiyası: 6 671,5 mln $; xalis öhdəliklər 76,2 mln $ azalıb. Birbaşa investisiyanın 78,1 %-i neft-qaz sektorundadır. Xaricə yönəldilmiş birbaşa investisiya: 910,2 mln $.",
+    "en": "Exactly: 6,595.3 million USD. Repatriation of attracted investment: 6,671.5 million USD; net liabilities fell by 76.2 million USD. The oil and gas sector holds 78.1% of direct investment. Direct investment abroad: 910.2 million USD.",
+    "tr": "Tam olarak: 6.595,3 milyon dolar. Çekilen yatırımın geri transferi: 6.671,5 milyon dolar; net yükümlülükler 76,2 milyon dolar azaldı. Doğrudan yatırımın %78,1'i petrol-gaz sektöründe. Yurt dışına yönelen doğrudan yatırım: 910,2 milyon dolar.",
+    "zh": "精确值：6,595.3 百万美元。所吸引投资的汇回：6,671.5 百万美元；净负债减少 76.2 百万美元。直接投资的 78.1% 在油气部门。对外直接投资：910.2 百万美元。",
+    "ru": "Точно: 6 595,3 млн долларов. Репатриация привлечённых инвестиций: 6 671,5 млн долларов; чистые обязательства сократились на 76,2 млн долларов. На нефтегазовый сектор приходится 78,1 % прямых инвестиций. Прямые инвестиции за рубеж: 910,2 млн долларов."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan (CBAR), balance of payments 2025 (Table 1, p. 8, and section 4.1, p. 15)",
+    "url": "https://www.cbar.az/page-43/external-sector-statistics"
+   }
+  },
+  {
+   "id": "current_account_2025",
+   "group": "national",
+   "value": 3.4751,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "Cari əməliyyatlar balansı",
+    "en": "Current account balance",
+    "tr": "Cari işlemler dengesi",
+    "zh": "经常账户差额",
+    "ru": "Баланс текущих операций"
+   },
+   "detail": {
+    "az": "Dəqiq: 3 475,1 mln $ (profisit). Xarici ticarət balansı 6 378,5 mln $, xidmətlər balansı −1 659,1 mln $; maliyyə hesabı −4 963,8 mln $. Tədiyə balansının ixrac rəqəmi DSK-nın gömrük əsaslı rəqəmindən fərqlənir.",
+    "en": "Exactly: 3,475.1 million USD (surplus). Goods trade balance 6,378.5 million USD, services balance -1,659.1 million USD; financial account -4,963.8 million USD. The balance-of-payments export figure differs from DSK's customs-basis figure.",
+    "tr": "Tam olarak: 3.475,1 milyon dolar (fazla). Mal ticareti dengesi 6.378,5 milyon dolar, hizmetler dengesi −1.659,1 milyon dolar; finans hesabı −4.963,8 milyon dolar. Ödemeler dengesindeki ihracat rakamı DSK'nın gümrük esaslı rakamından farklıdır.",
+    "zh": "精确值：3,475.1 百万美元（顺差）。货物贸易差额 6,378.5 百万美元，服务差额 −1,659.1 百万美元；金融账户 −4,963.8 百万美元。国际收支口径的出口数据与 DSK 的海关口径不同。",
+    "ru": "Точно: 3 475,1 млн долларов (профицит). Торговый баланс товаров 6 378,5 млн долларов, баланс услуг −1 659,1 млн долларов; финансовый счёт −4 963,8 млн долларов. Экспорт по платёжному балансу отличается от таможенного показателя ГКС."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan (CBAR), balance of payments 2025 (Table 1, p. 8, and section 4.1, p. 15)",
+    "url": "https://www.cbar.az/page-43/external-sector-statistics"
+   }
   }
  ]
 }
