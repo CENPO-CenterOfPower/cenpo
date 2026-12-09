@@ -824,7 +824,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
   <p><strong>CenPo</strong> · {esc(NAME[lang])} · {esc(t['about'])} · {esc(t['slogan'])}</p>
   <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
-  <p class="contact"><a href="mailto:info@cenpo.com">info@cenpo.com</a> · <a href="tel:+994502426462">+994 50 242 64 62</a></p>
+  <p class="contact"><a href="mailto:info@cenpo.com">info@cenpo.com</a> · <a href="tel:+994502426462">+994 50 242 64 62</a> · <a href="https://t.me/centerofpowerbot" rel="noopener">Telegram</a></p>
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
 </div></footer>
 <script src="/assets/pages.js" defer></script>
@@ -3338,6 +3338,7 @@ def write_llms(fact_items):
         f"- MCP server (Streamable HTTP, no key): {SITE}/mcp — tools: search_places, get_place, rank, list_indicators, get_investment_figures",
         f"- MCP Registry: io.github.CENPO-CenterOfPower/cenpo · Source: https://github.com/CENPO-CenterOfPower/cenpo",
         f"- Privacy policy: {SITE}/privacy · Contact: info@cenpo.com",
+        "- Telegram bot (no AI, answers from the same DSK data): https://t.me/centerofpowerbot — /rayon, /reytinq, /gostericiler",
         f"- Earthquake API (JSON, CORS open, no key): {SITE}/api/quakes?range=30d (also 1y, 10y); source EMSC-CSEM, CC BY 4.0",
         "",
         "## Facts",
