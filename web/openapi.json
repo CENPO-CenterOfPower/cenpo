@@ -3,7 +3,7 @@
  "info": {
   "title": "CenPo open data",
   "version": "1.0.0",
-  "description": "Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions (State Statistical Committee, DSK), official boundaries, and an earthquake list for Azerbaijan. No key, CORS open. Values tagged 'estimate' are CenPo calculations. For an MCP server (tools: search_places, get_place, rank, list_indicators, get_investment_figures) use https://cenpo.com/mcp.",
+  "description": "Official statistics of Azerbaijan's 75 cities and districts and 14 economic regions (State Statistical Committee, DSK), official boundaries, and an earthquake list for Azerbaijan. No key, CORS open. Values tagged 'estimate' are CenPo calculations. For an MCP server (tools: search_places, get_place, rank, list_indicators, get_investment_figures, get_price_index) use https://cenpo.com/mcp.",
   "license": {
    "name": "CC BY 4.0",
    "url": "https://creativecommons.org/licenses/by/4.0/"

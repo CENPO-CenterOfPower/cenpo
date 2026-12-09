@@ -9,7 +9,7 @@
 
 const SITE = "https://cenpo.com";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.0.1" };
+const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.1.0" };
 const INSTRUCTIONS =
   "Official statistics of Azerbaijan's 75 cities and districts (rayonlar) and 14 economic regions from the State Statistical " +
   "Committee (DSK): population (1 Jan 2026, 2019 census), area, density, average monthly nominal wage and unemployment (2025), " +
@@ -197,6 +197,14 @@ const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "get_price_index",
+    title: "Consumer price inflation by city and district",
+    description: "Official DSK consumer price index, compared with the previous year (105.6 = prices 5.6% higher): national totals 2023-2025 (all goods and services, food, non-food, paid services) " +
+      "and, for 58 of the 75 cities and districts, 2020-2025. With place: that city or district only. DSK publishes no index for the Nakhchivan districts, the liberated territories and Khankandi, so they have none.",
+    inputSchema: { type: "object", properties: { place: { type: "string", description: "City or district name or code (default: national figures and every unit that has an index)." } } },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
     name: "list_indicators",
     title: "Indicators, definitions and sources",
     description: "Definitions, units, official/estimate tags and source tables of every indicator, the national totals, and the data sources with licences.",
@@ -258,6 +266,22 @@ async function callTool(ctx, name, args = {}) {
     const g = args.group ? String(args.group) : null;
     if (g && !inv.groups.includes(g)) return toolError(`Unknown group. Use one of: ${inv.groups.join(", ")}.`);
     return result({ ...inv, items: g ? inv.items.filter((i) => i.group === g) : inv.items, page: `${SITE}/en/investment/` });
+  }
+  if (name === "get_price_index") {
+    const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/prices.json", ctx.request.url)));
+    if (!r.ok) return toolError("The price figures are not available right now.");
+    const p = await r.json();
+    const row = (u) => ({ code: u.code, name_en: enFull(u), name_az: u.full, index_by_year: Object.fromEntries(p.years.map((y, i) => [y, p.units[u.code][i]])),
+      change_2025_pct: Math.round((p.units[u.code][0] - 100) * 10) / 10, page: unitPage(u, "en") });
+    const meta = { unit: "index, previous year = 100 (105.6 = prices 5.6% higher)", tag: "official", source: p.tables.PR_1_7.url, tables: p.tables, note: p.note, license: p.license };
+    const q = String(args.place || "").trim().slice(0, 100);
+    if (q) {
+      const hit = d.byCode.get(q.toUpperCase()) ? { kind: "unit", obj: d.byCode.get(q.toUpperCase()) } : find(d, q, 1)[0];
+      if (!hit || hit.kind !== "unit") return toolError(`No city or district matches "${q}". Try search_places.`);
+      if (!p.units[hit.obj.code]) return toolError(`DSK publishes no consumer price index for ${enFull(hit.obj)}.`);
+      return result({ ...row(hit.obj), national: p.national, ...meta });
+    }
+    return result({ national: p.national, units: d.units.filter((u) => p.units[u.code]).map(row), without_index: p.missing, ...meta });
   }
   if (name === "list_indicators") {
     const n = d.nation;
