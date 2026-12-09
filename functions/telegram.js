@@ -217,8 +217,17 @@ async function investment(ctx) {
     out.push(`Neft-qaz sektoru: ${mlrd(v.oil_gas)} mlrd manat (${chg(v.oil_gas_pct)})`);
     out.push(`Qeyri-neft-qaz sektoru: ${mlrd(v.non_oil_gas)} mlrd manat (${chg(v.non_oil_gas_pct)}); cəmin ${share(v.non_oil_gas)} %-i (təxmini, CenPo hesablaması)`);
   }
+  try {
+    const e = await economy(ctx), b = e.cbar_bop;
+    const t = (v) => sp(Math.round(v)) ;
+    out.push("", `<b>Birbaşa xarici investisiya, ${b.year}</b> (Mərkəzi Bank, ödəniş balansı)`,
+      `Cəlb olunmuş: <b>${(b.fdi_attracted / 1000).toFixed(1).replace(".", ",")} mlrd $</b>; repatriasiya: ${(Math.abs(b.fdi_repatriation) / 1000).toFixed(1).replace(".", ",")} mlrd $; xalis öhdəliklər ${t(Math.abs(b.fdi_net_liabilities))} mln $ azalıb`,
+      `Xaricə yönəldilmiş: ${t(b.fdi_outward)} mln $. Neft-qaz sektorunun payı: ${pct1(b.oil_gas_share_of_fdi_pct)} %`,
+      `Cari əməliyyatlar balansı: <b>+${(b.current_account / 1000).toFixed(1).replace(".", ",")} mlrd $</b> (xarici ticarət balansı ${(b.goods_trade_balance / 1000).toFixed(1).replace(".", ",")}, xidmətlər ${(b.services_balance / 1000).toFixed(1).replace(".", ",")} mlrd $)`,
+      "Axın (dollar) ilə əsas kapitala investisiya (manat) fərqli göstəricilərdir, bir-biri ilə toplanmır.");
+  } catch { /* optional block */ }
   out.push("", "Qeyd: bu, il üzrə rəsmi rəqəmdir; il ərzindəki cari rəqəmlər (yanvar–oktyabr və s.) fərqli ola bilər.");
-  out.push(`Mənbə: DSK, cədvəllər DT_BE_029 (yenilənib ${d.tables.DT_BE_029.updated}) və DT_BE_028 (${d.tables.DT_BE_028.updated}). “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`, d.tables.DT_BE_029.url);
+  out.push(`Mənbə: DSK, cədvəllər DT_BE_029 (yenilənib ${d.tables.DT_BE_029.updated}) və DT_BE_028 (${d.tables.DT_BE_028.updated}); Mərkəzi Bank, ödəniş balansı 2025. “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`, d.tables.DT_BE_029.url);
   return out.join("\n");
 }
 

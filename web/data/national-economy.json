@@ -31,6 +31,13 @@
    "url": "https://www.stat.gov.az/source/trade/?lang=en",
    "updated": "2026-09-04",
    "sha256": "434d04977952ad09da4ad6994c017f0b9edda0246eefcaada79e26a35066e254"
+  },
+  "CB_BOP_2025": {
+   "url": "https://uploads.cbar.az/assets/652283ed25f6b213c14cdd2bc.pdf",
+   "page": "https://www.cbar.az/page-43/external-sector-statistics",
+   "read": "2026-12-09",
+   "sha256": "f8ff46d330847a3fdf48161717e8ade24ea9ede16c050f600f7e091f942e08e7",
+   "sha256_of": "data_raw/cbar/BoP_2025_quoted_lines.csv (the lines quoted from the PDF)"
   }
  },
  "industry_output": {
@@ -210,5 +217,20 @@
    ]
   },
   "note": "Data of the State Customs Committee (DSK table XT001); the series with estimated crude oil and gas not yet cleared is given separately. Sections follow SITC (table XT006)."
+ },
+ "cbar_bop": {
+  "unit": "million US dollars",
+  "year": 2025,
+  "current_account": 3475.1,
+  "goods_trade_balance": 6378.5,
+  "services_balance": -1659.1,
+  "financial_account": -4963.8,
+  "fdi_attracted": 6595.3,
+  "fdi_repatriation": -6671.5,
+  "fdi_net_liabilities": -76.2,
+  "fdi_outward": 910.2,
+  "fdi_net_deficit": 986.4,
+  "oil_gas_share_of_fdi_pct": 78.1,
+  "note": "Balance of payments (CBAR, Statistics Department), Table 1 on page 8 and section 4.1 on page 15. 'fdi_attracted' is the gross inflow of direct investment into Azerbaijan; the repatriation of attracted investment is deducted from it (6,595.3 - 6,671.5 = -76.2). Exports on the balance-of-payments basis differ from DSK's customs-basis figures. The oil and gas share is CBAR's own figure for direct investment in the economy."
  }
 }
