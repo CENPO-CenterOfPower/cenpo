@@ -857,6 +857,81 @@
     "name": "State Customs Committee, foreign trade customs statistics, January-October 2026 (Appendices 1 and 3.2)",
     "url": "https://customs.gov.az/uploads/foreign/2026/2026_10.pdf"
    }
+  },
+  {
+   "id": "credit_portfolio_2026_10",
+   "group": "national",
+   "label": {
+    "az": "Kredit portfeli (oktyabr 2026, Mərkəzi Bank)",
+    "en": "Credit portfolio (October 2026, Central Bank)"
+   },
+   "value": 34.2605,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2026,
+   "asof": "2026-10",
+   "detail": {
+    "az": "Dəqiq: 34 260,5 mln ₼. Kreditlər üzrə orta faiz dərəcəsi 14 %, vaxtı keçmiş kreditlər 1,5 %. Rayon və şəhərlər üzrə bölgü hər rayonun səhifəsindədir.",
+    "en": "Exactly: 34,260.5 million AZN. Average credit interest rate 14%, overdue credit 1.5%. The split by city and district is on each place's page."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
+  },
+  {
+   "id": "deposit_portfolio_2026_10",
+   "group": "national",
+   "label": {
+    "az": "Əmanət portfeli (oktyabr 2026, Mərkəzi Bank)",
+    "en": "Deposit portfolio (October 2026, Central Bank)"
+   },
+   "value": 19.0948,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2026,
+   "asof": "2026-10",
+   "detail": {
+    "az": "Dəqiq: 19 094,8 mln ₼. Müddətli əmanətlər üzrə orta faiz dərəcəsi 8 %.",
+    "en": "Exactly: 19,094.8 million AZN. Average interest rate on term deposits 8%."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
+  },
+  {
+   "id": "reserves_2026_10",
+   "group": "national",
+   "label": {
+    "az": "Mərkəzi Bankın valyuta ehtiyatları (oktyabr 2026)",
+    "en": "Central Bank foreign exchange reserves (October 2026)"
+   },
+   "value": 15.43,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2026,
+   "asof": "2026-10",
+   "detail": {
+    "az": "15,43 mlrd $, əvvəlki aya görə +0,44 %. Rəsmi məzənnə: 1 ABŞ dolları = 1,7000 ₼, 1 avro = 1,8471 ₼. Bu, dövlətin digər aktivlərini (məsələn SOFAZ) əhatə etmir.",
+    "en": "15.43 billion USD, +0.44% on the previous month. Official exchange rate: 1 US dollar = 1.7000 AZN, 1 euro = 1.8471 AZN. This does not include other state assets (for example SOFAZ)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
   }
  ]
 }

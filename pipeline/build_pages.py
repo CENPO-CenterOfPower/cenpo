@@ -61,8 +61,20 @@ import cpi as _cpi  # noqa: E402  (consumer price index by city and district, DS
 
 import msme as _msme  # noqa: E402  (micro, small and medium enterprises by city and district, DSK)
 
+import banking as _banking  # noqa: E402  (Central Bank: credit, deposits, POS terminals and ATMs by city and district)
+
 PRICES = _cpi.build(UNITS)
 MSME = _msme.build(UNITS)
+BANK = _banking.build(UNITS)
+BANK_L = {  # credit portfolio, deposit portfolio, average credit rate, POS terminals / ATMs (end of October 2026)
+    "az": ("Kredit portfeli (oktyabr 2026)", "Əmanət portfeli (oktyabr 2026)", "Kreditlər üzrə orta faiz dərəcəsi (oktyabr 2026)", "POS-terminal / bankomat sayı (oktyabr 2026)"),
+    "en": ("Credit portfolio (October 2026)", "Deposit portfolio (October 2026)", "Average credit interest rate (October 2026)", "POS terminals / ATMs (October 2026)"),
+    "tr": ("Kredi portföyü (ekim 2026)", "Mevduat portföyü (ekim 2026)", "Kredilerde ortalama faiz oranı (ekim 2026)", "POS terminali / ATM sayısı (ekim 2026)"),
+    "zh": ("信贷余额（2026年10月）", "存款余额（2026年10月）", "贷款平均利率（2026年10月）", "POS终端 / ATM数量（2026年10月）"),
+    "ru": ("Кредитный портфель (октябрь 2026)", "Портфель депозитов (октябрь 2026)", "Средняя ставка по кредитам (октябрь 2026)", "POS-терминалов / банкоматов (октябрь 2026)"),
+}
+BANK_SRC = {"az": "Mərkəzi Bank, navigation.e-cbar.az", "en": "Central Bank, navigation.e-cbar.az", "tr": "Merkez Bankası, navigation.e-cbar.az",
+            "zh": "央行，navigation.e-cbar.az", "ru": "Центральный банк, navigation.e-cbar.az"}
 MSME_L = {
     "az": ("Mikro, kiçik və orta müəssisələr (aktiv), {y}", "1000 nəfərə düşən mikro, kiçik və orta müəssisə, {y}"),
     "en": ("Active micro, small and medium enterprises, {y}", "Micro, small and medium enterprises per 1,000 residents, {y}"),
@@ -951,6 +963,13 @@ def figures_table(o, lang, code=None):
             y = MSME["years"][0]
             row(MSME_L[lang][0].format(y=y), num(ms[0], lang), "official", MSME_SRC[lang], None)
             row(MSME_L[lang][1].format(y=y), num(MSME["per_1000"][code], lang, 1) if code in MSME["per_1000"] else "–", "estimate", "CenPo", None)
+        bk = BANK["units"].get(code) if code else None
+        if bk:
+            bl = BANK_L[lang]
+            row(bl[0], big_azn(bk[0] * 1000, lang) if bk[0] is not None else "–", "official", BANK_SRC[lang], None)
+            row(bl[1], big_azn(bk[3] * 1000, lang) if bk[3] is not None else "–", "official", BANK_SRC[lang], None)
+            row(bl[2], rate(bk[1], lang), "official", BANK_SRC[lang], None)
+            row(bl[3], f"{num(bk[5], lang)} / {num(bk[6], lang)}", "official", BANK_SRC[lang], None)
         for key, tid in (("income", "DT_BA_362"), ("trade", "DT_BG_025"), ("investment", "DT_BE_039–118")):
             if key not in ec:
                 continue
@@ -3416,6 +3435,7 @@ def main():
     write_openapi()
     write_catalog()
     write_invest_json()
+    (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if lay_ready():

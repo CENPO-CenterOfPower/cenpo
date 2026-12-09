@@ -989,6 +989,87 @@
     "name": "State Customs Committee, foreign trade customs statistics, January-October 2026 (Appendices 1 and 3.2)",
     "url": "https://customs.gov.az/uploads/foreign/2026/2026_10.pdf"
    }
+  },
+  {
+   "id": "credit_portfolio_2026_10",
+   "group": "national",
+   "value": 34.2605,
+   "unit": "bn_azn",
+   "year": 2026,
+   "d": 1,
+   "asof": "2026-10",
+   "label": {
+    "az": "Kredit portfeli (oktyabr 2026, Mərkəzi Bank)",
+    "en": "Credit portfolio (October 2026, Central Bank)",
+    "tr": "Kredi portföyü (ekim 2026, Merkez Bankası)",
+    "zh": "信贷余额（2026年10月，央行）",
+    "ru": "Кредитный портфель (октябрь 2026, Центральный банк)"
+   },
+   "detail": {
+    "az": "Dəqiq: 34 260,5 mln ₼. Kreditlər üzrə orta faiz dərəcəsi 14 %, vaxtı keçmiş kreditlər 1,5 %. Rayon və şəhərlər üzrə bölgü hər rayonun səhifəsindədir.",
+    "en": "Exactly: 34,260.5 million AZN. Average credit interest rate 14%, overdue credit 1.5%. The split by city and district is on each place's page.",
+    "tr": "Tam olarak: 34.260,5 milyon manat. Kredilerde ortalama faiz oranı %14, vadesi geçmiş krediler %1,5. Şehir ve ilçe dağılımı her yerin sayfasındadır.",
+    "zh": "精确值：34,260.5 百万马纳特。贷款平均利率 14%，逾期贷款 1.5%。各市县分布见各地页面。",
+    "ru": "Точно: 34 260,5 млн манатов. Средняя ставка по кредитам 14 %, просроченные кредиты 1,5 %. Разбивка по городам и районам есть на странице каждого района."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
+  },
+  {
+   "id": "deposit_portfolio_2026_10",
+   "group": "national",
+   "value": 19.0948,
+   "unit": "bn_azn",
+   "year": 2026,
+   "d": 1,
+   "asof": "2026-10",
+   "label": {
+    "az": "Əmanət portfeli (oktyabr 2026, Mərkəzi Bank)",
+    "en": "Deposit portfolio (October 2026, Central Bank)",
+    "tr": "Mevduat portföyü (ekim 2026, Merkez Bankası)",
+    "zh": "存款余额（2026年10月，央行）",
+    "ru": "Портфель депозитов (октябрь 2026, Центральный банк)"
+   },
+   "detail": {
+    "az": "Dəqiq: 19 094,8 mln ₼. Müddətli əmanətlər üzrə orta faiz dərəcəsi 8 %.",
+    "en": "Exactly: 19,094.8 million AZN. Average interest rate on term deposits 8%.",
+    "tr": "Tam olarak: 19.094,8 milyon manat. Vadeli mevduatlarda ortalama faiz oranı %8.",
+    "zh": "精确值：19,094.8 百万马纳特。定期存款平均利率 8%。",
+    "ru": "Точно: 19 094,8 млн манатов. Средняя ставка по срочным депозитам 8 %."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
+  },
+  {
+   "id": "reserves_2026_10",
+   "group": "national",
+   "value": 15.43,
+   "unit": "bn_usd",
+   "year": 2026,
+   "d": 1,
+   "asof": "2026-10",
+   "label": {
+    "az": "Mərkəzi Bankın valyuta ehtiyatları (oktyabr 2026)",
+    "en": "Central Bank foreign exchange reserves (October 2026)",
+    "tr": "Merkez Bankası döviz rezervleri (ekim 2026)",
+    "zh": "央行外汇储备（2026年10月）",
+    "ru": "Валютные резервы Центрального банка (октябрь 2026)"
+   },
+   "detail": {
+    "az": "15,43 mlrd $, əvvəlki aya görə +0,44 %. Rəsmi məzənnə: 1 ABŞ dolları = 1,7000 ₼, 1 avro = 1,8471 ₼. Bu, dövlətin digər aktivlərini (məsələn SOFAZ) əhatə etmir.",
+    "en": "15.43 billion USD, +0.44% on the previous month. Official exchange rate: 1 US dollar = 1.7000 AZN, 1 euro = 1.8471 AZN. This does not include other state assets (for example SOFAZ).",
+    "tr": "15,43 milyar dolar, bir önceki aya göre +%0,44. Resmi kur: 1 ABD doları = 1,7000 manat, 1 avro = 1,8471 manat. Devletin diğer varlıklarını (örneğin SOFAZ) kapsamaz.",
+    "zh": "154.3亿美元，较上月增长 0.44%。官方汇率：1美元 = 1.7000马纳特，1欧元 = 1.8471马纳特。不含国家其他资产（如 SOFAZ）。",
+    "ru": "15,43 млрд долларов, +0,44 % к предыдущему месяцу. Официальный курс: 1 доллар США = 1,7000 маната, 1 евро = 1,8471 маната. Не включает другие государственные активы (например, ГНФАР)."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026)",
+    "url": "https://navigation.e-cbar.az/"
+   }
   }
  ]
 }
