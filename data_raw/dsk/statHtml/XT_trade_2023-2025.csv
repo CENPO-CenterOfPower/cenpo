@@ -1,0 +1,17 @@
+table,indicator,2025,2024,2023
+XT001,imports_million_usd,24379.7,21058.0,17285.3
+XT001,exports_million_usd,25042.8,26554.1,33898.6
+XT001,balance_million_usd,663.1,5496.1,16613.3
+XT001,turnover_million_usd,49422.5,47612.1,51183.9
+XT001,exports_incl_estimated_crude_gas_million_usd,24526.1,26338.7,29489.5
+XT006,exports_total_thousand_usd,25042849.6,26554056.8,33898554.9
+XT006,food_and_live_animals,1131925.7,940069.1,854393.8
+XT006,beverages_and_tobacco,137158.5,125242.0,81375.0
+XT006,crude_materials_inedible_except_fuels,272525.4,233738.7,186306.8
+XT006,mineral_fuels_lubricants,21517102.1,23361867.7,31017134.5
+XT006,animal_vegetable_oils_fats_waxes,22858.8,20258.7,16700.3
+XT006,chemicals,671621.8,657227.3,702628.1
+XT006,manufactured_goods_by_material,583564.3,513911.2,512419.8
+XT006,machinery_transport_equipment,343106.9,450938.9,319618.5
+XT006,miscellaneous_manufactured_articles,36788.2,38894.6,45222.2
+XT006,not_classified_elsewhere,326197.9,211908.6,162755.9

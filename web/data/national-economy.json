@@ -10,17 +10,27 @@
   "DT_BC_003": {
    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_003&conn_path=2&language=az",
    "updated": "2026-08-21",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "sha256": "7484a93b4195fb07f967f1464a1733ce2342deb9171483971f66deedda180dd6"
   },
   "DT_BC_002": {
    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_002&conn_path=2&language=az",
    "updated": "2026-08-21",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "sha256": "bf95c27b6d6016a9182c26ace59d1d26fee9c7d2190d0ebf63a4b434ff9add4d"
   },
   "DT_BA_001": {
    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BA_001&conn_path=2&language=az",
    "updated": "2026-10-09",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   "sha256": "cf6d43c05d628ce1b87f0f424e1c8233f9f2c20332ba8e5c9693aea6ee42472a"
+  },
+  "XT001": {
+   "url": "https://www.stat.gov.az/source/trade/?lang=en",
+   "updated": "2026-09-04",
+   "sha256": "434d04977952ad09da4ad6994c017f0b9edda0246eefcaada79e26a35066e254"
+  },
+  "XT006": {
+   "url": "https://www.stat.gov.az/source/trade/?lang=en",
+   "updated": "2026-09-04",
+   "sha256": "434d04977952ad09da4ad6994c017f0b9edda0246eefcaada79e26a35066e254"
   }
  },
  "industry_output": {
@@ -119,5 +129,86 @@
    17800.6
   ]
  },
- "note": "Cari (faktiki) qiymətlərlə, milyon manat; real artım tempi deyil."
+ "note": "Cari (faktiki) qiymətlərlə, milyon manat; real artım tempi deyil.",
+ "trade": {
+  "unit": "million US dollars",
+  "turnover": [
+   49422.5,
+   47612.1,
+   51183.9
+  ],
+  "imports": [
+   24379.7,
+   21058.0,
+   17285.3
+  ],
+  "exports": [
+   25042.8,
+   26554.1,
+   33898.6
+  ],
+  "balance": [
+   663.1,
+   5496.1,
+   16613.3
+  ],
+  "exports_incl_estimated_crude_gas": [
+   24526.1,
+   26338.7,
+   29489.5
+  ],
+  "exports_by_section": {
+   "food_and_live_animals": [
+    1131.9,
+    940.1,
+    854.4
+   ],
+   "beverages_and_tobacco": [
+    137.2,
+    125.2,
+    81.4
+   ],
+   "crude_materials_inedible_except_fuels": [
+    272.5,
+    233.7,
+    186.3
+   ],
+   "mineral_fuels_lubricants": [
+    21517.1,
+    23361.9,
+    31017.1
+   ],
+   "animal_vegetable_oils_fats_waxes": [
+    22.9,
+    20.3,
+    16.7
+   ],
+   "chemicals": [
+    671.6,
+    657.2,
+    702.6
+   ],
+   "manufactured_goods_by_material": [
+    583.6,
+    513.9,
+    512.4
+   ],
+   "machinery_transport_equipment": [
+    343.1,
+    450.9,
+    319.6
+   ],
+   "miscellaneous_manufactured_articles": [
+    36.8,
+    38.9,
+    45.2
+   ],
+   "not_classified_elsewhere": [
+    326.2,
+    211.9,
+    162.8
+   ]
+  },
+  "note": "Data of the State Customs Committee (DSK table XT001); the series with estimated crude oil and gas not yet cleared is given separately. Sections follow SITC (table XT006)."
+ }
 }

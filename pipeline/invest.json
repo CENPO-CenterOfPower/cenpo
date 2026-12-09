@@ -1,99 +1,800 @@
 {
-  "checked": "06.12.2026",
-  "note": "Every figure is an official institution's own number; 'via' names the page it was read from when that is not the institution's own page. Re-check with pipeline/check_sources.py.",
-  "units": {
-    "km": {"az": "km", "en": "km", "tr": "km", "zh": "公里", "ru": "км"},
-    "mt": {"az": "mln ton", "en": "million tonnes", "tr": "milyon ton", "zh": "百万吨", "ru": "млн т"},
-    "mp": {"az": "mln nəfər", "en": "million passengers", "tr": "milyon yolcu", "zh": "百万人次", "ru": "млн пассажиров"},
-    "bn_azn": {"az": "mlrd ₼", "en": "bn AZN", "tr": "milyar manat", "zh": "十亿马纳特", "ru": "млрд манатов"},
-    "bn_usd": {"az": "mlrd ABŞ dolları", "en": "bn USD", "tr": "milyar ABD doları", "zh": "十亿美元", "ru": "млрд долларов США"},
-    "bn_eur": {"az": "mlrd avro", "en": "bn EUR", "tr": "milyar avro", "zh": "十亿欧元", "ru": "млрд евро"},
-    "ppl": {"az": "nəfər", "en": "people", "tr": "kişi", "zh": "人", "ru": "человек"},
-    "ent": {"az": "müəssisə", "en": "enterprises", "tr": "işletme", "zh": "家企业", "ru": "предприятий"},
-    "settl": {"az": "yaşayış məntəqəsi", "en": "settlements", "tr": "yerleşim yeri", "zh": "个居民点", "ru": "населённых пунктов"}
+ "checked": "06.12.2026",
+ "note": "Every figure is an official institution's own number; 'via' names the page it was read from when that is not the institution's own page. Re-check with pipeline/check_sources.py.",
+ "units": {
+  "km": {
+   "az": "km",
+   "en": "km",
+   "tr": "km",
+   "zh": "公里",
+   "ru": "км"
   },
-  "groups": ["national", "transport", "karabakh", "investment", "ifi"],
-  "items": [
-    {"id": "gdp_2025", "group": "national", "value": 129.094, "unit": "bn_azn", "year": 2025, "d": 1, "label": {"az": "Ümumi daxili məhsul (cari qiymətlərlə)", "en": "Gross domestic product (current prices)", "tr": "Gayrisafi yurt içi hasıla (cari fiyatlarla)", "zh": "国内生产总值（现价）", "ru": "Валовой внутренний продукт (в текущих ценах)"}, "detail": {"az": "Dəqiq: 129 094,0 mln ₼. 2024: 126,5; 2023: 123,1 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.", "en": "Exactly: 129,094.0 million AZN. 2024: 126.5; 2023: 123.1 bn AZN. Current prices; comparing years does not show real growth.", "tr": "Tam olarak: 129.094,0 milyon manat. 2024: 126,5; 2023: 123,1 milyar manat. Cari fiyatlarla; yılların karşılaştırması reel büyümeyi göstermez.", "zh": "精确值: 129,094.0 百万马纳特. 2024年：126.5；2023年：123.1 十亿马纳特. 现价；不同年份的比较不反映实际增长。", "ru": "Точно: 129 094,0 млн манатов. 2024: 126,5; 2023: 123,1 млрд манатов. В текущих ценах; сравнение лет не показывает реальный рост."}, "source": {"name": "State Statistical Committee (DSK), table DT_BA_001 (data updated 9 Oct 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BA_001&conn_path=2&language=en"}},
-    {"id": "industry_output_2025", "group": "national", "value": 63.011, "unit": "bn_azn", "year": 2025, "d": 1, "label": {"az": "Sənaye buraxılışı (cari qiymətlərlə)", "en": "Industrial output (current prices)", "tr": "Sanayi üretimi (cari fiyatlarla)", "zh": "工业产值（现价）", "ru": "Объём промышленной продукции (в текущих ценах)"}, "detail": {"az": "Mədən sənayesi 37,0; emal 21,7; elektrik, qaz, buxar 3,6; su təchizatı 0,7 mlrd ₼. 2024: 64,9; 2023: 67,3 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.", "en": "Mining 37.0; manufacturing 21.7; electricity, gas and steam 3.6; water supply 0.7 bn AZN. 2024: 64.9; 2023: 67.3 bn AZN. Current prices; comparing years does not show real growth.", "tr": "Madencilik 37,0; imalat 21,7; elektrik, gaz ve buhar 3,6; su temini 0,7 milyar manat. 2024: 64,9; 2023: 67,3 milyar manat. Cari fiyatlarla; yılların karşılaştırması reel büyümeyi göstermez.", "zh": "采矿业370亿，制造业217亿，电力、燃气和蒸汽36亿，供水7亿马纳特。 2024年：64.9；2023年：67.3 十亿马纳特. 现价；不同年份的比较不反映实际增长。", "ru": "Добыча 37,0; обрабатывающая 21,7; электроэнергия, газ и пар 3,6; водоснабжение 0,7 млрд манатов. 2024: 64,9; 2023: 67,3 млрд манатов. В текущих ценах; сравнение лет не показывает реальный рост."}, "source": {"name": "State Statistical Committee (DSK), table DT_BC_003 (data updated 21 Aug 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_003&conn_path=2&language=en"}},
-    {"id": "industry_enterprises_2025", "group": "national", "value": 4831, "unit": "ent", "year": 2025, "d": 0, "label": {"az": "Fəaliyyət göstərən sənaye müəssisələri", "en": "Active industrial enterprises", "tr": "Faaliyet gösteren sanayi işletmeleri", "zh": "在营工业企业", "ru": "Действующие промышленные предприятия"}, "detail": {"az": "Emal sənayesində 3 824. 2024: 5 355; 2023: 4 691.", "en": "Of which 3,824 in manufacturing. 2024: 5,355; 2023: 4,691.", "tr": "Bunun 3.824'ü imalat sanayisinde. 2024: 5.355; 2023: 4.691.", "zh": "其中制造业3,824家。2024年：5,355；2023年：4,691。", "ru": "Из них в обрабатывающей промышленности 3 824. 2024: 5 355; 2023: 4 691."}, "source": {"name": "State Statistical Committee (DSK), table DT_BC_002 (data updated 21 Aug 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_002&conn_path=2&language=en"}},
-    {"id": "capex_total_2025", "group": "national", "value": 21.7379, "unit": "bn_azn", "year": 2025, "d": 2, "label": {"az": "Əsas kapitala investisiya (cəmi)", "en": "Fixed-capital investment (total)", "tr": "Sabit sermaye yatırımı (toplam)", "zh": "固定资本投资（合计）", "ru": "Инвестиции в основной капитал (всего)"}, "detail": {"az": "Dəqiq: 21 737 938,6 min ₼. DSK: əvvəlki ilin 96,7 %-i (müqayisəli qiymətlərlə).", "en": "Exactly: 21,737,938.6 thousand AZN. DSK: 96.7% of the previous year (comparable prices).", "tr": "Tam olarak: 21.737.938,6 bin manat. DSK: önceki yılın %96,7'si (karşılaştırılabilir fiyatlarla).", "zh": "精确值: 21,737,938.6 千马纳特. DSK: 为上年的96.7% (可比价格).", "ru": "Точно: 21 737 938,6 тыс. манатов. DSK: 96,7 % к предыдущему году (в сопоставимых ценах)."}, "source": {"name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"}},
-    {"id": "capex_domestic_2025", "group": "national", "value": 17.5362, "unit": "bn_azn", "year": 2025, "d": 2, "label": {"az": "Əsas kapitala investisiya: daxili mənbələr", "en": "Fixed-capital investment: domestic sources", "tr": "Sabit sermaye yatırımı: yurt içi kaynaklar", "zh": "固定资本投资：国内来源", "ru": "Инвестиции в основной капитал: внутренние источники"}, "detail": {"az": "Dəqiq: 17 536 175,6 min ₼. DSK: əvvəlki ilin 91,8 %-i (müqayisəli qiymətlərlə).", "en": "Exactly: 17,536,175.6 thousand AZN. DSK: 91.8% of the previous year (comparable prices).", "tr": "Tam olarak: 17.536.175,6 bin manat. DSK: önceki yılın %91,8'si (karşılaştırılabilir fiyatlarla).", "zh": "精确值: 17,536,175.6 千马纳特. DSK: 为上年的91.8% (可比价格).", "ru": "Точно: 17 536 175,6 тыс. манатов. DSK: 91,8 % к предыдущему году (в сопоставимых ценах)."}, "source": {"name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"}},
-    {"id": "capex_foreign_2025", "group": "national", "value": 4.2018, "unit": "bn_azn", "year": 2025, "d": 2, "label": {"az": "Əsas kapitala investisiya: xarici mənbələr", "en": "Fixed-capital investment: foreign sources", "tr": "Sabit sermaye yatırımı: yabancı kaynaklar", "zh": "固定资本投资：外国来源", "ru": "Инвестиции в основной капитал: иностранные источники"}, "detail": {"az": "Dəqiq: 4 201 763,0 min ₼. DSK: əvvəlki ilin 124,0 %-i (müqayisəli qiymətlərlə). Cəmin 19,3 %-i (CenPo hesablaması).", "en": "Exactly: 4,201,763.0 thousand AZN. DSK: 124.0% of the previous year (comparable prices). 19.3% of the total (CenPo calculation).", "tr": "Tam olarak: 4.201.763,0 bin manat. DSK: önceki yılın %124,0'si (karşılaştırılabilir fiyatlarla). Toplamın %19,3'i (CenPo hesaplaması).", "zh": "精确值: 4,201,763.0 千马纳特. DSK: 为上年的124.0% (可比价格). 占总额的19.3%（CenPo 计算）。", "ru": "Точно: 4 201 763,0 тыс. манатов. DSK: 124,0 % к предыдущему году (в сопоставимых ценах). 19,3 % от общего объёма (расчёт CenPo)."}, "source": {"name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"}},
-    {"id": "capex_oil_gas_2025", "group": "national", "value": 5.3804, "unit": "bn_azn", "year": 2025, "d": 2, "label": {"az": "Əsas kapitala investisiya: neft-qaz sektoru", "en": "Fixed-capital investment: oil and gas sector", "tr": "Sabit sermaye yatırımı: petrol ve gaz sektörü", "zh": "固定资本投资：石油天然气部门", "ru": "Инвестиции в основной капитал: нефтегазовый сектор"}, "detail": {"az": "Dəqiq: 5 380 356,7 min ₼. DSK: əvvəlki ilin 90,4 %-i (müqayisəli qiymətlərlə).", "en": "Exactly: 5,380,356.7 thousand AZN. DSK: 90.4% of the previous year (comparable prices).", "tr": "Tam olarak: 5.380.356,7 bin manat. DSK: önceki yılın %90,4'si (karşılaştırılabilir fiyatlarla).", "zh": "精确值: 5,380,356.7 千马纳特. DSK: 为上年的90.4% (可比价格).", "ru": "Точно: 5 380 356,7 тыс. манатов. DSK: 90,4 % к предыдущему году (в сопоставимых ценах)."}, "source": {"name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"}},
-    {"id": "capex_non_oil_gas_2025", "group": "national", "value": 16.3576, "unit": "bn_azn", "year": 2025, "d": 2, "label": {"az": "Əsas kapitala investisiya: qeyri-neft-qaz sektoru", "en": "Fixed-capital investment: non-oil-and-gas sector", "tr": "Sabit sermaye yatırımı: petrol-gaz dışı sektör", "zh": "固定资本投资：非油气部门", "ru": "Инвестиции в основной капитал: ненефтегазовый сектор"}, "detail": {"az": "Dəqiq: 16 357 581,9 min ₼. DSK: əvvəlki ilin 99,0 %-i (müqayisəli qiymətlərlə). Cəmin 75,2 %-i (CenPo hesablaması).", "en": "Exactly: 16,357,581.9 thousand AZN. DSK: 99.0% of the previous year (comparable prices). 75.2% of the total (CenPo calculation).", "tr": "Tam olarak: 16.357.581,9 bin manat. DSK: önceki yılın %99,0'si (karşılaştırılabilir fiyatlarla). Toplamın %75,2'i (CenPo hesaplaması).", "zh": "精确值: 16,357,581.9 千马纳特. DSK: 为上年的99.0% (可比价格). 占总额的75.2%（CenPo 计算）。", "ru": "Точно: 16 357 581,9 тыс. манатов. DSK: 99,0 % к предыдущему году (в сопоставимых ценах). 75,2 % от общего объёма (расчёт CenPo)."}, "source": {"name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)", "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"}},
-    {"id": "rail_freight", "group": "transport", "value": 16.813, "prev": 18.565, "unit": "mt", "year": 2025, "prev_year": 2024, "d": 1,
-     "label": {"az": "Dəmir yolu ilə yük daşınması", "en": "Freight carried by rail", "tr": "Demiryoluyla yük taşımacılığı", "zh": "铁路货运量", "ru": "Перевозки грузов по железной дороге"},
-     "detail": {"az": "Dəqiq: 16 813 min ton.", "en": "Exactly 16,813 thousand tonnes.", "tr": "Tam olarak 16.813 bin ton.", "zh": "精确值：1.6813万吨。", "ru": "Точно: 16 813 тыс. т."},
-     "source": {"name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15", "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"}},
-    {"id": "rail_pass", "group": "transport", "value": 10.267, "prev": 8.53, "unit": "mp", "year": 2025, "prev_year": 2024, "d": 1,
-     "label": {"az": "Dəmir yolu ilə sərnişin daşınması", "en": "Passengers carried by rail", "tr": "Demiryoluyla yolcu taşımacılığı", "zh": "铁路客运量", "ru": "Перевозки пассажиров по железной дороге"},
-     "detail": {"az": "Dəqiq: 10 267 min nəfər.", "en": "Exactly 10,267 thousand.", "tr": "Tam olarak 10.267 bin.", "zh": "精确值：1026.7万人次。", "ru": "Точно: 10 267 тыс."},
-     "source": {"name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15", "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"}},
-    {"id": "rail_len", "group": "transport", "value": 2118, "prev": 2142, "unit": "km", "year": 2025, "prev_year": 2024, "d": 0,
-     "label": {"az": "Dəmir yolu xətlərinin istismar uzunluğu", "en": "Operational length of railway lines", "tr": "Demiryolu hatlarının işletme uzunluğu", "zh": "铁路运营里程", "ru": "Эксплуатационная длина железнодорожных линий"},
-     "detail": {"az": "DSK-nın başqa cədvəli (6) ümumi uzunluğu 2268 km göstərir: ölçü fərqlidir.", "en": "Another DSK table (6) gives a total length of 2,268 km: a different measure.", "tr": "DSK'nın başka bir tablosu (6) toplam uzunluğu 2.268 km gösterir: ölçü farklıdır.", "zh": "DSK 另一表（表6）给出的总长度为2268公里：统计口径不同。", "ru": "Другая таблица DSK (6) даёт общую длину 2268 км: это другой показатель."},
-     "source": {"name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15", "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"}},
-    {"id": "metro_pass", "group": "transport", "value": 226.8, "prev": 230.0, "unit": "mp", "year": 2025, "prev_year": 2024, "d": 1,
-     "label": {"az": "Bakı metrosunun sərnişinləri", "en": "Baku Metro passengers", "tr": "Bakü Metrosu yolcuları", "zh": "巴库地铁客运量", "ru": "Пассажиры Бакинского метрополитена"},
-     "detail": {"az": "Yalnız illik ümumi say.", "en": "Annual total only.", "tr": "Yalnızca yıllık toplam.", "zh": "仅年度总数。", "ru": "Только годовой итог."},
-     "source": {"name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18", "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"}},
-    {"id": "metro_len", "group": "transport", "value": 40.7, "prev": 40.7, "unit": "km", "year": 2025, "prev_year": 2024, "d": 1,
-     "label": {"az": "Bakı metrosunun xətlərinin istismar uzunluğu", "en": "Operational line length of Baku Metro", "tr": "Bakü Metrosu hatlarının işletme uzunluğu", "zh": "巴库地铁运营线路长度", "ru": "Эксплуатационная длина линий Бакинского метро"},
-     "detail": {"az": "İkiyollu ekvivalent.", "en": "Double-track equivalent.", "tr": "Çift hat eşdeğeri.", "zh": "按双线折算。", "ru": "В двухпутном исчислении."},
-     "source": {"name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18", "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"}},
-
-    {"id": "kb_2025", "group": "karabakh", "value": 3.78, "unit": "bn_azn", "year": 2025, "d": 2,
-     "label": {"az": "Dövlət büdcəsindən bərpaya xərclənən vəsait", "en": "Spent from the state budget on reconstruction", "tr": "Devlet bütçesinden yeniden inşaya harcanan tutar", "zh": "国家预算中用于重建的实际支出", "ru": "Израсходовано из госбюджета на восстановление"},
-     "detail": {"az": "Ayrılmış 4,0 mlrd ₼ içində, icra 94,5 %.", "en": "Of 4.0 bn AZN allocated, 94.5% executed.", "tr": "Ayrılan 4,0 milyar manatın %94,5'i kullanıldı.", "zh": "已拨40亿马纳特，执行率94.5%。", "ru": "Из выделенных 4,0 млрд манатов исполнено 94,5 %."},
-     "source": {"name": "Ministry of Finance of Azerbaijan, 2025 budget execution report (9 Feb 2026)", "url": "https://caliber.az/en/post/azerbaijan-spent-94-5-of-2025-budget-for-reconstruction-of-liberated-territories"},
-     "via": "Caliber.Az"},
-    {"id": "kb_2026", "group": "karabakh", "value": 3.5, "unit": "bn_azn", "year": 2026, "d": 1, "plan": true,
-     "label": {"az": "2026-cı il üçün büdcə layihəsində bərpaya ayrılan vəsait", "en": "Allocated for reconstruction in the 2026 draft state budget", "tr": "2026 bütçe taslağında yeniden inşaya ayrılan tutar", "zh": "2026年国家预算草案中拨给重建的资金", "ru": "Выделено на восстановление в проекте госбюджета на 2026 год"},
-     "detail": {"az": "Xərclərin 8,4 %-i; Milli Məclisdə I oxunuş (19.11.2025). Qəbul olunmuş qanunun rəqəmi ayrıca yoxlanmalıdır.", "en": "8.4% of expenditure; first reading in the Milli Majlis (19 Nov 2025). The figure in the adopted law is to be checked separately.", "tr": "Harcamaların %8,4'ü; Milli Meclis'te birinci okuma (19.11.2025). Kabul edilen kanundaki rakam ayrıca doğrulanmalıdır.", "zh": "占支出的8.4%；国民议会一读（2025年11月19日）。已通过法律中的数字需另行核对。", "ru": "8,4 % расходов; первое чтение в Милли Меджлисе (19.11.2025). Цифру в принятом законе нужно проверять отдельно."},
-     "source": {"name": "Draft State Budget 2026, first reading, Milli Majlis (19 Nov 2025)", "url": "https://report.az/en/finance/azerbaijan-to-allocate-3-5-billion-manats-for-restoration-of-karabakh-east-zangazur-in-2026"},
-     "via": "Report.az"},
-    {"id": "kb_2027", "group": "karabakh", "value": 3.4, "unit": "bn_azn", "year": 2027, "d": 1, "plan": true,
-     "label": {"az": "2027-ci il üçün planlaşdırılan vəsait", "en": "Planned for 2027", "tr": "2027 için planlanan tutar", "zh": "2027年计划资金", "ru": "Запланировано на 2027 год"},
-     "detail": {"az": "Baş nazir Əli Əsədov, Nazirlər Kabinetinin iclası (24.09.2026).", "en": "Prime Minister Ali Asadov, Cabinet of Ministers meeting (24 Sep 2026).", "tr": "Başbakan Ali Esedov, Bakanlar Kurulu toplantısı (24.09.2026).", "zh": "总理阿里·阿萨多夫，部长内阁会议（2026年9月24日）。", "ru": "Премьер-министр Али Асадов, заседание Кабинета министров (24.09.2026)."},
-     "source": {"name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)", "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030"},
-     "via": "APA"},
-    {"id": "kb_cum", "group": "karabakh", "value": 25, "more_than": true, "unit": "bn_azn", "year": 2026, "d": 0,
-     "label": {"az": "2020-ci ildən 2026-cı ilin daxil olmaqla büdcədən ayrılan vəsait", "en": "Allocated from the state budget since 2020, 2026 included", "tr": "2020'den 2026 dahil devlet bütçesinden ayrılan tutar", "zh": "2020年至2026年（含）国家预算拨款", "ru": "Выделено из госбюджета с 2020 года, включая 2026-й"},
-     "detail": {"az": "Baş nazirin 24.09.2026 tarixli çıxışında: «25 mlrd manatdan çox».", "en": "From the Prime Minister's statement of 24 Sep 2026: \"more than AZN 25 billion\".", "tr": "Başbakanın 24.09.2026 tarihli açıklaması: \"25 milyar manattan fazla\".", "zh": "总理2026年9月24日表示：“超过250亿马纳特”。", "ru": "Из заявления премьер-министра от 24.09.2026: «более 25 млрд манатов»."},
-     "source": {"name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)", "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030"},
-     "via": "APA"},
-    {"id": "kb_settlements", "group": "karabakh", "value": 48, "unit": "settl", "year": 2026, "d": 0,
-     "label": {"az": "Keçmiş sakinlərin qayıtdığı yaşayış məntəqələri", "en": "Settlements where former residents have returned", "tr": "Eski sakinlerin döndüğü yerleşim yerleri", "zh": "原居民已返回的居民点", "ru": "Населённые пункты, куда вернулись прежние жители"},
-     "detail": {"az": "Prezidentin VIII Qurultaydakı çıxışına istinadla.", "en": "As stated in the President's speech to the VIII Congress.", "tr": "Cumhurbaşkanının VIII. Kurultay konuşmasına atıfla.", "zh": "引自总统在第八次代表大会上的讲话。", "ru": "Со ссылкой на выступление Президента на VIII съезде."},
-     "source": {"name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026", "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"}},
-    {"id": "kb_people", "group": "karabakh", "value": 96000, "unit": "ppl", "year": 2026, "d": 0,
-     "label": {"az": "Qarabağ və Şərqi Zəngəzurda yaşayan, işləyən və ya təhsil alan insanlar", "en": "People living, working or studying in Karabakh and East Zangezur", "tr": "Karabağ ve Doğu Zengezur'da yaşayan, çalışan veya okuyan kişiler", "zh": "在卡拉巴赫和东扎恩格祖尔生活、工作或学习的人数", "ru": "Люди, живущие, работающие или учащиеся в Карабахе и Восточном Зангезуре"},
-     "detail": {"az": "Köçürmə sayından fərqli göstəricidir.", "en": "A different measure from the number of people moved in under the resettlement programme.", "tr": "Yerleştirilen kişi sayısından farklı bir göstergedir.", "zh": "与安置计划迁入人数是不同的指标。", "ru": "Это другой показатель, чем число переселённых по программе."},
-     "source": {"name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026", "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"}},
-    {"id": "kb_sept", "group": "karabakh", "value": 1251, "unit": "ppl", "year": 2026, "d": 0,
-     "label": {"az": "2026-cı ilin sentyabrında köçürülən insanlar", "en": "People moved in during September 2026", "tr": "Eylül 2026'da yerleştirilen kişiler", "zh": "2026年9月迁入的人数", "ru": "Переселено в сентябре 2026 года"},
-     "detail": {"az": "302 ailə, 20 yaşayış məntəqəsi (Ağdam, Şükürbəyli, Xocavənd, Xocalı və s.).", "en": "302 families, 20 settlements (Aghdam, Shukurbayli, Khojavend, Khojaly and others).", "tr": "302 aile, 20 yerleşim yeri (Ağdam, Şükürbeyli, Hocavend, Hocalı ve diğerleri).", "zh": "302户家庭，20个居民点（阿格达姆、舒库尔贝伊利、霍贾温德、霍贾利等）。", "ru": "302 семьи, 20 населённых пунктов (Агдам, Шукюрбейли, Ходжавенд, Ходжалы и др.)."},
-     "source": {"name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026", "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"}},
-
-    {"id": "fdi_2025", "group": "investment", "value": 6.595, "unit": "bn_usd", "year": 2025, "d": 1,
-     "label": {"az": "Xarici birbaşa investisiyalar, 2025", "en": "Foreign direct investment, 2025", "tr": "Doğrudan yabancı yatırım, 2025", "zh": "外国直接投资，2025年", "ru": "Прямые иностранные инвестиции, 2025"},
-     "detail": {"az": "Dəqiq: 6,595 mlrd ABŞ dolları. Mərkəzi Bankın 2025-ci il ödəniş balansı brifinqində açıqlanıb (18.03.2026).", "en": "Exactly 6.595 bn USD. Announced at the Central Bank's briefing on the 2025 balance of payments (18 Mar 2026).", "tr": "Tam olarak 6,595 milyar ABD doları. Merkez Bankası'nın 2025 ödemeler dengesi brifinginde açıklandı (18.03.2026).", "zh": "精确值：65.95亿美元。由央行2025年国际收支情况发布会公布（2026年3月18日）。", "ru": "Точно: 6,595 млрд долларов США. Объявлено на брифинге Центрального банка по платёжному балансу за 2025 год (18.03.2026)."},
-     "source": {"name": "Central Bank of Azerbaijan, balance of payments 2025", "url": "https://www.thestar.com.my/news/world/2026/03/18/azerbaijan039s-fdi-inflows-hit-nearly-66-bln-usd-in-2025"},
-     "via": "Xinhua / The Star"},
-
-    {"id": "adb", "group": "ifi", "value": 4.4, "unit": "bn_usd", "asof": "31.12.2025", "d": 1,
-     "label": {"az": "Asiya İnkişaf Bankı (ADB): ümumi öhdəlik", "en": "Asian Development Bank (ADB): cumulative commitments", "tr": "Asya Kalkınma Bankası (ADB): toplam taahhüt", "zh": "亚洲开发银行（ADB）：累计承诺", "ru": "Азиатский банк развития (АБР): совокупные обязательства"},
-     "detail": {"az": "79 kredit, qrant, zəmanət və texniki yardım (dövlət sektoru); cari portfel 619,16 mln $. Nəqliyyat, enerji, su, özəl sektor.", "en": "79 public-sector loans, grants, guarantees and technical assistance; current portfolio USD 619.16 million. Transport, energy, water, private sector.", "tr": "79 kamu sektörü kredisi, hibe, garanti ve teknik yardım; mevcut portföy 619,16 milyon $. Ulaştırma, enerji, su, özel sektör.", "zh": "79项公共部门贷款、赠款、担保和技术援助；现有组合6.1916亿美元。交通、能源、水务、私营部门。", "ru": "79 кредитов, грантов, гарантий и технической помощи (госсектор); текущий портфель 619,16 млн $. Транспорт, энергетика, вода, частный сектор."},
-     "source": {"name": "Asian Development Bank, Azerbaijan overview", "url": "https://www.adb.org/where-we-work/azerbaijan/overview"}},
-    {"id": "wb", "group": "ifi", "value": 4.5, "more_than": true, "unit": "bn_usd", "asof": "", "d": 1,
-     "label": {"az": "Dünya Bankı: 1992-ci ildən maliyyələşdirilən layihələr", "en": "World Bank: investment projects financed since 1992", "tr": "Dünya Bankası: 1992'den beri finanse edilen projeler", "zh": "世界银行：1992年以来融资的项目", "ru": "Всемирный банк: проекты, профинансированные с 1992 года"},
-     "detail": {"az": "50-dən çox investisiya layihəsi. Səhifə tarix göstərmir.", "en": "More than 50 investment projects. The page gives no date.", "tr": "50'den fazla yatırım projesi. Sayfa tarih belirtmiyor.", "zh": "50多个投资项目。该页面未注明日期。", "ru": "Более 50 инвестиционных проектов. Дата на странице не указана."},
-     "source": {"name": "World Bank, Azerbaijan country overview", "url": "https://www.worldbank.org/en/country/azerbaijan/overview"}},
-    {"id": "ebrd", "group": "ifi", "value": 3.648, "unit": "bn_eur", "asof": "06.02.2026", "d": 1,
-     "label": {"az": "Avropa Yenidənqurma və İnkişaf Bankı (EBRD): ümumi investisiya", "en": "European Bank for Reconstruction and Development (EBRD): cumulative investment", "tr": "Avrupa İmar ve Kalkınma Bankası (EBRD): toplam yatırım", "zh": "欧洲复兴开发银行（EBRD）：累计投资", "ru": "Европейский банк реконструкции и развития (ЕБРР): совокупные инвестиции"},
-     "detail": {"az": "201 layihə. 2025-ci ildə 81 mln € (10 layihə); cari portfel 906 mln € (31.12.2025).", "en": "201 projects. In 2025: EUR 81 million (10 projects); current portfolio EUR 906 million (31 Dec 2025).", "tr": "201 proje. 2025'te 81 milyon € (10 proje); mevcut portföy 906 milyon € (31.12.2025).", "zh": "201个项目。2025年：8100万欧元（10个项目）；现有组合9.06亿欧元（2025年12月31日）。", "ru": "201 проект. В 2025 году: 81 млн € (10 проектов); текущий портфель 906 млн € (31.12.2025)."},
-     "source": {"name": "EBRD (figures of 6 Feb 2026)", "url": "https://abc.az/en/news/195694/ebrd-has-invested-eur3648-billion-in-201-projects-in-azerbaijan"},
-     "via": "ABC.AZ"}
-  ]
+  "mt": {
+   "az": "mln ton",
+   "en": "million tonnes",
+   "tr": "milyon ton",
+   "zh": "百万吨",
+   "ru": "млн т"
+  },
+  "mp": {
+   "az": "mln nəfər",
+   "en": "million passengers",
+   "tr": "milyon yolcu",
+   "zh": "百万人次",
+   "ru": "млн пассажиров"
+  },
+  "bn_azn": {
+   "az": "mlrd ₼",
+   "en": "bn AZN",
+   "tr": "milyar manat",
+   "zh": "十亿马纳特",
+   "ru": "млрд манатов"
+  },
+  "bn_usd": {
+   "az": "mlrd ABŞ dolları",
+   "en": "bn USD",
+   "tr": "milyar ABD doları",
+   "zh": "十亿美元",
+   "ru": "млрд долларов США"
+  },
+  "bn_eur": {
+   "az": "mlrd avro",
+   "en": "bn EUR",
+   "tr": "milyar avro",
+   "zh": "十亿欧元",
+   "ru": "млрд евро"
+  },
+  "ppl": {
+   "az": "nəfər",
+   "en": "people",
+   "tr": "kişi",
+   "zh": "人",
+   "ru": "человек"
+  },
+  "ent": {
+   "az": "müəssisə",
+   "en": "enterprises",
+   "tr": "işletme",
+   "zh": "家企业",
+   "ru": "предприятий"
+  },
+  "settl": {
+   "az": "yaşayış məntəqəsi",
+   "en": "settlements",
+   "tr": "yerleşim yeri",
+   "zh": "个居民点",
+   "ru": "населённых пунктов"
+  }
+ },
+ "groups": [
+  "national",
+  "transport",
+  "karabakh",
+  "investment",
+  "ifi"
+ ],
+ "items": [
+  {
+   "id": "gdp_2025",
+   "group": "national",
+   "value": 129.094,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "Ümumi daxili məhsul (cari qiymətlərlə)",
+    "en": "Gross domestic product (current prices)",
+    "tr": "Gayrisafi yurt içi hasıla (cari fiyatlarla)",
+    "zh": "国内生产总值（现价）",
+    "ru": "Валовой внутренний продукт (в текущих ценах)"
+   },
+   "detail": {
+    "az": "Dəqiq: 129 094,0 mln ₼. 2024: 126,5; 2023: 123,1 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.",
+    "en": "Exactly: 129,094.0 million AZN. 2024: 126.5; 2023: 123.1 bn AZN. Current prices; comparing years does not show real growth.",
+    "tr": "Tam olarak: 129.094,0 milyon manat. 2024: 126,5; 2023: 123,1 milyar manat. Cari fiyatlarla; yılların karşılaştırması reel büyümeyi göstermez.",
+    "zh": "精确值: 129,094.0 百万马纳特. 2024年：126.5；2023年：123.1 十亿马纳特. 现价；不同年份的比较不反映实际增长。",
+    "ru": "Точно: 129 094,0 млн манатов. 2024: 126,5; 2023: 123,1 млрд манатов. В текущих ценах; сравнение лет не показывает реальный рост."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BA_001 (data updated 9 Oct 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BA_001&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "industry_output_2025",
+   "group": "national",
+   "value": 63.011,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "Sənaye buraxılışı (cari qiymətlərlə)",
+    "en": "Industrial output (current prices)",
+    "tr": "Sanayi üretimi (cari fiyatlarla)",
+    "zh": "工业产值（现价）",
+    "ru": "Объём промышленной продукции (в текущих ценах)"
+   },
+   "detail": {
+    "az": "Mədən sənayesi 37,0; emal 21,7; elektrik, qaz, buxar 3,6; su təchizatı 0,7 mlrd ₼. 2024: 64,9; 2023: 67,3 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.",
+    "en": "Mining 37.0; manufacturing 21.7; electricity, gas and steam 3.6; water supply 0.7 bn AZN. 2024: 64.9; 2023: 67.3 bn AZN. Current prices; comparing years does not show real growth.",
+    "tr": "Madencilik 37,0; imalat 21,7; elektrik, gaz ve buhar 3,6; su temini 0,7 milyar manat. 2024: 64,9; 2023: 67,3 milyar manat. Cari fiyatlarla; yılların karşılaştırması reel büyümeyi göstermez.",
+    "zh": "采矿业370亿，制造业217亿，电力、燃气和蒸汽36亿，供水7亿马纳特。 2024年：64.9；2023年：67.3 十亿马纳特. 现价；不同年份的比较不反映实际增长。",
+    "ru": "Добыча 37,0; обрабатывающая 21,7; электроэнергия, газ и пар 3,6; водоснабжение 0,7 млрд манатов. 2024: 64,9; 2023: 67,3 млрд манатов. В текущих ценах; сравнение лет не показывает реальный рост."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BC_003 (data updated 21 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_003&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "industry_enterprises_2025",
+   "group": "national",
+   "value": 4831,
+   "unit": "ent",
+   "year": 2025,
+   "d": 0,
+   "label": {
+    "az": "Fəaliyyət göstərən sənaye müəssisələri",
+    "en": "Active industrial enterprises",
+    "tr": "Faaliyet gösteren sanayi işletmeleri",
+    "zh": "在营工业企业",
+    "ru": "Действующие промышленные предприятия"
+   },
+   "detail": {
+    "az": "Emal sənayesində 3 824. 2024: 5 355; 2023: 4 691.",
+    "en": "Of which 3,824 in manufacturing. 2024: 5,355; 2023: 4,691.",
+    "tr": "Bunun 3.824'ü imalat sanayisinde. 2024: 5.355; 2023: 4.691.",
+    "zh": "其中制造业3,824家。2024年：5,355；2023年：4,691。",
+    "ru": "Из них в обрабатывающей промышленности 3 824. 2024: 5 355; 2023: 4 691."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BC_002 (data updated 21 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_002&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_total_2025",
+   "group": "national",
+   "value": 21.7379,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Əsas kapitala investisiya (cəmi)",
+    "en": "Fixed-capital investment (total)",
+    "tr": "Sabit sermaye yatırımı (toplam)",
+    "zh": "固定资本投资（合计）",
+    "ru": "Инвестиции в основной капитал (всего)"
+   },
+   "detail": {
+    "az": "Dəqiq: 21 737 938,6 min ₼. DSK: əvvəlki ilin 96,7 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 21,737,938.6 thousand AZN. DSK: 96.7% of the previous year (comparable prices).",
+    "tr": "Tam olarak: 21.737.938,6 bin manat. DSK: önceki yılın %96,7'si (karşılaştırılabilir fiyatlarla).",
+    "zh": "精确值: 21,737,938.6 千马纳特. DSK: 为上年的96.7% (可比价格).",
+    "ru": "Точно: 21 737 938,6 тыс. манатов. DSK: 96,7 % к предыдущему году (в сопоставимых ценах)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_domestic_2025",
+   "group": "national",
+   "value": 17.5362,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Əsas kapitala investisiya: daxili mənbələr",
+    "en": "Fixed-capital investment: domestic sources",
+    "tr": "Sabit sermaye yatırımı: yurt içi kaynaklar",
+    "zh": "固定资本投资：国内来源",
+    "ru": "Инвестиции в основной капитал: внутренние источники"
+   },
+   "detail": {
+    "az": "Dəqiq: 17 536 175,6 min ₼. DSK: əvvəlki ilin 91,8 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 17,536,175.6 thousand AZN. DSK: 91.8% of the previous year (comparable prices).",
+    "tr": "Tam olarak: 17.536.175,6 bin manat. DSK: önceki yılın %91,8'si (karşılaştırılabilir fiyatlarla).",
+    "zh": "精确值: 17,536,175.6 千马纳特. DSK: 为上年的91.8% (可比价格).",
+    "ru": "Точно: 17 536 175,6 тыс. манатов. DSK: 91,8 % к предыдущему году (в сопоставимых ценах)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_foreign_2025",
+   "group": "national",
+   "value": 4.2018,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Əsas kapitala investisiya: xarici mənbələr",
+    "en": "Fixed-capital investment: foreign sources",
+    "tr": "Sabit sermaye yatırımı: yabancı kaynaklar",
+    "zh": "固定资本投资：外国来源",
+    "ru": "Инвестиции в основной капитал: иностранные источники"
+   },
+   "detail": {
+    "az": "Dəqiq: 4 201 763,0 min ₼. DSK: əvvəlki ilin 124,0 %-i (müqayisəli qiymətlərlə). Cəmin 19,3 %-i (CenPo hesablaması).",
+    "en": "Exactly: 4,201,763.0 thousand AZN. DSK: 124.0% of the previous year (comparable prices). 19.3% of the total (CenPo calculation).",
+    "tr": "Tam olarak: 4.201.763,0 bin manat. DSK: önceki yılın %124,0'si (karşılaştırılabilir fiyatlarla). Toplamın %19,3'i (CenPo hesaplaması).",
+    "zh": "精确值: 4,201,763.0 千马纳特. DSK: 为上年的124.0% (可比价格). 占总额的19.3%（CenPo 计算）。",
+    "ru": "Точно: 4 201 763,0 тыс. манатов. DSK: 124,0 % к предыдущему году (в сопоставимых ценах). 19,3 % от общего объёма (расчёт CenPo)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_oil_gas_2025",
+   "group": "national",
+   "value": 5.3804,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Əsas kapitala investisiya: neft-qaz sektoru",
+    "en": "Fixed-capital investment: oil and gas sector",
+    "tr": "Sabit sermaye yatırımı: petrol ve gaz sektörü",
+    "zh": "固定资本投资：石油天然气部门",
+    "ru": "Инвестиции в основной капитал: нефтегазовый сектор"
+   },
+   "detail": {
+    "az": "Dəqiq: 5 380 356,7 min ₼. DSK: əvvəlki ilin 90,4 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 5,380,356.7 thousand AZN. DSK: 90.4% of the previous year (comparable prices).",
+    "tr": "Tam olarak: 5.380.356,7 bin manat. DSK: önceki yılın %90,4'si (karşılaştırılabilir fiyatlarla).",
+    "zh": "精确值: 5,380,356.7 千马纳特. DSK: 为上年的90.4% (可比价格).",
+    "ru": "Точно: 5 380 356,7 тыс. манатов. DSK: 90,4 % к предыдущему году (в сопоставимых ценах)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_non_oil_gas_2025",
+   "group": "national",
+   "value": 16.3576,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Əsas kapitala investisiya: qeyri-neft-qaz sektoru",
+    "en": "Fixed-capital investment: non-oil-and-gas sector",
+    "tr": "Sabit sermaye yatırımı: petrol-gaz dışı sektör",
+    "zh": "固定资本投资：非油气部门",
+    "ru": "Инвестиции в основной капитал: ненефтегазовый сектор"
+   },
+   "detail": {
+    "az": "Dəqiq: 16 357 581,9 min ₼. DSK: əvvəlki ilin 99,0 %-i (müqayisəli qiymətlərlə). Cəmin 75,2 %-i (CenPo hesablaması).",
+    "en": "Exactly: 16,357,581.9 thousand AZN. DSK: 99.0% of the previous year (comparable prices). 75.2% of the total (CenPo calculation).",
+    "tr": "Tam olarak: 16.357.581,9 bin manat. DSK: önceki yılın %99,0'si (karşılaştırılabilir fiyatlarla). Toplamın %75,2'i (CenPo hesaplaması).",
+    "zh": "精确值: 16,357,581.9 千马纳特. DSK: 为上年的99.0% (可比价格). 占总额的75.2%（CenPo 计算）。",
+    "ru": "Точно: 16 357 581,9 тыс. манатов. DSK: 99,0 % к предыдущему году (в сопоставимых ценах). 75,2 % от общего объёма (расчёт CenPo)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "exports_2025",
+   "group": "national",
+   "value": 25.0428,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "İxrac (mal, cari qiymətlərlə)",
+    "en": "Exports of goods",
+    "tr": "Mal ihracatı",
+    "zh": "货物出口",
+    "ru": "Экспорт товаров"
+   },
+   "detail": {
+    "az": "Dəqiq: 25 042,8 mln $. 2024: 26,6; 2023: 33,9 mlrd $. Gömrük rəsmiləşdirilməsi başa çatmamış xam neft və qazın qiymətləndirmə dəyəri nəzərə alınanda: 24,5 mlrd $.",
+    "en": "Exactly: 25,042.8 million USD. 2024: 26.6; 2023: 33.9 bn USD. Including the estimated value of crude oil and gas not yet cleared by customs: 24.5 bn USD.",
+    "tr": "Tam olarak: 25.042,8 milyon dolar. 2024: 26,6; 2023: 33,9 milyar dolar. Gümrük işlemi tamamlanmamış ham petrol ve gazın tahmini değeri dahil edildiğinde: 24,5 milyar dolar.",
+    "zh": "精确值：25,042.8 百万美元。2024年：26.6；2023年：33.9 十亿美元。计入海关手续尚未完成的原油和天然气估算价值：24.5 十亿美元。",
+    "ru": "Точно: 25 042,8 млн долларов. 2024: 26,6; 2023: 33,9 млрд долларов. С учётом оценочной стоимости сырой нефти и газа, не завершивших таможенное оформление: 24,5 млрд долларов."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
+   "id": "imports_2025",
+   "group": "national",
+   "value": 24.3797,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "İdxal (mal, cari qiymətlərlə)",
+    "en": "Imports of goods",
+    "tr": "Mal ithalatı",
+    "zh": "货物进口",
+    "ru": "Импорт товаров"
+   },
+   "detail": {
+    "az": "Dəqiq: 24 379,7 mln $. 2024: 21,1; 2023: 17,3 mlrd $. Ticarət saldosu: 0,7 mlrd $ (2024: 5,5; 2023: 16,6).",
+    "en": "Exactly: 24,379.7 million USD. 2024: 21.1; 2023: 17.3 bn USD. Trade balance: 0.7 bn USD (2024: 5.5; 2023: 16.6).",
+    "tr": "Tam olarak: 24.379,7 milyon dolar. 2024: 21,1; 2023: 17,3 milyar dolar. Dış ticaret dengesi: 0,7 milyar dolar (2024: 5,5; 2023: 16,6).",
+    "zh": "精确值：24,379.7 百万美元。2024年：21.1；2023年：17.3 十亿美元。贸易差额：0.7 十亿美元（2024年：5.5；2023年：16.6）。",
+    "ru": "Точно: 24 379,7 млн долларов. 2024: 21,1; 2023: 17,3 млрд долларов. Торговое сальдо: 0,7 млрд долларов (2024: 5,5; 2023: 16,6)."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
+   "id": "exports_fuels_2025",
+   "group": "national",
+   "value": 21.5171,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "İxrac: mineral yanacaq və sürtkü yağları (SITC 3)",
+    "en": "Exports: mineral fuels, lubricants and related materials (SITC 3)",
+    "tr": "İhracat: mineral yakıtlar ve yağlayıcılar (SITC 3)",
+    "zh": "出口：矿物燃料、润滑油及有关原料（SITC 3）",
+    "ru": "Экспорт: минеральное топливо, смазочные материалы (SITC 3)"
+   },
+   "detail": {
+    "az": "Dəqiq: 21 517,1 mln $. 2024: 23,4; 2023: 31,0 mlrd $. Ümumi ixracın 85,9 %-i (CenPo hesablaması). Bölməyə neft məhsulları da daxildir, ona görə “qeyri-neft ixracı” deyil.",
+    "en": "Exactly: 21,517.1 million USD. 2024: 23.4; 2023: 31.0 bn USD. 85.9% of total exports (CenPo calculation). The section includes oil products, so it is not the same as non-oil exports.",
+    "tr": "Tam olarak: 21.517,1 milyon dolar. 2024: 23,4; 2023: 31,0 milyar dolar. Toplam ihracatın %85,9'u (CenPo hesabı). Bölüme petrol ürünleri de dahildir, bu nedenle “petrol dışı ihracat” değildir.",
+    "zh": "精确值：21,517.1 百万美元。2024年：23.4；2023年：31.0 十亿美元。占出口总额的 85.9%（CenPo 计算）。该类别包含石油产品，因此不等同于非石油出口。",
+    "ru": "Точно: 21 517,1 млн долларов. 2024: 23,4; 2023: 31,0 млрд долларов. 85,9 % всего экспорта (расчёт CenPo). В раздел входят нефтепродукты, поэтому он не равен ненефтяному экспорту."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
+   "id": "rail_freight",
+   "group": "transport",
+   "value": 16.813,
+   "prev": 18.565,
+   "unit": "mt",
+   "year": 2025,
+   "prev_year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Dəmir yolu ilə yük daşınması",
+    "en": "Freight carried by rail",
+    "tr": "Demiryoluyla yük taşımacılığı",
+    "zh": "铁路货运量",
+    "ru": "Перевозки грузов по железной дороге"
+   },
+   "detail": {
+    "az": "Dəqiq: 16 813 min ton.",
+    "en": "Exactly 16,813 thousand tonnes.",
+    "tr": "Tam olarak 16.813 bin ton.",
+    "zh": "精确值：1.6813万吨。",
+    "ru": "Точно: 16 813 тыс. т."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "rail_pass",
+   "group": "transport",
+   "value": 10.267,
+   "prev": 8.53,
+   "unit": "mp",
+   "year": 2025,
+   "prev_year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Dəmir yolu ilə sərnişin daşınması",
+    "en": "Passengers carried by rail",
+    "tr": "Demiryoluyla yolcu taşımacılığı",
+    "zh": "铁路客运量",
+    "ru": "Перевозки пассажиров по железной дороге"
+   },
+   "detail": {
+    "az": "Dəqiq: 10 267 min nəfər.",
+    "en": "Exactly 10,267 thousand.",
+    "tr": "Tam olarak 10.267 bin.",
+    "zh": "精确值：1026.7万人次。",
+    "ru": "Точно: 10 267 тыс."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "rail_len",
+   "group": "transport",
+   "value": 2118,
+   "prev": 2142,
+   "unit": "km",
+   "year": 2025,
+   "prev_year": 2024,
+   "d": 0,
+   "label": {
+    "az": "Dəmir yolu xətlərinin istismar uzunluğu",
+    "en": "Operational length of railway lines",
+    "tr": "Demiryolu hatlarının işletme uzunluğu",
+    "zh": "铁路运营里程",
+    "ru": "Эксплуатационная длина железнодорожных линий"
+   },
+   "detail": {
+    "az": "DSK-nın başqa cədvəli (6) ümumi uzunluğu 2268 km göstərir: ölçü fərqlidir.",
+    "en": "Another DSK table (6) gives a total length of 2,268 km: a different measure.",
+    "tr": "DSK'nın başka bir tablosu (6) toplam uzunluğu 2.268 km gösterir: ölçü farklıdır.",
+    "zh": "DSK 另一表（表6）给出的总长度为2268公里：统计口径不同。",
+    "ru": "Другая таблица DSK (6) даёт общую длину 2268 км: это другой показатель."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 15",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "metro_pass",
+   "group": "transport",
+   "value": 226.8,
+   "prev": 230.0,
+   "unit": "mp",
+   "year": 2025,
+   "prev_year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Bakı metrosunun sərnişinləri",
+    "en": "Baku Metro passengers",
+    "tr": "Bakü Metrosu yolcuları",
+    "zh": "巴库地铁客运量",
+    "ru": "Пассажиры Бакинского метрополитена"
+   },
+   "detail": {
+    "az": "Yalnız illik ümumi say.",
+    "en": "Annual total only.",
+    "tr": "Yalnızca yıllık toplam.",
+    "zh": "仅年度总数。",
+    "ru": "Только годовой итог."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "metro_len",
+   "group": "transport",
+   "value": 40.7,
+   "prev": 40.7,
+   "unit": "km",
+   "year": 2025,
+   "prev_year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Bakı metrosunun xətlərinin istismar uzunluğu",
+    "en": "Operational line length of Baku Metro",
+    "tr": "Bakü Metrosu hatlarının işletme uzunluğu",
+    "zh": "巴库地铁运营线路长度",
+    "ru": "Эксплуатационная длина линий Бакинского метро"
+   },
+   "detail": {
+    "az": "İkiyollu ekvivalent.",
+    "en": "Double-track equivalent.",
+    "tr": "Çift hat eşdeğeri.",
+    "zh": "按双线折算。",
+    "ru": "В двухпутном исчислении."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), Transport yearbook 2026, table 18",
+    "url": "https://stat.gov.az/menu/6/statistical_yearbooks/source/transport_2026.pdf"
+   }
+  },
+  {
+   "id": "kb_2025",
+   "group": "karabakh",
+   "value": 3.78,
+   "unit": "bn_azn",
+   "year": 2025,
+   "d": 2,
+   "label": {
+    "az": "Dövlət büdcəsindən bərpaya xərclənən vəsait",
+    "en": "Spent from the state budget on reconstruction",
+    "tr": "Devlet bütçesinden yeniden inşaya harcanan tutar",
+    "zh": "国家预算中用于重建的实际支出",
+    "ru": "Израсходовано из госбюджета на восстановление"
+   },
+   "detail": {
+    "az": "Ayrılmış 4,0 mlrd ₼ içində, icra 94,5 %.",
+    "en": "Of 4.0 bn AZN allocated, 94.5% executed.",
+    "tr": "Ayrılan 4,0 milyar manatın %94,5'i kullanıldı.",
+    "zh": "已拨40亿马纳特，执行率94.5%。",
+    "ru": "Из выделенных 4,0 млрд манатов исполнено 94,5 %."
+   },
+   "source": {
+    "name": "Ministry of Finance of Azerbaijan, 2025 budget execution report (9 Feb 2026)",
+    "url": "https://caliber.az/en/post/azerbaijan-spent-94-5-of-2025-budget-for-reconstruction-of-liberated-territories"
+   },
+   "via": "Caliber.Az"
+  },
+  {
+   "id": "kb_2026",
+   "group": "karabakh",
+   "value": 3.5,
+   "unit": "bn_azn",
+   "year": 2026,
+   "d": 1,
+   "plan": true,
+   "label": {
+    "az": "2026-cı il üçün büdcə layihəsində bərpaya ayrılan vəsait",
+    "en": "Allocated for reconstruction in the 2026 draft state budget",
+    "tr": "2026 bütçe taslağında yeniden inşaya ayrılan tutar",
+    "zh": "2026年国家预算草案中拨给重建的资金",
+    "ru": "Выделено на восстановление в проекте госбюджета на 2026 год"
+   },
+   "detail": {
+    "az": "Xərclərin 8,4 %-i; Milli Məclisdə I oxunuş (19.11.2025). Qəbul olunmuş qanunun rəqəmi ayrıca yoxlanmalıdır.",
+    "en": "8.4% of expenditure; first reading in the Milli Majlis (19 Nov 2025). The figure in the adopted law is to be checked separately.",
+    "tr": "Harcamaların %8,4'ü; Milli Meclis'te birinci okuma (19.11.2025). Kabul edilen kanundaki rakam ayrıca doğrulanmalıdır.",
+    "zh": "占支出的8.4%；国民议会一读（2025年11月19日）。已通过法律中的数字需另行核对。",
+    "ru": "8,4 % расходов; первое чтение в Милли Меджлисе (19.11.2025). Цифру в принятом законе нужно проверять отдельно."
+   },
+   "source": {
+    "name": "Draft State Budget 2026, first reading, Milli Majlis (19 Nov 2025)",
+    "url": "https://report.az/en/finance/azerbaijan-to-allocate-3-5-billion-manats-for-restoration-of-karabakh-east-zangazur-in-2026"
+   },
+   "via": "Report.az"
+  },
+  {
+   "id": "kb_2027",
+   "group": "karabakh",
+   "value": 3.4,
+   "unit": "bn_azn",
+   "year": 2027,
+   "d": 1,
+   "plan": true,
+   "label": {
+    "az": "2027-ci il üçün planlaşdırılan vəsait",
+    "en": "Planned for 2027",
+    "tr": "2027 için planlanan tutar",
+    "zh": "2027年计划资金",
+    "ru": "Запланировано на 2027 год"
+   },
+   "detail": {
+    "az": "Baş nazir Əli Əsədov, Nazirlər Kabinetinin iclası (24.09.2026).",
+    "en": "Prime Minister Ali Asadov, Cabinet of Ministers meeting (24 Sep 2026).",
+    "tr": "Başbakan Ali Esedov, Bakanlar Kurulu toplantısı (24.09.2026).",
+    "zh": "总理阿里·阿萨多夫，部长内阁会议（2026年9月24日）。",
+    "ru": "Премьер-министр Али Асадов, заседание Кабинета министров (24.09.2026)."
+   },
+   "source": {
+    "name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)",
+    "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030"
+   },
+   "via": "APA"
+  },
+  {
+   "id": "kb_cum",
+   "group": "karabakh",
+   "value": 25,
+   "more_than": true,
+   "unit": "bn_azn",
+   "year": 2026,
+   "d": 0,
+   "label": {
+    "az": "2020-ci ildən 2026-cı ilin daxil olmaqla büdcədən ayrılan vəsait",
+    "en": "Allocated from the state budget since 2020, 2026 included",
+    "tr": "2020'den 2026 dahil devlet bütçesinden ayrılan tutar",
+    "zh": "2020年至2026年（含）国家预算拨款",
+    "ru": "Выделено из госбюджета с 2020 года, включая 2026-й"
+   },
+   "detail": {
+    "az": "Baş nazirin 24.09.2026 tarixli çıxışında: «25 mlrd manatdan çox».",
+    "en": "From the Prime Minister's statement of 24 Sep 2026: \"more than AZN 25 billion\".",
+    "tr": "Başbakanın 24.09.2026 tarihli açıklaması: \"25 milyar manattan fazla\".",
+    "zh": "总理2026年9月24日表示：“超过250亿马纳特”。",
+    "ru": "Из заявления премьер-министра от 24.09.2026: «более 25 млрд манатов»."
+   },
+   "source": {
+    "name": "Prime Minister of Azerbaijan, Cabinet of Ministers (24 Sep 2026)",
+    "url": "https://en.apa.az/domestic-policy/azerbaijan-to-allocate-azn-34-billion-for-reconstruction-of-liberated-territories-next-year-526030"
+   },
+   "via": "APA"
+  },
+  {
+   "id": "kb_settlements",
+   "group": "karabakh",
+   "value": 48,
+   "unit": "settl",
+   "year": 2026,
+   "d": 0,
+   "label": {
+    "az": "Keçmiş sakinlərin qayıtdığı yaşayış məntəqələri",
+    "en": "Settlements where former residents have returned",
+    "tr": "Eski sakinlerin döndüğü yerleşim yerleri",
+    "zh": "原居民已返回的居民点",
+    "ru": "Населённые пункты, куда вернулись прежние жители"
+   },
+   "detail": {
+    "az": "Prezidentin VIII Qurultaydakı çıxışına istinadla.",
+    "en": "As stated in the President's speech to the VIII Congress.",
+    "tr": "Cumhurbaşkanının VIII. Kurultay konuşmasına atıfla.",
+    "zh": "引自总统在第八次代表大会上的讲话。",
+    "ru": "Со ссылкой на выступление Президента на VIII съезде."
+   },
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "kb_people",
+   "group": "karabakh",
+   "value": 96000,
+   "unit": "ppl",
+   "year": 2026,
+   "d": 0,
+   "label": {
+    "az": "Qarabağ və Şərqi Zəngəzurda yaşayan, işləyən və ya təhsil alan insanlar",
+    "en": "People living, working or studying in Karabakh and East Zangezur",
+    "tr": "Karabağ ve Doğu Zengezur'da yaşayan, çalışan veya okuyan kişiler",
+    "zh": "在卡拉巴赫和东扎恩格祖尔生活、工作或学习的人数",
+    "ru": "Люди, живущие, работающие или учащиеся в Карабахе и Восточном Зангезуре"
+   },
+   "detail": {
+    "az": "Köçürmə sayından fərqli göstəricidir.",
+    "en": "A different measure from the number of people moved in under the resettlement programme.",
+    "tr": "Yerleştirilen kişi sayısından farklı bir göstergedir.",
+    "zh": "与安置计划迁入人数是不同的指标。",
+    "ru": "Это другой показатель, чем число переселённых по программе."
+   },
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "kb_sept",
+   "group": "karabakh",
+   "value": 1251,
+   "unit": "ppl",
+   "year": 2026,
+   "d": 0,
+   "label": {
+    "az": "2026-cı ilin sentyabrında köçürülən insanlar",
+    "en": "People moved in during September 2026",
+    "tr": "Eylül 2026'da yerleştirilen kişiler",
+    "zh": "2026年9月迁入的人数",
+    "ru": "Переселено в сентябре 2026 года"
+   },
+   "detail": {
+    "az": "302 ailə, 20 yaşayış məntəqəsi (Ağdam, Şükürbəyli, Xocavənd, Xocalı və s.).",
+    "en": "302 families, 20 settlements (Aghdam, Shukurbayli, Khojavend, Khojaly and others).",
+    "tr": "302 aile, 20 yerleşim yeri (Ağdam, Şükürbeyli, Hocavend, Hocalı ve diğerleri).",
+    "zh": "302户家庭，20个居民点（阿格达姆、舒库尔贝伊利、霍贾温德、霍贾利等）。",
+    "ru": "302 семьи, 20 населённых пунктов (Агдам, Шукюрбейли, Ходжавенд, Ходжалы и др.)."
+   },
+   "source": {
+    "name": "Centre for Analysis of Economic Reforms and Communication (İİTKM), 2 Oct 2026",
+    "url": "https://ereforms.gov.az/az/media/xeberler/boyuk-qayidis-yeni-merhelede-dayaniqli-meskunlasma-ve-iqtisadi-inkisaf-2910"
+   }
+  },
+  {
+   "id": "fdi_2025",
+   "group": "investment",
+   "value": 6.595,
+   "unit": "bn_usd",
+   "year": 2025,
+   "d": 1,
+   "label": {
+    "az": "Xarici birbaşa investisiyalar, 2025",
+    "en": "Foreign direct investment, 2025",
+    "tr": "Doğrudan yabancı yatırım, 2025",
+    "zh": "外国直接投资，2025年",
+    "ru": "Прямые иностранные инвестиции, 2025"
+   },
+   "detail": {
+    "az": "Dəqiq: 6,595 mlrd ABŞ dolları. Mərkəzi Bankın 2025-ci il ödəniş balansı brifinqində açıqlanıb (18.03.2026).",
+    "en": "Exactly 6.595 bn USD. Announced at the Central Bank's briefing on the 2025 balance of payments (18 Mar 2026).",
+    "tr": "Tam olarak 6,595 milyar ABD doları. Merkez Bankası'nın 2025 ödemeler dengesi brifinginde açıklandı (18.03.2026).",
+    "zh": "精确值：65.95亿美元。由央行2025年国际收支情况发布会公布（2026年3月18日）。",
+    "ru": "Точно: 6,595 млрд долларов США. Объявлено на брифинге Центрального банка по платёжному балансу за 2025 год (18.03.2026)."
+   },
+   "source": {
+    "name": "Central Bank of Azerbaijan, balance of payments 2025",
+    "url": "https://www.thestar.com.my/news/world/2026/03/18/azerbaijan039s-fdi-inflows-hit-nearly-66-bln-usd-in-2025"
+   },
+   "via": "Xinhua / The Star"
+  },
+  {
+   "id": "adb",
+   "group": "ifi",
+   "value": 4.4,
+   "unit": "bn_usd",
+   "asof": "31.12.2025",
+   "d": 1,
+   "label": {
+    "az": "Asiya İnkişaf Bankı (ADB): ümumi öhdəlik",
+    "en": "Asian Development Bank (ADB): cumulative commitments",
+    "tr": "Asya Kalkınma Bankası (ADB): toplam taahhüt",
+    "zh": "亚洲开发银行（ADB）：累计承诺",
+    "ru": "Азиатский банк развития (АБР): совокупные обязательства"
+   },
+   "detail": {
+    "az": "79 kredit, qrant, zəmanət və texniki yardım (dövlət sektoru); cari portfel 619,16 mln $. Nəqliyyat, enerji, su, özəl sektor.",
+    "en": "79 public-sector loans, grants, guarantees and technical assistance; current portfolio USD 619.16 million. Transport, energy, water, private sector.",
+    "tr": "79 kamu sektörü kredisi, hibe, garanti ve teknik yardım; mevcut portföy 619,16 milyon $. Ulaştırma, enerji, su, özel sektör.",
+    "zh": "79项公共部门贷款、赠款、担保和技术援助；现有组合6.1916亿美元。交通、能源、水务、私营部门。",
+    "ru": "79 кредитов, грантов, гарантий и технической помощи (госсектор); текущий портфель 619,16 млн $. Транспорт, энергетика, вода, частный сектор."
+   },
+   "source": {
+    "name": "Asian Development Bank, Azerbaijan overview",
+    "url": "https://www.adb.org/where-we-work/azerbaijan/overview"
+   }
+  },
+  {
+   "id": "wb",
+   "group": "ifi",
+   "value": 4.5,
+   "more_than": true,
+   "unit": "bn_usd",
+   "asof": "",
+   "d": 1,
+   "label": {
+    "az": "Dünya Bankı: 1992-ci ildən maliyyələşdirilən layihələr",
+    "en": "World Bank: investment projects financed since 1992",
+    "tr": "Dünya Bankası: 1992'den beri finanse edilen projeler",
+    "zh": "世界银行：1992年以来融资的项目",
+    "ru": "Всемирный банк: проекты, профинансированные с 1992 года"
+   },
+   "detail": {
+    "az": "50-dən çox investisiya layihəsi. Səhifə tarix göstərmir.",
+    "en": "More than 50 investment projects. The page gives no date.",
+    "tr": "50'den fazla yatırım projesi. Sayfa tarih belirtmiyor.",
+    "zh": "50多个投资项目。该页面未注明日期。",
+    "ru": "Более 50 инвестиционных проектов. Дата на странице не указана."
+   },
+   "source": {
+    "name": "World Bank, Azerbaijan country overview",
+    "url": "https://www.worldbank.org/en/country/azerbaijan/overview"
+   }
+  },
+  {
+   "id": "ebrd",
+   "group": "ifi",
+   "value": 3.648,
+   "unit": "bn_eur",
+   "asof": "06.02.2026",
+   "d": 1,
+   "label": {
+    "az": "Avropa Yenidənqurma və İnkişaf Bankı (EBRD): ümumi investisiya",
+    "en": "European Bank for Reconstruction and Development (EBRD): cumulative investment",
+    "tr": "Avrupa İmar ve Kalkınma Bankası (EBRD): toplam yatırım",
+    "zh": "欧洲复兴开发银行（EBRD）：累计投资",
+    "ru": "Европейский банк реконструкции и развития (ЕБРР): совокупные инвестиции"
+   },
+   "detail": {
+    "az": "201 layihə. 2025-ci ildə 81 mln € (10 layihə); cari portfel 906 mln € (31.12.2025).",
+    "en": "201 projects. In 2025: EUR 81 million (10 projects); current portfolio EUR 906 million (31 Dec 2025).",
+    "tr": "201 proje. 2025'te 81 milyon € (10 proje); mevcut portföy 906 milyon € (31.12.2025).",
+    "zh": "201个项目。2025年：8100万欧元（10个项目）；现有组合9.06亿欧元（2025年12月31日）。",
+    "ru": "201 проект. В 2025 году: 81 млн € (10 проектов); текущий портфель 906 млн € (31.12.2025)."
+   },
+   "source": {
+    "name": "EBRD (figures of 6 Feb 2026)",
+    "url": "https://abc.az/en/news/195694/ebrd-has-invested-eur3648-billion-in-201-projects-in-azerbaijan"
+   },
+   "via": "ABC.AZ"
+  }
+ ]
 }
