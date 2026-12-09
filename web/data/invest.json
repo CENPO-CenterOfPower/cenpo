@@ -682,6 +682,108 @@
     "url": "https://abc.az/en/news/195694/ebrd-has-invested-eur3648-billion-in-201-projects-in-azerbaijan",
     "read_from": "ABC.AZ"
    }
+  },
+  {
+   "id": "msme_2024",
+   "group": "national",
+   "label": {
+    "az": "Aktiv mikro, kiçik və orta müəssisələr",
+    "en": "Active micro, small and medium enterprises"
+   },
+   "value": 424437,
+   "unit": "ent",
+   "unit_label": {
+    "az": "müəssisə",
+    "en": "enterprises"
+   },
+   "year": 2024,
+   "prev": 401149,
+   "prev_year": 2023,
+   "change_pct": 5.8,
+   "detail": {
+    "az": "Hüquqi şəxslər 48 363, fərdi sahibkarlar 376 074; mikro 410 913, kiçik 9 737, orta 3 787. Bütün aktiv müəssisələrin 99,7 %-i. İri müəssisələr daxil deyil.",
+    "en": "Legal persons 48,363, individual entrepreneurs 376,074; micro 410,913, small 9,737, medium 3,787. 99.7% of all active enterprises. Large enterprises are not included."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_state_2024",
+   "group": "national",
+   "label": {
+    "az": "Dövlət mülkiyyətində olan mikro, kiçik və orta müəssisələr",
+    "en": "State-owned micro, small and medium enterprises"
+   },
+   "value": 1590,
+   "unit": "ent",
+   "unit_label": {
+    "az": "müəssisə",
+    "en": "enterprises"
+   },
+   "year": 2024,
+   "prev": 1796,
+   "prev_year": 2023,
+   "change_pct": -11.5,
+   "detail": {
+    "az": "Özəl mülkiyyət 417 362, xarici mülkiyyət 4 320, birgə mülkiyyət 1 165 (cəmi qeyri-dövlət 422 847). Yalnız mikro, kiçik və orta müəssisələr: iri dövlət müəssisələri bu cədvəldə yoxdur.",
+    "en": "Privately owned 417,362, foreign owned 4,320, jointly owned 1,165 (non-state in total 422,847). Micro, small and medium enterprises only: large state enterprises are not in this table."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_employment_share_2024",
+   "group": "national",
+   "label": {
+    "az": "Mikro, kiçik və orta müəssisələrin işçilərin ümumi sayında payı",
+    "en": "Share of micro, small and medium enterprises in total employees of businesses"
+   },
+   "value": 45.3,
+   "unit": "pct",
+   "unit_label": {
+    "az": "%",
+    "en": "%"
+   },
+   "year": 2024,
+   "detail": {
+    "az": "Qeyri neft-qaz sektoru üzrə 46,4 %. Mikro 5,6 %, kiçik 13,2 %, orta 26,5 %. 2023: 44,0 %.",
+    "en": "In the non oil-gas sector 46.4%. Micro 5.6%, small 13.2%, medium 26.5%. 2023: 44.0%."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_value_added_share_2024",
+   "group": "national",
+   "label": {
+    "az": "Mikro, kiçik və orta müəssisələrin ümumi əlavə dəyərdə payı",
+    "en": "Share of micro, small and medium enterprises in total value added"
+   },
+   "value": 18.5,
+   "unit": "pct",
+   "unit_label": {
+    "az": "%",
+    "en": "%"
+   },
+   "year": 2024,
+   "detail": {
+    "az": "Qeyri neft-qaz sektoru üzrə 27,4 %. 2023-cü il rəqəmi ilkindir. Əsas kapitala investisiyada payı 20,8 % (qeyri neft-qaz 14,2 %). 2023: 18,0 %.",
+    "en": "In the non oil-gas sector 27.4%. The 2023 figure is preliminary. Share in fixed-capital investment 20.8% (non oil-gas 14.2%). 2023: 18.0%."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
   }
  ]
 }

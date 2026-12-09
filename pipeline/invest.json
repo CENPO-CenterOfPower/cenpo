@@ -64,6 +64,13 @@
    "tr": "yerleşim yeri",
    "zh": "个居民点",
    "ru": "населённых пунктов"
+  },
+  "pct": {
+   "az": "%",
+   "en": "%",
+   "tr": "%",
+   "zh": "%",
+   "ru": "%"
   }
  },
  "groups": [
@@ -795,6 +802,114 @@
     "url": "https://abc.az/en/news/195694/ebrd-has-invested-eur3648-billion-in-201-projects-in-azerbaijan"
    },
    "via": "ABC.AZ"
+  },
+  {
+   "id": "msme_2024",
+   "group": "national",
+   "value": 424437,
+   "unit": "ent",
+   "year": 2024,
+   "d": 0,
+   "prev": 401149,
+   "prev_year": 2023,
+   "label": {
+    "az": "Aktiv mikro, kiçik və orta müəssisələr",
+    "en": "Active micro, small and medium enterprises",
+    "tr": "Faal mikro, küçük ve orta işletmeler",
+    "zh": "活跃的微型、小型和中型企业",
+    "ru": "Действующие микро-, малые и средние предприятия"
+   },
+   "detail": {
+    "az": "Hüquqi şəxslər 48 363, fərdi sahibkarlar 376 074; mikro 410 913, kiçik 9 737, orta 3 787. Bütün aktiv müəssisələrin 99,7 %-i. İri müəssisələr daxil deyil.",
+    "en": "Legal persons 48,363, individual entrepreneurs 376,074; micro 410,913, small 9,737, medium 3,787. 99.7% of all active enterprises. Large enterprises are not included.",
+    "tr": "Tüzel kişiler 48.363, bireysel girişimciler 376.074; mikro 410.913, küçük 9.737, orta 3.787. Tüm faal işletmelerin %99,7'si. Büyük işletmeler dahil değil.",
+    "zh": "法人 48,363，个体经营者 376,074；微型 410,913，小型 9,737，中型 3,787。占全部活跃企业的 99.7%。不含大型企业。",
+    "ru": "Юридические лица 48 363, индивидуальные предприниматели 376 074; микро 410 913, малые 9 737, средние 3 787. 99,7 % всех действующих предприятий. Крупные предприятия не включены."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_state_2024",
+   "group": "national",
+   "value": 1590,
+   "unit": "ent",
+   "year": 2024,
+   "d": 0,
+   "prev": 1796,
+   "prev_year": 2023,
+   "label": {
+    "az": "Dövlət mülkiyyətində olan mikro, kiçik və orta müəssisələr",
+    "en": "State-owned micro, small and medium enterprises",
+    "tr": "Devlet mülkiyetindeki mikro, küçük ve orta işletmeler",
+    "zh": "国有的微型、小型和中型企业",
+    "ru": "Микро-, малые и средние предприятия в государственной собственности"
+   },
+   "detail": {
+    "az": "Özəl mülkiyyət 417 362, xarici mülkiyyət 4 320, birgə mülkiyyət 1 165 (cəmi qeyri-dövlət 422 847). Yalnız mikro, kiçik və orta müəssisələr: iri dövlət müəssisələri bu cədvəldə yoxdur.",
+    "en": "Privately owned 417,362, foreign owned 4,320, jointly owned 1,165 (non-state in total 422,847). Micro, small and medium enterprises only: large state enterprises are not in this table.",
+    "tr": "Özel mülkiyet 417.362, yabancı mülkiyet 4.320, ortak mülkiyet 1.165 (devlet dışı toplam 422.847). Yalnız mikro, küçük ve orta işletmeler: büyük devlet işletmeleri bu tabloda yok.",
+    "zh": "私有 417,362，外资 4,320，合资 1,165（非国有合计 422,847）。仅含微型、小型和中型企业：大型国有企业不在此表中。",
+    "ru": "В частной собственности 417 362, в иностранной 4 320, в совместной 1 165 (негосударственных всего 422 847). Только микро-, малые и средние предприятия: крупных государственных предприятий в таблице нет."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_employment_share_2024",
+   "group": "national",
+   "value": 45.3,
+   "unit": "pct",
+   "year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Mikro, kiçik və orta müəssisələrin işçilərin ümumi sayında payı",
+    "en": "Share of micro, small and medium enterprises in total employees of businesses",
+    "tr": "Mikro, küçük ve orta işletmelerin toplam çalışan sayındaki payı",
+    "zh": "微型、小型和中型企业占企业员工总数的比重",
+    "ru": "Доля микро-, малых и средних предприятий в общей численности работников предприятий"
+   },
+   "detail": {
+    "az": "Qeyri neft-qaz sektoru üzrə 46,4 %. Mikro 5,6 %, kiçik 13,2 %, orta 26,5 %. 2023: 44,0 %.",
+    "en": "In the non oil-gas sector 46.4%. Micro 5.6%, small 13.2%, medium 26.5%. 2023: 44.0%.",
+    "tr": "Petrol-gaz dışı sektörde %46,4. Mikro %5,6, küçük %13,2, orta %26,5. 2023: %44,0.",
+    "zh": "非油气部门为 46.4%。微型 5.6%，小型 13.2%，中型 26.5%。 2023年：44.0%。",
+    "ru": "В ненефтегазовом секторе 46,4 %. Микро 5,6 %, малые 13,2 %, средние 26,5 %. 2023: 44,0 %."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
+  },
+  {
+   "id": "msme_value_added_share_2024",
+   "group": "national",
+   "value": 18.5,
+   "unit": "pct",
+   "year": 2024,
+   "d": 1,
+   "label": {
+    "az": "Mikro, kiçik və orta müəssisələrin ümumi əlavə dəyərdə payı",
+    "en": "Share of micro, small and medium enterprises in total value added",
+    "tr": "Mikro, küçük ve orta işletmelerin toplam katma değerdeki payı",
+    "zh": "微型、小型和中型企业占增加值总额的比重",
+    "ru": "Доля микро-, малых и средних предприятий в валовой добавленной стоимости"
+   },
+   "detail": {
+    "az": "Qeyri neft-qaz sektoru üzrə 27,4 %. 2023-cü il rəqəmi ilkindir. Əsas kapitala investisiyada payı 20,8 % (qeyri neft-qaz 14,2 %). 2023: 18,0 %.",
+    "en": "In the non oil-gas sector 27.4%. The 2023 figure is preliminary. Share in fixed-capital investment 20.8% (non oil-gas 14.2%). 2023: 18.0%.",
+    "tr": "Petrol-gaz dışı sektörde %27,4. 2023 verisi ön veridir. Sabit sermaye yatırımındaki payı %20,8 (petrol-gaz dışı %14,2). 2023: %18,0.",
+    "zh": "非油气部门为 27.4%。2023年数据为初步数据。占固定资本投资的 20.8%（非油气 14.2%）。 2023年：18.0%。",
+    "ru": "В ненефтегазовом секторе 27,4 %. Данные за 2023 год предварительные. Доля в инвестициях в основной капитал 20,8 % (ненефтегазовый 14,2 %). 2023: 18,0 %."
+   },
+   "source": {
+    "name": "State Statistical Committee (DSK), small entrepreneurship tables 002, 005 and 001_1 (micro, small and medium enterprises only; updated 1 Dec 2025)",
+    "url": "https://www.stat.gov.az/source/entrepreneurship/?lang=en"
+   }
   }
  ]
 }

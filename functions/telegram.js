@@ -47,6 +47,7 @@ const HELP = [
   "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
   "/iqtisadiyyat: ÜDM və onun istifadəsi",
   "/ticaret: xarici ticarət (ixrac, idxal, ixracın strukturu)",
+  "/muessise: mikro, kiçik və orta müəssisələr (say, mülkiyyət, iqtisadiyyatda payı); rayon üzrə: <code>/reytinq müəssisə</code>",
   "/qiymet: istehlak qiymətləri (inflyasiya), ölkə üzrə; şəhər və rayon üzrə: <code>/reytinq inflyasiya</code>",
   "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
   "",
@@ -80,6 +81,9 @@ async function place(ctx, d, q) {
   for (const k of SHOW) {
     const v = IND[k].get(o);
     if (v != null) out.push(line(k, v));
+    if (k === "investment_per_person" && c.kind === "unit") {
+      try { const m = await msmeData(ctx); const i = m.units[o.code]; if (i) out.push(`Mikro, kiçik və orta müəssisələr (${m.years[0]}): <b>${ent(i[0])}</b>, 1000 nəfərə <b>${num("density", m.per_1000[o.code])}</b> (təxmini, CenPo hesablaması)`); } catch { /* optional */ }
+    }
     if (k === "unemployment" && c.kind === "unit") {
       try { const p = await prices(ctx); const i = p.units[o.code]; if (i) out.push(`Qiymət artımı (${p.years[0]}): <b>${inf(i[0])}</b> (ölkə üzrə ${inf(p.national.total[0])})`); } catch { /* the line is optional */ }
     }
@@ -118,6 +122,54 @@ async function prices(ctx) {
 }
 const inf = (idx) => `${idx >= 100 ? "+" : "−"}${(Math.abs(idx - 100)).toFixed(1).replace(".", ",")} %`;
 const CPI_FOOT = (p) => `Mənbə: DSK, qiymət indeksləri, cədvəl ${Object.keys(p.tables).map((k) => k.replace("PR_", "").replace("_", ".")).join(" və ")} (yenilənib ${p.tables.PR_1_7.updated}). İndeks əvvəlki ilə görədir: +5,6 % qiymətlərin 5,6 % artması deməkdir.`;
+
+async function msmeData(ctx) {
+  const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/msme.json", ctx.request.url)));
+  if (!r.ok) throw new Error("msme data");
+  return r.json();
+}
+const ent = (n) => sp(Math.round(n));
+const ppct = (v) => `${v.toFixed(1).replace(".", ",")} %`;
+
+async function msmeAnswer(ctx) {
+  const m = await msmeData(ctx);
+  const n = m.national, a = (k) => n[k]["2024"], b = (k) => n[k]["2023"];
+  return [
+    `<b>Mikro, kiçik və orta müəssisələr</b> (DSK, ${m.years[0]}):`,
+    `Aktiv müəssisələr: <b>${ent(a("all_msme")[0])}</b> (2023: ${ent(b("all_msme")[0])}); bütün aktiv müəssisələrin ${ppct(a("share_active_enterprises")[0])}`,
+    `Hüquqi şəxslər ${ent(a("legal_persons")[0])}, fərdi sahibkarlar ${ent(a("individual_entrepreneurs")[0])}`,
+    `Mikro ${ent(a("all_msme")[1])}, kiçik ${ent(a("all_msme")[2])}, orta ${ent(a("all_msme")[3])}`,
+    "",
+    "<b>Mülkiyyət növü üzrə:</b>",
+    `Dövlət: <b>${ent(a("state_owned")[0])}</b> (2023: ${ent(b("state_owned")[0])})`,
+    `Özəl: <b>${ent(a("privately_owned")[0])}</b>; xarici: ${ent(a("foreign_owned")[0])}; birgə: ${ent(a("jointly_owned")[0])}`,
+    "",
+    "<b>İqtisadiyyatda payı:</b>",
+    `Əlavə dəyər: ${ppct(a("share_value_added")[0])} (qeyri neft-qaz: ${ppct(a("share_value_added_non_oil_gas")[0])})`,
+    `İşçilərin sayı: ${ppct(a("share_employees")[0])} (qeyri neft-qaz: ${ppct(a("share_employees_non_oil_gas")[0])})`,
+    `Əsas kapitala investisiya: ${ppct(a("share_fixed_capital_investment")[0])} (qeyri neft-qaz: ${ppct(a("share_fixed_capital_investment_non_oil_gas")[0])})`,
+    "",
+    "Qeyd: bu, yalnız mikro, kiçik və orta müəssisələrdir; iri müəssisələr (o cümlədən böyük dövlət şirkətləri) bu cədvəllərə daxil deyil. CenPo konkret şirkətlərin siyahısını vermir.",
+    "Rayon üzrə say: <code>/reytinq müəssisə</code> və ya rayonun adı.",
+    "", `Mənbə: DSK, sahibkarlıq cədvəlləri 001_1, 002, 005 (yenilənib ${m.tables.MS_002.updated}). Payların bir hissəsi ilkin rəqəmdir (2023).`, `${SITE}/az/investisiya/`,
+  ].join("\n");
+}
+
+async function msmeRank(ctx, d, args) {
+  const m = await msmeData(ctx);
+  const asc = args.some((x) => ["asagi", "az", "asc"].includes(fold(x)));
+  const nArg = args.find((x) => /^\d{1,2}$/.test(x));
+  const limit = Math.max(1, Math.min(25, nArg ? parseInt(nArg, 10) : 10));
+  const per = args.some((x) => /^(1000|nefere|adambasina)$/.test(fold(x)));
+  const rows = d.units.map((u) => [per ? m.per_1000[u.code] : (m.units[u.code] || [])[0], u]).filter(([v]) => v != null)
+    .sort((x, y) => (asc ? x[0] - y[0] : y[0] - x[0])).slice(0, limit);
+  const fmt = (v) => (per ? v.toFixed(1).replace(".", ",") : ent(v));
+  const out = [`<b>${per ? "1000 nəfərə düşən mikro, kiçik və orta müəssisə" : "Aktiv mikro, kiçik və orta müəssisələr"}, ${m.years[0]}</b>, ${asc ? "ən az" : "ən çox"} ${rows.length}:`];
+  rows.forEach(([v, u], i) => out.push(`${i + 1}. ${esc(u.full)}: <b>${fmt(v)}</b>`));
+  out.push("", per ? "1000 nəfərə düşən say CenPo hesablamasıdır (2024 müəssisələri / 01.01.2026 əhalisi); təxminidir." : "Rəqəm DSK-nındır. Ümumi say əhalidən asılıdır: müqayisə üçün <code>/reytinq müəssisə 1000</code>.");
+  out.push(`DSK ${Object.keys(m.units).length} şəhər və rayon üçün say verir; Naxçıvan üzrə yalnız MR cəmi var, rayonlar üzrə bölgü yoxdur.`, "", `Mənbə: DSK, sahibkarlıq cədvəli 3 (yenilənib ${m.tables.MS_003.updated}).`, `${SITE}/az/`);
+  return out.join("\n");
+}
 
 async function priceAnswer(ctx) {
   const p = await prices(ctx);
@@ -261,7 +313,7 @@ const AI_TEXT = [
 ].join("\n");
 
 function indicators() {
-  return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`), "Qiymət artımı (2025): <code>inflyasiya</code>"].join("\n");
+  return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`), "Qiymət artımı (2025): <code>inflyasiya</code>", "Mikro, kiçik və orta müəssisələr (2024): <code>müəssisə</code> (1000 nəfərə: <code>müəssisə 1000</code>)"].join("\n");
 }
 
 export async function answer(ctx, text) {
@@ -277,10 +329,12 @@ export async function answer(ctx, text) {
   if (cmd === "ticaret" || cmd === "ixrac") return trade(ctx);
   if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
   if (cmd === "qiymet" || cmd === "inflyasiya") return priceAnswer(ctx);
+  if (cmd === "muessise" || cmd === "sahibkarliq") return msmeAnswer(ctx);
   if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);
   if (cmd === "reytinq" || cmd === "rank") {
     const a = rest.split(/\s+/).filter(Boolean);
+    if (/muessise|sahibkar|kos\b/.test(fold(a.filter((x) => !/^\d+$/.test(x)).join(" ")))) return msmeRank(ctx, d, a);
     return /inflyasiya|qiymet|qiymat/.test(fold(a.filter((x) => !/^\d+$/.test(x)).join(" "))) ? priceRank(ctx, d, a) : rank(d, a);
   }
   if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
