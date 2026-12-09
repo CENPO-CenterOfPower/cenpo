@@ -56,6 +56,16 @@ BOUND = NATION["cenpo"].get("boundaries") or {}
 BY_CODE = {u["code"]: u for u in UNITS}
 BY_FIPS = {s["fips"]: s for s in STATES}
 NU = len(UNITS)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cpi as _cpi  # noqa: E402  (consumer price index by city and district, DSK)
+
+PRICES = _cpi.build(UNITS)
+CPI_L = {  # label of the unit-page row, and the title of the national figures
+    "az": "Qiymət artımı (istehlak qiymətləri indeksi), {y}", "en": "Consumer price inflation, {y}",
+    "tr": "Fiyat artışı (tüketici fiyat endeksi), {y}", "zh": "消费价格涨幅，{y}年", "ru": "Рост потребительских цен, {y}",
+}
+CPI_SRC = {"az": "DSK, qiymət indeksi, cədvəl 1.7", "en": "DSK, price index, table 1.7", "tr": "DSK, fiyat endeksi, tablo 1.7",
+           "zh": "DSK，价格指数，表1.7", "ru": "ГКС, индекс цен, таблица 1.7"}
 
 # --------------------------------------------------------------------------------------------------------------------
 # names, slugs, numbers, dates
@@ -921,6 +931,9 @@ def figures_table(o, lang, code=None):
         if ec.get("wage_first") is not None and ec.get("wage_first_year") and ec["wage_first_year"] < (ec.get("year") or 0):
             row(t["wage_year"].format(y=ec["wage_first_year"]), azn(ec["wage_first"], lang), "official", "DSK, DT_AB_080", None)
         row(lab("unemployment"), rate(ec.get("unemployment"), lang), "official", "DSK, DT_AB_076", "unemployment")
+        cp = PRICES["units"].get(code) if code else None
+        if cp:
+            row(CPI_L[lang].format(y=PRICES["years"][0]), pct((cp[0] - 100) / 100, lang, 1, signed=True), "official", CPI_SRC[lang], None)
         for key, tid in (("income", "DT_BA_362"), ("trade", "DT_BG_025"), ("investment", "DT_BE_039–118")):
             if key not in ec:
                 continue
@@ -3386,6 +3399,7 @@ def main():
     write_openapi()
     write_catalog()
     write_invest_json()
+    (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if lay_ready():
         write_layers_json()
     write_laws_json()

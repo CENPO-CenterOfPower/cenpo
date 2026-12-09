@@ -47,6 +47,7 @@ const HELP = [
   "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
   "/iqtisadiyyat: ÜDM və onun istifadəsi",
   "/ticaret: xarici ticarət (ixrac, idxal, ixracın strukturu)",
+  "/qiymet: istehlak qiymətləri (inflyasiya), ölkə üzrə; şəhər və rayon üzrə: <code>/reytinq inflyasiya</code>",
   "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
@@ -66,7 +67,7 @@ function indicatorKey(q) {
   return best;
 }
 
-function place(d, q) {
+async function place(ctx, d, q) {
   const hit = find(d, q, 3);
   if (!hit.length) return `“${esc(q)}” üzrə şəhər, rayon və ya iqtisadi rayon tapılmadı. Rayonun adını yazın, məsələn: <code>/rayon Şəki</code>`;
   const c = hit[0];
@@ -79,6 +80,9 @@ function place(d, q) {
   for (const k of SHOW) {
     const v = IND[k].get(o);
     if (v != null) out.push(line(k, v));
+    if (k === "unemployment" && c.kind === "unit") {
+      try { const p = await prices(ctx); const i = p.units[o.code]; if (i) out.push(`Qiymət artımı (${p.years[0]}): <b>${inf(i[0])}</b> (ölkə üzrə ${inf(p.national.total[0])})`); } catch { /* the line is optional */ }
+    }
   }
   const e = o.econ || {};
   if (e.scope === "nmr") out.push("Qeyd: iqtisadi rəqəmlər Naxçıvan MR üzrə cəmidir, DSK onları rayonlara bölmür.");
@@ -104,6 +108,38 @@ function rank(d, args) {
   if (rows.some(([, u]) => isSmall(u))) out.push("", "* Əhalisi 20 min nəfərdən azdır: kiçik əhaliyə görə rəqəm yanıltıcı ola bilər.");
   if (IND[key].tag === "estimate") out.push("", "Qeyd: bu göstərici təxminidir (CenPo hesablaması); Qarabağ və Şərqi Zəngəzur üçün hesablanmır.");
   out.push("", FOOT, `${SITE}/az/`);
+  return out.join("\n");
+}
+
+async function prices(ctx) {
+  const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/prices.json", ctx.request.url)));
+  if (!r.ok) throw new Error("prices data");
+  return r.json();
+}
+const inf = (idx) => `${idx >= 100 ? "+" : "−"}${(Math.abs(idx - 100)).toFixed(1).replace(".", ",")} %`;
+const CPI_FOOT = (p) => `Mənbə: DSK, qiymət indeksləri, cədvəl ${Object.keys(p.tables).map((k) => k.replace("PR_", "").replace("_", ".")).join(" və ")} (yenilənib ${p.tables.PR_1_7.updated}). İndeks əvvəlki ilə görədir: +5,6 % qiymətlərin 5,6 % artması deməkdir.`;
+
+async function priceAnswer(ctx) {
+  const p = await prices(ctx);
+  const n = p.national, y = n.years;
+  const row = (name, a) => `${name}: <b>${inf(a[0])}</b> (2024: ${inf(a[1])}; 2023: ${inf(a[2])})`;
+  return [
+    `<b>İstehlak qiymətləri, ölkə üzrə</b> (əvvəlki ilə görə, ${y[0]}):`,
+    row("Cəmi (mal və xidmətlər)", n.total), row("Ərzaq, içki, tütün", n.food), row("Qeyri-ərzaq malları", n.non_food), row("Ödənişli xidmətlər", n.services),
+    "", "Şəhər və rayon üzrə: <code>/reytinq inflyasiya</code> yazın və ya rayonun adını göndərin.",
+    "", CPI_FOOT(p), `${SITE}/az/investisiya/`,
+  ].join("\n");
+}
+
+async function priceRank(ctx, d, args) {
+  const p = await prices(ctx);
+  const asc = args.some((a) => ["asagi", "az", "asc"].includes(fold(a)));
+  const nArg = args.find((a) => /^\d{1,2}$/.test(a));
+  const limit = Math.max(1, Math.min(25, nArg ? parseInt(nArg, 10) : 10));
+  const rows = d.units.map((u) => [(p.units[u.code] || [])[0], u]).filter(([v]) => v != null).sort((a, b) => (asc ? a[0] - b[0] : b[0] - a[0])).slice(0, limit);
+  const out = [`<b>Qiymət artımı, ${p.years[0]}</b> (əvvəlki ilə görə), ${asc ? "ən aşağı" : "ən yüksək"} ${rows.length}:`];
+  rows.forEach(([v, u], i) => out.push(`${i + 1}. ${esc(u.full)}: <b>${inf(v)}</b>`));
+  out.push("", `Ölkə üzrə: <b>${inf(p.national.total[0])}</b>. DSK ${Object.keys(p.units).length} şəhər və rayon üçün indeks verir; Naxçıvan rayonları, azad olunmuş ərazilər və Xankəndi üçün rəqəm yoxdur.`, "", CPI_FOOT(p), `${SITE}/az/`);
   return out.join("\n");
 }
 
@@ -225,7 +261,7 @@ const AI_TEXT = [
 ].join("\n");
 
 function indicators() {
-  return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`)].join("\n");
+  return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`), "Qiymət artımı (2025): <code>inflyasiya</code>"].join("\n");
 }
 
 export async function answer(ctx, text) {
@@ -240,11 +276,15 @@ export async function answer(ctx, text) {
   if (cmd === "senaye") return industry(ctx);
   if (cmd === "ticaret" || cmd === "ixrac") return trade(ctx);
   if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
+  if (cmd === "qiymet" || cmd === "inflyasiya") return priceAnswer(ctx);
   if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);
-  if (cmd === "reytinq" || cmd === "rank") return rank(d, rest.split(/\s+/).filter(Boolean));
+  if (cmd === "reytinq" || cmd === "rank") {
+    const a = rest.split(/\s+/).filter(Boolean);
+    return /inflyasiya|qiymet|qiymat/.test(fold(a.filter((x) => !/^\d+$/.test(x)).join(" "))) ? priceRank(ctx, d, a) : rank(d, a);
+  }
   if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
-  return rest ? place(d, rest) : "Rayonun adını yazın, məsələn: <code>/rayon Şəki</code>";
+  return rest ? place(ctx, d, rest) : "Rayonun adını yazın, məsələn: <code>/rayon Şəki</code>";
 }
 
 export async function onRequest(ctx) {
