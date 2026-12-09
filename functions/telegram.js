@@ -150,6 +150,7 @@ async function msmeAnswer(ctx) {
     `Əsas kapitala investisiya: ${ppct(a("share_fixed_capital_investment")[0])} (qeyri neft-qaz: ${ppct(a("share_fixed_capital_investment_non_oil_gas")[0])})`,
     "",
     "Qeyd: bu, yalnız mikro, kiçik və orta müəssisələrdir; iri müəssisələr (o cümlədən böyük dövlət şirkətləri) bu cədvəllərə daxil deyil. CenPo konkret şirkətlərin siyahısını vermir.",
+    "Dövlət müəssisələri üçün rəsmi DSK cədvəli tapılmayıb. Üçüncü tərəf mənbə: OECD hesabatı (2022-ci ilin sonu: dövlət payı 10 % və çox olan 2 165 kommersiya subyekti və 454 publik hüquqi şəxs; tərif və sayma qaydaları fərqlidir): oecd.org",
     "Rayon üzrə say: <code>/reytinq müəssisə</code> və ya rayonun adı.",
     "", `Mənbə: DSK, sahibkarlıq cədvəlləri 001_1, 002, 005 (yenilənib ${m.tables.MS_002.updated}). Payların bir hissəsi ilkin rəqəmdir (2023).`, `${SITE}/az/investisiya/`,
   ].join("\n");
