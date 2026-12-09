@@ -47,6 +47,7 @@ const HELP = [
   "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
   "/iqtisadiyyat: ÜDM və onun istifadəsi",
   "/ticaret: xarici ticarət (ixrac, idxal, ixracın strukturu)",
+  "/bank: Mərkəzi Bankın kredit və əmanət portfeli, ehtiyatlar, məzənnə; rayon üzrə: <code>/bank Şəki</code>",
   "/muessise: mikro, kiçik və orta müəssisələr (say, mülkiyyət, iqtisadiyyatda payı); rayon üzrə: <code>/reytinq müəssisə</code>",
   "/qiymet: istehlak qiymətləri (inflyasiya), ölkə üzrə; şəhər və rayon üzrə: <code>/reytinq inflyasiya</code>",
   "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
@@ -83,6 +84,9 @@ async function place(ctx, d, q) {
     if (v != null) out.push(line(k, v));
     if (k === "investment_per_person" && c.kind === "unit") {
       try { const m = await msmeData(ctx); const i = m.units[o.code]; if (i) out.push(`Mikro, kiçik və orta müəssisələr (${m.years[0]}): <b>${ent(i[0])}</b>, 1000 nəfərə <b>${num("density", m.per_1000[o.code])}</b> (təxmini, CenPo hesablaması)`); } catch { /* optional */ }
+    }
+    if (k === "retail_trade_per_person" && c.kind === "unit") {
+      try { const b = await bankData(ctx); const i = b.units[o.code]; if (i) out.push(`Kredit portfeli (${b.period.replace("-", "/")}): <b>${mlnAzn(i[0])} ₼</b>, əmanət portfeli <b>${mlnAzn(i[3])} ₼</b>; POS-terminal ${sp(i[5])}, bankomat ${sp(i[6])} (Mərkəzi Bank)`); } catch { /* optional */ }
     }
     if (k === "unemployment" && c.kind === "unit") {
       try { const p = await prices(ctx); const i = p.units[o.code]; if (i) out.push(`Qiymət artımı (${p.years[0]}): <b>${inf(i[0])}</b> (ölkə üzrə ${inf(p.national.total[0])})`); } catch { /* the line is optional */ }
@@ -122,6 +126,44 @@ async function prices(ctx) {
 }
 const inf = (idx) => `${idx >= 100 ? "+" : "−"}${(Math.abs(idx - 100)).toFixed(1).replace(".", ",")} %`;
 const CPI_FOOT = (p) => `Mənbə: DSK, qiymət indeksləri, cədvəl ${Object.keys(p.tables).map((k) => k.replace("PR_", "").replace("_", ".")).join(" və ")} (yenilənib ${p.tables.PR_1_7.updated}). İndeks əvvəlki ilə görədir: +5,6 % qiymətlərin 5,6 % artması deməkdir.`;
+
+async function bankData(ctx) {
+  const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/banking.json", ctx.request.url)));
+  if (!r.ok) throw new Error("banking data");
+  return r.json();
+}
+// portfolios are in thousand manat; show million (or billion) manat
+const mlnAzn = (k) => (k == null ? "–" : k >= 1e6 ? `${(k / 1e6).toFixed(1).replace(".", ",")} mlrd` : `${(k / 1e3).toFixed(1).replace(".", ",")} mln`);
+const BANK_FOOT = (b) => `Mənbə: Azərbaycan Mərkəzi Bankı, makroiqtisadi naviqasiya paneli, ${b.period.replace("-", "/")} (oxundu ${b.tables.CB_REG.read}).`;
+
+async function bankAnswer(ctx, d, args) {
+  const b = await bankData(ctx);
+  const q = args.join(" ").trim();
+  if (q) {
+    const hit = find(d, q, 1).filter((h) => h.kind === "unit")[0];
+    const i = hit && b.units[hit.obj.code];
+    if (!hit || !i) return `“${esc(q)}” üçün bank göstəriciləri tapılmadı. Şəhər və ya rayonun adını yazın, məsələn: <code>/bank Şəki</code>`;
+    return [
+      `<b>${esc(hit.obj.full)}: bank göstəriciləri</b> (${b.period.replace("-", "/")})`,
+      `Kredit portfeli: <b>${mlnAzn(i[0])} ₼</b>; kreditlər üzrə orta faiz <b>${i[1].toFixed(1).replace(".", ",")} %</b>; vaxtı keçmiş kreditlər ${i[2].toFixed(1).replace(".", ",")} %`,
+      `Əmanət portfeli: <b>${mlnAzn(i[3])} ₼</b>${i[4] == null ? "" : `; müddətli əmanətlər üzrə orta faiz ${i[4].toFixed(1).replace(".", ",")} %`}`,
+      `POS-terminal: <b>${sp(i[5])}</b>; bankomat: <b>${sp(i[6])}</b>`,
+      "", "Qeyd: panel portfelin borcalanın yaşayış yerinə, yoxsa bank filialının yerləşdiyi yerə görə sayıldığını bildirmir, ona görə adambaşına rəqəm hesablanmır; böyük şəhərlərin rəqəmini kiçik rayonlarla birbaşa müqayisə etməyin.",
+      "", BANK_FOOT(b), `${unitPage(hit.obj, "az")}`,
+    ].join("\n");
+  }
+  const n = b.national;
+  return [
+    `<b>Mərkəzi Bank: bank sektoru və ehtiyatlar</b> (${b.period.replace("-", "/")}, ölkə üzrə)`,
+    `Kredit portfeli: <b>${(n.credit_portfolio / 1000).toFixed(1).replace(".", ",")} mlrd ₼</b>; kreditlər üzrə orta faiz ${n.avg_credit_rate_pct} %; vaxtı keçmiş ${String(n.overdue_credit_pct).replace(".", ",")} %`,
+    `Əmanət portfeli: <b>${(n.deposit_portfolio / 1000).toFixed(1).replace(".", ",")} mlrd ₼</b>; müddətli əmanətlər üzrə orta faiz ${n.avg_term_deposit_rate_pct} %`,
+    `Valyuta ehtiyatları: <b>${String(n.reserves_bn_usd).replace(".", ",")} mlrd $</b>`,
+    `Rəsmi məzənnə: 1 ABŞ dolları = <b>${n.usd_azn.toFixed(4).replace(".", ",")} ₼</b>, 1 avro = ${n.eur_azn.toFixed(4).replace(".", ",")} ₼`,
+    `POS-terminal: ${sp(n.pos_terminals)}; bankomat: ${sp(n.atms)}`,
+    "", "Rayon və şəhər üzrə: <code>/bank Şəki</code> yazın.",
+    "", BANK_FOOT(b), `${SITE}/az/investisiya/`,
+  ].join("\n");
+}
 
 async function msmeData(ctx) {
   const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/msme.json", ctx.request.url)));
@@ -349,6 +391,7 @@ export async function answer(ctx, text) {
   if (cmd === "ticaret" || cmd === "ixrac") return trade(ctx);
   if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
   if (cmd === "qiymet" || cmd === "inflyasiya") return priceAnswer(ctx);
+  if (cmd === "bank" || cmd === "kredit" || cmd === "emanet") return bankAnswer(ctx, rest ? await load(ctx) : null, rest.split(/\s+/).filter(Boolean));
   if (cmd === "muessise" || cmd === "sahibkarliq") return msmeAnswer(ctx);
   if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);

@@ -137,6 +137,9 @@ Fields: population 01.01.2026 [official]; area km2 [official]; density per km2; 
 - Direct investment attracted into Azerbaijan (gross inflow): 6.6 bn USD (2025) [official]; source: Central Bank of Azerbaijan (CBAR), balance of payments 2025 (Table 1, p. 8, and section 4.1, p. 15) https://www.cbar.az/page-43/external-sector-statistics
 - Current account balance: 3.5 bn USD (2025) [official]; source: Central Bank of Azerbaijan (CBAR), balance of payments 2025 (Table 1, p. 8, and section 4.1, p. 15) https://www.cbar.az/page-43/external-sector-statistics
 - Non-oil exports (January-October, Customs): 7.1 bn USD (2026) [official]; source: State Customs Committee, foreign trade customs statistics, January-October 2026 (Appendices 1 and 3.2) https://customs.gov.az/uploads/foreign/2026/2026_10.pdf
+- Credit portfolio (October 2026, Central Bank): 34.3 bn AZN (2026) [official]; source: Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026) https://navigation.e-cbar.az/
+- Deposit portfolio (October 2026, Central Bank): 19.1 bn AZN (2026) [official]; source: Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026) https://navigation.e-cbar.az/
+- Central Bank foreign exchange reserves (October 2026): 15.4 bn USD (2026) [official]; source: Central Bank of Azerbaijan, macroeconomic navigation panel (October 2026) https://navigation.e-cbar.az/
 
 ## Industrial parks (official list of the Ministry of Economy, checked 06.12.2026; https://cenpo.com/en/industry-and-education/; data https://cenpo.com/data/industry.json)
 - Sumgait Industrial Park: Sumgayit; established 2011; decree 21.12.2011; residents 40 (30 operating); 640 ha [official]
