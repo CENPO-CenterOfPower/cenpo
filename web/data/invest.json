@@ -4,12 +4,205 @@
  "license": "CC BY 4.0",
  "note": "Every figure is an official institution's own number; 'via' names the page it was read from when that is not the institution's own page. Re-check with pipeline/check_sources.py.",
  "groups": [
+  "national",
   "transport",
   "karabakh",
   "investment",
   "ifi"
  ],
  "items": [
+  {
+   "id": "gdp_2025",
+   "group": "national",
+   "label": {
+    "az": "Ümumi daxili məhsul (cari qiymətlərlə)",
+    "en": "Gross domestic product (current prices)"
+   },
+   "value": 129.094,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 129 094,0 mln ₼. 2024: 126,5; 2023: 123,1 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.",
+    "en": "Exactly: 129,094.0 million AZN. 2024: 126.5; 2023: 123.1 bn AZN. Current prices; comparing years does not show real growth."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BA_001 (data updated 9 Oct 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BA_001&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "industry_output_2025",
+   "group": "national",
+   "label": {
+    "az": "Sənaye buraxılışı (cari qiymətlərlə)",
+    "en": "Industrial output (current prices)"
+   },
+   "value": 63.011,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Mədən sənayesi 37,0; emal 21,7; elektrik, qaz, buxar 3,6; su təchizatı 0,7 mlrd ₼. 2024: 64,9; 2023: 67,3 mlrd ₼. Cari qiymətlərlə; illərin müqayisəsi real artımı göstərmir.",
+    "en": "Mining 37.0; manufacturing 21.7; electricity, gas and steam 3.6; water supply 0.7 bn AZN. 2024: 64.9; 2023: 67.3 bn AZN. Current prices; comparing years does not show real growth."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BC_003 (data updated 21 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_003&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "industry_enterprises_2025",
+   "group": "national",
+   "label": {
+    "az": "Fəaliyyət göstərən sənaye müəssisələri",
+    "en": "Active industrial enterprises"
+   },
+   "value": 4831,
+   "unit": "ent",
+   "unit_label": {
+    "az": "müəssisə",
+    "en": "enterprises"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Emal sənayesində 3 824. 2024: 5 355; 2023: 4 691.",
+    "en": "Of which 3,824 in manufacturing. 2024: 5,355; 2023: 4,691."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BC_002 (data updated 21 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BC_002&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_total_2025",
+   "group": "national",
+   "label": {
+    "az": "Əsas kapitala investisiya (cəmi)",
+    "en": "Fixed-capital investment (total)"
+   },
+   "value": 21.7379,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 21 737 938,6 min ₼. DSK: əvvəlki ilin 96,7 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 21,737,938.6 thousand AZN. DSK: 96.7% of the previous year (comparable prices)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_domestic_2025",
+   "group": "national",
+   "label": {
+    "az": "Əsas kapitala investisiya: daxili mənbələr",
+    "en": "Fixed-capital investment: domestic sources"
+   },
+   "value": 17.5362,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 17 536 175,6 min ₼. DSK: əvvəlki ilin 91,8 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 17,536,175.6 thousand AZN. DSK: 91.8% of the previous year (comparable prices)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_foreign_2025",
+   "group": "national",
+   "label": {
+    "az": "Əsas kapitala investisiya: xarici mənbələr",
+    "en": "Fixed-capital investment: foreign sources"
+   },
+   "value": 4.2018,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 4 201 763,0 min ₼. DSK: əvvəlki ilin 124,0 %-i (müqayisəli qiymətlərlə). Cəmin 19,3 %-i (CenPo hesablaması).",
+    "en": "Exactly: 4,201,763.0 thousand AZN. DSK: 124.0% of the previous year (comparable prices). 19.3% of the total (CenPo calculation)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_029 (data updated 31 Aug 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_029&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_oil_gas_2025",
+   "group": "national",
+   "label": {
+    "az": "Əsas kapitala investisiya: neft-qaz sektoru",
+    "en": "Fixed-capital investment: oil and gas sector"
+   },
+   "value": 5.3804,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 5 380 356,7 min ₼. DSK: əvvəlki ilin 90,4 %-i (müqayisəli qiymətlərlə).",
+    "en": "Exactly: 5,380,356.7 thousand AZN. DSK: 90.4% of the previous year (comparable prices)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"
+   }
+  },
+  {
+   "id": "capex_non_oil_gas_2025",
+   "group": "national",
+   "label": {
+    "az": "Əsas kapitala investisiya: qeyri-neft-qaz sektoru",
+    "en": "Fixed-capital investment: non-oil-and-gas sector"
+   },
+   "value": 16.3576,
+   "unit": "bn_azn",
+   "unit_label": {
+    "az": "mlrd ₼",
+    "en": "bn AZN"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 16 357 581,9 min ₼. DSK: əvvəlki ilin 99,0 %-i (müqayisəli qiymətlərlə). Cəmin 75,2 %-i (CenPo hesablaması).",
+    "en": "Exactly: 16,357,581.9 thousand AZN. DSK: 99.0% of the previous year (comparable prices). 75.2% of the total (CenPo calculation)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), table DT_BE_028 (data updated 23 Sep 2026)",
+    "url": "https://azstat.gov.az/statHtml/statHtml.do?orgId=994&tblId=DT_BE_028&conn_path=2&language=en"
+   }
+  },
   {
    "id": "rail_freight",
    "group": "transport",

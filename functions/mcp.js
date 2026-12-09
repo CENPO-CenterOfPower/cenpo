@@ -190,10 +190,10 @@ const TOOLS = [
   {
     name: "get_investment_figures",
     title: "Infrastructure and investment figures",
-    description: "Official figures with source and date: rail and Baku Metro annual totals (DSK), Karabakh and East Zangezur reconstruction funding, " +
+    description: "Official figures with source and date: national GDP, industrial output and fixed-capital investment 2025 (DSK, current prices where stated), rail and Baku Metro annual totals (DSK), Karabakh and East Zangezur reconstruction funding, " +
       "foreign direct investment, ADB / World Bank / EBRD commitments. Items marked plan are draft budgets or plans, not executed figures. " +
-      "Optional group filter: transport, karabakh, investment, ifi.",
-    inputSchema: { type: "object", properties: { group: { type: "string", enum: ["transport", "karabakh", "investment", "ifi"], description: "Only this group (default: all)." } } },
+      "Optional group filter: national, transport, karabakh, investment, ifi.",
+    inputSchema: { type: "object", properties: { group: { type: "string", enum: ["national", "transport", "karabakh", "investment", "ifi"], description: "Only this group (default: all)." } } },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
