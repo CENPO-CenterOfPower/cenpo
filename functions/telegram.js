@@ -46,6 +46,7 @@ const HELP = [
   "/investisiya: ölkə üzrə əsas kapitala investisiya (daxili, xarici, neft-qaz)",
   "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
   "/iqtisadiyyat: ÜDM və onun istifadəsi",
+  "/ticaret: xarici ticarət (ixrac, idxal, ixracın strukturu)",
   "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
@@ -161,6 +162,35 @@ async function industry(ctx) {
   ].join("\n");
 }
 
+async function trade(ctx) {
+  const d = await economy(ctx);
+  const t = d.trade, sec = t.exports_by_section;
+  const mn = bn;  // values are in million USD; bn() divides by 1000
+  const q = (a) => `${mn(a[0])} (2024: ${mn(a[1])}; 2023: ${mn(a[2])})`;
+  const fuels = sec.mineral_fuels_lubricants[0];
+  const nonFuel = t.exports[0] - fuels;
+  const lines = [
+    "<b>Xarici ticarət, 2025</b> (ölkə üzrə, milyard ABŞ dolları)",
+    `Dövriyyə: <b>${mn(t.turnover[0])} mlrd $</b> (2024: ${mn(t.turnover[1])}; 2023: ${mn(t.turnover[2])})`,
+    `İxrac: <b>${mn(t.exports[0])}</b> (2024: ${mn(t.exports[1])}; 2023: ${mn(t.exports[2])})`,
+    `İdxal: <b>${mn(t.imports[0])}</b> (2024: ${mn(t.imports[1])}; 2023: ${mn(t.imports[2])})`,
+    `Saldo: ${mn(t.balance[0])} (2024: ${mn(t.balance[1])}; 2023: ${mn(t.balance[2])})`,
+    "",
+    "<b>İxracın strukturu (SITC bölmələri, 2025, mlrd $)</b>",
+    `Mineral yanacaq və sürtkü yağları: ${mn(fuels)}; ixracın ${pct1((fuels / t.exports[0]) * 100)} %-i (təxmini, CenPo hesablaması)`,
+    `Ərzaq və canlı heyvanlar: ${mn(sec.food_and_live_animals[0])}`,
+    `Material üzrə təsnif edilən məmulatlar: ${mn(sec.manufactured_goods_by_material[0])}`,
+    `Kimya məhsulları: ${mn(sec.chemicals[0])}`,
+    `Maşın və nəqliyyat avadanlığı: ${mn(sec.machinery_transport_equipment[0])}`,
+    `Mineral yanacaqdan başqa digər bölmələr cəmi: ${mn(nonFuel)} (təxmini, CenPo hesablaması)`,
+    "",
+    `Qeyd: rəqəmlər Dövlət Gömrük Komitəsinin məlumatlarına əsaslanır. Gömrük rəsmiləşdirilməsi başa çatmamış xam neft və təbii qazın statistik qiymətləndirmə dəyəri də nəzərə alınanda 2025 ixracı ${mn(t.exports_incl_estimated_crude_gas[0])} mlrd $ olur. “Mineral yanacaq” bölməsi neft məhsullarını da əhatə edir, ona görə o, “qeyri-neft ixracı” deyil.`,
+    `Mənbə: DSK, xarici ticarət cədvəlləri XT001 və XT006 (yenilənib ${d.tables.XT001.updated}). “Təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.`,
+    d.tables.XT001.url,
+  ];
+  return lines.join("\n");
+}
+
 async function gdpAnswer(ctx) {
   const d = await economy(ctx);
   const g = d.gdp;
@@ -208,6 +238,7 @@ export async function answer(ctx, text) {
   if (cmd === "gostericiler") return indicators();
   if (cmd === "investisiya") return investment(ctx);
   if (cmd === "senaye") return industry(ctx);
+  if (cmd === "ticaret" || cmd === "ixrac") return trade(ctx);
   if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
   if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);

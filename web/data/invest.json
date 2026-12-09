@@ -204,6 +204,78 @@
    }
   },
   {
+   "id": "exports_2025",
+   "group": "national",
+   "label": {
+    "az": "İxrac (mal, cari qiymətlərlə)",
+    "en": "Exports of goods"
+   },
+   "value": 25.0428,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 25 042,8 mln $. 2024: 26,6; 2023: 33,9 mlrd $. Gömrük rəsmiləşdirilməsi başa çatmamış xam neft və qazın qiymətləndirmə dəyəri nəzərə alınanda: 24,5 mlrd $.",
+    "en": "Exactly: 25,042.8 million USD. 2024: 26.6; 2023: 33.9 bn USD. Including the estimated value of crude oil and gas not yet cleared by customs: 24.5 bn USD."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
+   "id": "imports_2025",
+   "group": "national",
+   "label": {
+    "az": "İdxal (mal, cari qiymətlərlə)",
+    "en": "Imports of goods"
+   },
+   "value": 24.3797,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 24 379,7 mln $. 2024: 21,1; 2023: 17,3 mlrd $. Ticarət saldosu: 0,7 mlrd $ (2024: 5,5; 2023: 16,6).",
+    "en": "Exactly: 24,379.7 million USD. 2024: 21.1; 2023: 17.3 bn USD. Trade balance: 0.7 bn USD (2024: 5.5; 2023: 16.6)."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
+   "id": "exports_fuels_2025",
+   "group": "national",
+   "label": {
+    "az": "İxrac: mineral yanacaq və sürtkü yağları (SITC 3)",
+    "en": "Exports: mineral fuels, lubricants and related materials (SITC 3)"
+   },
+   "value": 21.5171,
+   "unit": "bn_usd",
+   "unit_label": {
+    "az": "mlrd ABŞ dolları",
+    "en": "bn USD"
+   },
+   "year": 2025,
+   "detail": {
+    "az": "Dəqiq: 21 517,1 mln $. 2024: 23,4; 2023: 31,0 mlrd $. Ümumi ixracın 85,9 %-i (CenPo hesablaması). Bölməyə neft məhsulları da daxildir, ona görə “qeyri-neft ixracı” deyil.",
+    "en": "Exactly: 21,517.1 million USD. 2024: 23.4; 2023: 31.0 bn USD. 85.9% of total exports (CenPo calculation). The section includes oil products, so it is not the same as non-oil exports."
+   },
+   "tag": "official",
+   "source": {
+    "name": "State Statistical Committee (DSK), foreign trade tables XT001 and XT006 (State Customs Committee data; updated 4 Sep 2026)",
+    "url": "https://www.stat.gov.az/source/trade/?lang=en"
+   }
+  },
+  {
    "id": "rail_freight",
    "group": "transport",
    "label": {
