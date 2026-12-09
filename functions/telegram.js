@@ -38,7 +38,7 @@ const line = (key, v) => `${LABEL[key][0]}: <b>${num(key, v)}</b> ${LABEL[key][1
 const FOOT = "Mənbə: DSK (Dövlət Statistika Komitəsi); “təxmini” CenPo-nun rəsmi rəqəmlərdən hesabıdır.";
 
 const HELP = [
-  "<b>CenPo</b>: Azərbaycanın 75 şəhər və rayonu üzrə rəsmi statistika (DSK). Süni intellekt yoxdur: cavab birbaşa rəsmi datadan gəlir.",
+  "<b>CenPo</b>: Azərbaycan üzrə rəsmi rəqəmlər, mənbəsi ilə: 75 şəhər və rayon, ölkə iqtisadiyyatı, sənaye, investisiya, süni intellekt siyasəti. Botda süni intellekt yoxdur: cavab birbaşa rəsmi mənbədən gəlir.",
   "",
   "/rayon Şəki: bir yerin göstəriciləri (və ya sadəcə adı yazın)",
   "/reytinq əmək haqqı: ən yüksək 10 (əlavə: <code>10</code>, <code>aşağı</code>)",
@@ -46,6 +46,7 @@ const HELP = [
   "/investisiya: ölkə üzrə əsas kapitala investisiya (daxili, xarici, neft-qaz)",
   "/senaye: sənaye buraxılışı və fəaliyyət göstərən müəssisələr",
   "/iqtisadiyyat: ÜDM və onun istifadəsi",
+  "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
   "Sayt və xəritə: " + SITE,
@@ -177,6 +178,21 @@ async function gdpAnswer(ctx) {
   ].join("\n");
 }
 
+const AI_TEXT = [
+  "<b>Süni intellekt: rəsmi çərçivə və indeks</b>",
+  "Strategiya: “Azərbaycan Respublikasının 2025–2028-ci illər üçün süni intellekt Strategiyası” (Prezident Sərəncamı, 19.03.2025). Məqsədlər: süni intellektin inkişafını sürətləndirmək, tədqiqatları təşviq etmək, texnologiya və idarəetmə mexanizmlərini təkmilləşdirmək, infrastrukturun əlçatanlığını və kadr potensialını gücləndirmək.",
+  "https://president.az/az/articles/view/68364",
+  "",
+  "Rəqəmsal inkişafın sürətləndirilməsi üzrə Fəaliyyət Planı 2026–2028 (Sərəncam, 27.02.2026): planda, məsələn, milli GPU superkompüter mərkəzi, Azərbaycan dilində böyük dil modelləri və Hökumət buludu var. Bunlar plan bəndləridir, icra vəziyyəti bu cavabda yoxdur.",
+  "https://mincom.gov.az/storage/pages/3994/azerbaycan-respublikasinda-reqemsal-inkisafin-suretlendirilmesine-dair-20262028-ci-iller-ucun-fealiyyet-planinin-tesdiq-edilmesi-haqqinda.pdf",
+  "",
+  "Beynəlxalq indeks (rəsmi statistika deyil): Oxford Insights, Hökumətin Süni İntellekt Hazırlığı İndeksi 2025. Azərbaycanın yeri mənbələrdə fərqli yazılır: ereforms.gov.az 69-cu, Report.az isə 111-ci yerdən 70-ci yerə yüksəliş (bal 48,96) bildirir. Oxford Insights-in öz səhifəsini yoxlaya bilməmişəm, ona görə dəqiq yer təsdiqlənməyib.",
+  "https://ereforms.gov.az/en/media/xeberler/azerbaycan-suni-intellekt-uzre-qlobal-reytinqde-41-pille-irelileyib-2139",
+  "https://report.az/en/ict/azerbaijan-climbs-41-positions-in-government-ai-readiness-index",
+  "",
+  "CenPo burada rəsmi sənədləri və indeksi mənbəsi ilə göstərir; qiymətləndirmə vermir.",
+].join("\n");
+
 function indicators() {
   return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`)].join("\n");
 }
@@ -192,6 +208,7 @@ export async function answer(ctx, text) {
   if (cmd === "investisiya") return investment(ctx);
   if (cmd === "senaye") return industry(ctx);
   if (cmd === "iqtisadiyyat") return gdpAnswer(ctx);
+  if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);
   if (cmd === "reytinq" || cmd === "rank") return rank(d, rest.split(/\s+/).filter(Boolean));
   if (cmd && cmd !== "rayon" && cmd !== "place") return "Bu əmr tanınmır.\n\n" + HELP;
