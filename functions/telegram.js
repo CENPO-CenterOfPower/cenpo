@@ -186,9 +186,10 @@ const AI_TEXT = [
   "Rəqəmsal inkişafın sürətləndirilməsi üzrə Fəaliyyət Planı 2026–2028 (Sərəncam, 27.02.2026): planda, məsələn, milli GPU superkompüter mərkəzi, Azərbaycan dilində böyük dil modelləri və Hökumət buludu var. Bunlar plan bəndləridir, icra vəziyyəti bu cavabda yoxdur.",
   "https://mincom.gov.az/storage/pages/3994/azerbaycan-respublikasinda-reqemsal-inkisafin-suretlendirilmesine-dair-20262028-ci-iller-ucun-fealiyyet-planinin-tesdiq-edilmesi-haqqinda.pdf",
   "",
-  "Beynəlxalq indeks (rəsmi statistika deyil): Oxford Insights, Hökumətin Süni İntellekt Hazırlığı İndeksi 2025. Azərbaycanın yeri mənbələrdə fərqli yazılır: ereforms.gov.az 69-cu, Report.az isə 111-ci yerdən 70-ci yerə yüksəliş (bal 48,96) bildirir. Oxford Insights-in öz səhifəsini yoxlaya bilməmişəm, ona görə dəqiq yer təsdiqlənməyib.",
+  "Beynəlxalq indeks (rəsmi statistika deyil): Oxford Insights, Hökumətin Süni İntellekt Hazırlığı İndeksi 2025 (195 ölkə). Azərbaycanın yeri mənbələrdə fərqli yazılır: Report.az və InfoCity 70-ci yer (bal 48,96–49,0; 2024-də 111-ci yer), ereforms.gov.az isə 69-cu yer bildirir. Oxford Insights-in öz səhifəsini aça bilmədiyim üçün dəqiq yer təsdiqlənməyib.",
   "https://ereforms.gov.az/en/media/xeberler/azerbaycan-suni-intellekt-uzre-qlobal-reytinqde-41-pille-irelileyib-2139",
   "https://report.az/en/ict/azerbaijan-climbs-41-positions-in-government-ai-readiness-index",
+  "https://infocity.tech/2025/12/azerbajdzhan-voshel-v-tor-5-stran-yuzhnoj-i-centralnoj-azii-v-indekse-gotovnosti-pravitelstv-k-vnedreniyu-ii/",
   "",
   "CenPo burada rəsmi sənədləri və indeksi mənbəsi ilə göstərir; qiymətləndirmə vermir.",
 ].join("\n");
