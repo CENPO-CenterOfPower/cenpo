@@ -278,7 +278,7 @@ export function createModes(app) {
  *     A docked dashboard container below the top bar (a bottom sheet on phones). One per side: calling it again
  *     returns the same element (re-shown, with the new width). While a dock is visible the map's usable area
  *     shrinks: app.visibleArea(), app.flyTo() and app.fitBounds() frame inside what is left, and the city panel,
- *     lens dock and minimap move aside. The element is empty; fill it yourself (it scrolls vertically).
+ *     lens dock and join board move aside. The element is empty; fill it yourself (it scrolls vertically).
  *     When a dock opens or closes and nothing is flying the camera, main.js re-frames: from the home view it fits
  *     the whole land into the remaining area (and returns home when the last dock closes); otherwise it keeps the
  *     point at the centre of the usable area centred. Call app.fitBounds()/app.flyTo() right after dock() to
