@@ -1,0 +1,658 @@
+{
+ "title": "CenPo: the 100 largest taxpayers of Azerbaijan, 2025 (State Tax Service list)",
+ "license": "Official list published by the State Tax Service; CenPo's grouping is under CC BY 4.0",
+ "year": 2025,
+ "unit": "million AZN",
+ "read_on": "2026-12-13",
+ "source": {
+  "name": "State Tax Service under the Ministry of Economy of Azerbaijan",
+  "page": "https://www.taxes.gov.az/az/page/gelecek-strategiyalarplanlar",
+  "file": "https://www.taxes.gov.az/uploads/Top100/2025_1.pdf",
+  "file_sha256": "a813a479e0f0f11432c94241c29a2b1817555c08e6d3a2c5abf8a226cf25169f",
+  "csv_sha256": "0b8745e1e71533daad5494c92c0b2553ef8e42eb92d2850e98bb73c638a47e44"
+ },
+ "note": "The list is the State Tax Service's own: rank, taxpayer name, tax receipts in million manat, for taxpayers that agreed to its disclosure, budget organisations excluded. It has no tax number, address, district or branch of activity, so CenPo places nothing on a map and does not say what a company does. 'group' is CenPo's reading of words in the name itself.",
+ "groups_note": {
+  "socar": "name contains SOCAR, 'Dövlət Neft Şirkəti' or 'AR DNŞ'",
+  "foreign": "name says the taxpayer is the representation (nümayəndəliyi) or branch (filialı) of a company",
+  "bank": "name contains 'bank' (a non-bank credit organisation is not counted here)",
+  "public": "name says 'publik hüquqi şəxs' (public legal entity)",
+  "other": "every other name: companies, joint-stock companies, state associations"
+ },
+ "total_million_azn": 7895.7,
+ "first_million_azn": 1508.0,
+ "top5_million_azn": 3732.8,
+ "top10_million_azn": 4786.2,
+ "top10_share_pct": 60.6,
+ "first_share_pct": 19.1,
+ "last_million_azn": 12.6,
+ "groups": {
+  "socar": {
+   "count": 10,
+   "million_azn": 1984.7,
+   "share_pct": 25.1
+  },
+  "foreign": {
+   "count": 17,
+   "million_azn": 2822.4,
+   "share_pct": 35.7
+  },
+  "bank": {
+   "count": 10,
+   "million_azn": 498.9,
+   "share_pct": 6.3
+  },
+  "public": {
+   "count": 3,
+   "million_azn": 54.8,
+   "share_pct": 0.7
+  },
+  "other": {
+   "count": 60,
+   "million_azn": 2534.9,
+   "share_pct": 32.1
+  }
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİ \"AZNEFT\" İSTEHSALAT BİRLİYİ",
+   "million_azn": 1508.0,
+   "group": "socar"
+  },
+  {
+   "rank": 2,
+   "name": "\"TABATERRA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 697.0,
+   "group": "other"
+  },
+  {
+   "rank": 3,
+   "name": "BP EKSPLOREYŞN (AZƏRBAYCAN) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 662.7,
+   "group": "foreign"
+  },
+  {
+   "rank": 4,
+   "name": "\"LUKOYL OVERSİZ ŞAH DƏNİZ LTD.\" ŞİRKƏTİNİN BAKIDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 435.2,
+   "group": "foreign"
+  },
+  {
+   "rank": 5,
+   "name": "TÜRKİYƏ RESPUBLİKASININ \"TURKİSH PETROLEUM OVERSEAS COMPANY LTD\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 429.9,
+   "group": "foreign"
+  },
+  {
+   "rank": 6,
+   "name": "\"SAUF KOKAZUS PAYPLAYN KOMPANİ LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 327.4,
+   "group": "foreign"
+  },
+  {
+   "rank": 7,
+   "name": "\"NAFTIRAN INTERTRADE CO.(NICO) LIMITED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 211.7,
+   "group": "foreign"
+  },
+  {
+   "rank": 8,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİNİN QAZ İXRAC İDARƏSİ",
+   "million_azn": 200.9,
+   "group": "socar"
+  },
+  {
+   "rank": 9,
+   "name": "BP EKSPLOREYŞN (KASPİAN Sİ) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 164.5,
+   "group": "foreign"
+  },
+  {
+   "rank": 10,
+   "name": "\"AZƏRBAYCAN (EYSC) LİMİTİD\" ŞİRKƏTİNİN NÜMAYƏNDƏLİYİ",
+   "million_azn": 148.9,
+   "group": "foreign"
+  },
+  {
+   "rank": 11,
+   "name": "\"KAPİTAL BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 131.9,
+   "group": "bank"
+  },
+  {
+   "rank": 12,
+   "name": "\"AZƏRBAYCAN BEYNƏLXALQ BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 123.5,
+   "group": "bank"
+  },
+  {
+   "rank": 13,
+   "name": "\"AZERCELL TELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 115.7,
+   "group": "other"
+  },
+  {
+   "rank": 14,
+   "name": "\"MVM UPSTREAM PRİVATE LİMİTED COMPANY\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "million_azn": 112.9,
+   "group": "foreign"
+  },
+  {
+   "rank": 15,
+   "name": "\"CENGİZ İNŞAAT SANAYİİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZERBAYCAN RESPUBLİKASİNDAKİ FİLİALI",
+   "million_azn": 104.3,
+   "group": "foreign"
+  },
+  {
+   "rank": 16,
+   "name": "\"AZƏRLOTEREYA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 100.7,
+   "group": "other"
+  },
+  {
+   "rank": 17,
+   "name": "\"AZERCONNECT GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 81.2,
+   "group": "other"
+  },
+  {
+   "rank": 18,
+   "name": "\"PAŞA BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 78.7,
+   "group": "bank"
+  },
+  {
+   "rank": 19,
+   "name": "\"TURKİSH PETROLEUM SCP LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "million_azn": 76.8,
+   "group": "foreign"
+  },
+  {
+   "rank": 20,
+   "name": "\"LUKOIL-AZƏRBAYCAN\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 63.9,
+   "group": "other"
+  },
+  {
+   "rank": 21,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİNİN HEYDƏRƏLİYEV ADINA NEFT EMALI ZAVODU",
+   "million_azn": 60.4,
+   "group": "socar"
+  },
+  {
+   "rank": 22,
+   "name": "\"BAKI ABADLIQ XİDMƏTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 59.7,
+   "group": "other"
+  },
+  {
+   "rank": 23,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT NEFT ŞİRKƏTİ",
+   "million_azn": 56.2,
+   "group": "socar"
+  },
+  {
+   "rank": 24,
+   "name": "\"AZƏRİQAZ\" İSTEHSALAT BİRLİYİ",
+   "million_azn": 56.2,
+   "group": "other"
+  },
+  {
+   "rank": 25,
+   "name": "\"NORM\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 54.9,
+   "group": "other"
+  },
+  {
+   "rank": 26,
+   "name": "\"AZƏRİŞIQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 54.5,
+   "group": "other"
+  },
+  {
+   "rank": 27,
+   "name": "\"ARAZ SUPERMARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 46.4,
+   "group": "other"
+  },
+  {
+   "rank": 28,
+   "name": "\"AZERBAİJAN COCA-COLA BOTTLERS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 45.5,
+   "group": "other"
+  },
+  {
+   "rank": 29,
+   "name": "\"KASPİAN DRİLİNQ KOMPANİ LİMİTED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 40.1,
+   "group": "other"
+  },
+  {
+   "rank": 30,
+   "name": "\"ABC-TELECOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 40.1,
+   "group": "other"
+  },
+  {
+   "rank": 31,
+   "name": "\"SARVAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 39.8,
+   "group": "other"
+  },
+  {
+   "rank": 32,
+   "name": "“CASPİAN TECH” QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 39.8,
+   "group": "other"
+  },
+  {
+   "rank": 33,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
+   "million_azn": 38.0,
+   "group": "other"
+  },
+  {
+   "rank": 34,
+   "name": "\"AZƏRBAYCAN BEYNƏLXALQ ƏMƏLİYYAT ŞİRKƏTİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 37.7,
+   "group": "foreign"
+  },
+  {
+   "rank": 35,
+   "name": "\"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 36.1,
+   "group": "other"
+  },
+  {
+   "rank": 36,
+   "name": "\"PMD GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 34.8,
+   "group": "other"
+  },
+  {
+   "rank": 37,
+   "name": "\"AZƏRBAYCAN HAVA YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 34.5,
+   "group": "other"
+  },
+  {
+   "rank": 38,
+   "name": "\"AZPETROL LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 32.6,
+   "group": "other"
+  },
+  {
+   "rank": 39,
+   "name": "\"AZƏRBAYCAN DƏMİR YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 32.4,
+   "group": "other"
+  },
+  {
+   "rank": 40,
+   "name": "\"BANK RESPUBLİKA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 32.1,
+   "group": "bank"
+  },
+  {
+   "rank": 41,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT NEFT ŞİRKƏTİNİN (SOCAR) \"NEFTQAZTİKİNTİ\" TRESTİ",
+   "million_azn": 31.8,
+   "group": "socar"
+  },
+  {
+   "rank": 42,
+   "name": "\"SOCAR DOVNSTREAM MANAGEMENT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 31.0,
+   "group": "socar"
+  },
+  {
+   "rank": 43,
+   "name": "\"UNİBANK KOMMERSİYA BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 30.6,
+   "group": "bank"
+  },
+  {
+   "rank": 44,
+   "name": "HOLCİM (AZƏRBAYCAN) AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 29.9,
+   "group": "other"
+  },
+  {
+   "rank": 45,
+   "name": "\"CARLSBERG AZERBAİJAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 29.1,
+   "group": "other"
+  },
+  {
+   "rank": 46,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİNİN NƏQLİYYAT İDARƏSİ",
+   "million_azn": 28.4,
+   "group": "socar"
+  },
+  {
+   "rank": 47,
+   "name": "\"SUN FOOD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 28.3,
+   "group": "other"
+  },
+  {
+   "rank": 48,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİNİN \"MARKETİNQ VƏ İQTİSADİ ƏMƏLİYYATLAR\" İDARƏSİ",
+   "million_azn": 28.1,
+   "group": "socar"
+  },
+  {
+   "rank": 49,
+   "name": "AÇIQ SƏHMDAR CƏMİYYƏTİ \"XALQ\" BANKI",
+   "million_azn": 28.1,
+   "group": "bank"
+  },
+  {
+   "rank": 50,
+   "name": "\"BP EKSPLOREYŞN (ŞAH DƏNİZ) LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 27.8,
+   "group": "foreign"
+  },
+  {
+   "rank": 51,
+   "name": "\"ACCESSBANK\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 27.6,
+   "group": "bank"
+  },
+  {
+   "rank": 52,
+   "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 26.7,
+   "group": "other"
+  },
+  {
+   "rank": 53,
+   "name": "\"AVROMED COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 26.6,
+   "group": "other"
+  },
+  {
+   "rank": 54,
+   "name": "\"BAKCELL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 26.5,
+   "group": "other"
+  },
+  {
+   "rank": 55,
+   "name": "\"BAKU STEEL COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 26.2,
+   "group": "other"
+  },
+  {
+   "rank": 56,
+   "name": "\"KÖRPÜ-BİNA-TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 26.1,
+   "group": "other"
+  },
+  {
+   "rank": 57,
+   "name": "\"OBA MARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 25.9,
+   "group": "other"
+  },
+  {
+   "rank": 58,
+   "name": "\"ASG BUSİNESS AVİATİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 25.1,
+   "group": "other"
+  },
+  {
+   "rank": 59,
+   "name": "\"AZƏRBAYCAN XƏZƏR DƏNİZ GƏMİÇİLİYİ\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 24.0,
+   "group": "other"
+  },
+  {
+   "rank": 60,
+   "name": "\"BOS ŞELF\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 23.6,
+   "group": "other"
+  },
+  {
+   "rank": 61,
+   "name": "\"AZVİRT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 22.5,
+   "group": "other"
+  },
+  {
+   "rank": 62,
+   "name": "\"SİLK VEY VEST AVİAŞİRKƏTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 22.3,
+   "group": "other"
+  },
+  {
+   "rank": 63,
+   "name": "\"AZƏRENERJİ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 22.2,
+   "group": "other"
+  },
+  {
+   "rank": 64,
+   "name": "“SOCAR PETROLEUM” QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 21.7,
+   "group": "socar"
+  },
+  {
+   "rank": 65,
+   "name": "\"EKSON AZƏRBAYCAN LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 21.7,
+   "group": "foreign"
+  },
+  {
+   "rank": 66,
+   "name": "\"AZƏRBAYCAN SUPERMARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 21.2,
+   "group": "other"
+  },
+  {
+   "rank": 67,
+   "name": "\"AZƏRSUN KAĞIZ VƏ KARTON İSTEHSALAT KORPORASİYASI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 21.2,
+   "group": "other"
+  },
+  {
+   "rank": 68,
+   "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 20.9,
+   "group": "other"
+  },
+  {
+   "rank": 69,
+   "name": "\"VEKTOR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 20.2,
+   "group": "other"
+  },
+  {
+   "rank": 70,
+   "name": "\"AL MARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 20.0,
+   "group": "other"
+  },
+  {
+   "rank": 71,
+   "name": "\"PAŞA HƏYAT SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 19.7,
+   "group": "other"
+  },
+  {
+   "rank": 72,
+   "name": "\"BAKI GƏMİQAYIRMA ZAVODU\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 19.0,
+   "group": "other"
+  },
+  {
+   "rank": 73,
+   "name": "\"RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "million_azn": 19.0,
+   "group": "public"
+  },
+  {
+   "rank": 74,
+   "name": "“QARABAĞ DİRÇƏLİŞ FONDU” PUBLİK HÜQUQİ ŞƏXSİ",
+   "million_azn": 19.0,
+   "group": "public"
+  },
+  {
+   "rank": 75,
+   "name": "\"PAŞA DEVELOPMENT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 18.6,
+   "group": "other"
+  },
+  {
+   "rank": 76,
+   "name": "AR DNŞ-nin \"KOMPLEKS QAZMA İŞLƏRİ\" Tresti",
+   "million_azn": 18.2,
+   "group": "socar"
+  },
+  {
+   "rank": 77,
+   "name": "\"BAZARSTORE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 17.8,
+   "group": "other"
+  },
+  {
+   "rank": 78,
+   "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 17.5,
+   "group": "other"
+  },
+  {
+   "rank": 79,
+   "name": "\"TÜRKİYE PETROLLERİ ANONİM ORTAKLIĞI\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 17.0,
+   "group": "foreign"
+  },
+  {
+   "rank": 80,
+   "name": "\"DELTA TELEKOM LTD\" MƏHDUD MƏSULİYYƏTLİ MÜƏSSİSƏSİ",
+   "million_azn": 17.0,
+   "group": "other"
+  },
+  {
+   "rank": 81,
+   "name": "\"BAKI BAŞ SƏHİYYƏ MƏRKƏZİ \" PUBLİK HÜQUQİ ŞƏXSİ",
+   "million_azn": 16.8,
+   "group": "public"
+  },
+  {
+   "rank": 82,
+   "name": "\"AZƏR-TÜRK BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 16.4,
+   "group": "bank"
+  },
+  {
+   "rank": 83,
+   "name": "\"İTOÇU OYL EKSPLOREYŞN (AZƏRBAYCAN) İNK.\" KOMPANİYASININ AZƏRBAYCAN RESPUBLİKASINDAKI \"CİECO AZƏRBAYCAN\" NÜMAYƏNDƏLİYİ",
+   "million_azn": 15.9,
+   "group": "foreign"
+  },
+  {
+   "rank": 84,
+   "name": "\"MCDONALD\"S AZƏRBAYCAN\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 15.9,
+   "group": "other"
+  },
+  {
+   "rank": 85,
+   "name": "BANK OLMAYAN KREDİT TƏŞKİLATI AZPUL MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 15.7,
+   "group": "other"
+  },
+  {
+   "rank": 86,
+   "name": "\"GƏNCƏŞƏRAB-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 15.6,
+   "group": "other"
+  },
+  {
+   "rank": 87,
+   "name": "\"AZƏRTELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 15.5,
+   "group": "other"
+  },
+  {
+   "rank": 88,
+   "name": "\"POLAT YOL YAPI SANAYİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "million_azn": 15.4,
+   "group": "foreign"
+  },
+  {
+   "rank": 89,
+   "name": "\"AZERTRANS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 15.3,
+   "group": "other"
+  },
+  {
+   "rank": 90,
+   "name": "\"A+CO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 15.3,
+   "group": "other"
+  },
+  {
+   "rank": 91,
+   "name": "\"CASPİAN GEO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 15.2,
+   "group": "other"
+  },
+  {
+   "rank": 92,
+   "name": "\"YELO BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 15.0,
+   "group": "bank"
+  },
+  {
+   "rank": 93,
+   "name": "\"BANK OF BAKU\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 15.0,
+   "group": "bank"
+  },
+  {
+   "rank": 94,
+   "name": "\"TRENDYOL AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 14.9,
+   "group": "other"
+  },
+  {
+   "rank": 95,
+   "name": "\"AZZA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 14.6,
+   "group": "other"
+  },
+  {
+   "rank": 96,
+   "name": "\"ENSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 14.3,
+   "group": "other"
+  },
+  {
+   "rank": 97,
+   "name": "\"DH NEFT SERVİS TİKİNTİ\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "million_azn": 13.9,
+   "group": "other"
+  },
+  {
+   "rank": 98,
+   "name": "\"GÖYGÖL SPİRT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 13.5,
+   "group": "other"
+  },
+  {
+   "rank": 99,
+   "name": "\"SADAF TRADE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "million_azn": 13.2,
+   "group": "other"
+  },
+  {
+   "rank": 100,
+   "name": "BP PAYPLAYNZ (BTC) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "million_azn": 12.6,
+   "group": "foreign"
+  }
+ ]
+}

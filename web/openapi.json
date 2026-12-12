@@ -147,6 +147,24 @@
     }
    }
   },
+  "/data/top-taxpayers.json": {
+   "get": {
+    "summary": "100 largest taxpayers (2025)",
+    "description": "The State Tax Service's list: rank, name, tax receipts in million AZN, group by words in the name; no address, district or branch of activity exists in the source. Includes the source file URL and its sha256.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/industry.json": {
    "get": {
     "summary": "Industrial parks",

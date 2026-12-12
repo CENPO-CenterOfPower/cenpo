@@ -236,3 +236,24 @@ def test_archive_structure():
         assert f["versions"] >= len(f["history"]) >= 1, f["path"]
         for h in f["history"]:
             assert h["url"].startswith("https://github.com/CENPO-CenterOfPower/cenpo/commit/"), f["path"]
+
+
+def test_top_taxpayers_list():
+    """The State Tax Service's list is copied, not computed: 100 ranked rows that add up, each in exactly one group, and the pages show them."""
+    d = load("top-taxpayers.json")
+    raw = list(csv.DictReader((ROOT / "pipeline" / "top_taxpayers_2025.csv").open(encoding="utf-8")))
+    rows = d["rows"]
+    assert len(rows) == len(raw) == 100
+    assert [r["rank"] for r in rows] == list(range(1, 101))
+    assert [(r["name"], r["million_azn"]) for r in rows] == [(r["name"], float(r["tax_receipts_million_azn"])) for r in raw]
+    assert all(rows[i]["million_azn"] >= rows[i + 1]["million_azn"] for i in range(99))
+    assert d["total_million_azn"] == 7895.7 == round(sum(r["million_azn"] for r in rows), 1)
+    g = d["groups"]
+    assert sum(x["count"] for x in g.values()) == 100 and abs(sum(x["million_azn"] for x in g.values()) - d["total_million_azn"]) < 0.05
+    assert {r["group"] for r in rows} <= set(g)
+    assert re.fullmatch(r"[0-9a-f]{64}", d["source"]["file_sha256"]) and d["source"]["file"].startswith("https://www.taxes.gov.az/")
+    assert "address" in d["note"] and "map" in d["note"]  # the source has no place, so CenPo says it places nothing
+    for lang, slug in (("az", "vergi-odeyicileri"), ("en", "taxpayers"), ("tr", "vergi-mukellefleri"), ("zh", "taxpayers"), ("ru", "taxpayers")):
+        html = (ROOT / "web" / lang / slug / "index.html").read_text(encoding="utf-8")
+        assert html.count("<tr>") >= 106, lang  # 5 group rows + 100 taxpayers + the two header rows
+        assert "7" in html and "/data/top-taxpayers.json" in html
