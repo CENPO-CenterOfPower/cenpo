@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "b6980bc5",
+ "generated_from_commit": "a8e784a8",
  "files": [
   {
    "path": "/data/banking.json",
