@@ -26,6 +26,7 @@ import json
 import math
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 SITE = "https://cenpo.com"
@@ -262,6 +263,7 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+JOIN_SLUG = {"az": "qosul", "en": "join", "tr": "katil", "zh": "join", "ru": "join"}  # membership page the map board links to
 TAX_SLUG = {"az": "vergi-odeyicileri", "en": "taxpayers", "tr": "vergi-mukellefleri", "zh": "taxpayers", "ru": "taxpayers"}  # 100 largest taxpayers
 INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
 LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
@@ -276,6 +278,7 @@ for lang in LANGS:
     PATHS[lang]["ai"] = f"/{lang}/ai/"
     PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
     PATHS[lang]["taxpayers"] = f"/{lang}/{TAX_SLUG[lang]}/"
+    PATHS[lang]["join"] = f"/{lang}/{JOIN_SLUG[lang]}/"
     PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
     PATHS[lang]["laws"] = f"/{lang}/{LAWSLUG[lang]}/"
 for lang in LANGS:
@@ -3250,6 +3253,103 @@ def write_tax_json():
     (DATA / "top-taxpayers.json").write_text(json.dumps(TAX, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Join page (/az/qosul/, /en/join/ …): where the map's "Güc mərkəzinə qoşul" board leads. Membership is not open yet: the page says so,
+# lists the rules that are planned (and that the final terms will be published when membership opens), and gives a contact. It has no
+# form and keeps nothing; "Qeydiyyat" and "Daxil ol" on the board are anchors on this page until accounts exist.
+JOINT = {
+    "az": {"nav": "Güc mərkəzinə qoşul", "kicker": "Üzvlük", "h1": "Güc mərkəzinə qoşul",
+           "title": "Güc mərkəzinə qoşul: şirkət və qurumlar üçün üzvlük · CenPo",
+           "desc": "CenPo üzvlüyü pilot mərhələdədir: planlaşdırılan qaydalar, şirkət öz məlumatını necə idarə edəcək və necə əlaqə saxlamaq olar.",
+           "lede": "CenPo rəsmi rəqəmləri bir yerə toplayır. Növbəti addım şirkət və qurumların qoşulması, rəsmi portallarla xəbərləşmənin asanlaşdırılmasıdır.",
+           "status": "Üzvlük hələ açılmayıb: pilot mərhələdir. Aşağıdakılar planlaşdırılan qaydalardır; şərtlərin son mətni üzvlük açılanda dərc olunacaq.",
+           "plan_h": "Planlaşdırılan qaydalar",
+           "plan": ["Şirkət CenPo-nun MCP konnektoru ilə qoşulur. Öz süni intellektindən (Claude, ChatGPT, Gemini və s.), öz serverindən, CRM-indən, saytından və e-poçtundan istifadə etməyə davam edir.",
+                    "CenPo-nun bilik bazası, alətləri və bacarıqları konnektor vasitəsilə işləyir. Konnektor ayrıldıqda onların istifadəsi dayanır.",
+                    "Vergi, gömrük, tender və digər dövlət portalları ilə xəbərləşməni asanlaşdıran alətlər yalnız şirkətin öz razılığı ilə qoşulur. Token və şifrəni şirkət özü daxil edir; onlar CenPo-ya çatmır.",
+                    "Üzvlük şərtləri Asan İmza ilə imzalanır. Şirkətin adı və şəxsi məlumatlar dərc olunmur; ümumi rəqəmlər ad göstərilmədən statistikada istifadə oluna bilər.",
+                    "Şirkət özü icazə verdiyi məlumatı (fəaliyyət sahəsi, təcrübə, kataloq) hamıya açıq göstərə bilər."],
+           "reg_h": "Qeydiyyat", "reg": "Maraqlanan şirkət və qurumlar bizə yaza bilər; ilk iştirakçılar dəvətlə qoşulur. Bu səhifə məlumat yığmır.",
+           "mail": "Yaz", "subject": "Güc mərkəzinə qoşulmaq istəyirik",
+           "login_h": "Daxil ol", "login": "Hesablar hələ açılmayıb. Daxil olma üzvlük açılanda burada olacaq.",
+           "teaser": "Şirkət və qurumlar üçün üzvlük"},
+    "en": {"nav": "Join the Center of Power", "kicker": "Membership", "h1": "Join the Center of Power",
+           "title": "Join the Center of Power: membership for companies and institutions · CenPo",
+           "desc": "CenPo membership is in a pilot phase: the planned rules, how a company will control its own data, and how to get in touch.",
+           "lede": "CenPo brings official figures together. The next step is for companies and institutions to join and to make dealing with official portals easier.",
+           "status": "Membership is not open yet: this is a pilot phase. What follows are the planned rules; the final terms will be published when membership opens.",
+           "plan_h": "Planned rules",
+           "plan": ["A company joins through CenPo's MCP connector. It keeps using its own AI (Claude, ChatGPT, Gemini and others), its own server, CRM, website and e-mail.",
+                    "CenPo's knowledge base, tools and skills work through the connector. When the connector is removed, their use stops.",
+                    "Tools that ease dealing with the tax, customs, tender and other state portals are connected only with the company's own consent. The company enters its tokens and passwords itself; they never reach CenPo.",
+                    "The membership terms are signed with ASAN İmza. The company's name and personal data are not published; general figures may be used in statistics without the name.",
+                    "A company may choose to show what it has allowed (field of activity, experience, catalogue) openly to everyone."],
+           "reg_h": "Registration", "reg": "Interested companies and institutions can write to us; the first participants join by invitation. This page collects no data.",
+           "mail": "Write to us", "subject": "We would like to join the Center of Power",
+           "login_h": "Sign in", "login": "Accounts are not open yet. Sign-in will be here when membership opens.",
+           "teaser": "Membership for companies and institutions"},
+    "tr": {"nav": "Güç Merkezi'ne katıl", "kicker": "Üyelik", "h1": "Güç Merkezi'ne katıl",
+           "title": "Güç Merkezi'ne katıl: şirketler ve kurumlar için üyelik · CenPo",
+           "desc": "CenPo üyeliği pilot aşamada: planlanan kurallar, şirketin kendi verisini nasıl yöneteceği ve nasıl iletişim kurulacağı.",
+           "lede": "CenPo resmî rakamları bir araya getirir. Sonraki adım şirketlerin ve kurumların katılması ve resmî portallarla iletişimin kolaylaştırılmasıdır.",
+           "status": "Üyelik henüz açık değil: pilot aşamadayız. Aşağıdakiler planlanan kurallardır; nihai şartlar üyelik açıldığında yayımlanacak.",
+           "plan_h": "Planlanan kurallar",
+           "plan": ["Şirket, CenPo'nun MCP bağlayıcısıyla katılır. Kendi yapay zekâsını (Claude, ChatGPT, Gemini vb.), kendi sunucusunu, CRM'ini, sitesini ve e-postasını kullanmaya devam eder.",
+                    "CenPo'nun bilgi tabanı, araçları ve becerileri bağlayıcı üzerinden çalışır. Bağlayıcı kaldırıldığında kullanımları durur.",
+                    "Vergi, gümrük, ihale ve diğer devlet portallarıyla iletişimi kolaylaştıran araçlar yalnızca şirketin kendi onayıyla bağlanır. Token ve şifreleri şirket kendisi girer; bunlar CenPo'ya ulaşmaz.",
+                    "Üyelik şartları ASAN İmza ile imzalanır. Şirketin adı ve kişisel veriler yayımlanmaz; genel rakamlar ad belirtilmeden istatistiklerde kullanılabilir.",
+                    "Şirket, izin verdiği bilgileri (faaliyet alanı, deneyim, katalog) herkese açık gösterebilir."],
+           "reg_h": "Kayıt", "reg": "İlgilenen şirketler ve kurumlar bize yazabilir; ilk katılımcılar davetle katılır. Bu sayfa veri toplamaz.",
+           "mail": "Bize yazın", "subject": "Güç Merkezi'ne katılmak istiyoruz",
+           "login_h": "Giriş yap", "login": "Hesaplar henüz açık değil. Giriş, üyelik açıldığında burada olacak.",
+           "teaser": "Şirketler ve kurumlar için üyelik"},
+    "zh": {"nav": "加入力量中心", "kicker": "会员", "h1": "加入力量中心",
+           "title": "加入力量中心：面向企业和机构的会员 · CenPo",
+           "desc": "CenPo 会员目前处于试点阶段：计划中的规则、企业如何掌控自己的数据以及如何联系我们。",
+           "lede": "CenPo 汇集官方数据。下一步是让企业和机构加入，并让与官方门户的沟通更容易。",
+           "status": "会员尚未开放：目前是试点阶段。以下是计划中的规则；最终条款将在会员开放时发布。",
+           "plan_h": "计划中的规则",
+           "plan": ["企业通过 CenPo 的 MCP 连接器加入。企业继续使用自己的 AI（Claude、ChatGPT、Gemini 等）、自己的服务器、CRM、网站和电子邮件。",
+                    "CenPo 的知识库、工具和技能通过连接器运行。移除连接器后，它们的使用随即停止。",
+                    "方便与税务、海关、招标等政府门户沟通的工具，仅在企业自己同意后连接。令牌和密码由企业自己输入，不会到达 CenPo。",
+                    "会员条款通过 ASAN İmza 签署。企业名称和个人数据不会公布；汇总数字可在不显示名称的情况下用于统计。",
+                    "企业可以选择向所有人公开其允许的信息（经营领域、经验、产品目录）。"],
+           "reg_h": "注册", "reg": "有兴趣的企业和机构可以写信给我们；首批参与者通过邀请加入。本页面不收集任何数据。",
+           "mail": "写信给我们", "subject": "我们希望加入力量中心",
+           "login_h": "登录", "login": "账户尚未开放。会员开放后，登录将出现在这里。",
+           "teaser": "面向企业和机构的会员"},
+    "ru": {"nav": "Присоединиться к Центру силы", "kicker": "Членство", "h1": "Присоединиться к Центру силы",
+           "title": "Присоединиться к Центру силы: членство для компаний и организаций · CenPo",
+           "desc": "Членство в CenPo на пилотном этапе: планируемые правила, как компания будет управлять своими данными и как связаться.",
+           "lede": "CenPo собирает официальные данные в одном месте. Следующий шаг — присоединение компаний и организаций и упрощение общения с официальными порталами.",
+           "status": "Членство ещё не открыто: сейчас пилотный этап. Ниже планируемые правила; окончательные условия будут опубликованы при открытии членства.",
+           "plan_h": "Планируемые правила",
+           "plan": ["Компания подключается через MCP-коннектор CenPo. Она продолжает пользоваться собственным ИИ (Claude, ChatGPT, Gemini и др.), своим сервером, CRM, сайтом и почтой.",
+                    "База знаний, инструменты и навыки CenPo работают через коннектор. Если коннектор отключить, их использование прекращается.",
+                    "Инструменты, облегчающие общение с налоговым, таможенным, тендерным и другими государственными порталами, подключаются только с согласия самой компании. Токены и пароли вводит сама компания; к CenPo они не попадают.",
+                    "Условия членства подписываются через ASAN İmza. Название компании и персональные данные не публикуются; общие цифры могут использоваться в статистике без названия.",
+                    "Компания может сама открыть для всех то, что разрешила (сфера деятельности, опыт, каталог)."],
+           "reg_h": "Регистрация", "reg": "Заинтересованные компании и организации могут написать нам; первые участники подключаются по приглашению. Эта страница не собирает данные.",
+           "mail": "Написать нам", "subject": "Мы хотим присоединиться к Центру силы",
+           "login_h": "Войти", "login": "Учётные записи ещё не открыты. Вход появится здесь, когда откроется членство.",
+           "teaser": "Членство для компаний и организаций"},
+}
+
+
+def join_page(lang):
+    t = JOINT[lang]
+    alts = {l: PATHS[l]["join"] for l in LANGS}
+    plan = "".join(f"<li>{esc(x)}</li>" for x in t["plan"])
+    href = "mailto:info@cenpo.com?subject=" + urllib.parse.quote(t["subject"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'])}</p><p class="dim">{esc(t['status'])}</p></header>
+<section><h2>{esc(t['plan_h'])}</h2><ul class="src">{plan}</ul></section>
+<section id="register"><h2>{esc(t['reg_h'])}</h2><p>{esc(t['reg'])}</p><p><a class="btn" href="{esc(href)}">{esc(t['mail'])} →</a> <a class="btn btn-2" href="https://t.me/centerofpowerbot" rel="noopener">Telegram</a></p></section>
+<section id="login"><h2>{esc(t['login_h'])}</h2><p>{esc(t['login'])}</p></section>"""
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], t["desc"], body, crumbs=crumbs))
+
+
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
             "area_km2", "density", "change_2019_2026", "wage_2025_azn", "unemployment_2025_pct", "income_total_2025_thousand_azn",
             "income_per_person_month_2025_azn_estimate", "retail_trade_total_2025_thousand_azn", "retail_trade_per_person_2025_azn_estimate",
@@ -3586,6 +3686,7 @@ def main():
         ai_page(lang)
         invest_page(lang)
         tax_page(lang)
+        join_page(lang)
         if lay_ready():
             layers_page(lang)
         laws_page(lang)
