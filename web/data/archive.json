@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "a8e784a8",
+ "generated_from_commit": "e2c56f93",
  "files": [
   {
    "path": "/data/banking.json",
@@ -22,12 +22,19 @@
   },
   {
    "path": "/data/catalog.jsonld",
-   "bytes": 8938,
-   "sha256": "5d6e36d8327d1cea95ac5265edb6646893253a2152d203b03480bd156149667f",
+   "bytes": 9695,
+   "sha256": "f9f3d568389dd979127548027bc2703fb7657b444da4ed0536be515b07c857e4",
    "first_published": "2026-12-06",
-   "last_changed": "2026-12-08",
-   "versions": 5,
+   "last_changed": "2026-12-13",
+   "versions": 6,
    "history": [
+    {
+     "date": "2026-12-13",
+     "commit": "e2c56f93",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e2c56f93add1686b377f2d9b3ef8ff67d07f42d4",
+     "change": "Add the 100 largest taxpayers (2025): State Tax Service list, page in 5 languages, open JSON",
+     "pr": 92
+    },
     {
      "date": "2026-12-08",
      "commit": "0fbf065e",
@@ -799,6 +806,23 @@
      "commit": "a124c33e",
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
      "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/top-taxpayers.json",
+   "bytes": 17134,
+   "sha256": "f205242490f2dd7c0d1331cd68e1f48341f87780242b9270a9b539596ad2d828",
+   "first_published": "2026-12-13",
+   "last_changed": "2026-12-13",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-13",
+     "commit": "e2c56f93",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e2c56f93add1686b377f2d9b3ef8ff67d07f42d4",
+     "change": "Add the 100 largest taxpayers (2025): State Tax Service list, page in 5 languages, open JSON",
+     "pr": 92
     }
    ]
   },
