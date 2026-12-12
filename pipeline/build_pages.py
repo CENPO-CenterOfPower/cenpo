@@ -66,6 +66,9 @@ import banking as _banking  # noqa: E402  (Central Bank: credit, deposits, POS t
 PRICES = _cpi.build(UNITS)
 MSME = _msme.build(UNITS)
 BANK = _banking.build(UNITS)
+import taxpayers as _taxpayers  # noqa: E402  (the State Tax Service's list of the 100 largest taxpayers)
+
+TAX = _taxpayers.build()
 BANK_L = {  # credit portfolio, deposit portfolio, average credit rate, POS terminals / ATMs (end of October 2026)
     "az": ("Kredit portfeli (oktyabr 2026)", "Əmanət portfeli (oktyabr 2026)", "Kreditlər üzrə orta faiz dərəcəsi (oktyabr 2026)", "POS-terminal / bankomat sayı (oktyabr 2026)"),
     "en": ("Credit portfolio (October 2026)", "Deposit portfolio (October 2026)", "Average credit interest rate (October 2026)", "POS terminals / ATMs (October 2026)"),
@@ -259,6 +262,7 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+TAX_SLUG = {"az": "vergi-odeyicileri", "en": "taxpayers", "tr": "vergi-mukellefleri", "zh": "taxpayers", "ru": "taxpayers"}  # 100 largest taxpayers
 INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
 LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
 LAWSLUG = {"az": "qanunlar", "en": "laws", "tr": "yasalar", "zh": "laws", "ru": "laws"}
@@ -271,6 +275,7 @@ for lang in LANGS:
     PATHS[lang]["quakes"] = f"/{lang}/{QSLUG[lang]}/"
     PATHS[lang]["ai"] = f"/{lang}/ai/"
     PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
+    PATHS[lang]["taxpayers"] = f"/{lang}/{TAX_SLUG[lang]}/"
     PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
     PATHS[lang]["laws"] = f"/{lang}/{LAWSLUG[lang]}/"
 for lang in LANGS:
@@ -856,7 +861,7 @@ def page(lang, alts, title, description, body, *, og_image=None, jsonld=None, cr
 </main>
 <footer class="foot"><div class="wrap">
   <p><strong>CenPo</strong> · {esc(NAME[lang])} · {esc(t['about'])} · {esc(t['slogan'])}</p>
-  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
+  <p>{esc(t['foot'])} <a href="https://github.com/CENPO-CenterOfPower/cenpo">GitHub</a> · <a href="{PATHS[lang]['data']}">{t['data']}</a> · <a href="{PATHS[lang]['invest']}">{INVT[lang]['nav']}</a> · <a href="{PATHS[lang]['taxpayers']}">{TAXT[lang]['nav']}</a> · <a href="{PATHS[lang]['layers']}">{LAYT[lang]['nav']}</a> · <a href="{PATHS[lang]['laws']}">{LAWT[lang]['nav']}</a> · <a href="{PATHS[lang]['ai']}">{AIT[lang]['nav']}</a></p>
   {official_footer(lang)}
   <p class="contact"><a href="mailto:info@cenpo.com">info@cenpo.com</a> · <a href="tel:+994502426462">+994 50 242 64 62</a> · <a href="https://t.me/centerofpowerbot" rel="noopener">Telegram</a></p>
   <p class="dim">{esc(t['built'].format(d=date_l(BUILT, lang)))}</p>
@@ -1746,6 +1751,7 @@ def index_page(lang, fact_items):
 {maps_chips(lang)}
 {quakes_teaser(lang)}
 {invest_teaser(lang)}
+{tax_teaser(lang)}
 {lay_teaser(lang) if lay_ready() else ""}
 {laws_teaser(lang)}
 {extra}
@@ -2591,6 +2597,11 @@ AI_EP = [  # (path, {lang: what it is})
                            "tr": "Demiryolu, metro, Karabağ'ın yeniden inşası, yabancı yatırım ve ADB, Dünya Bankası, EBRD rakamları: kaynak ve tarihle",
                            "zh": "铁路、地铁、卡拉巴赫重建、外国投资以及亚行、世界银行、欧洲复兴开发银行数据：附来源和日期",
                            "ru": "Железные дороги, метро, восстановление Карабаха, иностранные инвестиции, данные АБР, Всемирного банка, ЕБРР: с источником и датой"}),
+    ("/data/top-taxpayers.json", {"az": "100 ən böyük vergi ödəyicisi (2025): sıra, ad, məbləğ, ada görə qrup; Dövlət Vergi Xidmətinin rəsmi siyahısı və sənədin sha256-sı",
+                                  "en": "The 100 largest taxpayers (2025): rank, name, amount, group by name; the State Tax Service's official list with the document's sha256",
+                                  "tr": "En büyük 100 vergi mükellefi (2025): sıra, ad, tutar, ada göre grup; Devlet Vergi Hizmeti'nin resmî listesi ve belgenin sha256'sı",
+                                  "zh": "100 大纳税人（2025）：排名、名称、金额、按名称分组；国家税务局官方名单及文件的 sha256",
+                                  "ru": "100 крупнейших налогоплательщиков (2025): место, название, сумма, группа по названию; официальный список налоговой службы и sha256 документа"}),
     ("/data/industry.json", {"az": "10 sənaye parkı: yer, rezident sayı, fərman tarixi; rəsmi siyahı", "en": "10 industrial parks: place, residents, decree date; official list",
                              "tr": "10 sanayi parkı: yer, rezident sayısı, kararname tarihi; resmî liste", "zh": "10个工业园区：地点、入驻企业数、总统令日期；官方名单",
                              "ru": "10 индустриальных парков: место, число резидентов, дата указа; официальный список"}),
@@ -2798,6 +2809,7 @@ def write_openapi():
             "/data/cenpo-units.csv": get("Cities and districts (CSV)", "One row per unit; names and page URLs in five languages.", "text/csv"),
             "/data/cenpo-regions.csv": get("Economic regions (CSV)", "One row per economic region.", "text/csv"),
             "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
+            "/data/top-taxpayers.json": get("100 largest taxpayers (2025)", "The State Tax Service's list: rank, name, tax receipts in million AZN, group by words in the name; no address, district or branch of activity exists in the source. Includes the source file URL and its sha256.", "application/json"),
             "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
             "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
             "/data/laws.json": get("Key laws and documents", "Register of 23 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
@@ -2851,6 +2863,9 @@ def write_llms_full(fact_items):
     for it in INV["items"]:
         L.append(f"- {it['label']['en']}: {inv_value(it, 'en').replace(NBSP, ' ')} ({inv_period(it)})" + (f", {inv_change(it, 'en')} vs {it['prev_year']}" if it.get("prev") else "")
                  + (" [plan]" if it.get("plan") else " [official]") + f"; source: {it['source']['name']} {it['source']['url']}" + (f" (read from {it['via']})" if it.get("via") else ""))
+    L += ["", f"## 100 largest taxpayers, {TAX['year']} (State Tax Service list, read {TAX['read_on']}; {SITE}{PATHS['en']['taxpayers']}; data {SITE}/data/top-taxpayers.json)"]
+    for r in TAX["rows"]:
+        L.append(f"- {r['rank']}. {r['name']}: {r['million_azn']:,.1f} million AZN [official; group by name: {r['group']}]")
     L += ["", f"## Industrial parks (official list of the Ministry of Economy, checked {LAY['checked']}; {SITE}{PATHS['en']['layers']}; data {SITE}/data/industry.json)"]
     for it in LAY["industry"]["items"]:
         L.append(f"- {PARK_NAMES[it['id']]['en']}: {lay_places(it, 'en')}; established {it['year']}; decree {it['decree']}" + (f"; residents {it['residents']} ({it['operating']} operating)" if it.get("residents") is not None else "")
@@ -2887,6 +2902,10 @@ def write_catalog():
                "description": INVT["en"]["desc"], "url": SITE + PATHS["en"]["invest"], "license": lic, "creator": {"@id": SITE + "/#org"},
                "temporalCoverage": "2025/2027", "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/invest.json"}]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["taxpayers"] + "#dataset", "name": "The 100 largest taxpayers of Azerbaijan, 2025",
+               "description": TAXT["en"]["desc"].format(total=f"{TAX['total_million_azn']:,.1f}"), "url": SITE + PATHS["en"]["taxpayers"], "creator": {"@id": SITE + "/#org"},
+               "isBasedOn": _taxpayers.FILE, "temporalCoverage": str(TAX["year"]), "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/top-taxpayers.json"}]})
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
                "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
@@ -3095,6 +3114,140 @@ def write_invest_json():
     out = {"title": "CenPo: infrastructure and investment figures of Azerbaijan", "checked": INV["checked"], "license": "CC BY 4.0",
            "note": INV["note"], "groups": INV["groups"], "items": items}
     (DATA / "invest.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The 100 largest taxpayers (/az/vergi-odeyicileri/, /en/taxpayers/ …): the State Tax Service's own list for 2025, rank, name and
+# receipts in million manat, nothing else; pipeline/taxpayers.py reads pipeline/top_taxpayers_2025.csv. The list has no
+# address, district or branch of activity, so nothing here is placed on a map and no company is described. The five groups are
+# CenPo's reading of words that stand in the name itself; every row is in exactly one group.
+TAX_UNIT = {"az": "mln ₼", "en": "million AZN", "tr": "milyon manat", "zh": "百万马纳特", "ru": "млн манатов"}
+TAXT = {
+    "az": {"nav": "100 ən böyük vergi ödəyicisi", "kicker": "Rəsmi siyahı", "h1": "Azərbaycanın 100 ən böyük vergi ödəyicisi, 2025",
+           "title": "Azərbaycanın 100 ən böyük vergi ödəyicisi (2025): rəsmi siyahı · CenPo",
+           "desc": "Dövlət Vergi Xidmətinin 2025-ci il siyahısı: 100 vergi ödəyicisinin sırası və vergi daxilolması, cəmi {total} mln ₼; SOCAR strukturları, xarici şirkət nümayəndəlikləri və banklar üzrə pay.",
+           "lede": "Bu, Dövlət Vergi Xidmətinin öz siyahısıdır: 2025-ci ildə ən çox vergi ödəyən və bu barədə məlumatın açıqlanmasına razılıq verən 100 vergi ödəyicisi (büdcə təşkilatları istisna olmaqla). Siyahıda yalnız sıra, ad və məbləğ var. VÖEN, ünvan, rayon və fəaliyyət sahəsi verilmir; ona görə bu şirkətləri xəritədə göstərmirik və nə ilə məşğul olduqlarını yazmırıq.",
+           "cards": [("100 ödəyici cəmi", "2025, vergilər üzrə daxilolma"), ("1-ci yer", "ümumi məbləğin {p}"), ("İlk 10 ödəyici", "ümumi məbləğin {p}"), ("100-cü yer", "siyahıdakı ən kiçik məbləğ")],
+           "groups_h": "Adda yazılana görə qruplar", "gth": ["Qrup", "Ödəyici sayı", "Daxilolma, mln ₼", "Pay"],
+           "groups": {"socar": "SOCAR və strukturları", "foreign": "Xarici şirkətin nümayəndəliyi və ya filialı", "bank": "Banklar",
+                      "public": "Publik hüquqi şəxslər", "other": "Digər (cəmiyyətlər, birliklər və s.)"},
+           "list_h": "Bütün 100 ödəyici", "th": ["Yer", "Vergi ödəyicisi (rəsmi siyahıdakı ad)", "Qrup", "Daxilolma, mln ₼", "Pay"],
+           "read": "Siyahı {d} tarixində rəsmi sənəddən oxunub.", "method_h": "Qaydalar",
+           "method": ["Mənbə: {file} (İqtisadiyyat Nazirliyi yanında Dövlət Vergi Xidməti). Rəqəmlər dəyişdirilmədən götürülüb, cəmi 7 895,7 mln ₼ sənədin özündən yoxlanıb. Adlar sənəddəki kimidir, mətn qatında itən altı boşluq bərpa olunub.",
+                      "Siyahıda yalnız məlumatın açıqlanmasına razılıq verən ödəyicilər var, büdcə təşkilatları çıxarılıb. Ona görə bu «hamının ən böyükləri» deyil: siyahıda olmayan şirkət siyahıdakından böyük ola bilər.",
+                      "Qrup CenPo-nun hesabıdır: adda SOCAR, «Dövlət Neft Şirkəti» və ya «AR DNŞ» varsa SOCAR; «nümayəndəliyi» və ya «filialı» varsa xarici şirkət; «bank» varsa bank (bank olmayan kredit təşkilatı sayılmır); «publik hüquqi şəxs» varsa publik; qalanı digər. Sətir ilk uyğun qrupa düşür və hər sətir yalnız bir qrupdadır.",
+                      "Şərh və proqnoz yoxdur. Eyni data açıq fayl kimi: {json}."],
+           "teaser": "2025-ci ilin 100 ən böyük vergi ödəyicisi: sıra, ad və məbləğ, Dövlət Vergi Xidmətinin rəsmi siyahısı ilə.", "open": "Siyahıya bax →"},
+    "en": {"nav": "100 largest taxpayers", "kicker": "Official list", "h1": "Azerbaijan's 100 largest taxpayers, 2025",
+           "title": "Azerbaijan's 100 largest taxpayers (2025): the official list · CenPo",
+           "desc": "The State Tax Service's 2025 list: rank and tax receipts of 100 taxpayers, {total} million AZN in all; the share of SOCAR units, representations of foreign companies and banks.",
+           "lede": "This is the State Tax Service's own list: the 100 taxpayers that paid the most tax in 2025 and agreed to its disclosure (budget organisations excluded). The list gives only rank, name and amount. It has no tax number, address, district or branch of activity, so we do not put these companies on the map and do not say what they do.",
+           "cards": [("100 taxpayers in all", "2025, tax receipts"), ("1st place", "{p} of the total"), ("Top 10 taxpayers", "{p} of the total"), ("100th place", "the smallest amount on the list")],
+           "groups_h": "Groups by what the name says", "gth": ["Group", "Taxpayers", "Receipts, million AZN", "Share"],
+           "groups": {"socar": "SOCAR and its units", "foreign": "Representation or branch of a foreign company", "bank": "Banks",
+                      "public": "Public legal entities", "other": "Other (companies, associations, etc.)"},
+           "list_h": "All 100 taxpayers", "th": ["Rank", "Taxpayer (name as in the official list)", "Group", "Receipts, million AZN", "Share"],
+           "read": "The list was read from the official document on {d}.", "method_h": "Rules",
+           "method": ["Source: {file} (State Tax Service under the Ministry of Economy). The figures are copied unchanged; the total of 7,895.7 million AZN was checked against the document itself. Names are as in the document, except six spaces that the text layer lost and we restored.",
+                      "The list holds only taxpayers that agreed to disclosure, and budget organisations are left out. So it is not 'the largest of all': a company that is not on it may be larger than one that is.",
+                      "The group is CenPo's reading: SOCAR if the name has SOCAR, 'Dövlət Neft Şirkəti' or 'AR DNŞ'; foreign company if it says 'nümayəndəliyi' (representation) or 'filialı' (branch); bank if it has 'bank' (a non-bank credit organisation does not count); public if it says 'publik hüquqi şəxs' (public legal entity); the rest are other. A row falls into the first group that fits, so every row is in exactly one.",
+                      "No commentary and no forecasts. The same data as an open file: {json}."],
+           "teaser": "The 100 largest taxpayers of 2025: rank, name and amount, from the State Tax Service's official list.", "open": "See the list →"},
+    "tr": {"nav": "En büyük 100 vergi mükellefi", "kicker": "Resmî liste", "h1": "Azerbaycan'ın en büyük 100 vergi mükellefi, 2025",
+           "title": "Azerbaycan'ın en büyük 100 vergi mükellefi (2025): resmî liste · CenPo",
+           "desc": "Devlet Vergi Hizmeti'nin 2025 listesi: 100 mükellefin sırası ve vergi tahsilatı, toplam {total} milyon manat; SOCAR birimleri, yabancı şirket temsilcilikleri ve bankaların payı.",
+           "lede": "Bu, Devlet Vergi Hizmeti'nin kendi listesidir: 2025'te en çok vergi ödeyen ve bilgilerinin açıklanmasına razı olan 100 mükellef (bütçe kuruluşları hariç). Listede yalnızca sıra, ad ve tutar vardır. Vergi numarası, adres, rayon ve faaliyet alanı verilmez; bu yüzden bu şirketleri haritada göstermiyor ve ne iş yaptıklarını yazmıyoruz.",
+           "cards": [("100 mükellef toplamı", "2025, vergi tahsilatı"), ("1. sıra", "toplamın {p}'i"), ("İlk 10 mükellef", "toplamın {p}'i"), ("100. sıra", "listedeki en küçük tutar")],
+           "groups_h": "Addaki ifadeye göre gruplar", "gth": ["Grup", "Mükellef sayısı", "Tahsilat, milyon manat", "Pay"],
+           "groups": {"socar": "SOCAR ve birimleri", "foreign": "Yabancı şirketin temsilciliği veya şubesi", "bank": "Bankalar",
+                      "public": "Kamu tüzel kişileri", "other": "Diğer (şirketler, birlikler vb.)"},
+           "list_h": "100 mükellefin tamamı", "th": ["Sıra", "Mükellef (resmî listedeki ad)", "Grup", "Tahsilat, milyon manat", "Pay"],
+           "read": "Liste {d} tarihinde resmî belgeden okundu.", "method_h": "Kurallar",
+           "method": ["Kaynak: {file} (Ekonomi Bakanlığı'na bağlı Devlet Vergi Hizmeti). Rakamlar değiştirilmeden alındı; toplam 7.895,7 milyon manat belgenin kendisiyle kontrol edildi. Adlar belgedeki gibidir; yalnızca metin katmanında kaybolan altı boşluk geri konuldu.",
+                      "Listede yalnızca bilgilerinin açıklanmasına razı olan mükellefler var, bütçe kuruluşları çıkarıldı. Bu yüzden 'hepsinin en büyükleri' değildir: listede olmayan bir şirket listedekinden büyük olabilir.",
+                      "Grup CenPo'nun okumasıdır: adda SOCAR, 'Dövlət Neft Şirkəti' veya 'AR DNŞ' varsa SOCAR; 'nümayəndəliyi' (temsilcilik) veya 'filialı' (şube) varsa yabancı şirket; 'bank' varsa banka (banka olmayan kredi kuruluşu sayılmaz); 'publik hüquqi şəxs' (kamu tüzel kişisi) varsa kamu; kalanı diğer. Satır uyan ilk gruba düşer, yani her satır tek grupta yer alır.",
+                      "Yorum ve tahmin yoktur. Aynı veri açık dosya olarak: {json}."],
+           "teaser": "2025'in en büyük 100 vergi mükellefi: Devlet Vergi Hizmeti'nin resmî listesinden sıra, ad ve tutar.", "open": "Listeye bak →"},
+    "zh": {"nav": "100 大纳税人", "kicker": "官方名单", "h1": "阿塞拜疆 100 大纳税人（2025 年）",
+           "title": "阿塞拜疆 100 大纳税人（2025）：官方名单 · CenPo",
+           "desc": "国家税务局 2025 年名单：100 名纳税人的排名和税款入库额，合计 {total} 百万马纳特；SOCAR 下属单位、外国公司代表处和银行所占份额。",
+           "lede": "这是国家税务局自己公布的名单：2025 年纳税最多且同意公开信息的 100 名纳税人（不含预算机构）。名单只有排名、名称和金额，没有纳税人识别号、地址、地区和经营领域；因此我们不把这些公司标在地图上，也不写它们做什么。",
+           "cards": [("100 名纳税人合计", "2025 年，税款入库"), ("第 1 名", "占总额的{p}"), ("前 10 名纳税人", "占总额的{p}"), ("第 100 名", "名单中的最小金额")],
+           "groups_h": "按名称中的字样分组", "gth": ["分组", "纳税人数", "入库额（百万马纳特）", "占比"],
+           "groups": {"socar": "SOCAR 及其下属单位", "foreign": "外国公司的代表处或分公司", "bank": "银行",
+                      "public": "公法人", "other": "其他（公司、联合体等）"},
+           "list_h": "全部 100 名纳税人", "th": ["排名", "纳税人（官方名单中的名称）", "分组", "入库额（百万马纳特）", "占比"],
+           "read": "名单于{d}从官方文件读取。", "method_h": "规则",
+           "method": ["来源：{file}（经济部下属国家税务局）。数字原样录入，合计 7 895.7 百万马纳特已对照文件本身核实。名称与文件一致，仅恢复了文本层丢失的六处空格。",
+                      "名单只含同意公开的纳税人，预算机构不在其中。因此它不是“所有纳税人中最大的”：不在名单上的公司可能比名单上的更大。",
+                      "分组是 CenPo 的判断：名称含 SOCAR、“Dövlət Neft Şirkəti”或“AR DNŞ”的归 SOCAR；含“nümayəndəliyi”（代表处）或“filialı”（分公司）的归外国公司；含“bank”的归银行（非银行信贷机构不算）；含“publik hüquqi şəxs”（公法人）的归公法人；其余归其他。每一行归入第一个符合的分组，因此只在一个分组中。",
+                      "不加评论，不作预测。同样的数据以开放文件提供：{json}。"],
+           "teaser": "2025 年 100 大纳税人：来自国家税务局官方名单的排名、名称和金额。", "open": "查看名单 →"},
+    "ru": {"nav": "100 крупнейших налогоплательщиков", "kicker": "Официальный список", "h1": "100 крупнейших налогоплательщиков Азербайджана, 2025",
+           "title": "100 крупнейших налогоплательщиков Азербайджана (2025): официальный список · CenPo",
+           "desc": "Список Государственной налоговой службы за 2025 год: место и поступления налогов от 100 налогоплательщиков, всего {total} млн манатов; доля подразделений SOCAR, представительств иностранных компаний и банков.",
+           "lede": "Это собственный список Государственной налоговой службы: 100 налогоплательщиков, заплативших больше всех налогов в 2025 году и согласившихся на раскрытие сведений (бюджетные организации исключены). В списке только место, название и сумма. Нет ИНН, адреса, района и вида деятельности, поэтому мы не наносим эти компании на карту и не пишем, чем они занимаются.",
+           "cards": [("Всего 100 плательщиков", "2025, поступления налогов"), ("1-е место", "{p} от общей суммы"), ("Первые 10 плательщиков", "{p} от общей суммы"), ("100-е место", "наименьшая сумма в списке")],
+           "groups_h": "Группы по тому, что написано в названии", "gth": ["Группа", "Плательщиков", "Поступления, млн манатов", "Доля"],
+           "groups": {"socar": "SOCAR и её подразделения", "foreign": "Представительство или филиал иностранной компании", "bank": "Банки",
+                      "public": "Публичные юридические лица", "other": "Прочие (общества, объединения и др.)"},
+           "list_h": "Все 100 плательщиков", "th": ["Место", "Налогоплательщик (название по официальному списку)", "Группа", "Поступления, млн манатов", "Доля"],
+           "read": "Список прочитан из официального документа {d}.", "method_h": "Правила",
+           "method": ["Источник: {file} (Государственная налоговая служба при Министерстве экономики). Цифры взяты без изменений; итог 7 895,7 млн манатов проверен по самому документу. Названия как в документе, восстановлены только шесть пробелов, потерянных в текстовом слое.",
+                      "В списке только плательщики, согласившиеся на раскрытие, бюджетные организации исключены. Поэтому это не «крупнейшие из всех»: компания, которой нет в списке, может быть крупнее той, что в нём есть.",
+                      "Группа — это прочтение CenPo: SOCAR, если в названии есть SOCAR, «Dövlət Neft Şirkəti» или «AR DNŞ»; иностранная компания, если сказано «nümayəndəliyi» (представительство) или «filialı» (филиал); банк, если есть «bank» (небанковская кредитная организация не считается); публичное, если сказано «publik hüquqi şəxs» (публичное юридическое лицо); остальное — прочие. Строка попадает в первую подходящую группу, поэтому каждая строка только в одной.",
+                      "Без комментариев и прогнозов. Те же данные как открытый файл: {json}."],
+           "teaser": "100 крупнейших налогоплательщиков 2025 года: место, название и сумма из официального списка налоговой службы.", "open": "Смотреть список →"},
+}
+
+
+def tax_teaser(lang):
+    t = TAXT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["taxpayers"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["taxpayers"]}">{t["open"]}</a></p></section>'
+
+
+def tax_page(lang):
+    t = TAXT[lang]
+    u = TAX_UNIT[lang]
+    alts = {l: PATHS[l]["taxpayers"] for l in LANGS}
+    total = TAX["total_million_azn"]
+    share = lambda v: rate(v / total * 100, lang)  # noqa: E731
+    vals = [num(total, lang, 1), num(TAX["first_million_azn"], lang, 1), num(TAX["top10_million_azn"], lang, 1), num(TAX["last_million_azn"], lang, 1)]
+    dets = [t["cards"][0][1], t["cards"][1][1].format(p=rate(TAX["first_share_pct"], lang)),
+            t["cards"][2][1].format(p=rate(TAX["top10_share_pct"], lang)), t["cards"][3][1]]
+    cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}, {esc(u)}</div><div class="v">{v}</div><div class="d">{esc(d)}</div></div>'
+                    for c, v, d in zip(t["cards"], vals, dets))
+    gth = "".join(f'<th{" class=\"n\"" if i else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["gth"]))
+    grows = "".join(
+        f'<tr><td>{esc(t["groups"][g])}</td><td class="n">{TAX["groups"][g]["count"]}</td>'
+        f'<td class="n">{num(TAX["groups"][g]["million_azn"], lang, 1)}</td><td class="n">{rate(TAX["groups"][g]["share_pct"], lang)}</td></tr>'
+        for g in _taxpayers.GROUPS)
+    th = "".join(f'<th{" class=\"n\"" if i in (0, 3, 4) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"]))
+    rows = "".join(
+        f'<tr><td class="n">{r["rank"]}</td><td>{esc(r["name"])}</td><td>{esc(t["groups"][r["group"]])}</td>'
+        f'<td class="n">{num(r["million_azn"], lang, 1)}</td><td class="n">{share(r["million_azn"])}</td></tr>' for r in TAX["rows"])
+    link = f'<a href="{_taxpayers.FILE}" rel="noopener">taxes.gov.az</a>'
+    js = '<a href="/data/top-taxpayers.json"><code>/data/top-taxpayers.json</code></a>'
+    method = "".join(f"<li>{esc(m).format(file=link, json=js)}</li>" for m in t["method"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'])}</p><p class="dim">{tag("official", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(TAX['read_on'].split('-'))), lang)))}</p></header>
+<div class="cards cards4">{cards}</div>
+<section><h2>{esc(t['groups_h'])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{gth}</tr></thead><tbody>{grows}</tbody></table></div></section>
+<section><h2>{esc(t['list_h'])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></section>
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
+    desc = t["desc"].format(total=num(total, lang, 1))
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": desc, "url": url,
+              "inLanguage": HREFLANG[lang], "isAccessibleForFree": True, "isBasedOn": _taxpayers.FILE,
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": TAX["read_on"],
+              "temporalCoverage": str(TAX["year"]), "spatialCoverage": "Azerbaijan",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/top-taxpayers.json"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], desc, body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_tax_json():
+    (DATA / "top-taxpayers.json").write_text(json.dumps(TAX, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 CSV_COLS = ["code", "name_az", "name_en", "kind", "region_code", "region_az", "region_en", "population_2026", "population_2019",
@@ -3378,6 +3531,8 @@ def write_llms(fact_items):
         "/zh/earthquakes/, /ru/earthquakes/",
         f"- [Infrastructure and investment]({SITE}/en/investment/): rail and metro annual totals, Karabakh reconstruction funding, foreign investment, "
         "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
+        f"- [100 largest taxpayers]({SITE}/en/taxpayers/): the State Tax Service's 2025 list (rank, name, receipts in million AZN, total {TAX['total_million_azn']:,.1f}), grouped by words in the name; "
+        "no address or district exists in the source, so nothing is mapped; also /az/vergi-odeyicileri/, /tr/vergi-mukellefleri/, /zh/taxpayers/, /ru/taxpayers/; data: /data/top-taxpayers.json",
         f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
         "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
         f"- [Key laws and documents]({SITE}/en/laws/): register of 23 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
@@ -3430,6 +3585,7 @@ def main():
             quakes_page(lang)
         ai_page(lang)
         invest_page(lang)
+        tax_page(lang)
         if lay_ready():
             layers_page(lang)
         laws_page(lang)
@@ -3441,6 +3597,7 @@ def main():
     write_openapi()
     write_catalog()
     write_invest_json()
+    write_tax_json()
     (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
