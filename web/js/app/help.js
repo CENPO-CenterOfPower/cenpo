@@ -11,7 +11,6 @@ const ROWS = [
     [["Təkər", "+", "–"], "Yaxınlaşdır və uzaqlaşdır"],
     [["İki klik"], "Nöqtəyə yaxınlaşdır"],
     [["İki barmaq"], "Sıxaraq böyüt, sürüşdür (toxunma)"],
-    [["Kiçik xəritə"], "Klikləyərək keç"],
   ]],
   ["Kəşf", [
     [["Şəhərə klik"], "Şəhərin panelini aç"],

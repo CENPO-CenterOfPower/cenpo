@@ -10,7 +10,6 @@ import { openStatePanel } from "./ui/statePanel.js";
 import { installSheetSwipe } from "./ui/infoPanel.js";
 import { initPedia } from "./ui/pedia.js";
 import { initYieldReports } from "./ui/yieldReport.js";
-import { Minimap } from "./ui/minimap.js";
 import { icon } from "./ui/icon.js";
 import { initSearch } from "./app/search.js";
 import { createEmitter, createHashState, createModes, createUi, createMapToggles } from "./app/api.js";
@@ -125,12 +124,6 @@ async function main() {
   let lastUrlCamSig = "";
   const perf = { static: [], frame: [], warm: [] }; // ms per static render / frame / idle warm-up strip
 
-  const minimap = new Minimap(document.getElementById("minimap"), w, cam, (x, y) => {
-    userMoved = true;
-    cam.centerOn(x, y);
-    requestDraw();
-    url.schedule();
-  });
   const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states });
   const help = initHelp();
 
@@ -281,7 +274,6 @@ async function main() {
     hits = drawBanners(ctx, cam, w, state, nation.yields, nation);
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    minimap.draw();
     record(perf.frame, performance.now() - t0);
   }
 
@@ -531,20 +523,12 @@ async function main() {
     onBand: (band) => setBand(band),
   });
 
-  let minimapQueued = false;
-  const rebuildMinimap = () => {
-    if (minimapQueued) return;
-    minimapQueued = true;
-    requestAnimationFrame(() => { minimapQueued = false; minimap.rebuild(); });
-  };
-
   function setLens(lens) {
     const changed = lens !== state.lens;
     state.lens = lens;
     state.band = null;
     applyLens(w, lens, null);
     dock.render(lens, null);
-    rebuildMinimap();
     describeCanvas();
     requestDraw();
     url.schedule();
@@ -555,7 +539,6 @@ async function main() {
     if (!state.lens) return;
     state.band = band;
     applyLens(w, state.lens, band);
-    rebuildMinimap();
     requestDraw(); // the cache key includes the band, so the static layer re-renders
   }
 
@@ -916,7 +899,7 @@ async function main() {
   document.getElementById("btn-help").onclick = () => help.toggle();
   document.getElementById("btn-pedia").onclick = () => pedia.open();
 
-  // --- resources toggle + minimap toggle -------------------------------------------------------------------------
+  // --- resources toggle -------------------------------------------------------------------------
   const resBtn = document.getElementById("btn-res");
   if (resBtn) {
     resBtn.hidden = !w.resources;
@@ -932,18 +915,6 @@ async function main() {
     };
     sync();
   }
-  const mmBtn = document.getElementById("btn-minimap");
-  if (mmBtn) {
-    mmBtn.innerHTML = icon("terrain", "🗺️", { size: 18 });
-    mmBtn.onclick = () => {
-      const on = !document.body.classList.contains("minimap-on");
-      document.body.classList.toggle("minimap-on", on);
-      mmBtn.setAttribute("aria-pressed", String(on));
-      mmBtn.setAttribute("aria-label", on ? t("Kiçik xəritəni gizlət") : t("Kiçik xəritəni göstər"));
-      minimap.draw();
-    };
-  }
-
   // Map layer switches (app.ui.addMapToggle), in a menu next to the Resources toggle; kept in the hash (layers=).
   const mapToggles = createMapToggles({
     dock: document.getElementById("lens-dock"), after: resBtn, area: document.getElementById("lens-area"),
@@ -1345,7 +1316,7 @@ async function main() {
     ui,
     panels: { city: openCityPanel, state: openStatePanel, close: closeCityPanel, element: panelEl },
     // the built-in modules, for poking at things from the console
-    search, share, help, lensDock: dock, reports, pedia, minimap, shareInfo, url, perf,
+    search, share, help, lensDock: dock, reports, pedia, shareInfo, url, perf,
     stats() {
       const avg = (a) => (a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0);
       return { staticAvg: avg(perf.static), staticLast: perf.static.at(-1), frameAvg: avg(perf.frame), frameLast: perf.frame.at(-1) };
