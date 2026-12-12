@@ -21,6 +21,8 @@ export const HTML_LANG = { az: "az", en: "en", tr: "tr", zh: "zh-Hans", ru: "ru"
 /** Index of the static pages (cities and districts) in each language. */
 export const PAGES_INDEX = { az: "/az/", en: "/en/", tr: "/tr/", zh: "/zh/", ru: "/ru/" };
 export const PAGES_LAYERS = { az: "/az/senaye-ve-tehsil/", en: "/en/industry-and-education/", tr: "/tr/sanayi-ve-egitim/", zh: "/zh/industry-and-education/", ru: "/ru/industry-and-education/" };
+/** The membership page the map's "join" board links to. */
+export const PAGES_JOIN = { az: "/az/qosul/", en: "/en/join/", tr: "/tr/katil/", zh: "/zh/join/", ru: "/ru/join/" };
 const KEY = "cenpo.lang";
 const AUTO = "cenpo.lang.auto";
 /** First-visit language by country (ISO 3166-1). Ukraine, Georgia, Moldova and the Baltics left the CIS or do not want Russian by default: English. */
