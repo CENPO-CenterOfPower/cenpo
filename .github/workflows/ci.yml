@@ -17,5 +17,10 @@ jobs:
       - run: pip install pytest
       - name: Data tests
         run: python3 -I -m pytest -q pipeline/tests/test_data.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Claim checker tests
+        run: python3 -I -m pytest -q pipeline/tests/test_factcheck.py
       - name: Offline source check
         run: python3 -I pipeline/check_sources.py

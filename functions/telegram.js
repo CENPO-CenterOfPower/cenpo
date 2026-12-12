@@ -5,6 +5,7 @@
 // Without it the endpoint answers 503 and does nothing.
 
 import { load, find, IND, enFull, unitPage, regionPage, fold } from "./mcp.js";
+import { checkClaim } from "./factcheck.js";
 
 const SITE = "https://cenpo.com";
 
@@ -51,6 +52,7 @@ const HELP = [
   "/muessise: mikro, kiçik və orta müəssisələr (say, mülkiyyət, iqtisadiyyatda payı); rayon üzrə: <code>/reytinq müəssisə</code>",
   "/qiymet: istehlak qiymətləri (inflyasiya), ölkə üzrə; şəhər və rayon üzrə: <code>/reytinq inflyasiya</code>",
   "/ai: süni intellekt üzrə rəsmi çərçivə və beynəlxalq indeks",
+  "/yoxla: bir rəqəmli iddianı rəsmi rəqəmlə müqayisə edir, məsələn: <code>/yoxla Şəkidə orta aylıq əmək haqqı 900 manatdır</code> (hökm vermir, yalnız rəqəmləri və fərqi göstərir)",
   "",
   "Məsələn: <code>/reytinq işsizlik 5 aşağı</code>",
   "Sayt və xəritə: " + SITE,
@@ -374,6 +376,48 @@ const AI_TEXT = [
   "CenPo burada rəsmi sənədləri və indeksi mənbəsi ilə göstərir; qiymətləndirmə vermir.",
 ].join("\n");
 
+// /yoxla: one claim with one number. Shows the official figure and the difference; never says true or false.
+const pctText = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(1).replace(".", ",")} %`;
+function claimValue(key, v) {
+  if (key === "unemployment" || key === "change") return `${v.toFixed(1).replace(".", ",")} %`;
+  if (key === "income_total" || key === "retail_trade_total" || key === "investment_total") return `${group(String(Math.round(v)))} AZN`;
+  return `${num(key, v)} ${LABEL[key][1]}`;
+}
+function factAnswer(d, text) {
+  if (!text) return "Bir rəqəmli iddia yazın, məsələn: <code>/yoxla Şəkidə orta aylıq əmək haqqı 900 manatdır</code>";
+  const r = checkClaim(d, text, { find, fold, IND, WORDS });
+  const q = `“${esc(r.claim || text)}”`;
+  const ONE = "Yalnız <b>bir yer, bir göstərici və bir rəqəm</b> olan iddianı yoxlaya bilirəm. Məsələn: <code>/yoxla Gəncənin əhalisi 335 min nəfərdir</code>";
+  if (r.status === "no_number") return `${q}: iddiada rəqəm tapılmadı. ${ONE}`;
+  if (r.status === "many_numbers") return `${q}: iddiada bir neçə rəqəm var. ${ONE}`;
+  if (r.status === "comparison") return `${q}: iki yerin müqayisəsini yoxlamıram. Hər yer üçün ayrıca iddia yazın və ya <code>/reytinq</code> işlədin.`;
+  if (r.status === "no_place") return `${q}: şəhər və ya rayon tapılmadı. ${ONE}`;
+  if (r.status === "no_indicator") return `${q}: ${esc(r.place)} üçün göstərici tanınmadı (əhali, sahə, sıxlıq, əmək haqqı, işsizlik, gəlir, ticarət, investisiya). /gostericiler yazın.`;
+  const UNIT_AZ = { people: "nəfər", money: "manat", percent: "faiz", area: "km²", density: "nəfər/km²", length: "metr" };
+  if (r.status === "unit_mismatch") return `${q}: iddiadakı vahid (${UNIT_AZ[r.claim_unit] || r.claim_unit}) bu göstəricinin vahidinə (${UNIT_AZ[r.indicator_unit] || r.indicator_unit}) uyğun gəlmir, müqayisə etmirəm.`;
+  if (r.status === "year_unavailable") {
+    const a = r.available;
+    const have = a.length > 2 && a.every((y, i) => i === 0 || y === a[i - 1] + 1) ? `${a[0]}–${a[a.length - 1]}` : a.join(", ");
+    return `${q}: ${esc(r.place)} üçün ${r.year} ilinin rəqəmi CenPo-da yoxdur. Olan illər: ${have}.`;
+  }
+  if (r.status === "no_value") return `${q}: ${esc(r.place)} üçün bu göstəricinin rəsmi rəqəmi yoxdur (CenPo-da bu rəqəm hesablanmır və ya DSK vermir).`;
+  if (r.status !== "ok") return ONE;
+  const base = LABEL[r.indicator][0].replace(/\s*\([^)]*\)/, "");
+  const yr = r.year ? `, ${r.year}` : "";
+  const out = [`<b>İddia:</b> ${esc(r.place)}, ${base}: <b>${claimValue(r.indicator, r.claimed)}</b>`,
+    `<b>Rəsmi rəqəm:</b> <b>${claimValue(r.indicator, r.official)}</b> (${r.tag === "estimate" ? "təxmini, CenPo hesablaması" : "DSK"}${yr})`];
+  if (r.in_percentage_points) {
+    const pp = Math.round(r.difference * 10) / 10;
+    out.push(pp === 0 ? "Fərq yoxdur." : `Fərq: iddia rəsmi rəqəmdən <b>${pp > 0 ? "+" : "−"}${Math.abs(pp).toFixed(1).replace(".", ",")} faiz bəndi</b> ${pp > 0 ? "yüksəkdir" : "aşağıdır"}.`);
+  } else if (Math.abs(r.difference_pct) < 0.0005) out.push("Fərq yoxdur.");
+  else out.push(`Fərq: iddia rəsmi rəqəmdən <b>${pctText(r.difference_pct)}</b> ${r.difference_pct > 0 ? "yüksəkdir" : "aşağıdır"}.`);
+  if (r.close) out.push("İddia “təxminən” deyir və fərq 5 %-dən azdır: rəqəm rəsmi rəqəmə yaxındır.");
+  for (const n of r.obj.notes || []) out.push(`Qeyd: ${esc(n)}`);
+  if ((r.obj.econ || {}).scope === "nmr") out.push("Qeyd: iqtisadi rəqəmlər Naxçıvan MR üzrə cəmidir, DSK onları rayonlara bölmür.");
+  out.push("", "Bu, hökm deyil: yalnız iki rəqəmin müqayisəsidir.", r.kind === "unit" ? unitPage(r.obj, "az") : regionPage(r.obj, "az"), FOOT);
+  return out.join("\n");
+}
+
 function indicators() {
   return ["<b>Reytinq göstəriciləri</b> (<code>/reytinq əmək haqqı</code>):", ...Object.keys(WORDS).map((k) => `${LABEL[k][0]}: <code>${WORDS[k][0]}</code>`), "Qiymət artımı (2025): <code>inflyasiya</code>", "Mikro, kiçik və orta müəssisələr (2024): <code>müəssisə</code> (1000 nəfərə: <code>müəssisə 1000</code>)"].join("\n");
 }
@@ -395,6 +439,7 @@ export async function answer(ctx, text) {
   if (cmd === "muessise" || cmd === "sahibkarliq") return msmeAnswer(ctx);
   if (cmd === "ai" || cmd === "si") return AI_TEXT;
   const d = await load(ctx);
+  if (cmd === "yoxla" || cmd === "check") return factAnswer(d, rest);
   if (cmd === "reytinq" || cmd === "rank") {
     const a = rest.split(/\s+/).filter(Boolean);
     if (/muessise|sahibkar|kos\b/.test(fold(a.filter((x) => !/^\d+$/.test(x)).join(" ")))) return msmeRank(ctx, d, a);
@@ -417,3 +462,6 @@ export async function onRequest(ctx) {
   try { text = await answer(ctx, msg.text); } catch { text = "Data hazırda oxuna bilmir. Bir az sonra yenidən yoxlayın."; }
   return new Response(JSON.stringify(reply(msg.chat.id, text)), { status: 200, headers: { "Content-Type": "application/json" } });
 }
+
+// Shared with pipeline/tests/factcheck_eval.mjs (named exports other than onRequest* are not routed by Pages).
+export { WORDS };
