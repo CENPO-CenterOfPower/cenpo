@@ -224,3 +224,15 @@ def test_azfakt_places_are_complete():
     for r in rows:
         assert r["name_az"] and r["name_en"] and r["name_ru"] and r["district_az"], r["object_id"]
         assert 38.0 < float(r["lat"]) < 42.0 and 44.0 < float(r["lon"]) < 51.0, r["object_id"]
+
+
+def test_archive_structure():
+    a = load("archive.json")
+    assert a["files"], "archive is empty"
+    for f in a["files"]:
+        assert (ROOT / "web" / f["path"].lstrip("/")).exists(), f["path"]
+        assert re.fullmatch(r"[0-9a-f]{64}", f["sha256"]), f["path"]
+        assert f["first_published"] <= f["last_changed"], f["path"]
+        assert f["versions"] >= len(f["history"]) >= 1, f["path"]
+        for h in f["history"]:
+            assert h["url"].startswith("https://github.com/CENPO-CenterOfPower/cenpo/commit/"), f["path"]

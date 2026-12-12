@@ -1,0 +1,890 @@
+{
+ "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
+ "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
+ "generated_from_commit": "b6980bc5",
+ "files": [
+  {
+   "path": "/data/banking.json",
+   "bytes": 7285,
+   "sha256": "4395a801456b5d09fa0f4f2b639b28d85daffd9550363de993935c36c4c76458",
+   "first_published": "2026-12-10",
+   "last_changed": "2026-12-10",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "commit": "c897a82b",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/c897a82b347b1282622f54cc987a2f5ff5793d5b",
+     "change": "Central Bank regional banking: credit and deposit portfolio, rates, POS and ATMs for 75 cities and districts; /bank command; national items",
+     "pr": 83
+    }
+   ]
+  },
+  {
+   "path": "/data/catalog.jsonld",
+   "bytes": 8938,
+   "sha256": "5d6e36d8327d1cea95ac5265edb6646893253a2152d203b03480bd156149667f",
+   "first_published": "2026-12-06",
+   "last_changed": "2026-12-08",
+   "versions": 5,
+   "history": [
+    {
+     "date": "2026-12-08",
+     "commit": "0fbf065e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/0fbf065ed8da675e6ef09864546ac181598f3cfb",
+     "change": "AZ-Fakt 1.0.1: fix Hugging Face viewer (configs, string answers) and link the HF dataset from llms.txt, AI page and catalog",
+     "pr": 48
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "793745be",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/793745beecbc0eb10ea5eea08a46e865ee87f732",
+     "change": "Laws register: 17 key laws and documents with links to official texts (5 languages, /data/laws.json, AI wiring, source check)",
+     "pr": 20
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "b0bbab19",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/b0bbab19faced8ff97f5daeadb90ee445234f8d5",
+     "change": "Industry and education map: 10 industrial parks and 42 civilian universities, two views, open data",
+     "pr": 19
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "be544a26",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/be544a26d53dcc2e9d5b6c190d6b138c578c0401",
+     "change": "Investment and infrastructure page (5 languages), open data /data/invest.json, AI file links",
+     "pr": 14
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "51d83c3f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/51d83c3fbe4d4df3805a1aecb8eddec9eed23159",
+     "change": "AI üçün infrastruktur: /ai/ səhifəsi, llms-full.txt, openapi.json, data kataloqu",
+     "pr": 12
+    }
+   ]
+  },
+  {
+   "path": "/data/cenpo-regions.csv",
+   "bytes": 6339,
+   "sha256": "3c6bd8aef401550d4a3b7ff2e24dabeb30c5a6ed0164ad9328394208c9ae8a6c",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-05",
+   "versions": 3,
+   "history": [
+    {
+     "date": "2026-12-05",
+     "commit": "f20aeeaa",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/f20aeeaaa8e76bdf0fd345da7b5a29384e4862a7",
+     "change": "Rus dili: beşinci dil",
+     "pr": 8
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "e4a44fe8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e4a44fe81ebabb085c0a97f5c9155d497cfd6c57",
+     "change": "Dörd dil: azərbaycan, ingilis, türk və çin",
+     "pr": 6
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "d63d1c77",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/d63d1c77d83c6a6961505b5b2adcd846d42e44c5",
+     "change": "Pages for search engines and AI, share images, open data, MCP server"
+    }
+   ]
+  },
+  {
+   "path": "/data/cenpo-units.csv",
+   "bytes": 30978,
+   "sha256": "b280f8963b8b3480a4a100869c6f6948cd24000d79ec78bf7593a54f15ac1a7b",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-05",
+   "versions": 3,
+   "history": [
+    {
+     "date": "2026-12-05",
+     "commit": "f20aeeaa",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/f20aeeaaa8e76bdf0fd345da7b5a29384e4862a7",
+     "change": "Rus dili: beşinci dil",
+     "pr": 8
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "e4a44fe8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e4a44fe81ebabb085c0a97f5c9155d497cfd6c57",
+     "change": "Dörd dil: azərbaycan, ingilis, türk və çin",
+     "pr": 6
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "d63d1c77",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/d63d1c77d83c6a6961505b5b2adcd846d42e44c5",
+     "change": "Pages for search engines and AI, share images, open data, MCP server"
+    }
+   ]
+  },
+  {
+   "path": "/data/cities.json",
+   "bytes": 5816,
+   "sha256": "660baca433891a9dd246dc8bc9d168fa0e042575814ac7eec88e1ff93e0484a7",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-04",
+   "versions": 2,
+   "history": [
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/education.json",
+   "bytes": 8929,
+   "sha256": "91af0a66526e63720f3b26b148980b86be4a525141e93c1414f0cd65984312d5",
+   "first_published": "2026-12-06",
+   "last_changed": "2026-12-06",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "b0bbab19",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/b0bbab19faced8ff97f5daeadb90ee445234f8d5",
+     "change": "Industry and education map: 10 industrial parks and 42 civilian universities, two views, open data",
+     "pr": 19
+    }
+   ]
+  },
+  {
+   "path": "/data/i18n/en.json",
+   "bytes": 35364,
+   "sha256": "4ff7a269e87db516e53010167cf323840cb7c9520018165d29af0abaf134fc83",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-06",
+   "versions": 5,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "e4a44fe8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e4a44fe81ebabb085c0a97f5c9155d497cfd6c57",
+     "change": "Dörd dil: azərbaycan, ingilis, türk və çin",
+     "pr": 6
+    }
+   ]
+  },
+  {
+   "path": "/data/i18n/ru.json",
+   "bytes": 58664,
+   "sha256": "f6302b2b58e94918a8f73aee468df5411fb6cedfc5dd719cef148cdc125e45bb",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-06",
+   "versions": 5,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "f20aeeaa",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/f20aeeaaa8e76bdf0fd345da7b5a29384e4862a7",
+     "change": "Rus dili: beşinci dil",
+     "pr": 8
+    }
+   ]
+  },
+  {
+   "path": "/data/i18n/tr.json",
+   "bytes": 36940,
+   "sha256": "20e65d3bdddac10908a0c4e9b53c5db8a341f7c35497bbe19773da1a8de9f818",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-06",
+   "versions": 5,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "e4a44fe8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e4a44fe81ebabb085c0a97f5c9155d497cfd6c57",
+     "change": "Dörd dil: azərbaycan, ingilis, türk və çin",
+     "pr": 6
+    }
+   ]
+  },
+  {
+   "path": "/data/i18n/zh.json",
+   "bytes": 32643,
+   "sha256": "f0d22e4106e6933c43f853bc4d93b024ff2db9c3497d415f3a74581093ec8977",
+   "first_published": "2026-12-05",
+   "last_changed": "2026-12-06",
+   "versions": 5,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-05",
+     "commit": "e4a44fe8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e4a44fe81ebabb085c0a97f5c9155d497cfd6c57",
+     "change": "Dörd dil: azərbaycan, ingilis, türk və çin",
+     "pr": 6
+    }
+   ]
+  },
+  {
+   "path": "/data/industry.json",
+   "bytes": 3625,
+   "sha256": "0d312df05e1eff251eaffcc2237ce3c627ccf4f33c3b1330e73be3a4dc2e424c",
+   "first_published": "2026-12-06",
+   "last_changed": "2026-12-06",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "b0bbab19",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/b0bbab19faced8ff97f5daeadb90ee445234f8d5",
+     "change": "Industry and education map: 10 industrial parks and 42 civilian universities, two views, open data",
+     "pr": 19
+    }
+   ]
+  },
+  {
+   "path": "/data/invest.json",
+   "bytes": 32304,
+   "sha256": "d204fbfbdde011b3f0060f2db7243512efcd2ac3952d346528b31dc3d9a2f79d",
+   "first_published": "2026-12-06",
+   "last_changed": "2026-12-10",
+   "versions": 7,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "commit": "c897a82b",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/c897a82b347b1282622f54cc987a2f5ff5793d5b",
+     "change": "Central Bank regional banking: credit and deposit portfolio, rates, POS and ATMs for 75 cities and districts; /bank command; national items",
+     "pr": 83
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "e7a8dd15",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e7a8dd15e7536f4d5ef195c27ffb5ddbcd8c721b",
+     "change": "Customs Committee Jan-Oct 2026: non-oil exports (two definitions) on the site, /ticaret and MCP national group",
+     "pr": 82
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "f5a3b564",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/f5a3b564480b7ac039ee437573a1869accecef61",
+     "change": "Central Bank balance of payments 2025: direct investment inflow and current account on the site, /investisiya and MCP national group",
+     "pr": 81
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "3513cc66",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/3513cc66dc6d290d66d18137bd2db8dc30dd3898",
+     "change": "Enterprises: micro, small and medium enterprises by city and district (DSK), /muessise, national ownership and economy shares",
+     "pr": 79
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "4b33520e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/4b33520e4e2febe10b7d217d4ac3c08d6b1f0d0e",
+     "change": "Foreign trade: /ticaret bot command and three national-trade items on the investment page",
+     "pr": 76
+    },
+    {
+     "date": "2026-12-09",
+     "commit": "ab407ea6",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ab407ea6af0140c5309794c1911d9f9095ed8419",
+     "change": "Site: show national economy figures (GDP, industry, investment) on the investment page in 5 languages",
+     "pr": 74
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "be544a26",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/be544a26d53dcc2e9d5b6c190d6b138c578c0401",
+     "change": "Investment and infrastructure page (5 languages), open data /data/invest.json, AI file links",
+     "pr": 14
+    }
+   ]
+  },
+  {
+   "path": "/data/laws.json",
+   "bytes": 9469,
+   "sha256": "65d1ea319a19a42b66493228a0559d50e9ea84539a743da89a8230182f7e90d9",
+   "first_published": "2026-12-06",
+   "last_changed": "2026-12-06",
+   "versions": 4,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "c090e1ad",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/c090e1ad6274e6222bd3a0a58ba17fe48cdad1ca",
+     "change": "Laws register: Customs Code text (46957) and First Great Return State Programme (3587); 23 entries",
+     "pr": 23
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "74f58eea",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/74f58eea4ab7a62357a4fffc89d61b9f2fe7dcb7",
+     "change": "Laws register: Araz Valley decree (1453) and AI Strategy order (530) confirmed in force on e-qanun",
+     "pr": 22
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "a2ac8071",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a2ac80719fdbc123928a522c38f475210a34da40",
+     "change": "Laws register: add PPP, SEZ, Customs Code, copyright, industrial parks decree; confirm Investment Activity law on e-qanun (22 entries)",
+     "pr": 21
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "793745be",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/793745beecbc0eb10ea5eea08a46e865ee87f732",
+     "change": "Laws register: 17 key laws and documents with links to official texts (5 languages, /data/laws.json, AI wiring, source check)",
+     "pr": 20
+    }
+   ]
+  },
+  {
+   "path": "/data/lenses.json",
+   "bytes": 1284714,
+   "sha256": "40e8d1a6a0396f6010cee7126cc07f0d19de68c24e16d6391de28e5dd1deeb27",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-06",
+   "versions": 9,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "1fa721b6",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1fa721b6fbfb1e265f963c8da8224231372bce8e",
+     "change": "Time axis: year slider and play button for wage, unemployment and health lenses",
+     "pr": 33
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "ff6e6d1f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ff6e6d1fa480ede19dfba332a1fad7041a417e23",
+     "change": "Map: per-capita income, retail trade and investment layers"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "1b30f6b8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b30f6b8db0163421585fc0975e1f76f40242bb6",
+     "change": "Map: wage and unemployment layers from DSK open data"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/msme.json",
+   "bytes": 9156,
+   "sha256": "2d839085414bda728f0f4efbf6caa41fe66bafd0f7db8e7363f6d50e130276b8",
+   "first_published": "2026-12-10",
+   "last_changed": "2026-12-10",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "commit": "3513cc66",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/3513cc66dc6d290d66d18137bd2db8dc30dd3898",
+     "change": "Enterprises: micro, small and medium enterprises by city and district (DSK), /muessise, national ownership and economy shares",
+     "pr": 79
+    }
+   ]
+  },
+  {
+   "path": "/data/nation.json",
+   "bytes": 1519,
+   "sha256": "16f93efe3902da42b856c6808f0cb46f09e1cb6ff448b4fecd3cc09bb130c519",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-06",
+   "versions": 8,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "ff6e6d1f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ff6e6d1fa480ede19dfba332a1fad7041a417e23",
+     "change": "Map: per-capita income, retail trade and investment layers"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "1b30f6b8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b30f6b8db0163421585fc0975e1f76f40242bb6",
+     "change": "Map: wage and unemployment layers from DSK open data"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/national-economy.json",
+   "bytes": 6377,
+   "sha256": "0fdb46a7e6bb0c9727c1627baa7975542b4b0573a9401fd89062f124ae44faa6",
+   "first_published": "2026-12-09",
+   "last_changed": "2026-12-10",
+   "versions": 4,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "commit": "e7a8dd15",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e7a8dd15e7536f4d5ef195c27ffb5ddbcd8c721b",
+     "change": "Customs Committee Jan-Oct 2026: non-oil exports (two definitions) on the site, /ticaret and MCP national group",
+     "pr": 82
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "f5a3b564",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/f5a3b564480b7ac039ee437573a1869accecef61",
+     "change": "Central Bank balance of payments 2025: direct investment inflow and current account on the site, /investisiya and MCP national group",
+     "pr": 81
+    },
+    {
+     "date": "2026-12-10",
+     "commit": "4b33520e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/4b33520e4e2febe10b7d217d4ac3c08d6b1f0d0e",
+     "change": "Foreign trade: /ticaret bot command and three national-trade items on the investment page",
+     "pr": 76
+    },
+    {
+     "date": "2026-12-09",
+     "commit": "65fdb5a3",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/65fdb5a3cccd5811db1b7cf7eac8f267a5282917",
+     "change": "Telegram bot: /senaye and /iqtisadiyyat from DSK tables DT_BC_003, DT_BC_002, DT_BA_001",
+     "pr": 72
+    }
+   ]
+  },
+  {
+   "path": "/data/national-investment.json",
+   "bytes": 1490,
+   "sha256": "15a01bd9d698eb92a39664ec3944b649d8a3373762958617a73e9bf19f04e76d",
+   "first_published": "2026-12-09",
+   "last_changed": "2026-12-09",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-09",
+     "commit": "4a70ca5a",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/4a70ca5affe5effd3337994ffb66d4887577b4ea",
+     "change": "Telegram bot: /investisiya from DSK tables DT_BE_029 and DT_BE_028",
+     "pr": 71
+    }
+   ]
+  },
+  {
+   "path": "/data/prices.json",
+   "bytes": 5858,
+   "sha256": "acb60a7c90a39958f8cb39bab27fb8d403b0b8bcd1d08298731437f6a5ce4ccc",
+   "first_published": "2026-12-10",
+   "last_changed": "2026-12-10",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-10",
+     "commit": "e60d9417",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e60d94178d426da8868d463f2acbf88ac8751ba8",
+     "change": "Prices: consumer price index by city and district (DSK table 1.7) on unit pages, /qiymet, /reytinq inflyasiya, CPI line in /rayon",
+     "pr": 77
+    }
+   ]
+  },
+  {
+   "path": "/data/sources.json",
+   "bytes": 16697,
+   "sha256": "4f670f3ad2b6748f57515f379b7fe23d89495c2149f723e87c0e37202480f2a8",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-06",
+   "versions": 8,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "ff6e6d1f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ff6e6d1fa480ede19dfba332a1fad7041a417e23",
+     "change": "Map: per-capita income, retail trade and investment layers"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "1b30f6b8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b30f6b8db0163421585fc0975e1f76f40242bb6",
+     "change": "Map: wage and unemployment layers from DSK open data"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/states.json",
+   "bytes": 19290,
+   "sha256": "8eabc4675ed389c8179d9c5f5310e98adc3625ad8319f2bb99d6b0668f19d81b",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-06",
+   "versions": 8,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "ff6e6d1f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ff6e6d1fa480ede19dfba332a1fad7041a417e23",
+     "change": "Map: per-capita income, retail trade and investment layers"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "1b30f6b8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b30f6b8db0163421585fc0975e1f76f40242bb6",
+     "change": "Map: wage and unemployment layers from DSK open data"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/units.json",
+   "bytes": 96346,
+   "sha256": "5d7dd3889f97c150dea38388bf520635aee253625043cb631917d81b5fee8e0b",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-06",
+   "versions": 8,
+   "history": [
+    {
+     "date": "2026-12-06",
+     "commit": "60ea7129",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/60ea7129f7125573d19ce0e9a2de74e8c959d710",
+     "change": "Add culture lenses: public libraries, library holdings, club institutions (DSK DT_AE_045/046)",
+     "pr": 32
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "96fe83e2",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/96fe83e2be405dffcb2e45889b32ccc77f1c0896",
+     "change": "Add health lenses: doctors, nurses, hospital beds per 10,000 (DSK DT_AF_045)",
+     "pr": 30
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "57aa63dc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/57aa63dce28c1bd42851745e6bac63c6255b4688",
+     "change": "Map lenses: agricultural output per person and crop share (DSK yearbook table 2.2, 2024)",
+     "pr": 29
+    },
+    {
+     "date": "2026-12-06",
+     "commit": "2dd101b7",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2dd101b76024f0aa3082b4ff49a5759c04de0df6",
+     "change": "Map lenses: industrial output, industrial enterprises and school pupils per resident (DSK DT_BC_019, DT_BC_018, DT_AC_127)",
+     "pr": 28
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "ff6e6d1f",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/ff6e6d1fa480ede19dfba332a1fad7041a417e23",
+     "change": "Map: per-capita income, retail trade and investment layers"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "1b30f6b8",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b30f6b8db0163421585fc0975e1f76f40242bb6",
+     "change": "Map: wage and unemployment layers from DSK open data"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/world.json",
+   "bytes": 456674,
+   "sha256": "9072bcc46a57f573a74ee7d5282cfeeaa711f4e4079353fb0583cac8071e72f5",
+   "first_published": "2026-12-04",
+   "last_changed": "2026-12-04",
+   "versions": 2,
+   "history": [
+    {
+     "date": "2026-12-04",
+     "commit": "2040f781",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/2040f7818aed6b79f4498b58155aecabb2fb4d83",
+     "change": "Map: official district boundaries from the state mapping agency"
+    },
+    {
+     "date": "2026-12-04",
+     "commit": "a124c33e",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
+     "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  }
+ ]
+}
