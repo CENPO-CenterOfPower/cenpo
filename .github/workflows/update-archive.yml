@@ -1,0 +1,35 @@
+name: Update data archive
+# Rebuilds web/data/archive.json (pipeline/build_archive.py) after a data file changes on main.
+# The archive file is excluded from the trigger, so the commit this job makes does not start another run.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/data/**"
+      - "!web/data/archive.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build archive from the git history
+        run: python3 -I pipeline/build_archive.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- web/data/archive.json; then
+            echo "archive unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/archive.json
+          git commit -m "Update data archive (automatic)"
+          git push
