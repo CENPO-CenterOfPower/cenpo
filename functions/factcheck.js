@@ -3,6 +3,14 @@
 // returns the official value, its source and the difference. When any part cannot be matched, it says what is missing.
 // Shared by functions/telegram.js (/yoxla) and functions/mcp.js (check_claim). Named exports are not routed by Pages.
 
+// Azerbaijani words people type for each indicator (folded: no diacritics), mapped to IND keys.
+export const WORDS = {
+  population: ["ehali", "ehalinin sayi", "nefer"], area_km2: ["sahe", "erazi"], density: ["sixliq", "ehali sixligi"],
+  change: ["deyisim", "ehali deyisimi", "artim"], wage: ["emek haqqi", "emekhaqqi", "maas", "emek haqi"],
+  unemployment: ["issizlik", "issizlik seviyyesi"], income_total: ["gelir", "gelirler"], income_per_person: ["adambasina gelir", "gelir adambasina"],
+  retail_trade_total: ["ticaret", "perakende ticaret"], retail_trade_per_person: ["adambasina ticaret"],
+  investment_total: ["investisiya"], investment_per_person: ["adambasina investisiya"], elevation_mean: ["hundurluk", "relyef"],
+};
 const EN_WORDS = {
   population: ["population", "inhabitants", "residents"], area_km2: ["area", "square kilometres", "square kilometers"],
   density: ["population density", "density"], change: ["population change", "population growth"],

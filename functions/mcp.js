@@ -7,9 +7,11 @@
 //
 // Protocol: JSON-RPC 2.0 over HTTP POST; initialize, ping, tools/list, tools/call. GET returns 405 (no SSE stream).
 
+import { checkClaim, WORDS } from "./factcheck.js";
+
 const SITE = "https://cenpo.com";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.1.0" };
+const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.2.0" };
 const INSTRUCTIONS =
   "Official statistics of Azerbaijan's 75 cities and districts (rayonlar) and 14 economic regions from the State Statistical " +
   "Committee (DSK): population (1 Jan 2026, 2019 census), area, density, average monthly nominal wage and unemployment (2025), " +
@@ -205,6 +207,15 @@ const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "check_claim",
+    title: "Compare a claim with the official figure",
+    description: "Checks one claim that has one place, one indicator and one number (for example \"Average monthly wage in Shaki is 900 manat\", Azerbaijani or English) against the official DSK figure. " +
+      "Returns the matched place, indicator and year, the claimed and official values, the difference (percent, or percentage points for rates) and the source. It never says true or false: the difference is for the reader to judge. " +
+      "Refuses (status other than ok) when the claim has no number, several numbers, two places, no known indicator or year, or a unit that does not fit, and says why. Indicators: population, area, density, population change, wage, unemployment, income, retail trade, investment.",
+    inputSchema: { type: "object", properties: { claim: { type: "string", description: "One sentence with one place, one indicator and one number." } }, required: ["claim"] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
     name: "list_indicators",
     title: "Indicators, definitions and sources",
     description: "Definitions, units, official/estimate tags and source tables of every indicator, the national totals, and the data sources with licences.",
@@ -266,6 +277,30 @@ async function callTool(ctx, name, args = {}) {
     const g = args.group ? String(args.group) : null;
     if (g && !inv.groups.includes(g)) return toolError(`Unknown group. Use one of: ${inv.groups.join(", ")}.`);
     return result({ ...inv, items: g ? inv.items.filter((i) => i.group === g) : inv.items, page: `${SITE}/en/investment/` });
+  }
+  if (name === "check_claim") {
+    const text = String(args.claim || "").slice(0, 240).trim();
+    if (!text) return toolError("Give one sentence with one place, one indicator and one number, e.g. \"Average monthly wage in Shaki is 900 manat\".");
+    const r = checkClaim(d, text, { find, fold, IND, WORDS });
+    const WHY = {
+      no_number: "The claim has no number.", many_numbers: "The claim has several numbers; check one number at a time.", comparison: "The claim compares two places; check one place at a time (or use rank).",
+      no_place: "No city, district or economic region was found in the claim.", no_indicator: "The indicator was not recognised (population, area, density, population change, wage, unemployment, income, retail trade, investment).",
+      unit_mismatch: "The unit in the claim does not fit the indicator.", year_unavailable: "CenPo has no figure for that year.", no_value: "There is no official figure for this place and indicator.", empty: "The claim is empty.",
+    };
+    if (r.status !== "ok") return result({ status: r.status, claim: text, reason: WHY[r.status] || "Not checked.", ...(r.place ? { place: r.place } : {}), ...(r.available ? { years_available: r.available } : {}) });
+    const total = ["income_total", "retail_trade_total", "investment_total"].includes(r.indicator);
+    const unit = r.indicator === "unemployment" || r.indicator === "change" ? "%" : total ? "AZN" : IND[r.indicator].unit;
+    const round = (x) => Math.round(x * 1000) / 1000;
+    return result({
+      status: "ok", claim: text, verdict: "none: only the two numbers and their difference are given",
+      place: { code: r.obj.code || r.obj.fips, kind: r.kind === "unit" ? (r.obj.kind === "şəhər" ? "city" : "district") : "economic_region", name_en: r.kind === "unit" ? enFull(r.obj) : `${r.obj.name_en} economic region`, name_az: r.obj.full,
+        page: r.kind === "unit" ? unitPage(r.obj, "en") : regionPage(r.obj, "en") },
+      indicator: { key: r.indicator, label: IND[r.indicator].label, unit, tag: IND[r.indicator].tag, source: IND[r.indicator].source }, year: r.year,
+      claimed: round(r.claimed), official: round(r.official),
+      difference: round(r.difference), ...(r.in_percentage_points ? { difference_unit: "percentage points" } : { difference_pct: round(r.difference_pct * 100) }),
+      claim_says_approximately: r.approximate, close_within_5_percent: r.close,
+      notes: [...(r.obj.notes || []), ...((r.obj.econ || {}).scope === "nmr" ? ["Economic figures are for the Nakhchivan Autonomous Republic as a whole; DSK does not split them by district."] : [])],
+    });
   }
   if (name === "get_price_index") {
     const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/prices.json", ctx.request.url)));

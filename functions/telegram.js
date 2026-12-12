@@ -5,18 +5,11 @@
 // Without it the endpoint answers 503 and does nothing.
 
 import { load, find, IND, enFull, unitPage, regionPage, fold } from "./mcp.js";
-import { checkClaim } from "./factcheck.js";
+import { checkClaim, WORDS } from "./factcheck.js";
 
 const SITE = "https://cenpo.com";
 
-// Azerbaijani words people type for each indicator (folded: no diacritics), mapped to IND keys.
-const WORDS = {
-  population: ["ehali", "ehalinin sayi", "nefer"], area_km2: ["sahe", "erazi"], density: ["sixliq", "ehali sixligi"],
-  change: ["deyisim", "ehali deyisimi", "artim"], wage: ["emek haqqi", "emekhaqqi", "maas", "emek haqi"],
-  unemployment: ["issizlik", "issizlik seviyyesi"], income_total: ["gelir", "gelirler"], income_per_person: ["adambasina gelir", "gelir adambasina"],
-  retail_trade_total: ["ticaret", "perakende ticaret"], retail_trade_per_person: ["adambasina ticaret"],
-  investment_total: ["investisiya"], investment_per_person: ["adambasina investisiya"], elevation_mean: ["hundurluk", "relyef"],
-};
+// Azerbaijani words people type for each indicator: WORDS in functions/factcheck.js.
 const LABEL = {
   population: ["Əhali (01.01.2026)", "nəfər"], population_2019: ["Əhali (2019 siyahıyaalması)", "nəfər"], area_km2: ["Sahə", "km²"],
   density: ["Əhali sıxlığı", "nəfər/km²"], change: ["Əhali dəyişikliyi 2019→2026", "%"], wage: ["Orta aylıq əmək haqqı (2025)", "AZN"],
