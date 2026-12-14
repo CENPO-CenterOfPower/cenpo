@@ -11,13 +11,15 @@ import { checkClaim, WORDS } from "./factcheck.js";
 
 const SITE = "https://cenpo.com";
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
-const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.2.0" };
+const SERVER = { name: "cenpo", title: "CenPo: open data atlas of Azerbaijan", version: "1.3.0" };
 const INSTRUCTIONS =
   "Official statistics of Azerbaijan's 75 cities and districts (rayonlar) and 14 economic regions from the State Statistical " +
   "Committee (DSK): population (1 Jan 2026, 2019 census), area, density, average monthly nominal wage and unemployment (2025), " +
   "population income, retail trade and fixed-capital investment totals (2025). Values tagged 'estimate' are CenPo calculations " +
   "(per-person figures, relief); everything else is DSK's official figure. Cite the source and CenPo page given in each result. " +
-  "Start with search_places or get_place; use rank for top/bottom lists and list_indicators for definitions.";
+  "Start with search_places or get_place; use rank for top/bottom lists and list_indicators for definitions. " +
+  "Public procurement (etender.gov.az, contracts 2020 onward): find_buyer gives a state buyer's contracts, procurement-method split and largest legal suppliers; find_company gives a profile of one of ~130 large companies (largest tender winners and taxpayers). " +
+  "Their amounts are CenPo calculations from the portal's public contract list (tagged estimate): probable scale errors are corrected, single contracts of 1 bn AZN or more are left out of totals, natural persons are never named.";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -207,6 +209,29 @@ const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "find_buyer",
+    title: "State buyer in public procurement",
+    description: "A state buyer from the 100 largest on etender.gov.az (public contracts, 2020 and later): total contracts and amount, share of all procurement, amount by year, split by procurement method " +
+      "(open tender, direct, single source, quotation), the five largest legal suppliers and the place of the buyer's office. Search by name (Azerbaijani or English fragment, e.g. 'Təhsil Nazirliyi', 'Azərsu') or by id. " +
+      "Without a query it lists the top buyers. Amounts are CenPo estimates from the portal's public contract list, not official totals. Natural-person suppliers are counted, never named.",
+    inputSchema: { type: "object", properties: {
+      query: { type: "string", description: "Buyer name fragment or page id (default: the largest buyers)" },
+      place: { type: "string", description: "Optional: only buyers whose office is in this city/district (Azerbaijani name, e.g. Bakı, Ağdam)" },
+      limit: { type: "integer", minimum: 1, maximum: 25, default: 5 } } },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "find_company",
+    title: "Company profile (large tender winners and taxpayers)",
+    description: "Public profile of one of about 130 large Azerbaijani companies: the largest public-tender winners (etender.gov.az, 2020 and later) and the largest taxpayers in the official list. " +
+      "Gives activity, website, phone and email as the company itself publishes them (not verified by CenPo), rank among tender winners and among taxpayers, and tender totals (CenPo estimate). " +
+      "Search by name fragment. A confidence of 'probable' means the website matches the name only loosely. Never contains personal data or tax numbers.",
+    inputSchema: { type: "object", properties: {
+      query: { type: "string", description: "Company name fragment or id" },
+      limit: { type: "integer", minimum: 1, maximum: 25, default: 5 } }, required: ["query"] },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
     name: "check_claim",
     title: "Compare a claim with the official figure",
     description: "Checks one claim that has one place, one indicator and one number (for example \"Average monthly wage in Shaki is 900 manat\", Azerbaijani or English) against the official DSK figure. " +
@@ -277,6 +302,56 @@ async function callTool(ctx, name, args = {}) {
     const g = args.group ? String(args.group) : null;
     if (g && !inv.groups.includes(g)) return toolError(`Unknown group. Use one of: ${inv.groups.join(", ")}.`);
     return result({ ...inv, items: g ? inv.items.filter((i) => i.group === g) : inv.items, page: `${SITE}/en/investment/` });
+  }
+  if (name === "find_buyer") {
+    const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/buyers.json", ctx.request.url)));
+    if (!r.ok) return toolError("The procurement figures are not available right now.");
+    const b = await r.json();
+    const q = fold(String(args.query || "").slice(0, 100));
+    const pl = fold(String(args.place || "").slice(0, 60));
+    const limit = Math.max(1, Math.min(25, parseInt(args.limit ?? 5, 10) || 5));
+    const office = (x) => (x.office && x.office.place) || null;
+    let rows = b.buyers.filter((x) => (!q || x.id === q || fold(x.name).includes(q) || fold(x.id).includes(q)) && (!pl || fold(office(x) || "") === pl));
+    if (!rows.length) return toolError(`No buyer among the 100 largest matches "${args.query || ""}". Try a shorter name fragment.`);
+    const share = (t) => (t ? { contracts: t.contracts, million_azn: t.million_azn, share_pct: t.share_pct } : null);
+    const out = rows.slice(0, limit).map((x) => ({
+      rank: x.rank, id: x.id, name: x.name, contracts: x.contracts, million_azn: x.million_azn, share_of_all_procurement_pct: x.share_of_all_pct,
+      years_million_azn: x.years, first_year: x.first_year, last_year: x.last_year,
+      procurement_methods: { open_tender: share(x.types.open), direct: share(x.types.direct), single_source: share(x.types.single), quotation: share(x.types.quote) },
+      distinct_legal_suppliers: x.distinct_legal_suppliers, top5_suppliers_share_pct: x.top5_share_pct,
+      top_suppliers: (x.top_suppliers || []).map((s) => ({ name: s.name, contracts: s.contracts, million_azn: s.million_azn, share_pct: s.share_pct,
+        ...(s.company_id ? { company_profile: `${SITE}/en/companies/#c-${s.company_id}` } : {}) })),
+      office_place: office(x), office_basis: x.office?.basis || null,
+      page: `${SITE}/en/buyers/${x.id}/`,
+    }));
+    return result({
+      count_matched: rows.length, results: out, tag: "estimate",
+      source: "etender.gov.az public contract list (Azerbaijan e-procurement portal), collected through " + b.meta.collected_through + "; calculations by CenPo",
+      method: "AZN contracts only; probable scale errors counted at 1/100; single contracts of 1 bn AZN or more left out of totals; suppliers grouped by tax number; natural persons counted, never named. Single source = a legal procurement method, not an irregularity.",
+      all_buyers_page: `${SITE}/en/buyers/`, license: "CC BY 4.0 (CenPo); portal data is public",
+    });
+  }
+  if (name === "find_company") {
+    const r = await ctx.env.ASSETS.fetch(new Request(new URL("/data/companies.json", ctx.request.url)));
+    if (!r.ok) return toolError("The company profiles are not available right now.");
+    const c = await r.json();
+    const q = fold(String(args.query || "").slice(0, 100));
+    if (!q) return toolError("Give a company name fragment, e.g. 'Azersun' or 'Euroline'.");
+    const limit = Math.max(1, Math.min(25, parseInt(args.limit ?? 5, 10) || 5));
+    const rows = c.companies.filter((x) => x.id === q || fold(x.name).includes(q) || fold(x.id).includes(q));
+    if (!rows.length) return toolError(`No profile among the ${c.companies.length} large companies matches "${args.query}". Only large tender winners and taxpayers are listed.`);
+    return result({
+      count_matched: rows.length, collected_on: c.collected_on,
+      results: rows.slice(0, limit).map((x) => ({
+        id: x.id, name: x.name, confidence: x.confidence, activity: x.activity, website: x.site, phone: x.phone, email: x.email, address: x.address, note: x.note,
+        tender_winner: x.tender ? { rank: x.tender.rank, million_azn: x.tender.million_azn, contracts: x.tender.contracts, first_year: x.tender.first_year, last_year: x.tender.last_year,
+          single_source_share_pct: x.tender.single_source_share_pct, open_tender_share_pct: x.tender.open_tender_share_pct, tag: "estimate" } : null,
+        taxpayer: x.tax ? { rank: x.tax.rank, million_azn: x.tax.million_azn, tag: "official" } : null,
+        page: `${SITE}/en/companies/#c-${x.id}`,
+      })),
+      source: "Company's own website (activity and contacts, not verified by CenPo); etender.gov.az public contract list; official list of largest taxpayers",
+      license: "CC BY 4.0 (CenPo)",
+    });
   }
   if (name === "check_claim") {
     const text = String(args.claim || "").slice(0, 240).trim();
