@@ -120,6 +120,56 @@
   },
   {
    "@type": "Dataset",
+   "@id": "https://cenpo.com/en/buyers/#dataset",
+   "name": "State buyers in Azerbaijan's public procurement",
+   "description": "The 100 largest buyers on etender.gov.az (public contract list): contracts, amount, procurement method, largest legal suppliers and office place. Amounts are CenPo estimates; no tax numbers and no natural persons.",
+   "url": "https://cenpo.com/en/buyers/",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "isBasedOn": "https://etender.gov.az",
+   "temporalCoverage": "2020/2026",
+   "spatialCoverage": "Azerbaijan",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/buyers.json"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://cenpo.com/data/buyers.csv"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://cenpo.com/en/companies/#dataset",
+   "name": "Profiles of Azerbaijan's large tender winners and taxpayers",
+   "description": "About 130 companies: activity, website and contacts as published by the company itself (not verified by CenPo), rank among tender winners and taxpayers. No tax numbers, no personal data.",
+   "url": "https://cenpo.com/en/companies/",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {
+    "@id": "https://cenpo.com/#org"
+   },
+   "spatialCoverage": "Azerbaijan",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "application/json",
+     "contentUrl": "https://cenpo.com/data/companies.json"
+    },
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://cenpo.com/data/companies.csv"
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
    "@id": "https://cenpo.com/en/industry-and-education/#dataset",
    "name": "Industrial parks and higher-education institutions of Azerbaijan",
    "description": "Azerbaijan's 10 industrial parks and 42 civilian higher-education institutions on official boundaries: two views, official lists, with source and check date.",

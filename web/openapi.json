@@ -165,6 +165,78 @@
     }
    }
   },
+  "/data/buyers.json": {
+   "get": {
+    "summary": "State buyers in public procurement",
+    "description": "The 100 largest buyers on etender.gov.az: contracts, amount (CenPo estimate), amount by year, procurement method, five largest legal suppliers, office place. No tax numbers, no natural persons.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/buyers.csv": {
+   "get": {
+    "summary": "State buyers (CSV)",
+    "description": "One row per buyer of the 100 largest: rank, name, contracts, million AZN, share, office place.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/companies.json": {
+   "get": {
+    "summary": "Large-company profiles",
+    "description": "About 130 large tender winners and taxpayers: activity, website and contacts from the company's own site (not verified by CenPo), tender and taxpayer rank. No tax numbers, no personal data.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/data/companies.csv": {
+   "get": {
+    "summary": "Large-company profiles (CSV)",
+    "description": "One row per company profile.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/industry.json": {
    "get": {
     "summary": "Industrial parks",
