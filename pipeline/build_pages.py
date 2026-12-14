@@ -1232,6 +1232,7 @@ def unit_page(u, lang):
   <section class="story">{unit_story(u, lang)}{notes}</section>
   <section><h2>{t['all_figures']}</h2>{figures_table(u, lang, code)}
     <p class="dim">{tag('official', lang)} {esc(t['tag_official'])}{t['stop']} {tag('estimate', lang)} {esc(t['tag_estimate'])}{t['stop']}</p></section>
+  {geo_unit_block(u, lang)}
   {f'<section><h2>{t["neighbours"]}</h2><ul class="chips">{nb}</ul></section>' if nb else ''}
   {sources_block(lang)}
 </article>"""
@@ -3584,6 +3585,117 @@ def _buy_path(lang, b):
     return f'{PATHS[lang]["buyers"]}{b["id"]}/'
 
 
+GEOT = {
+    "az": {"th": "Ünvan", "office": "Elanlardakı ünvan: {p} ({b}). Bu qurumun ünvanıdır, pulun xərcləndiyi yer demək deyil.",
+           "basis": {"address": "elan ünvanına görə", "name": "adına görə"},
+           "dist_h": "Tender adlarında adı çəkilən rayonlar", "dist_th": ["Rayon", "Müqavilə", "Məbləğ, {u}", "Pay"],
+           "dist_several": "Bir neçə rayon adı çəkilir", "dist_none": "Rayon adı çəkilmir",
+           "dist_note": "CenPo hər müqavilənin tender adında rayon adını axtarıb məbləği bölüb. Bu CenPo hesabıdır, rəsmi bölgü deyil.",
+           "place_h": "Qurumun ünvanına görə", "place_th": ["Yer", "Alıcı", "Məbləğ, {u}", "Pay"], "unplaced": "Ünvanı müəyyən olunmayıb",
+           "place_note": "Ünvan elanların ünvan sahəsindən götürülüb. Şəhər və ya rayon aydın yazılıbsa göstərilir, yazılmayıbsa CenPo təxmin etmir. Mərkəzi qurumlar Bakıda yerləşdiyi üçün məbləğ Bakıda toplanır, bu pulun Bakıda xərcləndiyi demək deyil.",
+           "unit_h": "Dövlət alıcıları (etender.gov.az)", "unit_office": "Ünvanı bu ərazidə olan alıcılar (ən böyük 100 alıcı arasında):",
+           "unit_served": "Bu ərazinin adı bərpa idarələrinin tender adlarında çəkilir:", "unit_row": "{n} müqavilə, {m} {u}",
+           "unit_note": "Alıcının ünvanı pulun xərcləndiyi yer demək deyil. Rəqəmlər CenPo hesabıdır."},
+    "en": {"th": "Address", "office": "Address in its announcements: {p} ({b}). This is the body's address, not where the money is spent.",
+           "basis": {"address": "from the announcement address", "name": "from its name"},
+           "dist_h": "Districts named in tender titles", "dist_th": ["District", "Contracts", "Amount, {u}", "Share"],
+           "dist_several": "Several districts named", "dist_none": "No district named",
+           "dist_note": "CenPo searched each contract's tender title for a district name and split the amount. This is CenPo's calculation, not an official breakdown.",
+           "place_h": "By the buyer's address", "place_th": ["Place", "Buyers", "Amount, {u}", "Share"], "unplaced": "Address not determined",
+           "place_note": "The address comes from the address field of the announcements. It is shown when a city or district is clearly written, and CenPo does not guess otherwise. Central bodies sit in Baku, so their amounts add up there; that does not mean the money was spent in Baku.",
+           "unit_h": "Public buyers (etender.gov.az)", "unit_office": "Buyers whose address is in this area (among the 100 largest):",
+           "unit_served": "This area is named in the tender titles of reconstruction bodies:", "unit_row": "{n} contracts, {m} {u}",
+           "unit_note": "A buyer's address is not where the money is spent. Figures are CenPo's calculation."},
+    "tr": {"th": "Adres", "office": "İlanlardaki adres: {p} ({b}). Bu kurumun adresidir, paranın harcandığı yer demek değildir.",
+           "basis": {"address": "ilan adresine göre", "name": "adına göre"},
+           "dist_h": "İhale başlıklarında adı geçen ilçeler", "dist_th": ["İlçe", "Sözleşme", "Tutar, {u}", "Pay"],
+           "dist_several": "Birden çok ilçe adı geçiyor", "dist_none": "İlçe adı geçmiyor",
+           "dist_note": "CenPo her sözleşmenin ihale başlığında ilçe adını arayıp tutarı bölmüştür. Bu CenPo hesabıdır, resmî dağılım değildir.",
+           "place_h": "Alıcının adresine göre", "place_th": ["Yer", "Alıcı", "Tutar, {u}", "Pay"], "unplaced": "Adresi belirlenemedi",
+           "place_note": "Adres, ilanların adres alanından alınmıştır. Şehir veya ilçe açıkça yazılmışsa gösterilir, aksi halde CenPo tahmin etmez. Merkezî kurumlar Bakü'de olduğundan tutar Bakü'de toplanır; bu paranın Bakü'de harcandığı anlamına gelmez.",
+           "unit_h": "Kamu alıcıları (etender.gov.az)", "unit_office": "Adresi bu bölgede olan alıcılar (en büyük 100 alıcı arasında):",
+           "unit_served": "Bu bölgenin adı yeniden inşa idarelerinin ihale başlıklarında geçiyor:", "unit_row": "{n} sözleşme, {m} {u}",
+           "unit_note": "Alıcının adresi paranın harcandığı yer değildir. Rakamlar CenPo hesabıdır."},
+    "zh": {"th": "地址", "office": "公告中的地址：{p}（{b}）。这是该机构的地址，不是资金的使用地点。",
+           "basis": {"address": "依据公告地址", "name": "依据机构名称"},
+           "dist_h": "招标标题中提到的地区", "dist_th": ["地区", "合同数", "金额，{u}", "占比"],
+           "dist_several": "提到多个地区", "dist_none": "未提到地区",
+           "dist_note": "CenPo 在每份合同的招标标题中查找地区名称并拆分金额。这是 CenPo 的计算，不是官方分项。",
+           "place_h": "按采购方地址", "place_th": ["地点", "采购方", "金额，{u}", "占比"], "unplaced": "地址未确定",
+           "place_note": "地址取自公告的地址栏。城市或地区写得清楚时才显示，否则 CenPo 不做猜测。中央机构设在巴库，所以金额汇总在巴库，并不表示资金在巴库使用。",
+           "unit_h": "公共采购方（etender.gov.az）", "unit_office": "地址在本地区的采购方（最大的 100 家之中）：",
+           "unit_served": "本地区的名称出现在重建机构的招标标题中：", "unit_row": "{n} 份合同，{m} {u}",
+           "unit_note": "采购方的地址不是资金的使用地点。数字为 CenPo 的计算。"},
+    "ru": {"th": "Адрес", "office": "Адрес в объявлениях: {p} ({b}). Это адрес органа, а не место, где потрачены деньги.",
+           "basis": {"address": "по адресу в объявлении", "name": "по названию"},
+           "dist_h": "Районы, названные в заголовках тендеров", "dist_th": ["Район", "Контрактов", "Сумма, {u}", "Доля"],
+           "dist_several": "Названо несколько районов", "dist_none": "Район не назван",
+           "dist_note": "CenPo искал название района в заголовке каждого тендера и разделил сумму. Это расчёт CenPo, а не официальная разбивка.",
+           "place_h": "По адресу заказчика", "place_th": ["Место", "Заказчиков", "Сумма, {u}", "Доля"], "unplaced": "Адрес не определён",
+           "place_note": "Адрес взят из поля адреса в объявлениях. Он показан, если город или район указан ясно, иначе CenPo не гадает. Центральные органы находятся в Баку, поэтому суммы собираются там; это не значит, что деньги потрачены в Баку.",
+           "unit_h": "Государственные заказчики (etender.gov.az)", "unit_office": "Заказчики с адресом в этой местности (среди 100 крупнейших):",
+           "unit_served": "Название этой местности встречается в заголовках тендеров восстановительных управлений:", "unit_row": "{n} контрактов, {m} {u}",
+           "unit_note": "Адрес заказчика — не место, где потрачены деньги. Цифры — расчёт CenPo."},
+}
+UNIT_BY_NAME = {u["name"]: u for u in UNITS}
+
+
+def _plink(name, lang):
+    u = UNIT_BY_NAME.get(name)
+    return f'<a href="{unit_path(u["code"], lang)}">{esc(uname(u, lang))}</a>' if u else esc(name)
+
+
+def geo_buyer_block(lang, b):
+    """Office line and (for multi-district reconstruction bodies) the districts named in its tender titles."""
+    g, u = GEOT[lang], CO_UNIT[lang]
+    out = ""
+    o = b.get("office")
+    if o:
+        out += f'<p class="dim">{esc(g["office"].split("{p}")[0])}{_plink(o["place"], lang)}{esc(g["office"].split("{p}")[1].format(b=g["basis"][o["basis"]]))}</p>'
+    d = b.get("districts")
+    if d:
+        tot = b["million_azn"]
+        rows = ""
+        for k, v in d.items():
+            nm = g["dist_several"] if k == "(several)" else g["dist_none"] if k == "(not named)" else _plink(k, lang)
+            rows += f'<tr><td>{nm}</td><td class="n">{num(v["contracts"], lang)}</td><td class="n">{num(v["million_azn"], lang, 1)}</td><td class="n">{rate(100 * v["million_azn"] / tot, lang)}</td></tr>'
+        hs = "".join(f'<th{"" if i == 0 else " class=\"n\""} scope="col">{esc(h.format(u=u))}</th>' for i, h in enumerate(g["dist_th"]))
+        out += (f'<section><h2>{esc(g["dist_h"])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{hs}</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="dim">{esc(g["dist_note"])}</p></section>')
+    return out
+
+
+def geo_places_block(lang):
+    g, u = GEOT[lang], CO_UNIT[lang]
+    rows = "".join(f'<tr><td>{_plink(e["place"], lang)}</td><td class="n">{num(e["buyers"], lang)}</td><td class="n">{num(e["million_azn"], lang, 1)}</td>'
+                   f'<td class="n">{rate(e["share_pct"], lang)}</td></tr>' for e in BUY["by_place"])
+    un = BUY["unplaced"]
+    rows += (f'<tr><td>{esc(g["unplaced"])}</td><td class="n">{num(un["buyers"], lang)}</td><td class="n">{num(un["million_azn"], lang, 1)}</td>'
+             f'<td class="n">{rate(un["share_pct"], lang)}</td></tr>')
+    hs = "".join(f'<th{"" if i == 0 else " class=\"n\""} scope="col">{esc(h.format(u=u))}</th>' for i, h in enumerate(g["place_th"]))
+    return (f'<section><h2>{esc(g["place_h"])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{hs}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="dim">{esc(g["place_note"])}</p></section>')
+
+
+def geo_unit_block(u, lang):
+    """On a city/district page: buyers whose address is here, and reconstruction bodies that name this place in their tender titles."""
+    g, cu = GEOT[lang], CO_UNIT[lang]
+    nm = u["name"]
+    here = [b for b in BUY["buyers"] if (b.get("office") or {}).get("place") == nm]
+    served = BUY["served"].get(nm, [])
+    if not here and not served:
+        return ""
+    out = f'<section><h2>{esc(g["unit_h"])} {tag("estimate", lang)}</h2>'
+    if here:
+        lis = "".join(f'<li><a href="{_buy_path(lang, b)}">{esc(b["name"])}</a>, {esc(g["unit_row"].format(n=num(b["contracts"], lang), m=num(b["million_azn"], lang, 1), u=cu))}</li>' for b in here[:8])
+        out += f'<p>{esc(g["unit_office"])}</p><ul class="src">{lis}</ul>'
+    if served:
+        by = {b["id"]: b for b in BUY["buyers"]}
+        lis = "".join(f'<li><a href="{_buy_path(lang, by[e["buyer_id"]])}">{esc(e["name"])}</a>, {esc(g["unit_row"].format(n=num(e["contracts"], lang), m=num(e["million_azn"], lang, 1), u=cu))}</li>' for e in served)
+        out += f'<p>{esc(g["unit_served"])}</p><ul class="src">{lis}</ul>'
+    return out + f'<p class="dim">{esc(g["unit_note"])}</p></section>'
+
+
 def buyers_page(lang):
     t = BUYT[lang]
     alts = {l: PATHS[l]["buyers"] for l in LANGS}
@@ -3591,10 +3703,11 @@ def buyers_page(lang):
     p = rate(BUY["top100_share_pct"], lang)
     vals = [num(meta["buyers_total"], lang), p, num(meta["total_million_azn"], lang, 0), date_l(".".join(reversed(meta["collected_through"].split("-"))), lang)]
     cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}</div><div class="v">{v}</div><div class="d">{esc(c[1])}</div></div>' for c, v in zip(t["cards"], vals))
-    th = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4, 5) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"]))
+    th = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4, 5) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"] + [GEOT[lang]["th"]]))
     rows = "".join(
         f'<tr><td class="n">{b["rank"]}</td><td><a href="{_buy_path(lang, b)}">{esc(b["name"])}</a></td><td class="n">{num(b["contracts"], lang)}</td>'
-        f'<td class="n">{num(b["million_azn"], lang, 1)}</td><td class="n">{rate(b["share_of_all_pct"], lang)}</td><td class="n">{rate(b["top5_share_pct"], lang)}</td></tr>'
+        f'<td class="n">{num(b["million_azn"], lang, 1)}</td><td class="n">{rate(b["share_of_all_pct"], lang)}</td><td class="n">{rate(b["top5_share_pct"], lang)}</td>'
+        f'<td>{_plink(b["office"]["place"], lang) if b.get("office") else "–"}</td></tr>'
         for b in BUY["buyers"])
     link = f'<a href="{_buyers.PORTAL}" rel="noopener">etender.gov.az</a>'
     js = '<a href="/data/buyers.json"><code>/data/buyers.json</code></a>'
@@ -3603,6 +3716,7 @@ def buyers_page(lang):
 <p class="lede">{esc(t['lede'].format(buyers=num(meta['buyers_total'], lang)))}</p><p class="dim">{tag("estimate", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(meta['collected_through'].split('-'))), lang)))}</p></header>
 <div class="cards cards4">{cards}</div>
 <section><h2>{esc(t['n_h'])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></section>
+{geo_places_block(lang)}
 <section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
     desc = t["desc"].format(p=p)
     jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": desc, "url": SITE + alts[lang],
@@ -3654,6 +3768,7 @@ def buyer_page(lang, b):
     body = f"""<header class="hero"><p class="kicker">{esc(t['nav'])}</p><h1>{esc(b['name'])}</h1>
 <p class="dim">{tag("estimate", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(meta['collected_through'].split('-'))), lang)))} · <a href="{PATHS[lang]['buyers']}">{esc(t['back'])}</a></p></header>
 <div class="cards cards4">{cards}</div>
+{geo_buyer_block(lang, b)}
 <section><h2>{esc(t['sup_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['sth'][0])}</th>{"".join(f'<th class="n" scope="col">{esc(h)}</th>' for h in t['sth'][1:])}</tr></thead><tbody>{srows}</tbody></table></div></section>
 <section><h2>{esc(t['meth_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['mth'][0])}</th>{"".join(f'<th class="n" scope="col">{esc(h)}</th>' for h in t['mth'][1:])}</tr></thead><tbody>{mrows}</tbody></table></div></section>
 <section><h2>{esc(t['years_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['yth'][0])}</th><th class="n" scope="col">{esc(t['yth'][1])}</th></tr></thead><tbody>{yrows}</tbody></table></div></section>

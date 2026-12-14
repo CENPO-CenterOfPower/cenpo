@@ -94,7 +94,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 7
+   "unverified_large_contracts": 7,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 2,
@@ -185,7 +189,11 @@
     "million_azn_portal": 111.47,
     "million_azn_corrected": 1.11
    },
-   "unverified_large_contracts": 2
+   "unverified_large_contracts": 2,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 3,
@@ -271,7 +279,11 @@
     "million_azn_portal": 5457.02,
     "million_azn_corrected": 54.57
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 4,
@@ -349,12 +361,46 @@
     "contracts": 4,
     "million_azn": 2.81
    },
+   "districts": {
+    "Ağdam": {
+     "contracts": 117,
+     "million_azn": 702.28
+    },
+    "Xocavənd": {
+     "contracts": 70,
+     "million_azn": 519.13
+    },
+    "(not named)": {
+     "contracts": 47,
+     "million_azn": 258.6
+    },
+    "Füzuli": {
+     "contracts": 28,
+     "million_azn": 167.16
+    },
+    "Ağdərə": {
+     "contracts": 2,
+     "million_azn": 1.95
+    },
+    "(several)": {
+     "contracts": 9,
+     "million_azn": 1.01
+    },
+    "Tərtər": {
+     "contracts": 1,
+     "million_azn": 0.18
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2
+   "unverified_large_contracts": 2,
+   "office": {
+    "basis": "address",
+    "place": "Ağdam"
+   }
   },
   {
    "rank": 5,
@@ -453,7 +499,11 @@
     "million_azn_portal": 166.64,
     "million_azn_corrected": 1.67
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 6,
@@ -547,7 +597,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 7,
@@ -638,7 +692,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 8,
@@ -735,7 +793,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 9,
@@ -914,7 +976,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 11,
@@ -1010,7 +1076,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 12,
@@ -1271,12 +1341,38 @@
     "contracts": 5,
     "million_azn": 115.91
    },
+   "districts": {
+    "Zəngilan": {
+     "contracts": 34,
+     "million_azn": 221.36
+    },
+    "Cəbrayıl": {
+     "contracts": 26,
+     "million_azn": 186.96
+    },
+    "Qubadlı": {
+     "contracts": 19,
+     "million_azn": 167.69
+    },
+    "(not named)": {
+     "contracts": 75,
+     "million_azn": 7.03
+    },
+    "(several)": {
+     "contracts": 9,
+     "million_azn": 2.9
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Zəngilan"
+   }
   },
   {
    "rank": 15,
@@ -1363,7 +1459,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 16,
@@ -1457,7 +1557,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 17,
@@ -1548,7 +1652,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 18,
@@ -1643,7 +1751,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 19,
@@ -1738,7 +1850,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 20,
@@ -1928,7 +2044,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2
+   "unverified_large_contracts": 2,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 22,
@@ -2014,7 +2134,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "name",
+    "place": "Naxçıvan"
+   }
   },
   {
    "rank": 23,
@@ -2109,7 +2233,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 24,
@@ -2204,7 +2332,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 25,
@@ -2298,7 +2430,11 @@
     "million_azn_portal": 22.3,
     "million_azn_corrected": 0.22
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 26,
@@ -2380,7 +2516,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 27,
@@ -2547,7 +2687,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 29,
@@ -2718,6 +2862,36 @@
     "contracts": 0,
     "million_azn": 0
    },
+   "districts": {
+    "Ağdam": {
+     "contracts": 12,
+     "million_azn": 230.05
+    },
+    "(not named)": {
+     "contracts": 24,
+     "million_azn": 22.6
+    },
+    "Füzuli": {
+     "contracts": 8,
+     "million_azn": 10.19
+    },
+    "Xocavənd": {
+     "contracts": 2,
+     "million_azn": 2.71
+    },
+    "(several)": {
+     "contracts": 1,
+     "million_azn": 2.38
+    },
+    "Tərtər": {
+     "contracts": 1,
+     "million_azn": 1.47
+    },
+    "Şuşa": {
+     "contracts": 1,
+     "million_azn": 0.01
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
@@ -2812,7 +2986,11 @@
     "million_azn_portal": 49.27,
     "million_azn_corrected": 0.49
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 32,
@@ -2892,12 +3070,38 @@
     "contracts": 1,
     "million_azn": 0.33
    },
+   "districts": {
+    "Xocalı": {
+     "contracts": 42,
+     "million_azn": 87.21
+    },
+    "Xankəndi": {
+     "contracts": 41,
+     "million_azn": 76.29
+    },
+    "Ağdərə": {
+     "contracts": 29,
+     "million_azn": 51.16
+    },
+    "(several)": {
+     "contracts": 28,
+     "million_azn": 20.32
+    },
+    "(not named)": {
+     "contracts": 67,
+     "million_azn": 18.33
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Xankəndi"
+   }
   },
   {
    "rank": 33,
@@ -2993,7 +3197,11 @@
     "million_azn_portal": 972.91,
     "million_azn_corrected": 9.73
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 34,
@@ -3071,6 +3279,16 @@
    "unclassified_suppliers": {
     "contracts": 0,
     "million_azn": 0
+   },
+   "districts": {
+    "(not named)": {
+     "contracts": 12,
+     "million_azn": 251.14
+    },
+    "Kəlbəcər": {
+     "contracts": 1,
+     "million_azn": 0.87
+    }
    },
    "corrected_scale_errors": {
     "contracts": 0,
@@ -3168,7 +3386,11 @@
     "million_azn_portal": 367.32,
     "million_azn_corrected": 3.67
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 36,
@@ -3252,7 +3474,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 37,
@@ -3344,7 +3570,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "name",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 38,
@@ -3442,7 +3672,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Şuşa"
+   }
   },
   {
    "rank": 39,
@@ -3537,7 +3771,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 40,
@@ -3626,7 +3864,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Şabran"
+   }
   },
   {
    "rank": 41,
@@ -3715,7 +3957,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 42,
@@ -3801,7 +4047,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 43,
@@ -3972,7 +4222,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 45,
@@ -4068,7 +4322,11 @@
     "million_azn_portal": 51.27,
     "million_azn_corrected": 0.51
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 46,
@@ -4162,7 +4420,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 47,
@@ -4254,7 +4516,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 48,
@@ -4348,7 +4614,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 49,
@@ -4610,7 +4880,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 52,
@@ -4705,7 +4979,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 53,
@@ -4802,7 +5080,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 54,
@@ -4895,7 +5177,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 55,
@@ -5076,7 +5362,11 @@
     "million_azn_portal": 435,
     "million_azn_corrected": 4.35
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 57,
@@ -5167,7 +5457,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Gəncə"
+   }
   },
   {
    "rank": 58,
@@ -5248,7 +5542,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "name",
+    "place": "Ordubad"
+   }
   },
   {
    "rank": 59,
@@ -5344,7 +5642,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 60,
@@ -5440,7 +5742,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 61,
@@ -5527,7 +5833,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 62,
@@ -5617,7 +5927,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 63,
@@ -5795,7 +6109,11 @@
     "million_azn_portal": 19.13,
     "million_azn_corrected": 0.19
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Gəncə"
+   }
   },
   {
    "rank": 65,
@@ -5883,7 +6201,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 66,
@@ -5972,7 +6294,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 67,
@@ -6058,7 +6384,11 @@
     "million_azn_portal": 1.58,
     "million_azn_corrected": 0.02
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 68,
@@ -6144,7 +6474,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Naxçıvan"
+   }
   },
   {
    "rank": 69,
@@ -6231,7 +6565,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 70,
@@ -6502,6 +6840,28 @@
     "contracts": 0,
     "million_azn": 0
    },
+   "districts": {
+    "Cəbrayıl": {
+     "contracts": 2,
+     "million_azn": 49.84
+    },
+    "Zəngilan": {
+     "contracts": 6,
+     "million_azn": 28.91
+    },
+    "(not named)": {
+     "contracts": 17,
+     "million_azn": 7.34
+    },
+    "Qubadlı": {
+     "contracts": 2,
+     "million_azn": 3.55
+    },
+    "(several)": {
+     "contracts": 2,
+     "million_azn": 0.63
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
@@ -6603,7 +6963,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 74,
@@ -6698,7 +7062,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 75,
@@ -6784,7 +7152,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 76,
@@ -6848,7 +7220,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 77,
@@ -6943,7 +7319,11 @@
     "million_azn_portal": 15.42,
     "million_azn_corrected": 0.15
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 78,
@@ -7127,7 +7507,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 80,
@@ -7208,12 +7592,30 @@
     "contracts": 0,
     "million_azn": 0
    },
+   "districts": {
+    "Laçın": {
+     "contracts": 22,
+     "million_azn": 55.77
+    },
+    "(not named)": {
+     "contracts": 47,
+     "million_azn": 10.35
+    },
+    "Kəlbəcər": {
+     "contracts": 1,
+     "million_azn": 0.62
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Ağcabədi"
+   }
   },
   {
    "rank": 81,
@@ -7303,7 +7705,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 82,
@@ -7397,7 +7803,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Qobustan"
+   }
   },
   {
    "rank": 83,
@@ -7486,7 +7896,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 84,
@@ -7573,7 +7987,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Kürdəmir"
+   }
   },
   {
    "rank": 85,
@@ -7655,7 +8073,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 86,
@@ -7744,7 +8166,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 87,
@@ -7839,7 +8265,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "name",
+    "place": "Sumqayıt"
+   }
   },
   {
    "rank": 88,
@@ -8024,7 +8454,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 90,
@@ -8204,7 +8638,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 92,
@@ -8447,7 +8885,11 @@
     "million_azn_portal": 96.01,
     "million_azn_corrected": 0.96
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 95,
@@ -8542,7 +8984,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 96,
@@ -8623,7 +9069,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 97,
@@ -8710,7 +9160,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 98,
@@ -8797,7 +9251,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 99,
@@ -8966,9 +9424,271 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   }
  ],
+ "by_place": [
+  {
+   "place": "Bakı",
+   "buyers": 64,
+   "contracts": 16521,
+   "million_azn": 22576.76,
+   "share_pct": 71.4
+  },
+  {
+   "place": "Ağdam",
+   "buyers": 1,
+   "contracts": 274,
+   "million_azn": 1650.31,
+   "share_pct": 5.2
+  },
+  {
+   "place": "Zəngilan",
+   "buyers": 1,
+   "contracts": 163,
+   "million_azn": 585.93,
+   "share_pct": 1.9
+  },
+  {
+   "place": "Naxçıvan",
+   "buyers": 2,
+   "contracts": 100,
+   "million_azn": 473.18,
+   "share_pct": 1.5
+  },
+  {
+   "place": "Gəncə",
+   "buyers": 2,
+   "contracts": 153,
+   "million_azn": 258.37,
+   "share_pct": 0.8
+  },
+  {
+   "place": "Xankəndi",
+   "buyers": 1,
+   "contracts": 207,
+   "million_azn": 253.32,
+   "share_pct": 0.8
+  },
+  {
+   "place": "Şuşa",
+   "buyers": 1,
+   "contracts": 121,
+   "million_azn": 229.03,
+   "share_pct": 0.7
+  },
+  {
+   "place": "Şabran",
+   "buyers": 1,
+   "contracts": 64,
+   "million_azn": 202.19,
+   "share_pct": 0.6
+  },
+  {
+   "place": "Ordubad",
+   "buyers": 1,
+   "contracts": 33,
+   "million_azn": 136.69,
+   "share_pct": 0.4
+  },
+  {
+   "place": "Ağcabədi",
+   "buyers": 1,
+   "contracts": 70,
+   "million_azn": 66.74,
+   "share_pct": 0.2
+  },
+  {
+   "place": "Qobustan",
+   "buyers": 1,
+   "contracts": 39,
+   "million_azn": 62.98,
+   "share_pct": 0.2
+  },
+  {
+   "place": "Kürdəmir",
+   "buyers": 1,
+   "contracts": 24,
+   "million_azn": 62.43,
+   "share_pct": 0.2
+  },
+  {
+   "place": "Sumqayıt",
+   "buyers": 1,
+   "contracts": 134,
+   "million_azn": 54.76,
+   "share_pct": 0.2
+  }
+ ],
+ "unplaced": {
+  "buyers": 22,
+  "million_azn": 5025.44,
+  "share_pct": 15.9
+ },
+ "served": {
+  "Ağdam": [
+   {
+    "buyer_id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
+    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 117,
+    "million_azn": 702.28
+   },
+   {
+    "buyer_id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
+    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 12,
+    "million_azn": 230.05
+   }
+  ],
+  "Ağdərə": [
+   {
+    "buyer_id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda",
+    "name": "\"XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 29,
+    "million_azn": 51.16
+   },
+   {
+    "buyer_id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
+    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 2,
+    "million_azn": 1.95
+   }
+  ],
+  "Cəbrayıl": [
+   {
+    "buyer_id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa",
+    "name": "\"CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 26,
+    "million_azn": 186.96
+   },
+   {
+    "buyer_id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa",
+    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 2,
+    "million_azn": 49.84
+   }
+  ],
+  "Füzuli": [
+   {
+    "buyer_id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
+    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 28,
+    "million_azn": 167.16
+   },
+   {
+    "buyer_id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
+    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 8,
+    "million_azn": 10.19
+   }
+  ],
+  "Kəlbəcər": [
+   {
+    "buyer_id": "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa",
+    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 2 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 1,
+    "million_azn": 0.87
+   },
+   {
+    "buyer_id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme",
+    "name": "\"LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 1,
+    "million_azn": 0.62
+   }
+  ],
+  "Laçın": [
+   {
+    "buyer_id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme",
+    "name": "\"LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 22,
+    "million_azn": 55.77
+   }
+  ],
+  "Qubadlı": [
+   {
+    "buyer_id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa",
+    "name": "\"CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 19,
+    "million_azn": 167.69
+   },
+   {
+    "buyer_id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa",
+    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 2,
+    "million_azn": 3.55
+   }
+  ],
+  "Tərtər": [
+   {
+    "buyer_id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
+    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 1,
+    "million_azn": 1.47
+   },
+   {
+    "buyer_id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
+    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 1,
+    "million_azn": 0.18
+   }
+  ],
+  "Xankəndi": [
+   {
+    "buyer_id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda",
+    "name": "\"XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 41,
+    "million_azn": 76.29
+   }
+  ],
+  "Xocalı": [
+   {
+    "buyer_id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda",
+    "name": "\"XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 42,
+    "million_azn": 87.21
+   }
+  ],
+  "Xocavənd": [
+   {
+    "buyer_id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
+    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 70,
+    "million_azn": 519.13
+   },
+   {
+    "buyer_id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
+    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 2,
+    "million_azn": 2.71
+   }
+  ],
+  "Zəngilan": [
+   {
+    "buyer_id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa",
+    "name": "\"CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 34,
+    "million_azn": 221.36
+   },
+   {
+    "buyer_id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa",
+    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 6,
+    "million_azn": 28.91
+   }
+  ],
+  "Şuşa": [
+   {
+    "buyer_id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
+    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+    "contracts": 1,
+    "million_azn": 0.01
+   }
+  ]
+ },
  "top100_million_azn": 31638.13,
  "top100_share_pct": 85.7
 }

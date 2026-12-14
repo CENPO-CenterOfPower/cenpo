@@ -349,6 +349,36 @@
     "contracts": 4,
     "million_azn": 2.81
    },
+   "districts": {
+    "Ağdam": {
+     "contracts": 117,
+     "million_azn": 702.28
+    },
+    "Xocavənd": {
+     "contracts": 70,
+     "million_azn": 519.13
+    },
+    "(not named)": {
+     "contracts": 47,
+     "million_azn": 258.6
+    },
+    "Füzuli": {
+     "contracts": 28,
+     "million_azn": 167.16
+    },
+    "Ağdərə": {
+     "contracts": 2,
+     "million_azn": 1.95
+    },
+    "(several)": {
+     "contracts": 9,
+     "million_azn": 1.01
+    },
+    "Tərtər": {
+     "contracts": 1,
+     "million_azn": 0.18
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
@@ -1270,6 +1300,28 @@
    "unclassified_suppliers": {
     "contracts": 5,
     "million_azn": 115.91
+   },
+   "districts": {
+    "Zəngilan": {
+     "contracts": 34,
+     "million_azn": 221.36
+    },
+    "Cəbrayıl": {
+     "contracts": 26,
+     "million_azn": 186.96
+    },
+    "Qubadlı": {
+     "contracts": 19,
+     "million_azn": 167.69
+    },
+    "(not named)": {
+     "contracts": 75,
+     "million_azn": 7.03
+    },
+    "(several)": {
+     "contracts": 9,
+     "million_azn": 2.9
+    }
    },
    "corrected_scale_errors": {
     "contracts": 0,
@@ -2718,6 +2770,36 @@
     "contracts": 0,
     "million_azn": 0
    },
+   "districts": {
+    "Ağdam": {
+     "contracts": 12,
+     "million_azn": 230.05
+    },
+    "(not named)": {
+     "contracts": 24,
+     "million_azn": 22.6
+    },
+    "Füzuli": {
+     "contracts": 8,
+     "million_azn": 10.19
+    },
+    "Xocavənd": {
+     "contracts": 2,
+     "million_azn": 2.71
+    },
+    "(several)": {
+     "contracts": 1,
+     "million_azn": 2.38
+    },
+    "Tərtər": {
+     "contracts": 1,
+     "million_azn": 1.47
+    },
+    "Şuşa": {
+     "contracts": 1,
+     "million_azn": 0.01
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
@@ -2891,6 +2973,28 @@
    "unclassified_suppliers": {
     "contracts": 1,
     "million_azn": 0.33
+   },
+   "districts": {
+    "Xocalı": {
+     "contracts": 42,
+     "million_azn": 87.21
+    },
+    "Xankəndi": {
+     "contracts": 41,
+     "million_azn": 76.29
+    },
+    "Ağdərə": {
+     "contracts": 29,
+     "million_azn": 51.16
+    },
+    "(several)": {
+     "contracts": 28,
+     "million_azn": 20.32
+    },
+    "(not named)": {
+     "contracts": 67,
+     "million_azn": 18.33
+    }
    },
    "corrected_scale_errors": {
     "contracts": 0,
@@ -3071,6 +3175,16 @@
    "unclassified_suppliers": {
     "contracts": 0,
     "million_azn": 0
+   },
+   "districts": {
+    "(not named)": {
+     "contracts": 12,
+     "million_azn": 251.14
+    },
+    "Kəlbəcər": {
+     "contracts": 1,
+     "million_azn": 0.87
+    }
    },
    "corrected_scale_errors": {
     "contracts": 0,
@@ -6502,6 +6616,28 @@
     "contracts": 0,
     "million_azn": 0
    },
+   "districts": {
+    "Cəbrayıl": {
+     "contracts": 2,
+     "million_azn": 49.84
+    },
+    "Zəngilan": {
+     "contracts": 6,
+     "million_azn": 28.91
+    },
+    "(not named)": {
+     "contracts": 17,
+     "million_azn": 7.34
+    },
+    "Qubadlı": {
+     "contracts": 2,
+     "million_azn": 3.55
+    },
+    "(several)": {
+     "contracts": 2,
+     "million_azn": 0.63
+    }
+   },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
@@ -7207,6 +7343,20 @@
    "unclassified_suppliers": {
     "contracts": 0,
     "million_azn": 0
+   },
+   "districts": {
+    "Laçın": {
+     "contracts": 22,
+     "million_azn": 55.77
+    },
+    "(not named)": {
+     "contracts": 47,
+     "million_azn": 10.35
+    },
+    "Kəlbəcər": {
+     "contracts": 1,
+     "million_azn": 0.62
+    }
    },
    "corrected_scale_errors": {
     "contracts": 0,
