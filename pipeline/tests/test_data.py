@@ -273,3 +273,21 @@ def test_trust_registry():
     assert reg["layers"]["b2b"]["status"] == "planned" and reg["layers"]["b2c"]["status"] == "planned"
     tax = json.loads((D / "top-taxpayers.json").read_text(encoding="utf-8"))
     assert (tax["layer"], tax["trust"]) == ("b2g", "mixed")
+
+
+def test_buyer_suppliers_link_to_real_profiles_and_never_repeat():
+    """A supplier row links to a company profile only by an explicit company_id that exists, and one company is never listed twice
+    in a buyer's top five (the portal spells one company many ways; the collector groups by tax number before naming it)."""
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    buyers = json.loads((root / "etender_buyers.json").read_text(encoding="utf-8"))["buyers"]
+    ids = {c["id"] for c in json.loads((root / "companies_2026.json").read_text(encoding="utf-8"))["companies"]}
+    linked = 0
+    for b in buyers:
+        seen = [s.get("company_id") for s in b["top_suppliers"] if s.get("company_id")]
+        assert len(seen) == len(set(seen)), (b["id"], "the same profile twice", seen)
+        for cid in seen:
+            assert cid in ids, (b["id"], "unknown profile", cid)
+            linked += 1
+    assert linked > 50
