@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "4b4937b1",
+ "generated_from_commit": "d187f021",
  "files": [
   {
    "path": "/data/banking.json",
@@ -17,6 +17,23 @@
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/c897a82b347b1282622f54cc987a2f5ff5793d5b",
      "change": "Central Bank regional banking: credit and deposit portfolio, rates, POS and ATMs for 75 cities and districts; /bank command; national items",
      "pr": 83
+    }
+   ]
+  },
+  {
+   "path": "/data/buyers.csv",
+   "bytes": 16366,
+   "sha256": "0937877e1ddeb0acade63b69e294133b01cb6abc5f2636c490fb9e920d878a45",
+   "first_published": "2026-12-15",
+   "last_changed": "2026-12-15",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "d187f021",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/d187f0217d3400d39536dbec68e59e1980632999",
+     "change": "Buyers and companies tables: sortable columns, live filter, CSV downloads",
+     "pr": 104
     }
    ]
   },
@@ -182,6 +199,23 @@
      "commit": "a124c33e",
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
      "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/companies.csv",
+   "bytes": 23157,
+   "sha256": "a37e9ff9d170ab1c99e78cd0d1327a137b57d878bda3fc12727cf3e55fc3bdda",
+   "first_published": "2026-12-15",
+   "last_changed": "2026-12-15",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "d187f021",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/d187f0217d3400d39536dbec68e59e1980632999",
+     "change": "Buyers and companies tables: sortable columns, live filter, CSV downloads",
+     "pr": 104
     }
    ]
   },
