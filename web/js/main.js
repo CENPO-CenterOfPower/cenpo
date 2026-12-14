@@ -18,6 +18,7 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
+import { section, setSection, onSection, isSection, ORDER as SECTION_ORDER } from "./sections.js";
 import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
@@ -146,7 +147,7 @@ async function main() {
   }).join(";");
   const cacheKey = () =>
     `${state.lens?.id ?? "terrain"}${state.lens?._rev != null ? "@" + state.lens._rev : ""}|${state.band ? state.band.join(",") : ""}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}` +
-    `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
+    `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}|${section().id}`;
 
   // lead: [-1|0|1, -1|0|1], the direction a pan ran off the cache; the new cache reaches further that way (and less
   // the other way, same size), so a steady pan re-renders less often.
@@ -517,6 +518,7 @@ async function main() {
   }
 
   // --- lens ------------------------------------------------------------------------------------------------------
+  let pendingLens = null; // a lens asked for while B2B or B2C was open (see the section controller below)
   const dock = initLensDock({
     lenses: lensFile, sources: sources || [], w,
     onPick: (lens) => setLens(lens),
@@ -524,6 +526,8 @@ async function main() {
   });
 
   function setLens(lens) {
+    // A lens is official (B2G) data: asking for one from B2B or B2C brings the reader back to B2G first.
+    if (lens && section().id !== "b2g") { pendingLens = lens; setSection("b2g"); return; }
     const changed = lens !== state.lens;
     state.lens = lens;
     state.band = null;
@@ -602,6 +606,7 @@ async function main() {
   }
 
   function selectCity(city, { fly = true } = {}) {
+    if (section().id !== "b2g") setSection("b2g"); // cities and rayons are official (B2G) data
     if (!city) return clearSelection();
     state.selectedCity = city;
     state.selectedState = null;
@@ -615,6 +620,7 @@ async function main() {
   }
 
   function selectState(idx, { fly = false, unit = null, extra = null } = {}) {
+    if (section().id !== "b2g") setSection("b2g"); // cities and rayons are official (B2G) data
     if (idx == null || !w.raw.states[idx]) return clearSelection();
     state.selectedCity = null;
     state.selectedState = idx;
@@ -1106,6 +1112,7 @@ async function main() {
       if (!modes.mode && layerClick()) return;
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
+      if (section().id !== "b2g") return; // B2B and B2C show no official card on a click
       if (city) selectCity(city);
       else if (owner >= 0) {
         // CenPo: a click opens the rayon (unit) under the pointer inside its economic region's panel. On phones the
@@ -1327,6 +1334,71 @@ async function main() {
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;
+
+  // --- sections: B2G / B2B / B2C --------------------------------------------------------------------------------------
+  // The three sections share one relief and differ in accent colour (lines, glow, layers). B2B and B2C hold no data yet, so
+  // their card says so and points to membership; nothing there can be mistaken for an official figure.
+  const tabsEl = document.getElementById("section-tabs");
+  const secPanel = document.getElementById("section-panel");
+  const SEC_TEXT = {
+    b2b: {
+      kick: "B2B", head: "Şirkətlər",
+      text: "Şirkətlərin özlərinin bəyan etdiyi məlumat: fəaliyyət sahəsi, layihələr, kataloq. Etibarı bəyan qədərdir və rəsmi qeydlə yan-yana göstəriləcək, rəsmi rəqəmlərlə toplanmayacaq.",
+      badge: "Bəyan olunub, CenPo yoxlamayıb", status: "Hələ boşdur: üzvlük pilot mərhələdədir, ictimai şirkət profili yoxdur.",
+    },
+    b2c: {
+      kick: "B2C", head: "Şəxslər",
+      text: "Fiziki şəxslər üçün şəxsi alətlər. Heç bir şəxsin yeri və məlumatı xəritədə ictimai göstərilmir, yalnız şəxs özü seçərsə.",
+      badge: "Şəxsi alətlər, ictimai deyil", status: "Hələ açılmayıb: üzvlük pilot mərhələdədir.",
+    },
+  };
+  function renderSectionPanel(id) {
+    const c = SEC_TEXT[id];
+    secPanel.hidden = !c;
+    secPanel.replaceChildren();
+    if (!c) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    secPanel.append(el("p", "sp-kick", c.kick), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
+    const actions = el("div", "sp-actions");
+    const reg = el("a", "sp-main", t("Qeydiyyat")); reg.href = PAGES_JOIN[LANG] + "#register";
+    const login = el("a", null, t("Daxil ol")); login.href = PAGES_JOIN[LANG] + "#login";
+    const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g"));
+    actions.append(reg, login, back);
+    secPanel.append(actions);
+  }
+  let lensBeforeSection = null;
+  onSection((sec) => {
+    document.documentElement.dataset.section = sec.id;
+    for (const b of tabsEl.querySelectorAll("[data-section]")) {
+      const on = b.dataset.section === sec.id;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    }
+    if (sec.id === "b2g") {
+      const back = pendingLens || lensBeforeSection;
+      pendingLens = null; lensBeforeSection = null;
+      if (back) setLens(back);
+    } else {
+      if (state.lens) lensBeforeSection = state.lens;
+      if (state.lens || state.band) setLens(null);
+      if (state.selectedCity || state.selectedState != null) clearSelection();
+      hideTooltip();
+    }
+    renderSectionPanel(sec.id);
+    cache.key = null; invalidateHighlight(); requestDraw();
+    announce(sec.id === "b2g" ? t("B2G: dövlət qurumlarının rəsmi datası") : t(SEC_TEXT[sec.id].head));
+    url.schedule();
+  });
+  tabsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-section]"); if (b) setSection(b.dataset.section); });
+  tabsEl.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = SECTION_ORDER[(SECTION_ORDER.indexOf(section().id) + step + SECTION_ORDER.length) % SECTION_ORDER.length];
+    setSection(next);
+    tabsEl.querySelector(`[data-section="${next}"]`)?.focus();
+  });
+  url.register("section", { get: () => (section().id === "b2g" ? null : section().id), set: (v) => setSection(isSection(v) ? v : "b2g") });
 
   // --- go --------------------------------------------------------------------------------------------------------
   renderTopbar(nation);
