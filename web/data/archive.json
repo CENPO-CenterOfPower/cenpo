@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "e2c56f93",
+ "generated_from_commit": "74222f19",
  "files": [
   {
    "path": "/data/banking.json",
@@ -811,18 +811,42 @@
   },
   {
    "path": "/data/top-taxpayers.json",
-   "bytes": 17134,
-   "sha256": "f205242490f2dd7c0d1331cd68e1f48341f87780242b9270a9b539596ad2d828",
+   "bytes": 17170,
+   "sha256": "d9a5a93fd04201866f4f9309deeec8cbe89f2a1f6d654b3a2c23a4c2d7fab89b",
    "first_published": "2026-12-13",
-   "last_changed": "2026-12-13",
-   "versions": 1,
+   "last_changed": "2026-12-14",
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-14",
+     "commit": "74222f19",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/74222f192c406c1d30498e35193bcb4a6b91f07e",
+     "change": "Add trust registry: layer and trust level for every public data file",
+     "pr": 98
+    },
     {
      "date": "2026-12-13",
      "commit": "e2c56f93",
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e2c56f93add1686b377f2d9b3ef8ff67d07f42d4",
      "change": "Add the 100 largest taxpayers (2025): State Tax Service list, page in 5 languages, open JSON",
      "pr": 92
+    }
+   ]
+  },
+  {
+   "path": "/data/trust.json",
+   "bytes": 5268,
+   "sha256": "4e7917e181141258f90617ad812aba8817855da305e9824d4ade32e016af596f",
+   "first_published": "2026-12-14",
+   "last_changed": "2026-12-14",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-14",
+     "commit": "74222f19",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/74222f192c406c1d30498e35193bcb4a6b91f07e",
+     "change": "Add trust registry: layer and trust level for every public data file",
+     "pr": 98
     }
    ]
   },
