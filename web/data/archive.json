@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "74222f19",
+ "generated_from_commit": "9ab9f860",
  "files": [
   {
    "path": "/data/banking.json",
@@ -151,6 +151,23 @@
      "commit": "a124c33e",
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/a124c33e64711ef3efb11e7af6887018150cfe0e",
      "change": "CenPo prototype v1.1: map site, data pipeline, raw-data manifest"
+    }
+   ]
+  },
+  {
+   "path": "/data/companies.json",
+   "bytes": 111893,
+   "sha256": "0bcb1a822f1f0620fc2503b4cf212f699dec6b65f3a0b6841fc1b2a81a3ce393",
+   "first_published": "2026-12-15",
+   "last_changed": "2026-12-15",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "9ab9f860",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/9ab9f8601704871e28f073ff6495a82b5c078d90",
+     "change": "B2B company profiles: tender winners and largest taxpayers with an own site (local draft, not pushed)",
+     "pr": 100
     }
    ]
   },
@@ -835,12 +852,19 @@
   },
   {
    "path": "/data/trust.json",
-   "bytes": 5268,
-   "sha256": "4e7917e181141258f90617ad812aba8817855da305e9824d4ade32e016af596f",
+   "bytes": 5527,
+   "sha256": "8171718cd056d406c7bbc478e0112ae63ae17e1a769d9c92bb136f1d0d93f471",
    "first_published": "2026-12-14",
-   "last_changed": "2026-12-14",
-   "versions": 1,
+   "last_changed": "2026-12-15",
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "9ab9f860",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/9ab9f8601704871e28f073ff6495a82b5c078d90",
+     "change": "B2B company profiles: tender winners and largest taxpayers with an own site (local draft, not pushed)",
+     "pr": 100
+    },
     {
      "date": "2026-12-14",
      "commit": "74222f19",
