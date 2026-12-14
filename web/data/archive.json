@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "9ab9f860",
+ "generated_from_commit": "53f2faee",
  "files": [
   {
    "path": "/data/banking.json",
@@ -17,6 +17,23 @@
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/c897a82b347b1282622f54cc987a2f5ff5793d5b",
      "change": "Central Bank regional banking: credit and deposit portfolio, rates, POS and ATMs for 75 cities and districts; /bank command; national items",
      "pr": 83
+    }
+   ]
+  },
+  {
+   "path": "/data/buyers.json",
+   "bytes": 194491,
+   "sha256": "f237445477ae66ea425323069c7e795d0924f913e657aa144921242208c3c7e8",
+   "first_published": "2026-12-15",
+   "last_changed": "2026-12-15",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "53f2faee",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/53f2faee9a98410b06118292848859e126a1f6a4",
+     "change": "Public buyers: the 100 largest buyers of etender.gov.az contracts, one page each, 5 languages and /data/buyers.json (local draft, not pushed)",
+     "pr": 101
     }
    ]
   },
@@ -852,12 +869,19 @@
   },
   {
    "path": "/data/trust.json",
-   "bytes": 5527,
-   "sha256": "8171718cd056d406c7bbc478e0112ae63ae17e1a769d9c92bb136f1d0d93f471",
+   "bytes": 5757,
+   "sha256": "6b45610f51041b4ffa24671820d8047a82a934c8ed0c7638068484c3dd820432",
    "first_published": "2026-12-14",
    "last_changed": "2026-12-15",
-   "versions": 2,
+   "versions": 3,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "53f2faee",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/53f2faee9a98410b06118292848859e126a1f6a4",
+     "change": "Public buyers: the 100 largest buyers of etender.gov.az contracts, one page each, 5 languages and /data/buyers.json (local draft, not pushed)",
+     "pr": 101
+    },
     {
      "date": "2026-12-15",
      "commit": "9ab9f860",
