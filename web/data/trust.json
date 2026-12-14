@@ -1,0 +1,172 @@
+{
+ "title": "CenPo: who says what. Trust level and layer of every public data file",
+ "license": "CC BY 4.0",
+ "note": "A record or a file has exactly one level. Numbers of different levels are never added into one total. Companies' and individuals' declarations, when they exist, are separate layers and never mixed into the official ones.",
+ "levels": {
+  "official": {
+   "az": "Rəsmi qurumun öz rəqəmi, dəyişdirilmədən, mənbə ilə",
+   "en": "A government body's own number, unchanged, with its source"
+  },
+  "mixed": {
+   "az": "Rəsmi rəqəmlər və yanında «təxmin» kimi işarələnmiş CenPo hesablamaları",
+   "en": "Official numbers plus CenPo calculations labelled as estimates beside them"
+  },
+  "estimate": {
+   "az": "Yalnız rəsmi rəqəmlərdən CenPo-nun hesabı",
+   "en": "A CenPo calculation from official numbers only"
+  },
+  "declared": {
+   "az": "Şirkət və ya şəxsin öz bəyanı; CenPo yoxlamayıb",
+   "en": "Stated by the company or person themselves; CenPo has not checked it"
+  },
+  "verified": {
+   "az": "Bəyan olunub və qeyd olunan tarixdə rəsmi mənbə ilə uyğun gəlib (sahibinin razılığı ilə)",
+   "en": "Declared and matched with an official source on a stated date (with the owner's consent)"
+  },
+  "person": {
+   "az": "Fiziki şəxsin bəyanı; şəxs özü seçməyincə ictimai göstərilmir",
+   "en": "Stated by an individual; not shown publicly unless the person chose it"
+  },
+  "none": {
+   "az": "Dünya haqqında iddia deyil (xəritə həndəsəsi, fayl siyahısı, dəyişiklik tarixçəsi)",
+   "en": "Not a claim about the world (map geometry, file lists, change history)"
+  }
+ },
+ "layers": {
+  "b2g": {
+   "status": "live",
+   "az": "Dövlət qurumlarından alınmış data; əsasən biznes-dövlət münasibətləri üçün",
+   "en": "Data taken from government bodies; mainly used for business-to-government dealings"
+  },
+  "b2b": {
+   "status": "planned",
+   "az": "Şirkətlərin özlərinin bəyan etdiyi və ya icazə verdiyi məlumat; etibarı bəyan qədərdir, rəsmi qeydlə yan-yana göstərilir",
+   "en": "What companies declare or allow; as reliable as the declaration, shown beside the official record"
+  },
+  "b2c": {
+   "status": "planned",
+   "az": "Fiziki şəxslər: şəxsi alətlər, ictimai profil yalnız könüllü və dar hallarda",
+   "en": "Individuals: private tools, a public profile only in narrow voluntary cases"
+  },
+  "base": {
+   "status": "live",
+   "az": "Xəritə həndəsəsi və dəstək faylları",
+   "en": "Map geometry and support files"
+  },
+  "meta": {
+   "status": "live",
+   "az": "CenPo-nun öz qeydləri",
+   "en": "CenPo's own records"
+  }
+ },
+ "datasets": [
+  {
+   "file": "archive.json",
+   "layer": "meta",
+   "trust": "none",
+   "basis": "When each data file was published and changed"
+  },
+  {
+   "file": "banking.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "Central Bank of Azerbaijan, unchanged"
+  },
+  {
+   "file": "cities.json",
+   "layer": "base",
+   "trust": "none",
+   "basis": "City and district points for the map"
+  },
+  {
+   "file": "education.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "Official lists of the Ministry of Science and Education"
+  },
+  {
+   "file": "industry.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "Ministry of Economy industrial parks list"
+  },
+  {
+   "file": "invest.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "Each figure is an official institution's own number, with its source"
+  },
+  {
+   "file": "laws.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "Register of links to official texts on e-qanun.az"
+  },
+  {
+   "file": "lenses.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "DSK and other official tables per map lens; each lens carries its own official or estimate tag"
+  },
+  {
+   "file": "msme.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "DSK enterprise counts unchanged; per_1000 is a CenPo calculation"
+  },
+  {
+   "file": "nation.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "DSK national figures; CenPo shares are labelled estimates"
+  },
+  {
+   "file": "national-economy.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "DSK, current prices"
+  },
+  {
+   "file": "national-investment.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "DSK tables unchanged; shares are CenPo calculations"
+  },
+  {
+   "file": "prices.json",
+   "layer": "b2g",
+   "trust": "official",
+   "basis": "DSK price indices, unchanged"
+  },
+  {
+   "file": "sources.json",
+   "layer": "meta",
+   "trust": "none",
+   "basis": "Source register with licences and file hashes"
+  },
+  {
+   "file": "states.json",
+   "layer": "base",
+   "trust": "none",
+   "basis": "Economic regions of the map"
+  },
+  {
+   "file": "top-taxpayers.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "State Tax Service list unchanged; the group of each row is a CenPo reading of the name"
+  },
+  {
+   "file": "units.json",
+   "layer": "b2g",
+   "trust": "mixed",
+   "basis": "DSK, 01.01.2026; per-person and relief figures are labelled CenPo estimates"
+  },
+  {
+   "file": "world.json",
+   "layer": "base",
+   "trust": "none",
+   "basis": "Map geometry"
+  }
+ ]
+}

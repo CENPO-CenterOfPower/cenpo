@@ -68,6 +68,7 @@ PRICES = _cpi.build(UNITS)
 MSME = _msme.build(UNITS)
 BANK = _banking.build(UNITS)
 import taxpayers as _taxpayers  # noqa: E402  (the State Tax Service's list of the 100 largest taxpayers)
+import trust as _trust  # noqa: E402  (who says what: trust level and layer of every public data file)
 
 TAX = _taxpayers.build()
 BANK_L = {  # credit portfolio, deposit portfolio, average credit rate, POS terminals / ATMs (end of October 2026)
@@ -3705,6 +3706,7 @@ def main():
     if lay_ready():
         write_layers_json()
     write_laws_json()
+    _trust.write()  # last: it checks that every file in web/data has a declared trust level
     OUT_CARDS.parent.mkdir(exist_ok=True)
     for c in CARDS:  # Chinese cards get the same spacing as the pages
         if c["lang"] == "zh":
