@@ -30,7 +30,7 @@
   <link rel="preload" href="fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="css/style.css?v=20261213">
+  <link rel="stylesheet" href="css/style.css?v=20261214">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CenPo","alternateName":["Center of Power","Güc Mərkəzi","Güç Merkezi","力量中心","Центр силы"],"url":"https://cenpo.com/","inLanguage":["az","en","tr","zh-Hans","ru"],"publisher":{"@type":"Organization","name":"CenPo","alternateName":"Center of Power","url":"https://cenpo.com/"}}</script>
 </head>
 <body>
@@ -69,6 +69,13 @@
       <button id="btn-lang" class="btn btn-lang" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-pop" title="Dil · Language · 语言">AZ</button>
     </div>
   </header>
+
+  <div id="section-tabs" class="panel section-tabs" role="tablist" aria-label="Xəritə bölməsi" data-i18n-attr="aria-label">
+    <button class="section-tab" role="tab" data-section="b2g" aria-selected="true" title="B2G: dövlət qurumlarının rəsmi datası" data-i18n-attr="title"><b>B2G</b><span data-i18n>Dövlət</span></button>
+    <button class="section-tab" role="tab" data-section="b2b" aria-selected="false" title="B2B: şirkətlərin özlərinin bəyan etdiyi məlumat" data-i18n-attr="title"><b>B2B</b><span data-i18n>Şirkətlər</span></button>
+    <button class="section-tab" role="tab" data-section="b2c" aria-selected="false" title="B2C: şəxslər üçün şəxsi alətlər" data-i18n-attr="title"><b>B2C</b><span data-i18n>Şəxslər</span></button>
+  </div>
+  <aside id="section-panel" class="panel section-panel" hidden role="region" aria-live="polite"></aside>
 
   <canvas id="map" role="img" aria-label="Azərbaycanın altıbucaqlı xəritəsi" data-i18n-attr="aria-label"></canvas>
 
@@ -133,6 +140,7 @@
 <link rel="modulepreload" href="js/ext/index.js">
 <link rel="modulepreload" href="js/app/share.js">
 <link rel="modulepreload" href="js/app/help.js">
+<link rel="modulepreload" href="js/sections.js">
 <link rel="modulepreload" href="js/i18n.js">
 <link rel="modulepreload" href="js/hex.js">
 <link rel="modulepreload" href="js/terrain.js">

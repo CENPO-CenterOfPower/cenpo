@@ -9,6 +9,7 @@
 // The tile ART lives in render/art/: terrain.js (cover + relief glyphs), city.js (city tiles, capital landmark)
 // and water.js (ocean texture, foam, lakes, rivers). This file orders the layers and draws the map furniture
 // (borders, resources, state names, fog, selection). web/dev/art.html shows every art piece side by side.
+import { section as curSection } from "../sections.js";
 import { css, smoothstep } from "../color.js";
 import { OCEAN_DEEP_CSS } from "../terrain.js";
 import { LABEL_FONT, LABEL_SPACING, stateIndex, stateOutline } from "../world.js";
@@ -337,10 +338,15 @@ function drawBorders(ctx, w, s, Rpx, lens) {
   // The smoothed shore (render/art/water.js drawShore) draws the waterline; a stroke along the hex edges here would
   // bring the hex staircase back, so it is only drawn when hexes are too small for the shore pass's lobes.
   if (Rpx < 4) strokeSegs(ctx, w.coastLines, "rgba(220,232,255,.5)", 1.1 / s);
-  strokeSegs(ctx, w.stateLines, "rgba(1,9,40,.55)", Math.max(0.8, Math.min(2, Rpx * 0.08)) / s);
+  const sec = curSection(); // B2G draws exactly what it always did; B2B and B2C change only line colours and add a soft glow
+  strokeSegs(ctx, w.stateLines, sec.stateLine, Math.max(0.8, Math.min(2, Rpx * 0.08)) / s);
   // CenPo: the national border in white, over a dark under-stroke so it reads on every terrain colour.
+  if (sec.borderGlow) {
+    strokeSegs(ctx, w.nationLines, `rgba(${sec.borderGlow},.16)`, Math.max(10, Math.min(18, Rpx * 0.7)) / s);
+    strokeSegs(ctx, w.nationLines, `rgba(${sec.borderGlow},.32)`, Math.max(5.5, Math.min(10, Rpx * 0.38)) / s);
+  }
   strokeSegs(ctx, w.nationLines, "rgba(1,9,40,.6)", Math.max(2.4, Math.min(5, Rpx * 0.2)) / s);
-  strokeSegs(ctx, w.nationLines, "rgba(238,242,250,.92)", Math.max(1.2, Math.min(2.6, Rpx * 0.1)) / s);
+  strokeSegs(ctx, w.nationLines, sec.border, Math.max(1.2, Math.min(2.6, Rpx * 0.1)) / s);
 }
 
 
@@ -672,7 +678,7 @@ export function drawOverlay(ctx, cam, w, state, now = performance.now()) {
     const i = state.selectedCity.cell;
     hexPath(ctx, grid, i, 1.0);
     ctx.lineJoin = "round";
-    ctx.strokeStyle = `rgba(101,161,254,.5)`;
+    ctx.strokeStyle = `rgba(${curSection().brightRgb},.5)`;
     ctx.lineWidth = Math.max(5 / s, grid.R * 0.16);
     ctx.stroke();
     ctx.strokeStyle = "#eef2fa";
@@ -707,10 +713,10 @@ function drawSelectedState(ctx, cam, w, si, t) {
   ctx.lineCap = "round";
   const pulse = t >= 0 ? 0.5 + 0.5 * Math.sin(t / 420) : 0.6;
   // Glow: wide soft strokes under a crisp line.
-  ctx.strokeStyle = `rgba(58,131,240,${0.14 + 0.1 * pulse})`;
+  ctx.strokeStyle = `rgba(${curSection().rgb},${0.14 + 0.1 * pulse})`;
   ctx.lineWidth = 11 / s;
   ctx.stroke(o.path);
-  ctx.strokeStyle = `rgba(101,161,254,${0.3 + 0.14 * pulse})`;
+  ctx.strokeStyle = `rgba(${curSection().brightRgb},${0.3 + 0.14 * pulse})`;
   ctx.lineWidth = 5.5 / s;
   ctx.stroke(o.path);
   ctx.strokeStyle = "rgba(1,9,40,.85)";
