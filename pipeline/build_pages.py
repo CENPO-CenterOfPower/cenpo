@@ -68,6 +68,7 @@ PRICES = _cpi.build(UNITS)
 MSME = _msme.build(UNITS)
 BANK = _banking.build(UNITS)
 import taxpayers as _taxpayers  # noqa: E402  (the State Tax Service's list of the 100 largest taxpayers)
+import companies as _companies  # noqa: E402  (B2B profiles of tender winners and largest taxpayers that have an own site)
 import trust as _trust  # noqa: E402  (who says what: trust level and layer of every public data file)
 
 TAX = _taxpayers.build()
@@ -266,6 +267,7 @@ PATHS = {
 }
 JOIN_SLUG = {"az": "qosul", "en": "join", "tr": "katil", "zh": "join", "ru": "join"}  # membership page the map board links to
 TAX_SLUG = {"az": "vergi-odeyicileri", "en": "taxpayers", "tr": "vergi-mukellefleri", "zh": "taxpayers", "ru": "taxpayers"}  # 100 largest taxpayers
+CO_SLUG = {"az": "sirketler", "en": "companies", "tr": "sirketler", "zh": "companies", "ru": "companies"}  # B2B company profiles
 INV_SLUG = {"az": "investisiya", "en": "investment", "tr": "yatirim", "zh": "investment", "ru": "investment"}  # investment page
 LAY_SLUG = {"az": "senaye-ve-tehsil", "en": "industry-and-education", "tr": "sanayi-ve-egitim", "zh": "industry-and-education", "ru": "industry-and-education"}
 LAWSLUG = {"az": "qanunlar", "en": "laws", "tr": "yasalar", "zh": "laws", "ru": "laws"}
@@ -279,6 +281,7 @@ for lang in LANGS:
     PATHS[lang]["ai"] = f"/{lang}/ai/"
     PATHS[lang]["invest"] = f"/{lang}/{INV_SLUG[lang]}/"
     PATHS[lang]["taxpayers"] = f"/{lang}/{TAX_SLUG[lang]}/"
+    PATHS[lang]["companies"] = f"/{lang}/{CO_SLUG[lang]}/"
     PATHS[lang]["join"] = f"/{lang}/{JOIN_SLUG[lang]}/"
     PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
     PATHS[lang]["laws"] = f"/{lang}/{LAWSLUG[lang]}/"
@@ -1756,6 +1759,7 @@ def index_page(lang, fact_items):
 {quakes_teaser(lang)}
 {invest_teaser(lang)}
 {tax_teaser(lang)}
+{co_teaser(lang)}
 {lay_teaser(lang) if lay_ready() else ""}
 {laws_teaser(lang)}
 {extra}
@@ -3255,6 +3259,201 @@ def write_tax_json():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# B2B company profiles (/az/sirketler/, /en/companies/ …): the winners of the largest public contracts and the 100 largest taxpayers
+# that have an open site of their own. pipeline/companies.py holds the rules; ranks come from the two official lists and are never
+# renumbered. What a company says about itself (activity, contacts) is copied from its own site and kept apart from the state figures.
+CO_UNIT = {"az": "mln ₼", "en": "million AZN", "tr": "milyon manat", "zh": "百万马纳特", "ru": "млн манатов"}
+COT = {
+    "az": {"nav": "Şirkət profilləri", "kicker": "B2B", "h1": "Tender qalibləri və ən böyük vergi ödəyiciləri: şirkət profilləri",
+           "title": "Şirkət profilləri: tender qalibləri və ən böyük vergi ödəyiciləri · CenPo",
+           "desc": "{n} şirkətin profili: etender.gov.az-da ən böyük müqavilələrin qalibləri və 2025-ci ilin 100 ən böyük vergi ödəyicisi; fəaliyyət sahəsi, sayt və əlaqə şirkətin öz saytından, sıra rəsmi siyahılardan.",
+           "lede": "İki rəsmi siyahı yan-yana: dövlət müqavilələrində ən çox məbləğ qazanan şirkətlər və 2025-ci ildə ən çox vergi ödəyən şirkətlər. Yalnız öz açıq saytı tapılan şirkətlərin profili göstərilir. Sıra rəsmi siyahılardan, fəaliyyət və əlaqə isə şirkətin öz saytından götürülüb; CenPo onu yoxlamayıb.",
+           "cards": [("Profil", "öz saytı tapılan şirkət"), ("Hər iki siyahıda", "həm tender, həm vergi siyahısında"), ("Təsdiqlənib", "saytda ad və ya hüquqi forma uyğundur"), ("Ehtimal", "ad uyğundur, qalanı təsdiqlənməyib")],
+           "tender_h": "Tender qalibləri (etender.gov.az, 2020–2026)", "tender_th": ["Yer", "Şirkət", "Müqavilə", "Məbləğ, mln ₼", "Vergi sırası"],
+           "tax_h": "100 ən böyük vergi ödəyicisi (2025)", "tax_th": ["Yer", "Şirkət", "Daxilolma, mln ₼", "Tender sırası"],
+           "gap": "Siyahılarda yalnız öz saytı tapılan şirkətlər var; sıra nömrələri rəsmi siyahıdakı kimidir və təkrar nömrələnmir, ona görə boşluqlar olur.",
+           "prof_h": "Şirkət profilləri", "lab": {"activity": "Fəaliyyət", "site": "Sayt", "phone": "Telefon", "email": "E-poçt", "address": "Ünvan", "founded": "Təsis ili",
+                                           "sources": "Mənbə", "note": "Qeyd", "none": "Saytda fəaliyyət təsviri oxunmadı.", "tender": "Tender qalibləri siyahısında {r}-ci yer",
+                                           "tax": "Ən çox vergi ödəyənlər siyahısında {r}-ci yer (2025)", "confirmed": "Təsdiqlənib", "probable": "Ehtimal",
+                                           "txt_az": ""},
+           "method_h": "Qaydalar",
+           "method": ["Siyahılar: etender.gov.az-ın açıq müqavilə siyahısı (CenPo-nun hesabı) və Dövlət Vergi Xidmətinin 2025-ci il siyahısı. Vergi siyahısında VÖEN yoxdur, iki siyahıdakı şirkətlər adına görə uyğunlaşdırılıb.",
+                      "190 adın hamısı açıq internetdə axtarılıb. Yalnız öz saytı (və ya dövlət və qrup səhifəsi) tapılanların profili göstərilir; qalanları göstərilmir.",
+                      "«Təsdiqlənib»: saytda şirkətin adı və ya hüquqi forması yazılıb. «Ehtimal»: ad uyğundur, amma hüquqi forma, səhifə və ya dəqiq hüquqi şəxs təsdiqlənməyib (məsələn, qrup səhifəsi, robot qaydalarına görə oxunmayan sayt, saytdakı adın fərqli yazılması).",
+                      "Fəaliyyət və əlaqə məlumatı şirkətin öz saytından qısaldılıb və Azərbaycan dilində yazılıb; CenPo onu yoxlamayıb. Heç bir şəxs adı verilmir, yalnız şirkətin ümumi poçt qutuları göstərilir.",
+                      "Tender məbləği şirkətin qalib olduğu AZN müqavilələrin cəmidir (CenPo hesabı, rəsmi rəqəm deyil). Məbləği öz elan qiymətindən 30–100,5 dəfə böyük olan müqavilələr (ehtimal olunan texniki səhv) yüzdə biri ilə sayılıb; 1 mlrd ₼ və yuxarı tək müqavilələr kənarda saxlanılıb. «†» elanı toplanmamış iri müqavilənin yoxlanmadan sayıldığını göstərir.",
+                      "Bu, keyfiyyət reytinqi deyil; şərh və proqnoz yoxdur. Eyni data açıq fayl kimi: {json}."],
+           "join": "Şirkətiniz burada varsa və məlumatını özünüz idarə etmək istəyirsinizsə, üzvlük səhifəsinə baxın.", "join_a": "Güc mərkəzinə qoşul",
+           "teaser": "Tender qalibləri və ən böyük vergi ödəyiciləri: sıra, fəaliyyət və əlaqə, şirkətin öz saytından.", "open": "Profillərə bax →"},
+    "en": {"nav": "Company profiles", "kicker": "B2B", "h1": "Tender winners and largest taxpayers: company profiles",
+           "title": "Company profiles: tender winners and largest taxpayers · CenPo",
+           "desc": "{n} company profiles: the winners of the largest contracts on etender.gov.az and the 100 largest taxpayers of 2025; activity, site and contacts from the company's own site, ranks from the official lists.",
+           "lede": "Two official lists side by side: the companies that won the most in public contracts and the companies that paid the most tax in 2025. A company is profiled only when its own open site was found. Ranks come from the official lists; activity and contacts are copied from the company's own site and CenPo has not checked them.",
+           "cards": [("Profiles", "companies with an own site"), ("On both lists", "tender winners and taxpayers"), ("Confirmed", "name or legal form matches on the site"), ("Probable", "name matches, the rest is not confirmed")],
+           "tender_h": "Tender winners (etender.gov.az, 2020–2026)", "tender_th": ["Rank", "Company", "Contracts", "Amount, million AZN", "Tax rank"],
+           "tax_h": "100 largest taxpayers (2025)", "tax_th": ["Rank", "Company", "Receipts, million AZN", "Tender rank"],
+           "gap": "The lists hold only companies whose own site was found; rank numbers are those of the official lists and are not renumbered, so there are gaps.",
+           "prof_h": "Company profiles", "lab": {"activity": "Activity", "site": "Site", "phone": "Phone", "email": "E-mail", "address": "Address", "founded": "Founded",
+                                           "sources": "Source", "note": "Note", "none": "No description of activity could be read on the site.", "tender": "Rank {r} among tender winners",
+                                           "tax": "Rank {r} among the largest taxpayers (2025)", "confirmed": "Confirmed", "probable": "Probable",
+                                           "txt_az": "Text in Azerbaijani, as collected from the company's site."},
+           "method_h": "Rules",
+           "method": ["The lists: the open contract list of etender.gov.az (CenPo's arithmetic) and the State Tax Service's 2025 list. The tax list has no tax number, so companies on both lists were matched by name.",
+                      "All 190 names were searched on the open web. Only companies with an own site (or a state or group page) are profiled; the rest are not shown.",
+                      "'Confirmed': the site writes the company's name or legal form. 'Probable': the name matches but the legal form, the page or the exact legal entity is not confirmed (for example a group page, a site that robots rules kept unread, or a different spelling on the site).",
+                      "Activity and contact details are shortened from the company's own site and written in Azerbaijani; CenPo has not checked them. No person is named; only the company's general mailboxes are shown.",
+                      "The tender amount is the sum of the AZN contracts the company won (a CenPo calculation, not an official figure). Contracts whose amount is 30–100.5 times the estimate of their own announcement (a probable recording error) are counted at one hundredth; single contracts of 1 bn AZN and above are kept out. '†' marks a large contract counted without a linked announcement to check it against.",
+                      "This is not a quality ranking; no commentary and no forecasts. The same data as an open file: {json}."],
+           "join": "If your company is listed here and you want to manage its data yourself, see the membership page.", "join_a": "Join the centre of power",
+           "teaser": "Tender winners and the largest taxpayers: rank, activity and contacts, from each company's own site.", "open": "See the profiles →"},
+    "tr": {"nav": "Şirket profilleri", "kicker": "B2B", "h1": "İhale kazananları ve en büyük vergi mükellefleri: şirket profilleri",
+           "title": "Şirket profilleri: ihale kazananları ve en büyük vergi mükellefleri · CenPo",
+           "desc": "{n} şirket profili: etender.gov.az'da en büyük sözleşmeleri kazananlar ve 2025'in en büyük 100 vergi mükellefi; faaliyet, site ve iletişim şirketin kendi sitesinden, sıra resmî listelerden.",
+           "lede": "İki resmî liste yan yana: kamu sözleşmelerinde en çok tutar kazanan şirketler ve 2025'te en çok vergi ödeyen şirketler. Yalnızca kendi açık sitesi bulunan şirketlerin profili gösterilir. Sıra resmî listelerden, faaliyet ve iletişim bilgisi şirketin kendi sitesinden alınmıştır; CenPo bunları denetlememiştir.",
+           "cards": [("Profil", "kendi sitesi bulunan şirket"), ("Her iki listede", "hem ihale hem vergi listesinde"), ("Doğrulandı", "sitede ad veya hukuki biçim uyuyor"), ("Olası", "ad uyuyor, gerisi doğrulanmadı")],
+           "tender_h": "İhale kazananları (etender.gov.az, 2020–2026)", "tender_th": ["Sıra", "Şirket", "Sözleşme", "Tutar, milyon manat", "Vergi sırası"],
+           "tax_h": "En büyük 100 vergi mükellefi (2025)", "tax_th": ["Sıra", "Şirket", "Tahsilat, milyon manat", "İhale sırası"],
+           "gap": "Listelerde yalnızca kendi sitesi bulunan şirketler var; sıra numaraları resmî listedeki gibidir ve yeniden numaralandırılmaz, bu yüzden boşluklar olur.",
+           "prof_h": "Şirket profilleri", "lab": {"activity": "Faaliyet", "site": "Site", "phone": "Telefon", "email": "E-posta", "address": "Adres", "founded": "Kuruluş yılı",
+                                           "sources": "Kaynak", "note": "Not", "none": "Sitede faaliyet açıklaması okunamadı.", "tender": "İhale kazananları listesinde {r}. sıra",
+                                           "tax": "En çok vergi ödeyenler listesinde {r}. sıra (2025)", "confirmed": "Doğrulandı", "probable": "Olası",
+                                           "txt_az": "Metin Azerbaycan Türkçesindedir, şirketin sitesinden derlendiği gibi."},
+           "method_h": "Kurallar",
+           "method": ["Listeler: etender.gov.az'ın açık sözleşme listesi (CenPo'nun hesabı) ve Devlet Vergi Hizmeti'nin 2025 listesi. Vergi listesinde vergi numarası yok; iki listedeki şirketler adla eşleştirildi.",
+                      "190 adın hepsi açık internette arandı. Yalnızca kendi sitesi (veya devlet ya da grup sayfası) bulunanların profili gösterilir; diğerleri gösterilmez.",
+                      "'Doğrulandı': sitede şirketin adı veya hukuki biçimi yazıyor. 'Olası': ad uyuyor ama hukuki biçim, sayfa veya tam tüzel kişi doğrulanmadı (örneğin grup sayfası, robot kuralları nedeniyle okunamayan site, sitede farklı yazılmış ad).",
+                      "Faaliyet ve iletişim bilgisi şirketin kendi sitesinden kısaltıldı ve Azerbaycan Türkçesiyle yazıldı; CenPo bunları denetlememiştir. Hiçbir kişi adı verilmez, yalnızca şirketin genel posta kutuları gösterilir.",
+                      "İhale tutarı şirketin kazandığı manat sözleşmelerin toplamıdır (CenPo hesabı, resmî rakam değil). Tutarı kendi ilanındaki tahmini bedelin 30–100,5 katı olan sözleşmeler (olası kayıt hatası) yüzde biriyle sayıldı; 1 milyar manat ve üzeri tek sözleşmeler dışarıda tutuldu. '†' ilanı toplanmamış büyük bir sözleşmenin denetlenmeden sayıldığını gösterir.",
+                      "Bu bir kalite sıralaması değildir; yorum ve tahmin yoktur. Aynı veri açık dosya olarak: {json}."],
+           "join": "Şirketiniz burada yer alıyorsa ve verisini kendiniz yönetmek istiyorsanız üyelik sayfasına bakın.", "join_a": "Güç merkezine katıl",
+           "teaser": "İhale kazananları ve en büyük vergi mükellefleri: sıra, faaliyet ve iletişim, şirketin kendi sitesinden.", "open": "Profillere bak →"},
+    "zh": {"nav": "企业档案", "kicker": "B2B", "h1": "中标企业与最大纳税人：企业档案",
+           "title": "企业档案：中标企业与最大纳税人 · CenPo",
+           "desc": "{n} 家企业档案：etender.gov.az 上最大合同的中标企业和 2025 年 100 大纳税人；业务、网站和联系方式来自企业自己的网站，排名来自官方名单。",
+           "lede": "两份官方名单并列：公共合同中中标金额最多的企业，以及 2025 年纳税最多的企业。只有找到自己公开网站的企业才有档案。排名来自官方名单；业务和联系方式摘自企业自己的网站，CenPo 未核实。",
+           "cards": [("档案", "有自己网站的企业"), ("两份名单都有", "既是中标企业也是大纳税人"), ("已确认", "网站上的名称或法律形式一致"), ("可能", "名称一致，其余未确认")],
+           "tender_h": "中标企业（etender.gov.az，2020–2026）", "tender_th": ["排名", "企业", "合同数", "金额（百万马纳特）", "纳税排名"],
+           "tax_h": "100 大纳税人（2025）", "tax_th": ["排名", "企业", "入库额（百万马纳特）", "中标排名"],
+           "gap": "名单中只有找到自己网站的企业；排名序号与官方名单一致，不重新编号，因此会有空缺。",
+           "prof_h": "企业档案", "lab": {"activity": "业务", "site": "网站", "phone": "电话", "email": "电子邮件", "address": "地址", "founded": "成立年份",
+                                    "sources": "来源", "note": "备注", "none": "网站上未能读到业务说明。", "tender": "中标企业名单第 {r} 名",
+                                    "tax": "大纳税人名单第 {r} 名（2025）", "confirmed": "已确认", "probable": "可能",
+                                    "txt_az": "文本为阿塞拜疆语，摘自企业网站。"},
+           "method_h": "规则",
+           "method": ["名单：etender.gov.az 的公开合同列表（CenPo 计算）和国家税务局 2025 年名单。税务名单没有纳税人识别号，两份名单中的企业按名称匹配。",
+                      "190 个名称全部在公开网络上检索。只展示找到自己网站（或国家、集团页面）的企业；其余不展示。",
+                      "“已确认”：网站上写有企业名称或法律形式。“可能”：名称一致，但法律形式、页面或具体法人未确认（例如集团页面、因 robots 规则无法读取的网站、网站上名称写法不同）。",
+                      "业务和联系方式摘自企业自己的网站并缩写，使用阿塞拜疆语；CenPo 未核实。不出现任何个人姓名，只显示企业的通用邮箱。",
+                      "中标金额是企业所中马纳特合同的合计（CenPo 的计算，不是官方数字）。金额为自身公告估价 30–100.5 倍的合同（可能的录入错误）按百分之一计入；单笔 10 亿马纳特及以上的合同不计入。“†”表示有一笔大额合同没有可核对的公告，未经核对即计入。",
+                      "这不是质量排名；没有评论和预测。同样的数据以开放文件提供：{json}。"],
+           "join": "如果您的企业在此列出，并希望自己管理数据，请查看会员页面。", "join_a": "加入力量中心",
+           "teaser": "中标企业与最大纳税人：排名、业务和联系方式，来自企业自己的网站。", "open": "查看档案 →"},
+    "ru": {"nav": "Профили компаний", "kicker": "B2B", "h1": "Победители тендеров и крупнейшие налогоплательщики: профили компаний",
+           "title": "Профили компаний: победители тендеров и крупнейшие налогоплательщики · CenPo",
+           "desc": "{n} профилей компаний: победители крупнейших контрактов на etender.gov.az и 100 крупнейших налогоплательщиков 2025 года; деятельность, сайт и контакты с собственного сайта компании, места из официальных списков.",
+           "lede": "Два официальных списка рядом: компании, выигравшие больше всего в государственных контрактах, и компании, заплатившие больше всех налогов в 2025 году. Профиль показан, только если найден собственный открытый сайт компании. Места взяты из официальных списков; деятельность и контакты скопированы с собственного сайта компании, CenPo их не проверял.",
+           "cards": [("Профилей", "компаний с собственным сайтом"), ("В обоих списках", "и победитель тендеров, и налогоплательщик"), ("Подтверждено", "на сайте совпадает название или форма"), ("Вероятно", "название совпадает, остальное не подтверждено")],
+           "tender_h": "Победители тендеров (etender.gov.az, 2020–2026)", "tender_th": ["Место", "Компания", "Контрактов", "Сумма, млн манатов", "Место по налогам"],
+           "tax_h": "100 крупнейших налогоплательщиков (2025)", "tax_th": ["Место", "Компания", "Поступления, млн манатов", "Место по тендерам"],
+           "gap": "В списках только компании с найденным собственным сайтом; номера мест как в официальных списках и не пересчитываются, поэтому есть пропуски.",
+           "prof_h": "Профили компаний", "lab": {"activity": "Деятельность", "site": "Сайт", "phone": "Телефон", "email": "Эл. почта", "address": "Адрес", "founded": "Год основания",
+                                           "sources": "Источник", "note": "Примечание", "none": "Описание деятельности на сайте прочитать не удалось.", "tender": "{r}-е место среди победителей тендеров",
+                                           "tax": "{r}-е место среди крупнейших налогоплательщиков (2025)", "confirmed": "Подтверждено", "probable": "Вероятно",
+                                           "txt_az": "Текст на азербайджанском, как собран с сайта компании."},
+           "method_h": "Правила",
+           "method": ["Списки: открытый список контрактов etender.gov.az (расчёт CenPo) и список Государственной налоговой службы за 2025 год. В налоговом списке нет налогового номера, компании из двух списков сопоставлены по названию.",
+                      "Все 190 названий искали в открытом интернете. Профиль показан только у компаний с собственным сайтом (или государственной или групповой страницей); остальные не показаны.",
+                      "«Подтверждено»: на сайте написано название или правовая форма компании. «Вероятно»: название совпадает, но правовая форма, страница или точное юридическое лицо не подтверждены (например, страница группы, сайт, который не прочитался из-за правил robots, иное написание названия на сайте).",
+                      "Деятельность и контакты сокращены с собственного сайта компании и написаны на азербайджанском; CenPo их не проверял. Имена людей не приводятся, показаны только общие почтовые ящики компаний.",
+                      "Сумма по тендерам — это сумма контрактов в манатах, которые выиграла компания (расчёт CenPo, не официальная цифра). Контракты, сумма которых в 30–100,5 раза больше оценки их собственного объявления (вероятная ошибка записи), посчитаны в одну сотую; отдельные контракты от 1 млрд манатов не учтены. «†» значит, что крупный контракт посчитан без найденного объявления, с которым его можно сверить.",
+                      "Это не рейтинг качества; комментариев и прогнозов нет. Те же данные как открытый файл: {json}."],
+           "join": "Если ваша компания здесь есть и вы хотите сами управлять её данными, посмотрите страницу членства.", "join_a": "Присоединиться к центру силы",
+           "teaser": "Победители тендеров и крупнейшие налогоплательщики: место, деятельность и контакты с сайта каждой компании.", "open": "Смотреть профили →"},
+}
+CO = _companies.build()
+
+
+def co_teaser(lang):
+    t = COT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["companies"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["companies"]}">{t["open"]}</a></p></section>'
+
+
+def co_page(lang):
+    t = COT[lang]
+    lab = t["lab"]
+    u = CO_UNIT[lang]
+    alts = {l: PATHS[l]["companies"] for l in LANGS}
+    rows = CO["companies"]
+    by_id = {r["id"]: r for r in rows}
+    n = CO["counts"]
+    vals = [n["profiles"], n["both"], n["confirmed"], n["probable"]]
+    cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}</div><div class="v">{num(v, lang)}</div><div class="d">{esc(c[1])}</div></div>'
+                    for c, v in zip(t["cards"], vals))
+    conf = lambda r: f'<span class="tag tag-{"official" if r["confidence"] == "confirmed" else "estimate"}">{esc(lab[r["confidence"]])}</span>'  # noqa: E731
+    link = lambda r: f'<a href="#c-{r["id"]}">{esc(r["name"])}</a> {conf(r)}'  # noqa: E731
+    tender = sorted((r for r in rows if "tender" in r), key=lambda r: r["tender"]["rank"])
+    tax = sorted((r for r in rows if "tax" in r), key=lambda r: r["tax"]["rank"])
+    th1 = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["tender_th"]))
+    th2 = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["tax_th"]))
+    rows1 = "".join(
+        f'<tr><td class="n">{r["tender"]["rank"]}</td><td>{link(r)}</td><td class="n">{num(r["tender"]["contracts"], lang)}</td>'
+        f'<td class="n">{num(r["tender"]["million_azn"], lang, 1)}{" †" if r["tender"]["unverified_large"] else ""}</td>'
+        f'<td class="n">{r["tax"]["rank"] if "tax" in r else "–"}</td></tr>' for r in tender)
+    rows2 = "".join(
+        f'<tr><td class="n">{r["tax"]["rank"]}</td><td>{link(r)}</td><td class="n">{num(r["tax"]["million_azn"], lang, 1)}</td>'
+        f'<td class="n">{r["tender"]["rank"] if "tender" in r else "–"}</td></tr>' for r in tax)
+
+    def profile(r):
+        d = []
+        az = ' lang="az"' if lang != "az" else ""
+        d.append(f'<dt>{esc(lab["activity"])}</dt><dd{az}>{esc(r["activity"]) if r.get("activity") else esc(lab["none"])}</dd>')
+        host = re.sub(r"^https?://(www\.)?", "", r["site"]).rstrip("/")
+        d.append(f'<dt>{esc(lab["site"])}</dt><dd><a href="{esc(r["site"])}" rel="noopener nofollow">{esc(host)}</a></dd>')
+        for k in ("phone", "email", "address", "founded"):
+            if r.get(k):
+                d.append(f'<dt>{esc(lab[k])}</dt><dd{az if k == "address" else ""}>{esc(r[k])}</dd>')
+        if r.get("note"):
+            d.append(f'<dt>{esc(lab["note"])}</dt><dd{az}>{esc(r["note"])}</dd>')
+        if r.get("sources"):
+            src = ", ".join(f'<a href="{esc(s)}" rel="noopener nofollow">{esc(re.sub(r"^https?://(www\.)?", "", s).split("/")[0])}</a>' for s in r["sources"])
+            d.append(f'<dt>{esc(lab["sources"])}</dt><dd>{src}</dd>')
+        ranks = []
+        if "tender" in r:
+            ranks.append(esc(lab["tender"].format(r=r["tender"]["rank"])))
+        if "tax" in r:
+            ranks.append(esc(lab["tax"].format(r=r["tax"]["rank"])))
+        return (f'<details class="co" id="c-{r["id"]}"><summary><span class="nm">{esc(r["name"])}</span> {conf(r)}</summary>'
+                f'<p class="rk">{" · ".join(ranks)}</p><dl>{"".join(d)}</dl></details>')
+
+    order = sorted(rows, key=lambda r: (min(r["tender"]["rank"] if "tender" in r else 999, 999), r["tax"]["rank"] if "tax" in r else 999))
+    profiles = "".join(profile(r) for r in order)
+    jslink = '<a href="/data/companies.json"><code>/data/companies.json</code></a>'
+    method = "".join(f"<li>{esc(m).format(json=jslink)}</li>" for m in t["method"])
+    az_note = f'<p class="dim">{esc(lab["txt_az"])}</p>' if lab["txt_az"] else ""
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'])}</p><p class="dim">{esc(t['gap'])}</p></header>
+<div class="cards cards4">{cards}</div>
+<section><h2>{esc(t['tender_h'])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{th1}</tr></thead><tbody>{rows1}</tbody></table></div></section>
+<section><h2>{esc(t['tax_h'])} {tag("official", lang)}</h2><div class="tbl"><table><thead><tr>{th2}</tr></thead><tbody>{rows2}</tbody></table></div></section>
+<section><h2>{esc(t['prof_h'])}</h2>{az_note}<div class="cos">{profiles}</div></section>
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul>
+<p>{esc(t['join'])} <a href="{PATHS[lang]['join']}">{esc(t['join_a'])} →</a></p></section>"""
+    desc = t["desc"].format(n=n["profiles"])
+    url = SITE + alts[lang]
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": desc, "url": url,
+              "inLanguage": HREFLANG[lang], "isAccessibleForFree": True,
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": CO["collected_on"],
+              "spatialCoverage": "Azerbaijan",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/companies.json"}]}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], None)]
+    write(alts, lang, page(lang, alts, t["title"], desc, body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_co_json():
+    (DATA / "companies.json").write_text(json.dumps(CO, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # Join page (/az/qosul/, /en/join/ …): where the map's "Güc mərkəzinə qoşul" board leads. Membership is not open yet: the page says so,
 # lists the rules that are planned (and that the final terms will be published when membership opens), and gives a contact. It has no
 # form and keeps nothing; "Qeydiyyat" and "Daxil ol" on the board are anchors on this page until accounts exist.
@@ -3687,6 +3886,7 @@ def main():
         ai_page(lang)
         invest_page(lang)
         tax_page(lang)
+        co_page(lang)
         join_page(lang)
         if lay_ready():
             layers_page(lang)
@@ -3700,6 +3900,7 @@ def main():
     write_catalog()
     write_invest_json()
     write_tax_json()
+    write_co_json()
     (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

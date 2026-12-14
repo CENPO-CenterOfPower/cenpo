@@ -79,6 +79,12 @@
    "basis": "City and district points for the map"
   },
   {
+   "file": "companies.json",
+   "layer": "b2b",
+   "trust": "mixed",
+   "basis": "Ranks from two official lists (State Tax Service; etender.gov.az, CenPo arithmetic) beside what each company's own site says about itself, which CenPo has not checked"
+  },
+  {
    "file": "education.json",
    "layer": "b2g",
    "trust": "official",

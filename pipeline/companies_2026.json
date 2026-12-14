@@ -1,0 +1,2936 @@
+{
+ "collected_on": "2026-12-15",
+ "companies": [
+  {
+   "id": "nort-vest-konstraksn",
+   "name": "\"Nort Vest Konstrakşn\" MMC",
+   "confidence": "probable",
+   "site": "https://nwconstruction.com/",
+   "activity": "Tikinti: nəqliyyat və su infrastrukturu, sənaye və logistika obyektləri, mülki tikinti, layihə idarəçiliyi",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt North West Construction brendinindir; Azərbaycan hüquqi adı (MMC) saytda yazılmayıb, ona görə 'ehtimal'.",
+   "sources": [],
+   "tender": {
+    "rank": 1,
+    "million_azn": 941.3,
+    "contracts": 12,
+    "first_year": "2021",
+    "last_year": "2026",
+    "single_source_share_pct": 63.8,
+    "open_tender_share_pct": 0,
+    "unverified_large": 3
+   }
+  },
+  {
+   "id": "azeri-med",
+   "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://azerimed.com/",
+   "activity": "Dərman və tibbi məhsullar (saytda ətraflı izah yoxdur; onlayn aptek və brendlər bölməsi var)",
+   "phone": "+994 12 566 70 70",
+   "email": null,
+   "address": "Asif Məmmədov 1/11, AZ1033, Bakı",
+   "founded": null,
+   "note": "Saytın alt qeydi 'AZERI MED CJSC' (QSC-nin ingilis qarşılığı).",
+   "sources": [],
+   "tender": {
+    "rank": 2,
+    "million_azn": 728.28,
+    "contracts": 227,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 3,
+    "open_tender_share_pct": 78.5,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 68,
+    "million_azn": 20.9
+   }
+  },
+  {
+   "id": "avromed-company",
+   "name": "\"AVROMED COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.avromed.az/",
+   "activity": "Dərman və aptek satışı (saytda ətraflı izah yoxdur)",
+   "phone": "(+994) 12 526 00 06",
+   "email": "info@avromed.az",
+   "address": "Neftçilər prospekti 153, AZ1010, Bakı",
+   "founded": null,
+   "note": "Saytın alt qeydi 'Avromed Company QSC'.",
+   "sources": [],
+   "tender": {
+    "rank": 3,
+    "million_azn": 580.73,
+    "contracts": 75,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 2,
+    "open_tender_share_pct": 75.8,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 53,
+    "million_azn": 26.6
+   }
+  },
+  {
+   "id": "simplex",
+   "name": "\"SİMPLEX\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.simplex.az/",
+   "activity": "Saytda fəaliyyət izahı oxunmadı (xidmətlər və layihələr bölməsi var)",
+   "phone": "+994 12 404 75 85",
+   "email": "office@simplex.az",
+   "address": "Bakı (saytın iki səhifəsində iki fərqli ünvan: Cəlil Məmmədquluzadə 102a və Xocalı pr. 55) - yoxlanmalıdır",
+   "founded": null,
+   "note": "Saytın alt qeydi 'Simplex QSC'.",
+   "sources": [],
+   "tender": {
+    "rank": 4,
+    "million_azn": 577.09,
+    "contracts": 79,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 2.7,
+    "open_tender_share_pct": 82.9,
+    "unverified_large": 2
+   }
+  },
+  {
+   "id": "azertexnolayn",
+   "name": "\"AZERTEXNOLAYN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azertexnolayn.com/",
+   "activity": "Polad boru, polietilen və çuqun məhsullar, məftil tor, plastik inyeksiya, metal hasar istehsalı",
+   "phone": "+994 12 377 44 44",
+   "email": null,
+   "address": "Sumqayıt Kimya Sənaye Parkı",
+   "founded": null,
+   "note": "Saytda 700+ işçi, 3 zavod göstərilir; təsis ili saytda ziddiyyətlidir (2003 və 2012), ona görə yazılmır.",
+   "sources": [],
+   "tender": {
+    "rank": 5,
+    "million_azn": 558.11,
+    "contracts": 2,
+    "first_year": "2025",
+    "last_year": "2026",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "korpu-bina-tikinti",
+   "name": "\"KÖRPÜ-BİNA-TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://kbt.az/en/",
+   "activity": "Yol, dəmir yolu, körpü və tunel, su təchizatı və suvarma, yaşayış binaları tikintisi",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt 'KBT.AZ' adlanır, tam ad və MMC saytda yazılmayıb; saytda '1997-ci ildən' yazılıb.",
+   "sources": [],
+   "tender": {
+    "rank": 7,
+    "million_azn": 417.81,
+    "contracts": 31,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 6.2,
+    "open_tender_share_pct": 43.6,
+    "unverified_large": 1
+   },
+   "tax": {
+    "rank": 56,
+    "million_azn": 26.1
+   }
+  },
+  {
+   "id": "zeytun-pharmaceuticals",
+   "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://zeytunpharma.az/",
+   "activity": "Dərman məhsullarının idxalı və paylanması, anbar və çatdırılma, aptek şəbəkəsinə xidmət",
+   "phone": "+994 12 404 78 85",
+   "email": null,
+   "address": "Zərifə Əliyeva küç. 93, BEGOC Biznes Mərkəzi, Bakı",
+   "founded": null,
+   "note": "Fəaliyyətə 2014-cü ildən başlayıb (saytda 9 oktyabr 2014); hüquqi forma (MMC) saytda yazılmayıb.",
+   "sources": [],
+   "tender": {
+    "rank": 10,
+    "million_azn": 402.79,
+    "contracts": 153,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 1.9,
+    "open_tender_share_pct": 66.9,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 52,
+    "million_azn": 26.7
+   }
+  },
+  {
+   "id": "euroline",
+   "name": "\"EUROLİNE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://eurolineqsc.com/",
+   "activity": "Tikinti-quraşdırma, layihə idarəçiliyi, mühəndis sistemləri və istehsal xidmətləri: yaşayış, qeyri-yaşayış, sənaye və infrastruktur obyektləri",
+   "phone": "+994 12 541 44 55",
+   "email": null,
+   "address": "Akademik Həsən Əliyev küç. 5H, Nəsimi rayonu, Bakı",
+   "founded": 1999,
+   "note": "Sayt \"EUROLINE QSC\" adını yazır. E-poçt saytda gizlədilib.",
+   "sources": [
+    "https://eurolineqsc.com/about/"
+   ],
+   "tender": {
+    "rank": 11,
+    "million_azn": 390.81,
+    "contracts": 18,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 58.7,
+    "open_tender_share_pct": 27.3,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "bestcomp-group",
+   "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://bestcomp.net/",
+   "activity": "İT həllər və xidmətlər: data mərkəzləri, kibertəhlükəsizlik, şəbəkə, proqram təminatı, sistem inteqrasiyası, idarə olunan xidmətlər və İT məsləhət",
+   "phone": "+994 12 541 47 47",
+   "email": "office@bestcomp.net",
+   "address": "8 Noyabr pr. 25, White City Office Building, Bakı",
+   "founded": null,
+   "note": "Sayt yalnız \"Bestcomp Group\" yazır, hüquqi forma göstərilməyib.",
+   "sources": [
+    "https://bestcomp.net/contacts"
+   ],
+   "tender": {
+    "rank": 14,
+    "million_azn": 319.6,
+    "contracts": 123,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 11.5,
+    "open_tender_share_pct": 57.9,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 78,
+    "million_azn": 17.5
+   }
+  },
+  {
+   "id": "qarabag-enerji-techizat",
+   "name": "Qarabağ Enerji Təchizat MMC",
+   "confidence": "probable",
+   "site": "https://garabagh-et.az/",
+   "activity": "Elektrik, su, qaz və rabitə xətləri, körpü və yarımstansiya layihələri, tikinti və təmir-abadlıq",
+   "phone": "+994 51 571 29 74",
+   "email": null,
+   "address": "Ağdam şəhəri (saytda eyni zamanda \"Bakı\" də yazılıb)",
+   "founded": null,
+   "note": "Sayt adı \"Qarabağ Enerji Təchizat MMC\"-ni yazır, amma şablon qalıqları var, ünvan ziddiyyətlidir, e-poçtun domeni saytdan fərqlidir (garabagh-et.com), buna görə yazılmadı. Dövlət şirkəti olub-olmadığı saytda yoxdur.",
+   "sources": [
+    "https://garabagh-et.az/About"
+   ],
+   "tender": {
+    "rank": 15,
+    "million_azn": 297.05,
+    "contracts": 2,
+    "first_year": "2025",
+    "last_year": "2025",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "hovers-group",
+   "name": "\"HOVERS GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.hoversgroup.com/en",
+   "activity": "Kommersiya, sənaye və qarışıq təyinatlı obyektlərin tikintisi, layihə idarəçiliyi",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda hüquqi forma və əlaqə yoxdur.",
+   "sources": [
+    "https://www.hoversgroup.com/en"
+   ],
+   "tender": {
+    "rank": 16,
+    "million_azn": 294.81,
+    "contracts": 27,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 5,
+    "open_tender_share_pct": 74.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "t-t-s-insaat",
+   "name": "\"T.T.Ş.-İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://ttshinshaat.az/",
+   "activity": "Tikinti-quraşdırma, bərpa və yenidənqurma, iri infrastruktur layihələri; 2008-dən su təchizatı, kanalizasiya və su təmizləmə qurğuları. Azərbaycan, Gürcüstan və Özbəkistanda fəaliyyət göstərir",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": 2003,
+   "note": "Sayt «T.T.Ş.-İnşaat» LLC yazır. Əlaqə məlumatı ana səhifədə yoxdur.",
+   "sources": [
+    "https://ttshinshaat.az/en/home-page/"
+   ],
+   "tender": {
+    "rank": 17,
+    "million_azn": 289.99,
+    "contracts": 15,
+    "first_year": "2022",
+    "last_year": "2026",
+    "single_source_share_pct": 29.6,
+    "open_tender_share_pct": 44.4,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "protean-construction",
+   "name": "\"PROTEAN CONSTRUCTION\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://protean.az/",
+   "activity": "Hündürmərtəbəli binalar, dəmir-beton su rezervuarları, neft məhsulları üçün iri metal çənlər, yollar, boru kəmərləri və neft-kimya obyektlərinin yenidən qurulması",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Protean Construction JSC\" yazır (2001-də MMC, 2017-də səhmdar cəmiyyəti); kökləri 1987-ci ildəki tikinti idarəsinə gedir. Əlaqə saytın bu səhifəsində yoxdur.",
+   "sources": [
+    "https://protean.az/en/about-us/"
+   ],
+   "tender": {
+    "rank": 18,
+    "million_azn": 288.29,
+    "contracts": 23,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 16.5,
+    "open_tender_share_pct": 44.2,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "tvm-insaat",
+   "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://tvmconstruction.az/",
+   "activity": "Tikinti və təmir işləri: məktəb, polis və digər ictimai binalar, infrastruktur",
+   "phone": "+994 12 464 75 86",
+   "email": "info@tvmconstruction.az",
+   "address": "Azadlıq pr. 77, Nəsimi rayonu, Bakı",
+   "founded": null,
+   "note": "Saytda şübhəli fayl keçidləri (phpshell.php.jpg) var, ola bilsin sayt pozulub. CenPo profilində sayta keçid verməmək məsləhətdir.",
+   "sources": [
+    "https://tvmconstruction.az/en/"
+   ],
+   "tender": {
+    "rank": 19,
+    "million_azn": 282.81,
+    "contracts": 13,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 1.8,
+    "open_tender_share_pct": 48.2,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "medsol",
+   "name": "\"MEDSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://medsol.az/",
+   "activity": "Tibbi avadanlıq təchizatı; saytda Mindray-in in-vitro diaqnostika bölməsinin Azərbaycanda rəsmi distribyutoru olduğu elan edilib",
+   "phone": "+994 55 206 97 75",
+   "email": null,
+   "address": "Abbas Səhhət küç. 2F, Nəsimi rayonu, Bakı",
+   "founded": null,
+   "note": "Sayt \"MEDSOL\" LLC yazır. E-poçt gizlədilib.",
+   "sources": [
+    "https://medsol.az/contact",
+    "https://medsol.az/en/aboutus/"
+   ],
+   "tender": {
+    "rank": 20,
+    "million_azn": 274.14,
+    "contracts": 184,
+    "first_year": "2021",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 93.8,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "global-interiors-group",
+   "name": "Global İnteriors Group MMC",
+   "confidence": "probable",
+   "site": "http://www.gig.az/",
+   "activity": "Mebel və interyer dizaynı, interyerlərin quraşdırılması (fit-out) və tikinti; Steelcase və digər istehsalçıların rəsmi nümayəndəsi",
+   "phone": "+994 12 404 50 00",
+   "email": "info@gig.az",
+   "address": "Bakıxanov küç. 24, Bridge Plaza, Bakı",
+   "founded": 1998,
+   "note": "Məlumat Bridge Group saytındakı GIG səhifəsindən; gig.az yönləndirmə dövrəsinə düşdü, hüquqi forma yazılmayıb.",
+   "sources": [
+    "https://bridgegroup.az/en/gig"
+   ],
+   "tender": {
+    "rank": 22,
+    "million_azn": 267.82,
+    "contracts": 10,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 8.6,
+    "open_tender_share_pct": 1.8,
+    "unverified_large": 2
+   }
+  },
+  {
+   "id": "avro-asiya-insaat-korporasiyasi-evrascon",
+   "name": "\"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://evrascon.com/",
+   "activity": "Tikinti korporasiyası: körpülər, hidrotexniki qurğular və limanlar; Azərbaycanda və xaricdə layihələr",
+   "phone": "+994 12 510 47 21",
+   "email": null,
+   "address": "Q. Xəlilov küç. 8, Bakı",
+   "founded": 1968,
+   "note": "Sayt \"Euro-Asian Construction Corporation EVRASCON OJSC\" yazır; keçmiş adı \"Azərkörpü\". 1968-də SSRİ nəqliyyat tikintisi nazirliyi altında yaranıb, 2001-də özəlləşdirilib.",
+   "sources": [
+    "https://evrascon.com/en/contacts/",
+    "https://evrascon.com/en/who-we-are/our-history/"
+   ],
+   "tender": {
+    "rank": 23,
+    "million_azn": 262.48,
+    "contracts": 19,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 81.2,
+    "open_tender_share_pct": 16.1,
+    "unverified_large": 1
+   },
+   "tax": {
+    "rank": 35,
+    "million_azn": 36.1
+   }
+  },
+  {
+   "id": "electro-industries",
+   "name": "\"ELECTRO İNDUSTRİES\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.electroind.az/",
+   "activity": null,
+   "phone": "+994 50 285 23 32",
+   "email": "info@electroind.az",
+   "address": "Bakı (küçə göstərilməyib)",
+   "founded": null,
+   "note": "Saytda hüquqi forma və fəaliyyət təsviri yoxdur.",
+   "sources": [
+    "https://www.electroind.az/en/contact/"
+   ],
+   "tender": {
+    "rank": 24,
+    "million_azn": 247.71,
+    "contracts": 10,
+    "first_year": "2022",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 76.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "amal-group",
+   "name": "\"AMAL GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "probable",
+   "site": "https://www.amalgroup.az/",
+   "activity": "Çoxmərtəbəli yaşayış binaları və fərdi evlərin layihələndirilməsi, tikintisi və təmiri (\"tək pəncərə\" mənzil xidməti)",
+   "phone": "+994 55 225 07 70",
+   "email": "info@amalgroup.az",
+   "address": null,
+   "founded": 2018,
+   "note": "Saytda hüquqi forma yazılmayıb.",
+   "sources": [
+    "https://www.amalgroup.az/en/menus/1"
+   ],
+   "tender": {
+    "rank": 27,
+    "million_azn": 207.93,
+    "contracts": 15,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 14.9,
+    "open_tender_share_pct": 24.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "el-seym-insaat",
+   "name": "\"EL-SEYM İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://el-seym.az/",
+   "activity": null,
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt mövcuddur və ad uyğundur, amma robot qaydalarına görə səhifələri oxumaq mümkün olmadı; təfərrüat yoxdur.",
+   "sources": [],
+   "tender": {
+    "rank": 28,
+    "million_azn": 198.9,
+    "contracts": 19,
+    "first_year": "2021",
+    "last_year": "2026",
+    "single_source_share_pct": 22.9,
+    "open_tender_share_pct": 54.3,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ensol",
+   "name": "\"ENSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://ensol.az/",
+   "activity": "Mühəndislik, infrastruktur və ixtisaslaşmış tikinti: su təchizatı və kanalizasiya, boru kəmərləri, nasos stansiyaları, qaz təchizatı, mikrotunelləmə, suvarma, su anbarları, sənaye və neft çənləri",
+   "phone": "+994 10 252 28 29",
+   "email": "info@ensol.az",
+   "address": "Atatürk pr. 16, Bakı",
+   "founded": null,
+   "note": "Sayt \"Ensol LLC\" yazır.",
+   "sources": [
+    "https://ensol.az/en/who-we-are/"
+   ],
+   "tender": {
+    "rank": 30,
+    "million_azn": 196.85,
+    "contracts": 8,
+    "first_year": "2024",
+    "last_year": "2025",
+    "single_source_share_pct": 95.3,
+    "open_tender_share_pct": 4.7,
+    "unverified_large": 1
+   },
+   "tax": {
+    "rank": 96,
+    "million_azn": 14.3
+   }
+  },
+  {
+   "id": "caspel",
+   "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.caspel.com/",
+   "activity": "İT infrastruktur inteqrasiyası (layihə, təchizat, quraşdırma), kibertəhlükəsizlik, telekommunikasiya, biznes proseslərin avtomatlaşdırılması (ERP, CRM, HRM, WMS) və süni intellekt həlləri",
+   "phone": "+994 12 567 90 90",
+   "email": "info@caspel.com",
+   "address": "Cəfər Xəndan küç. 50, Bakı AZ1124",
+   "founded": 2005,
+   "note": "Sayt \"Caspel MMC\" yazır.",
+   "sources": [
+    "https://www.caspel.com/"
+   ],
+   "tender": {
+    "rank": 31,
+    "million_azn": 184.95,
+    "contracts": 332,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 28.1,
+    "open_tender_share_pct": 69.8,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ima-energy",
+   "name": "\"İMA-ENERGY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://imaenergy.az/",
+   "activity": "Elektrik layihələndirməsi və mühəndislik: enerji, kənd təsərrüfatı, tikinti, neft-qaz, alternativ enerji və nəqliyyat sahələri; yarımstansiya, transformator və elektrik stansiyası layihələri",
+   "phone": "+994 12 505 48 30",
+   "email": "info@imaenergy.az",
+   "address": "İMA Plaza, Royal Park, Yeni Yasamal, Bakı",
+   "founded": 2009,
+   "note": "Sayt \"IMA Energy QSC\" yazır, tenderdə isə MMC formasında göstərilib; ad uyğundur, hüquqi forma fərqlidir.",
+   "sources": [
+    "https://imaenergy.az/about-us"
+   ],
+   "tender": {
+    "rank": 32,
+    "million_azn": 183.26,
+    "contracts": 9,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 2.2,
+    "open_tender_share_pct": 24.3,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "19-sayli-tikinti-temir-idaresi",
+   "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://19tti.az/",
+   "activity": "Tikinti və təmir: su və kanalizasiya xətləri, torpaq işləri, qazanxana və nasos stansiyası tikintisi, asfalt, abadlıq və elektrik işləri",
+   "phone": "+994 10 209 00 19",
+   "email": "info@19tti.az",
+   "address": "Ələsgər Qayıbov küç. 17, Bakı",
+   "founded": null,
+   "note": "Sayt MMC formasını göstərir.",
+   "sources": [
+    "https://19tti.az/en/"
+   ],
+   "tender": {
+    "rank": 33,
+    "million_azn": 170.39,
+    "contracts": 20,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 52.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "azeri-mining-group",
+   "name": "\"AZERİ MİNİNG GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "probable",
+   "site": "https://azerimininggroup.com/",
+   "activity": null,
+   "phone": null,
+   "email": "office@azerimininggroup.com",
+   "address": "8 Noyabr pr. 15, Azure Biznes Mərkəzi, Bakı",
+   "founded": null,
+   "note": "Saytda hüquqi forma və fəaliyyət təsviri yoxdur; telefon nömrəsi saytda iki fərqli yazılıb, ona görə yazılmadı; xəritə etiketi başqa bina (\"Crystal Plaza\") göstərir.",
+   "sources": [
+    "https://azerimininggroup.com/Home/ContactUs.html"
+   ],
+   "tender": {
+    "rank": 34,
+    "million_azn": 168.24,
+    "contracts": 5,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0.1,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "stp-btech",
+   "name": "\"STP-BTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://stp-btech.az/",
+   "activity": "Yol markalanması, yol nişanlarının istehsalı və quraşdırılması, qoruyucu çəpərlərin montajı",
+   "phone": "+994 10 230 10 68",
+   "email": "info@stp-btech.az",
+   "address": "Binəqədi şossesi 22B",
+   "founded": null,
+   "note": "Sayt \"STP-BTECH MMC\" (bir yerdə LLC) yazır; cari adla 2024-dən fəaliyyət göstərdiyini bildirir.",
+   "sources": [
+    "https://stp-btech.az/lang/en/about-us/who-we-are"
+   ],
+   "tender": {
+    "rank": 35,
+    "million_azn": 164.93,
+    "contracts": 9,
+    "first_year": "2024",
+    "last_year": "2026",
+    "single_source_share_pct": 60.3,
+    "open_tender_share_pct": 39.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "esen-tekstil",
+   "name": "\"ESEN TEKSTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "probable",
+   "site": "https://esen.az/",
+   "activity": "Geyim və forma istehsalı, xammaldan parça istehsalı (Saray qəsəbəsindəki fabrik)",
+   "phone": null,
+   "email": null,
+   "address": "Abşeron, Yeni Saray yolu 1,5 km",
+   "founded": null,
+   "note": "Saytda hüquqi forma və əlaqə yoxdur; fabrikin tikintisinə 4 yanvar 2022-də başlanıb.",
+   "sources": [
+    "https://esen.az/en/about-us/"
+   ],
+   "tender": {
+    "rank": 36,
+    "million_azn": 161.33,
+    "contracts": 22,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 0.2,
+    "open_tender_share_pct": 80,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "gesco",
+   "name": "\"GESCO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://gesco.az/",
+   "activity": "Fiziki mühafizə və təhlükəsizlik xidmətləri: mühafizəçilər, tədbir mühafizəsi, video müşahidə, informasiya təhlükəsizliyi və HSE xidmətləri",
+   "phone": "+994 12 310 05 77",
+   "email": null,
+   "address": "Ziya Bünyadov pr. 1965, \"Chinar Park\" Biznes Mərkəzi, bina 5, Bakı",
+   "founded": 2005,
+   "note": "Ad üzrə uyğunluq; tenderdəki \"GESCO\" ilə eyni hüquqi şəxs olduğu saytda təsdiqlənmir.",
+   "sources": [
+    "https://gesco.az/en/page/431/sirket_haqqinda"
+   ],
+   "tender": {
+    "rank": 38,
+    "million_azn": 153.94,
+    "contracts": 236,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 53,
+    "open_tender_share_pct": 39.2,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "star-mining",
+   "name": "\"Star Mining\" MMC",
+   "confidence": "confirmed",
+   "site": "https://www.starmining.az/",
+   "activity": "Mədən hasilatı, partlayış işləri, daşıma və geoloji kəşfiyyat xidmətləri",
+   "phone": "+994 12 505 93 40",
+   "email": null,
+   "address": "Neftçi Qurban küç. 29, Bayıl Plaza 2/3-cü mərtəbə, Bakı AZ1003",
+   "founded": null,
+   "note": "Sayt \"Star Mining\" LLC yazır; 2016-dan mədən sənayesində fəaliyyət göstərdiyini bildirir.",
+   "sources": [
+    "https://www.starmining.az/en/about-us/"
+   ],
+   "tender": {
+    "rank": 41,
+    "million_azn": 151.31,
+    "contracts": 2,
+    "first_year": "2020",
+    "last_year": "2022",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "uni-ko",
+   "name": "\"UNİ KO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.unico.az/",
+   "activity": null,
+   "phone": "+994 12 310 02 19",
+   "email": "office@unico.az",
+   "address": "İzzət Orucova küç. 1, Bakı AZ1025",
+   "founded": null,
+   "note": "Sayt \"Unico\" / \"Universal Construction\" adı ilə çıxır, hüquqi forma və fəaliyyət təsviri yoxdur; \"Uni Ko\" ilə eyni şirkət olması ehtimaldır, təsdiqlənməyib.",
+   "sources": [
+    "https://www.unico.az/contact-us/"
+   ],
+   "tender": {
+    "rank": 43,
+    "million_azn": 145,
+    "contracts": 10,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 49.3,
+    "open_tender_share_pct": 42.1,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "sabran-d",
+   "name": "\"ŞABRAN-D\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://suvarma.az/",
+   "activity": "Intensiv suvarma sistemlərinin layihələndirilməsi və quraşdırılması, materiallar; HUNTER, NETAFIM, JAIN, POELSAN, ACARMAKSAN və KARBIR markalarının Azərbaycanda rəsmi distribyutoru",
+   "phone": "+994 55 223 53 06",
+   "email": "office@suvarma.az",
+   "address": "Novxanı qəsəbəsi, Heydər Əliyev küç. 20, Bakı (satış mərkəzi üçün saytda başqa küçə də yazılıb)",
+   "founded": 2004,
+   "note": "Sayt \"SHABRAN-D\" MMC yazır.",
+   "sources": [
+    "https://suvarma.az/haqqimizda/"
+   ],
+   "tender": {
+    "rank": 44,
+    "million_azn": 142.26,
+    "contracts": 45,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "huner-insaat-firmasi",
+   "name": "Hünər İnşaat Firması",
+   "confidence": "probable",
+   "site": "https://hunergroup.az/",
+   "activity": "Daşınmaz əmlak və tikinti layihələri: ofis, yaşayış qülləsi, məktəb, uşaq bağçası, əczaçılıq anbarı, təhsil mərkəzi, FlexHouse sistemi",
+   "phone": "+994 12 526 22 00",
+   "email": "info@hunergroup.az",
+   "address": "Bakı, White City, Park rayonu, 1-ci Şərq küç.",
+   "founded": null,
+   "note": "Sayt \"Huner Group\" brendi ilə çıxır, hüquqi ad yazılmayıb.",
+   "sources": [
+    "https://hunergroup.az/en/contact-2/"
+   ],
+   "tender": {
+    "rank": 45,
+    "million_azn": 140.79,
+    "contracts": 9,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 6,
+    "open_tender_share_pct": 18.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "gm-construction",
+   "name": "\"GM CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://gmco.az/",
+   "activity": "Azərbaycanda tikinti və layihələrin icrası",
+   "phone": "+994 12 525 52 52",
+   "email": "info@gmco.az",
+   "address": null,
+   "founded": 2016,
+   "note": "Sayt \"GM Construction\" LLC yazır; 2016-dan fəaliyyət göstərdiyini bildirir.",
+   "sources": [
+    "https://gmco.az/en/about"
+   ],
+   "tender": {
+    "rank": 46,
+    "million_azn": 140.02,
+    "contracts": 19,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 16.5,
+    "open_tender_share_pct": 54.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "harmony-industrial-construction-and-engi",
+   "name": "\"HARMONY İNDUSTRİAL CONSTRUCTİON AND ENGİNEERİNG GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://harmonygroup.az/",
+   "activity": "Saytda Harmony Group holdinq kimi təqdim olunur (şirkətlər portfeli); sahələr səhifədə göstərilməyib",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"Harmony Industrial Construction and Engineering Group\" adı yoxdur, qrupun üzvü olması ehtimaldır, təsdiqlənməyib.",
+   "sources": [
+    "https://harmonygroup.az/en/about-us/"
+   ],
+   "tender": {
+    "rank": 47,
+    "million_azn": 139.27,
+    "contracts": 213,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 3.7,
+    "open_tender_share_pct": 89.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "crystal-insaat",
+   "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://crystalgroup.az/",
+   "activity": "Ölkə üzrə müxtəlif tikinti layihələri; Zəngilan Beynəlxalq Hava Limanı və Horadiz-Cəbrayıl-Zəngilan-Ağbənd avtomobil yolu layihələri",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": 2018,
+   "note": "Sayt \"Crystal İnşaat\" OJSC yazır.",
+   "sources": [
+    "https://crystalgroup.az/en/crystal-insaat/"
+   ],
+   "tender": {
+    "rank": 48,
+    "million_azn": 135.02,
+    "contracts": 18,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 10.9,
+    "open_tender_share_pct": 78.6,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "az-tex-import",
+   "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "probable",
+   "site": "https://azteximport.az/",
+   "activity": "Kommersiya və ağır texnikanın distribyutoru (axtarış nəticəsindəki saytın başlığına görə)",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt açılmadı (xəta), məlumat axtarış nəticəsinin başlığından; ad və \"LLC\" forması uyğundur.",
+   "sources": [],
+   "tender": {
+    "rank": 51,
+    "million_azn": 132.99,
+    "contracts": 108,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 7.9,
+    "open_tender_share_pct": 76.2,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "cengiz-insaat-senaye-ve-ticaret-a-s",
+   "name": "\"CENGİZ\" İNŞAAT SƏNAYE VƏ TİCARƏT A.Ş",
+   "confidence": "probable",
+   "site": "https://www.cengiz-insaat.com.tr/",
+   "activity": "Hava limanları, magistral yollar, dəmir yolları, metro, bəndlər, elektrik stansiyaları və limanların tikintisi; nəqliyyat və enerji infrastrukturu. Türkiyə mənşəli şirkətdir, Azərbaycandan Xorvatiyaya qədər layihələri var",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Cengiz İnşaat\" adını yazır, hüquqi forma səhifədə göstərilməyib; şirkət Türkiyə mənşəlidir.",
+   "sources": [
+    "https://www.cengiz-insaat.com.tr/hakkimizda/?lang=en"
+   ],
+   "tender": {
+    "rank": 53,
+    "million_azn": 128.21,
+    "contracts": 1,
+    "first_year": "2022",
+    "last_year": "2022",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "diler-insaat",
+   "name": "\"DİLER İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://dilerinshaat.az/",
+   "activity": "Yaşayış və qeyri-yaşayış binalarının layihələndirilməsi, tikintisi və təmiri, baş podratçı xidməti; Gilan və Knauf gips plitələri, metal profil və quru qarışıqların Azərbaycanda eksklüziv distribyutoru",
+   "phone": "+994 12 511 51 14",
+   "email": null,
+   "address": "Moskva pr. 73A",
+   "founded": 2016,
+   "note": "Sayt \"Diler Inshaat CJC\" yazır. E-poçt gizlədilib.",
+   "sources": [
+    "https://dilerinshaat.az/about-us?hl=en"
+   ],
+   "tender": {
+    "rank": 55,
+    "million_azn": 121.83,
+    "contracts": 13,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "azerisiq",
+   "name": "\"AZƏRİŞIQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azerishiq.az/",
+   "activity": "Elektrik enerjisinin paylanması və satışı",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt mövcuddur, amma robot qaydalarına görə səhifələri oxumaq mümkün olmadı; təfərrüat yoxdur.",
+   "sources": [],
+   "tender": {
+    "rank": 57,
+    "million_azn": 120.32,
+    "contracts": 134,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0.2,
+    "open_tender_share_pct": 48.8,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 26,
+    "million_azn": 54.5
+   }
+  },
+  {
+   "id": "arash-medical-company",
+   "name": "\"ARASH MEDİCAL COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.arash.az/",
+   "activity": null,
+   "phone": "+994 12 530 15 15",
+   "email": null,
+   "address": "Səlimzadə küç. 26, Bakı AZ1078",
+   "founded": null,
+   "note": "Saytda hüquqi forma və fəaliyyət təsviri oxunan səhifədə yoxdur (əlaqə səhifəsi).",
+   "sources": [
+    "https://www.arash.az/en/contacts"
+   ],
+   "tender": {
+    "rank": 58,
+    "million_azn": 120,
+    "contracts": 227,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0.6,
+    "open_tender_share_pct": 60.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "cybernet",
+   "name": "\"CYBERNET\"  MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://cybernet.az/",
+   "activity": "Proqram təminatının hazırlanması, sistem arxitekturası, İT infrastrukturun qurulması, müəssisə idarəetməsi, maliyyə və biznes avtomatlaşdırma həlləri; dövlət, telekom və orta-iri bizneslər",
+   "phone": null,
+   "email": "office@cybernet.az",
+   "address": "İsmayıl Hidayətzadə küç. 11, Nərimanov rayonu, Bakı AZ1154",
+   "founded": null,
+   "note": "Sayt \"Cybernet\" MMC yazır.",
+   "sources": [
+    "https://cybernet.az/az/about-company"
+   ],
+   "tender": {
+    "rank": 59,
+    "million_azn": 119.01,
+    "contracts": 40,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 29.7,
+    "open_tender_share_pct": 70.3,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ricon",
+   "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://ricon.az/",
+   "activity": "Sənaye, mülki və ictimai obyektlərin tikintisi; suvarma kanalları, su təchizatı və kanalizasiya, çənlər və polad konstruksiyalar",
+   "phone": "+994 12 567 16 06",
+   "email": "info@ricon.az",
+   "address": "Mərkəzi bulvar 22, Xətai rayonu, Bakı AZ1025",
+   "founded": null,
+   "note": "Məlumat Caspian Energy Club üzv kataloqundan (\"Ricon LLC\"); şirkətin öz saytı açılıb yoxlanmadı.",
+   "sources": [
+    "https://caspianenergy.club/en/uzvler/252-ricon-llc.html"
+   ],
+   "tender": {
+    "rank": 62,
+    "million_azn": 118.05,
+    "contracts": 55,
+    "first_year": "2021",
+    "last_year": "2025",
+    "single_source_share_pct": 4.7,
+    "open_tender_share_pct": 87,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "azfar-med",
+   "name": "\"AZFAR MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://azfarmed.com/",
+   "activity": null,
+   "phone": null,
+   "email": "info@azfarmed.az",
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Azfar Med CJSC\" yazır, amma \"tikinti mərhələsindədir\", fəaliyyət təsviri yoxdur.",
+   "sources": [
+    "https://azfarmed.com/"
+   ],
+   "tender": {
+    "rank": 63,
+    "million_azn": 117.84,
+    "contracts": 12,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 80.1,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "b2b-group",
+   "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://www.b2bgroup.az/",
+   "activity": "İT xidmətləri: data mərkəzi, İT təhlükəsizliyi, vahid kommunikasiya, helpdesk və İT outsorsinq, çağrı mərkəzi, süni intellekt həlləri; Cisco, Palo Alto, Fortinet, Dell, Lenovo tərəfdaşlığı",
+   "phone": "+994 12 310 11 78",
+   "email": null,
+   "address": "Luxen Plaza, 14-cü mərtəbə, Bakı",
+   "founded": null,
+   "note": "Sayt \"B2B Group LLC\" yazır. E-poçt gizlədilib.",
+   "sources": [
+    "https://www.b2bgroup.az/en/about-us/"
+   ],
+   "tender": {
+    "rank": 66,
+    "million_azn": 113.55,
+    "contracts": 260,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 3.7,
+    "open_tender_share_pct": 81.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "rovsen-oguz-qrup",
+   "name": "\"Rövşən Oğuz Qrup\"MMC",
+   "confidence": "probable",
+   "site": "http://www.rovshan.com/",
+   "activity": "Tikinti (saytın başlığına görə tikinti, kommunikasiya və dizayn sahələri)",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt yönləndirmə dövrəsinə düşdüyü üçün oxunmadı; ad \"Rövşən Oğuz Qrup MMC\" ilə uyğundur.",
+   "sources": [],
+   "tender": {
+    "rank": 67,
+    "million_azn": 112.33,
+    "contracts": 13,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 85.5,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "smts",
+   "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.smts.az/",
+   "activity": "Tikinti-quraşdırma: sənaye, ofis və yaşayış binalarının tikintisi və istismara verilməsi; layihələndirmə və smeta, icazələr, geoloji analiz, yenidənqurma və bərpa",
+   "phone": "+994 12 310 09 05",
+   "email": "info@smts.az",
+   "address": "Murtuza Muxtarov küç. 203, Yasamal rayonu, Bakı",
+   "founded": null,
+   "note": "Sayt \"SMTS MMC\" yazır.",
+   "sources": [
+    "https://www.smts.az/en/"
+   ],
+   "tender": {
+    "rank": 68,
+    "million_azn": 111.7,
+    "contracts": 7,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 0.3,
+    "open_tender_share_pct": 99.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "tais-ikf",
+   "name": "\"TAİS İKF\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.tais-ikf.az/",
+   "activity": "Obyekt xidmətləri: kompleks obyekt idarəetməsi, təmizlik, iaşə (keyterinq), zərərvericilərə qarşı mübarizə, HORECA həlləri, daşınmaz əmlak və ofis idarəetməsi",
+   "phone": "+994 12 514 22 67",
+   "email": null,
+   "address": "Ələsgər Qayıbov küç. 5, Bakı AZ1029",
+   "founded": null,
+   "note": "Sayt \"TAIS IKF-MMC\" yazır. E-poçt gizlədilib.",
+   "sources": [
+    "https://www.tais-ikf.az/contact"
+   ],
+   "tender": {
+    "rank": 71,
+    "million_azn": 109.05,
+    "contracts": 30,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0.4,
+    "open_tender_share_pct": 49.6,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "abb-asc-merkezi-filiali",
+   "name": "ABB ASC \"Mərkəzi\" filialı",
+   "confidence": "probable",
+   "site": "https://abb-bank.az/",
+   "activity": "Pərakəndə və biznes bankçılığı: kreditlər, kartlar, əmanətlər, pul köçürmələri və rəqəmsal bank xidmətləri",
+   "phone": "937",
+   "email": null,
+   "address": "Nizami küç. 67, Bakı AZ1005",
+   "founded": null,
+   "note": "Məlumat bankın ümumi saytından (Mərkəzi filialın ayrıca səhifəsi yoxdur); saytda tam hüquqi ad yazılmayıb. Qaynar xətt 937, ofis +994 12 493 00 91.",
+   "sources": [
+    "https://abb-bank.az/"
+   ],
+   "tender": {
+    "rank": 75,
+    "million_azn": 105.05,
+    "contracts": 121,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 23.2,
+    "open_tender_share_pct": 22.4,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ferid-firmasi",
+   "name": "\" FƏRİD\" FİRMASI",
+   "confidence": "probable",
+   "site": "https://feridfirmasi.az/",
+   "activity": "Tikinti və mühəndislik: layihələndirmə və memarlıq, tikinti işləri, fasad və izolyasiya, HVAC, elektrik quraşdırması, alüminium işləri, yol və infrastruktur, smeta və texniki nəzarət, yaşayış və villa tikintisi, əsaslı təmir",
+   "phone": "+994 50 241 06 37",
+   "email": "info@feridfirmasi.az",
+   "address": "Yusif Vəzir Çəmənzəminli küç., Bakı 1069",
+   "founded": null,
+   "note": "Saytda hüquqi forma yazılmayıb.",
+   "sources": [
+    "https://feridfirmasi.az/"
+   ],
+   "tender": {
+    "rank": 76,
+    "million_azn": 101.7,
+    "contracts": 19,
+    "first_year": "2023",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 89.1,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "archico",
+   "name": "\"Archico\" MMC",
+   "confidence": "probable",
+   "site": "http://archico.az/",
+   "activity": "Mühəndislik və tikinti şirkəti; yaşayış komplekslərinin developeri (axtarış nəticələrinə görə)",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt yönləndirmə səbəbindən oxunmadı; məlumat axtarış nəticələrindən, ad \"ArchiCO MMC\" ilə uyğundur.",
+   "sources": [],
+   "tender": {
+    "rank": 77,
+    "million_azn": 100.97,
+    "contracts": 9,
+    "first_year": "2022",
+    "last_year": "2026",
+    "single_source_share_pct": 46,
+    "open_tender_share_pct": 4.5,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "gence-avtomobil-zavodu-istehsalat-birliy",
+   "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+   "confidence": "confirmed",
+   "site": "https://ganjaauto.az/",
+   "activity": "Yük avtomobilləri, traktorlar və xüsusi texnika (saytın məhsul bölməsinə görə), servis və lizinq xidmətləri",
+   "phone": "+994 22 253 70 30",
+   "email": "office@ganjaauto.az",
+   "address": "Gəncə şəhəri, Sadıx Rəhimov küç. 1, AZ2009",
+   "founded": null,
+   "note": "Sayt \"Gəncə Avtomobil Zavodu\" adını yazır, \"İstehsalat Birliyi\" səhifədə yoxdur, rəsmi xəbərlər tam adı işlədir.",
+   "sources": [
+    "https://ganjaauto.az/az/contact"
+   ],
+   "tender": {
+    "rank": 78,
+    "million_azn": 100.61,
+    "contracts": 26,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 50.4,
+    "open_tender_share_pct": 0.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "makro-2000-egitim-teknolojileri-insaat-t",
+   "name": "\"MAKRO 2000 EĞİTİM TEKNOLOJİLERİ İNŞAAT TAAHHÜT İÇ VE DIŞ TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "confidence": "probable",
+   "site": "https://makro2000.com.tr/",
+   "activity": "Tikinti və mühəndislik: əsasən infrastruktur və üst-quruluş üzrə \"açar təslim\" EPC layihələri, neft ölkələrinə fokus; Azərbaycanda baş ofis və Qarabağ rayonlarında layihələr",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Türkiyə mənşəli şirkətdir; saytda hüquqi ad tam yazılmayıb, qurulma ili ziddiyyətlidir (Ankarada 1990-cı illər / 2000), ona görə yazılmadı.",
+   "sources": [
+    "https://makro2000.com.tr/hakkimizda"
+   ],
+   "tender": {
+    "rank": 79,
+    "million_azn": 100.44,
+    "contracts": 8,
+    "first_year": "2020",
+    "last_year": "2024",
+    "single_source_share_pct": 91.2,
+    "open_tender_share_pct": 5.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "epidbiomed",
+   "name": "\"EPİDBİOMED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.epidbiomed.az/",
+   "activity": null,
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt mövcuddur və ad uyğundur, amma robot qaydalarına görə səhifələr oxunmadı.",
+   "sources": [],
+   "tender": {
+    "rank": 81,
+    "million_azn": 98.7,
+    "contracts": 75,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0.3,
+    "open_tender_share_pct": 75.8,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "gence-korpu-tikinti-2",
+   "name": "\"GƏNCƏ KÖRPÜ TİKİNTİ-2\"  AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.gencekorpu.az/",
+   "activity": null,
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytın başlığı \"Gəncə Körpü Tikinti-2\" ASC yazır; səhifələr robot qaydalarına görə oxunmadı.",
+   "sources": [],
+   "tender": {
+    "rank": 82,
+    "million_azn": 97.91,
+    "contracts": 25,
+    "first_year": "2021",
+    "last_year": "2026",
+    "single_source_share_pct": 3.1,
+    "open_tender_share_pct": 76.6,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "maqro-construction-mmc-nin-azerbaycan-re",
+   "name": "\"Maqro Construction\" MMC-nin  Azərbaycan Respublikasındakı Filialı",
+   "confidence": "probable",
+   "site": "https://maqro.az/",
+   "activity": "Yaşayış kompleksləri, otellər, restoranlar, mağaza və ofislərin tikintisi; təmir, dekor və yaşıllaşdırma (MAQRO Group-un tikinti şirkəti)",
+   "phone": "+994 12 526 36 97",
+   "email": null,
+   "address": "Chinar Plaza, H. Əliyev pr. 152, 13-cü mərtəbə, Bakı AZ1029",
+   "founded": null,
+   "note": "Tenderdə xarici şirkətin Azərbaycan filialı kimi göstərilib; saytda hüquqi forma yoxdur.",
+   "sources": [
+    "https://maqro.az/en/construction"
+   ],
+   "tender": {
+    "rank": 83,
+    "million_azn": 96.86,
+    "contracts": 4,
+    "first_year": "2022",
+    "last_year": "2024",
+    "single_source_share_pct": 2.3,
+    "open_tender_share_pct": 4.5,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "baki-gemiqayirma-zavodu",
+   "name": "\"BAKI GƏMİQAYIRMA ZAVODU\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://bakushipyard.com/",
+   "activity": "Gəmi tikintisi: dəniz dəstək gəmiləri, yük gəmiləri, yedək gəmiləri, kran gəmiləri, sərnişin gəmiləri və tankerlər; gəmi təmiri və çevrilməsi",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": 2011,
+   "note": "Sayt \"Baku Shipyard LLC\" yazır, Azərbaycan qanunları ilə birgə müəssisə kimi 10 may 2011-də qurulub, rəsmi açılış 20 sentyabr 2013.",
+   "sources": [
+    "https://bakushipyard.com/about-us/"
+   ],
+   "tender": {
+    "rank": 84,
+    "million_azn": 93.4,
+    "contracts": 2,
+    "first_year": "2023",
+    "last_year": "2024",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   },
+   "tax": {
+    "rank": 72,
+    "million_azn": 19.0
+   }
+  },
+  {
+   "id": "azinvest-insaat",
+   "name": "AZİNVEST İNŞAAT QSC",
+   "confidence": "confirmed",
+   "site": "https://azinvest.co.az/",
+   "activity": "Yaşayış, ictimai və sənaye binalarının tikintisi, təmiri və yenidən qurulması: sosial obyektlər, yaşayış kompleksləri, məktəblər, xəstəxanalar, ofislər, villalar, ticarət binaları",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Azİnvest İnşaat\" QSC yazır.",
+   "sources": [
+    "https://azinvest.co.az/az/pages/haqqimizda"
+   ],
+   "tender": {
+    "rank": 85,
+    "million_azn": 93.08,
+    "contracts": 14,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 63.9,
+    "open_tender_share_pct": 12.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "aztimont",
+   "name": "\"AZTİMONT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://aztimont.az/",
+   "activity": "Sənaye tikintisi, mühəndis nəzarəti, MEP sistemləri, polad konstruksiyaların istehsalı, hərbi mühəndislik (süni intellektli müşahidə və perimetr aşkarlanması), süni intellekt əsaslı yoxlama və layihə nəzarəti",
+   "phone": "+994 55 911 98 94",
+   "email": "info@aztimont.az",
+   "address": "8 Noyabr pr. 25, Bakı AZ1025",
+   "founded": null,
+   "note": "Sayt \"Aztimont Engineering MMC\" yazır.",
+   "sources": [
+    "https://aztimont.az/"
+   ],
+   "tender": {
+    "rank": 86,
+    "million_azn": 91.87,
+    "contracts": 24,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 0.9,
+    "open_tender_share_pct": 98.7,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "solamedical",
+   "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://solamedical.az/",
+   "activity": "Tibbi avadanlıq, sərf materialları, laborator məhsulları və dərmanların distribyutoru; texniki servis. Müştəriləri özəl və dövlət xəstəxanaları və ixtisaslaşmış aptekləridir",
+   "phone": "+994 55 300 76 44",
+   "email": null,
+   "address": "Məmməd Araz küç. 18, Bakı",
+   "founded": 2019,
+   "note": "Sayt \"Solamedical LLC\" yazır.",
+   "sources": [
+    "https://solamedical.az/"
+   ],
+   "tender": {
+    "rank": 87,
+    "million_azn": 90.27,
+    "contracts": 125,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 78.6,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "conco",
+   "name": "CONCO QSC",
+   "confidence": "confirmed",
+   "site": "https://conco.az/",
+   "activity": "Tikinti, təmir və bərpa, texniki nəzarət, layihələndirmə (interyer dizayn və mühəndislik); məktəblər, səhiyyə obyektləri, yaşayış binaları və tarixi abidələrin bərpası",
+   "phone": "+994 12 465 73 07",
+   "email": null,
+   "address": "Səməd Vurğun küç. 81A, Nəsimi rayonu, Bakı",
+   "founded": 2015,
+   "note": "Sayt \"CONCO\" QSC yazır; 2015 qeydiyyat ilidir.",
+   "sources": [
+    "https://conco.az/"
+   ],
+   "tender": {
+    "rank": 88,
+    "million_azn": 90.16,
+    "contracts": 14,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 10,
+    "open_tender_share_pct": 27.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "labservis-ltd",
+   "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.labservis.com/",
+   "activity": "Laborator avadanlığı, diaqnostik test sistemləri, sərf materialları, LIS proqramı və reagentlərin təchizatı; quraşdırma, zəmanət, servis, kadr təlimi və açar təslim laboratoriya layihələri",
+   "phone": "+994 12 497 53 43",
+   "email": null,
+   "address": "S. Vurğun küç. 123D, Bakı AZ1022",
+   "founded": 1991,
+   "note": "Sayt \"LABSERVIS LTD\" yazır.",
+   "sources": [
+    "https://labservis.com/en/company_profile"
+   ],
+   "tender": {
+    "rank": 89,
+    "million_azn": 86.62,
+    "contracts": 66,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0.7,
+    "open_tender_share_pct": 65.2,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ebsco-publishing-inc",
+   "name": "EBSCO Publishing, Inc",
+   "confidence": "confirmed",
+   "site": "https://www.ebsco.com",
+   "activity": "ABŞ mənşəli xarici təchizatçı: elmi tədqiqat bazaları, elektron jurnal və kitab abunəliklərinin idarəsi, kitabxana texnologiyaları, klinik qərar alətləri. Universitetlərə, xəstəxanalara, şirkətlərə, dövlət qurumlarına və kitabxanalara xidmət göstərir.",
+   "phone": null,
+   "email": null,
+   "address": "Ipswich, Massachusetts, ABŞ",
+   "founded": null,
+   "note": "Saytda hüquqi ad \"EBSCO Information Services, Inc.\" (EBSCO Publishing adı keçmiş addır). Valideyn EBSCO Industries 1944-də başlayıb, EBSCO Publishing 1987-də alınıb. Azərbaycanda yerli şirkət deyil, xarici təchizatçı kimi qalib olub.",
+   "sources": [
+    "https://about.ebsco.com/about/mission"
+   ],
+   "tender": {
+    "rank": 91,
+    "million_azn": 84.75,
+    "contracts": 105,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 80.7,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "caspian-event-organisers",
+   "name": "\"Caspian Event Organisers\" MMC",
+   "confidence": "confirmed",
+   "site": "https://ceo.az/",
+   "activity": "Azərbaycanda və Xəzər regionunda beynəlxalq ticarət sərgi və konfransların təşkili (tikinti, enerji və digər sahələr)",
+   "phone": "+994 12 404 10 00",
+   "email": null,
+   "address": "Zaur Nudirəliyev küç. 61, Nərimanov rayonu, Bakı AZ1075",
+   "founded": 2000,
+   "note": "Sayt başlığında \"Caspian Event Organisers MMC\" yazır; alt məlumatda Iteca Caspian LLC də göstərilir (eyni qrup).",
+   "sources": [
+    "https://interfood.az/en/about-company"
+   ],
+   "tender": {
+    "rank": 92,
+    "million_azn": 82.1,
+    "contracts": 74,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 99,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "bcc-group",
+   "name": "\"BCC GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.bcc-grp.com/",
+   "activity": "Tikinti və EPC podratçısı (saytın başlığına görə)",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt açılmadı; məlumat axtarış nəticələrindən, ad \"BCC Group\" ilə uyğundur.",
+   "sources": [],
+   "tender": {
+    "rank": 96,
+    "million_azn": 79.69,
+    "contracts": 5,
+    "first_year": "2024",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "tt-technologies",
+   "name": "\"TT Technologies\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://www.tttechnologies.az/",
+   "activity": "Azərbaycanda texnoloji həllər; əsas məhsulu \"Track and Trace\" - aksizli məhsulların istehsalçıdan istehlakçıya izlənməsi üçün onlayn portal",
+   "phone": "+994 51 277 54 89",
+   "email": "office@tttechnologies.az",
+   "address": "İzmir küç. 23 (İzmir Plaza), Bakı",
+   "founded": null,
+   "note": "Sayt \"TT Technologies LLC\" yazır.",
+   "sources": [
+    "https://www.tttechnologies.az/about"
+   ],
+   "tender": {
+    "rank": 97,
+    "million_azn": 78.66,
+    "contracts": 1,
+    "first_year": "2021",
+    "last_year": "2021",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "azerbaycan-respublikasi-dovlet-neft-sirk",
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT NEFT ŞİRKƏTİ \"AZNEFT\" İSTEHSALAT BİRLİYİ",
+   "confidence": "confirmed",
+   "site": "https://www.socar.az/en/page/azneft-ib",
+   "activity": "SOCAR-ın struktur bölməsi. SOCAR-ın balansındakı yataqları işlədir, ölkədə iki qaz saxlama sahəsini idarə edir, istehlakçılara verilən qazı təmizləyir, neft-mədən avadanlığını təmir edir və icarəyə verir. 2024-ün 1 yanvarına 49 yataq (21 dəniz, 28 quru) siyahıdadır, onlardan 28-i işləyir.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Məlumat SOCAR-ın öz səhifəsindən. Azneft üçün ayrıca təsis ili göstərilməyib. Ayrıca əlaqə məlumatı yoxdur.",
+   "sources": [
+    "https://www.socar.az/en/page/azneft-ib"
+   ],
+   "tax": {
+    "rank": 1,
+    "million_azn": 1508.0
+   }
+  },
+  {
+   "id": "tabaterra",
+   "name": "\"TABATERRA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.tabaterra.az",
+   "activity": "Tütün sahəsində fəaliyyət göstərir: saytda yaş xəbərdarlığı və \"Tabaterra Leaf\" (tütün yarpağı) bölməsi var. Fəaliyyətin dəqiq təsviri saytda açıq yazılmayıb.",
+   "phone": "+994 12 599 95 95",
+   "email": null,
+   "address": "Bakı, Port Baku Walk, Afiyəddin Cəlilov küç. 1 (baş ofis); Ağdam Sənaye Parkı",
+   "founded": null,
+   "note": "Sayt \"Tabaterra LLC\" yazır (MMC). Fəaliyyət təsviri saytdan çıxarışdır, qəti ifadə deyil. E-poçt saytda gizlədilib.",
+   "sources": [
+    "https://www.tabaterra.az/en/contact"
+   ],
+   "tax": {
+    "rank": 2,
+    "million_azn": 697.0
+   }
+  },
+  {
+   "id": "bp-eksploreysn-azerbaycan-limited-sirket",
+   "name": "BP EKSPLOREYŞN (AZƏRBAYCAN) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.bp.com/en_az",
+   "activity": "bp qrupunun Azərbaycandakı neft-qaz fəaliyyəti: Xəzər dənizində Azəri-Çıraq-Günəşli (Bakıdan təxminən 100 km şərqdə) və Şahdəniz (Bakıdan təxminən 70 km cənub-şərqdə) yataqları. bp ACG işlərində operatordur.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Azərbaycandakı filial/nümayəndəlikdir, yazılan məlumat bp qrupunun Azərbaycan fəaliyyəti üzrədir. Bu konkret hüquqi şəxsin dəqiq rolu (hansı layihədə hansı vəzifəni daşıdığı) mənbədən ayrıca təsdiqlənməyib. bp özünü Azərbaycanda \"təxminən üç onillikdir\" fəaliyyətdə olan tərəfdaş kimi təqdim edir, dəqiq il verilməyib.",
+   "sources": [
+    "https://www.bp.com/en_az/azerbaijan/home.html"
+   ],
+   "tax": {
+    "rank": 3,
+    "million_azn": 662.7
+   }
+  },
+  {
+   "id": "lukoyl-oversiz-sah-deniz-ltd-sirketinin",
+   "name": "\"LUKOYL OVERSİZ ŞAH DƏNİZ LTD.\" ŞİRKƏTİNİN BAKIDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.lukoil.com",
+   "activity": "LUKOIL qrupunun Şahdəniz qaz-kondensat layihəsində iştirak edən törəmə şirkətinin Bakıdakı nümayəndəliyi. Layihədə təxminən 10 % pay (LUKOIL-un 2021-ci il məlumatı).",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Məlumat LUKOIL-un rəsmi press-relizindən. Şahdəniz-2 üçün 2015-də 1 mlrd ABŞ dolları məbləğində 12 illik kredit xətti imzalanıb. 2026-nın yanvarında LUKOIL beynəlxalq aktivlərini saxlayan şirkətin satışına razılıq verib, bunun Azərbaycan aktivlərinə təsiri səhifədə yoxdur, ona görə cari mülkiyyət yoxlanmalıdır.",
+   "sources": [
+    "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease?rid=569581"
+   ],
+   "tax": {
+    "rank": 4,
+    "million_azn": 435.2
+   }
+  },
+  {
+   "id": "turkiye-respublikasinin-turkish-petroleu",
+   "name": "TÜRKİYƏ RESPUBLİKASININ \"TURKİSH PETROLEUM OVERSEAS COMPANY LTD\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.tpao.gov.tr",
+   "activity": "Türkiyə Petrolleri (TPAO) qrupunun xaricdə fəaliyyət göstərən şirkəti. Azərbaycanda TPAO-nun layihə iştirakı ilə bağlıdır.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Bu konkret şirkətin rolu mənbədən ayrıca təsdiqlənməyib, yalnız qrup səviyyəsində məlumat var. TPAO-nun səhifəsində ACG layihəsində 5,73 % pay (1994-cü il saziş əsasında) göstərilib.",
+   "sources": [
+    "https://www.tpao.gov.tr/en/azerbaijan"
+   ],
+   "tax": {
+    "rank": 5,
+    "million_azn": 429.9
+   }
+  },
+  {
+   "id": "sauf-kokazus-payplayn-kompani-limited-si",
+   "name": "\"SAUF KOKAZUS PAYPLAYN KOMPANİ LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://socarmidstream.az",
+   "activity": "Cənubi Qafqaz boru kəməri şirkəti (South Caucasus Pipeline Company) filialı. Boru kəməri Azərbaycandan Gürcüstan üzərindən Türkiyəyə və Avropaya təbii qaz ixrac edir: Azərbaycanda 443 km, Gürcüstanda 248 km. Texniki operatorluq 2021-də bp-dən SOCAR Midstream Operations MMC-yə keçib. Səhmdarlar arasında bp, TPAO, SOCAR, PETRONAS, LUKOIL və NICO göstərilir.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Ad \"Sauf Kokazus Paypleyn Kompani\" kimi yazılıb, ingiliscə ad South Caucasus Pipeline Company-dir (səs uyğunluğuna görə). Hüquqi şəxsin öz saytı yoxdur, məlumat SOCAR Midstream səhifəsindən.",
+   "sources": [
+    "https://socarmidstream.az/media/the-transition-of-scpc-technical-operatorship-from-bp-to-socar-finalizes/"
+   ],
+   "tax": {
+    "rank": 6,
+    "million_azn": 327.4
+   }
+  },
+  {
+   "id": "bp-eksploreysn-kaspian-si-limited-sirket",
+   "name": "BP EKSPLOREYŞN (KASPİAN Sİ) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.bp.com/en_az",
+   "activity": "bp qrupunun Azərbaycandakı neft-qaz fəaliyyəti: Xəzər dənizində Azəri-Çıraq-Günəşli (Bakıdan təxminən 100 km şərqdə) və Şahdəniz (Bakıdan təxminən 70 km cənub-şərqdə) yataqları. bp ACG işlərində operatordur.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Azərbaycandakı filial/nümayəndəlikdir, yazılan məlumat bp qrupunun Azərbaycan fəaliyyəti üzrədir. Bu konkret hüquqi şəxsin dəqiq rolu (hansı layihədə hansı vəzifəni daşıdığı) mənbədən ayrıca təsdiqlənməyib.",
+   "sources": [
+    "https://www.bp.com/en_az/azerbaijan/home.html"
+   ],
+   "tax": {
+    "rank": 9,
+    "million_azn": 164.5
+   }
+  },
+  {
+   "id": "kapital-bank",
+   "name": "\"KAPİTAL BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.kapitalbank.az",
+   "activity": "Fiziki və hüquqi şəxslərə bank xidmətləri göstərir: kartlar, kreditlər, əmanətlər, pul köçürmələri, sığorta və onlayn xidmətlər. Özünü Azərbaycanın ən geniş xidmət şəbəkəsi olan bank kimi təqdim edir.",
+   "phone": "196",
+   "email": null,
+   "address": "Bakı, Nəsimi rayonu, Neftçilər pr. 153",
+   "founded": null,
+   "note": "Saytda \"Kapital Bank\" ASC (OJSC). 5 milyondan çox fiziki və 22 mindən çox hüquqi şəxs müştəri qeyd edilir. Özünü Əmanət Bankının varisi kimi göstərir (\"150 il\"). Təsis ili saytda yazılmayıb.",
+   "sources": [
+    "https://www.kapitalbank.az/en/about"
+   ],
+   "tax": {
+    "rank": 11,
+    "million_azn": 131.9
+   }
+  },
+  {
+   "id": "azerbaycan-beynelxalq-banki",
+   "name": "\"AZƏRBAYCAN BEYNƏLXALQ BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://abb-bank.az",
+   "activity": "Fiziki və hüquqi şəxslərə bank xidmətləri göstərən kommersiya bankı (ABB).",
+   "phone": "937",
+   "email": null,
+   "address": "Bakı, Nizami küç. 67",
+   "founded": null,
+   "note": "Məlumat əvvəlki yoxlamadan (abb-bank.az, qaynar xətt 937). Fəaliyyət təsviri qısadır, genişləndirilməyib.",
+   "sources": [
+    "https://abb-bank.az"
+   ],
+   "tax": {
+    "rank": 12,
+    "million_azn": 123.5
+   }
+  },
+  {
+   "id": "azercell-telekom",
+   "name": "\"AZERCELL TELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azercell.com",
+   "activity": "Mobil rabitə operatoru. Lisenziya əsasında mobil rabitə xidməti göstərir, rəqəmsal xidmətlər və maliyyə texnologiyaları (akart brendi) təklif edir.",
+   "phone": "*1111",
+   "email": null,
+   "address": "Bakı, Tbilisi pr. 149, AZ1122",
+   "founded": "1996",
+   "note": "Saytda \"Azercell Telecom\" LLC (MMC). 5 milyondan çox abunəçi. Saytda göstərilən e-poçt şəxsə bənzədiyi üçün götürülmədi.",
+   "sources": [
+    "https://www.azercell.com/en/about-us.html"
+   ],
+   "tax": {
+    "rank": 13,
+    "million_azn": 115.7
+   }
+  },
+  {
+   "id": "cengiz-insaat-sanayii-ve-ticaret-anonim",
+   "name": "\"CENGİZ İNŞAAT SANAYİİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZERBAYCAN RESPUBLİKASİNDAKİ FİLİALI",
+   "confidence": "probable",
+   "site": "https://www.cengiz-insaat.com.tr/",
+   "activity": "Hava limanları, magistral yollar, dəmir yolları, metro, bəndlər, elektrik stansiyaları və limanların tikintisi; nəqliyyat və enerji infrastrukturu. Türkiyə mənşəli şirkətdir, Azərbaycandan Xorvatiyaya qədər layihələri var",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Cengiz İnşaat\" adını yazır, hüquqi forma səhifədə göstərilməyib; şirkət Türkiyə mənşəlidir.",
+   "sources": [
+    "https://www.cengiz-insaat.com.tr/hakkimizda/?lang=en"
+   ],
+   "tax": {
+    "rank": 15,
+    "million_azn": 104.3
+   }
+  },
+  {
+   "id": "azerlotereya",
+   "name": "\"AZƏRLOTEREYA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.azerlotereya.com",
+   "activity": "Lotereya operatoru: tirajlı lotereyalar, Poz-Qazan və ePoz-Qazan oyunları.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt brendi uyğundur, amma hüquqi forma (ASC) və əlaqə məlumatı ana səhifədə yoxdur. Hüquqi forma yalnız kataloq səhifəsindən görünür.",
+   "sources": [
+    "https://www.azerlotereya.com/"
+   ],
+   "tax": {
+    "rank": 16,
+    "million_azn": 100.7
+   }
+  },
+  {
+   "id": "azerconnect-group",
+   "name": "\"AZERCONNECT GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azerconnect.az",
+   "activity": "Azərbaycanın yüksək texnologiya sahəsində ən böyük özəl qrupu kimi təqdim olunur: mobil rabitə, internet, beynəlxalq rabitə, fintex, reklam texnologiyaları və media/TV. NEQSOL Holding-in tərkibindədir.",
+   "phone": "+994 12 310 13 13",
+   "email": null,
+   "address": "Bakı, Xətai rayonu, 8 Noyabr pr. 113, AZ1025",
+   "founded": "2013",
+   "note": "Saytda hüquqi forma yazılmayıb. Qrupa 9 şirkət daxildir, adları saytda verilməyib.",
+   "sources": [
+    "https://www.azerconnect.az/en/azerconnect-group"
+   ],
+   "tax": {
+    "rank": 17,
+    "million_azn": 81.2
+   }
+  },
+  {
+   "id": "pasa-bank",
+   "name": "\"PAŞA BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.pashabank.az",
+   "activity": "Kiçik və orta biznes, korporativ və fərdi müştərilərə bank xidmətləri: kreditlər, hesablar, kartlar, ödəniş qəbulu, ticarət maliyyəsi və xəzinə məhsulları.",
+   "phone": "+994 12 496 51 00",
+   "email": "customer.care@pashabank.az",
+   "address": "Bakı, Xətai rayonu, Mərkəzi Bulvar 99, AZ1025",
+   "founded": null,
+   "note": "Saytda \"PAŞA Bank\" yazılıb, hüquqi forma göstərilməyib. Mərkəzi Bankın lisenziyası 28 noyabr 2007 tarixlidir. Korporativ xətt *8123, fərdi xətt *9123.",
+   "sources": [
+    "https://www.pashabank.az/"
+   ],
+   "tax": {
+    "rank": 18,
+    "million_azn": 78.7
+   }
+  },
+  {
+   "id": "turkish-petroleum-scp-limited-sirketinin",
+   "name": "\"TURKİSH PETROLEUM SCP LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "confidence": "probable",
+   "site": "https://www.tpao.gov.tr",
+   "activity": "TPAO qrupunun Cənubi Qafqaz boru kəməri (SCP) layihəsində iştirak edən şirkəti. Boru kəməri şirkətinin səhmdarları arasında TPAO da göstərilir.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Adın SCP ilə bağlılığı və SCPC səhmdar siyahısındakı TPAO iştirakı mənbədən görünür, bu hüquqi şəxsin dəqiq rolu ayrıca təsdiqlənməyib.",
+   "sources": [
+    "https://socarmidstream.az/media/the-transition-of-scpc-technical-operatorship-from-bp-to-socar-finalizes/"
+   ],
+   "tax": {
+    "rank": 19,
+    "million_azn": 76.8
+   }
+  },
+  {
+   "id": "lukoil-azerbaycan",
+   "name": "\"LUKOIL-AZƏRBAYCAN\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.lukoil.az",
+   "activity": "Azərbaycanda neft məhsullarının pərakəndə satışı: öz yanacaqdoldurma məntəqələri şəbəkəsi və neft bazası; motor yağları və avtokimya məhsullarının satışı.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"LUKOIL-Azərbaycan\" QSC. Ana səhifədə əlaqə məlumatı yoxdur.",
+   "sources": [
+    "https://www.lukoil.az/"
+   ],
+   "tax": {
+    "rank": 20,
+    "million_azn": 63.9
+   }
+  },
+  {
+   "id": "azerbaycan-respublikasinin-dovlet-neft-s",
+   "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT NEFT ŞİRKƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.socar.az",
+   "activity": "Dövlət neft şirkəti: neft və qazın kəşfiyyatı, hasilatı, emalı, nəqli, kondensat və neft-kimya məhsullarının ixracı və satışı. Strukturda kəşfiyyat və hasilat, nəqliyyat, neft-kimya emalı, marketinq və satış istiqamətləri var.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": "1992",
+   "note": "1992-ci ildə Azərineft və Azərneftkimya birliklərinin əsasında yaradılıb, tam dövlətə məxsusdur. Dəqiq gün mənbələrdə fərqlidir (3 və 13 sentyabr), ona görə yalnız il verilir. Ünvan və telefon yoxlanmış səhifədə yoxdur.",
+   "sources": [
+    "https://www.socar.az/",
+    "https://www.socar.az/en/page/azneft-ib"
+   ],
+   "tax": {
+    "rank": 23,
+    "million_azn": 56.2
+   }
+  },
+  {
+   "id": "azeriqaz-istehsalat-birliyi",
+   "name": "\"AZƏRİQAZ\" İSTEHSALAT BİRLİYİ",
+   "confidence": "confirmed",
+   "site": "https://www.azeriqaz.az",
+   "activity": "Təbii qazın təchizatı və paylanması sahəsində kommunal xidmət: qaz sayğacları (o cümlədən ağıllı sayğaclar), qoşulma qaydaları və istehlakçılar üçün təhlükəsizlik.",
+   "phone": "104",
+   "email": "office.azerigas@socar.az",
+   "address": "Bakı, Xətai rayonu, Yusif Səfərov küç. 35, AZ1025",
+   "founded": null,
+   "note": "Saytda \"Azəriqaz İB\" (İstehsalat Birliyi), SOCAR sisteminin tərkibindədir. Saytda fəaliyyət təsviri açıq yazılmayıb, xidmət bölmələrindən çıxarışdır.",
+   "sources": [
+    "https://www.azeriqaz.az/"
+   ],
+   "tax": {
+    "rank": 24,
+    "million_azn": 56.2
+   }
+  },
+  {
+   "id": "norm",
+   "name": "\"NORM\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://norm.az",
+   "activity": "Sement istehsalı: Avropa standartlarına uyğun sement və API tələblərinə sertifikatlı neft quyusu sementi. Zavod Bakının Qaradağ rayonunda 80 hektar ərazidədir, ildə 2,1 mln ton sement və gündə 6 500 ton klinker gücündədir. NEQSOL Holding-ə daxildir.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı, Qaradağ rayonu",
+   "founded": null,
+   "note": "Hüquqi forma NEQSOL səhifəsində yoxdur, xəbər mənbəyində \"Norm\" ASC (OJSC) kimi keçir. NEQSOL Holding vergi ödəyənlər siyahısında olan qrup kimi yazılıb.",
+   "sources": [
+    "https://www.neqsolholding.com/business-segments/construction-materials/norm/",
+    "https://norm.az/en/about/general-information/"
+   ],
+   "tax": {
+    "rank": 25,
+    "million_azn": 54.9
+   }
+  },
+  {
+   "id": "araz-supermarket",
+   "name": "\"ARAZ SUPERMARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://arazmarket.az",
+   "activity": "Supermarket şəbəkəsi (Araz Market).",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt axtarış nəticəsində tapıldı, əlaqə və tərkib səhifələri oxunmadı (sayt xəta verdi). Hüquqi forma yoxlanmayıb.",
+   "sources": [
+    "https://arazmarket.az/en/contacts/"
+   ],
+   "tax": {
+    "rank": 27,
+    "million_azn": 46.4
+   }
+  },
+  {
+   "id": "sarvan",
+   "name": "\"SARVAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://sarvangroup.az",
+   "activity": "Yerli və xarici istehsalçıların məhsullarını son istifadəçilərə təchiz edir: əsasən su, qaz, kanalizasiya və suvarma sistemləri; su təchizatı, neft və qeyri-neft sektorlarında tikinti üçün avadanlıq və ehtiyat hissələri.",
+   "phone": "+994 50 590 23 43",
+   "email": null,
+   "address": "Bakı, Dərnəgül, EuroHome, AZ1029",
+   "founded": "2010",
+   "note": "Saytda \"SARVAN GROUP\" MMC. Vergi siyahısında ad yalnız \"SARVAN\" yazılıb, ona görə eyniliyi \"ehtimal\" səviyyəsində saxlayıram. E-poçt saytda gizlədilib.",
+   "sources": [
+    "https://sarvangroup.az/sarvan-group-haqqimizda/"
+   ],
+   "tax": {
+    "rank": 31,
+    "million_azn": 39.8
+   }
+  },
+  {
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-ko",
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
+   "confidence": "confirmed",
+   "site": "https://customs.gov.az/en/komite/gomruk-qurumlari/azerterminalkompleks",
+   "activity": "Dövlət Gömrük Komitəsinin tabeliyində xarici iqtisadi birlik: təsərrüfat hesablı və özünümaliyyələşən qurum kimi dövlətin və nizamnaməsinin tapşırdığı vəzifələri yerinə yetirir (gömrük terminalları). Əsas istiqamətlər yalnız nizamnamə PDF-indədir.",
+   "phone": "+994 12 525 97 61",
+   "email": null,
+   "address": "Bakı, Sabunçu rayonu, Maştağa qəsəbəsi, Zabrat-Maştağa şossesi, sol tərəf 3",
+   "founded": "1992",
+   "note": "Dövlət qurumudur, məlumat Gömrük Komitəsinin saytından. 1992-ci il, Nazirlər Kabinetinin 301 nömrəli qərarı (1 iyun). Öz saytı: azerterminal.gov.az (oxunmayıb).",
+   "sources": [
+    "https://customs.gov.az/en/komite/gomruk-qurumlari/azerterminalkompleks"
+   ],
+   "tax": {
+    "rank": 33,
+    "million_azn": 38.0
+   }
+  },
+  {
+   "id": "azerbaycan-beynelxalq-emeliyyat-sirketi",
+   "name": "\"AZƏRBAYCAN BEYNƏLXALQ ƏMƏLİYYAT ŞİRKƏTİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "confirmed",
+   "site": "https://www.bp.com/en_az",
+   "activity": "Azərbaycan Beynəlxalq Əməliyyat Şirkəti (AIOC): 1994-cü il hasilatın pay bölgüsü sazişini (Azəri, Çıraq və Dərinsulu Günəşli yataqları) həyata keçirən konsorsium. bp operatorluğu ilə SOCAR və xarici şirkətlər iştirak edir.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": "1995",
+   "note": "Konsorsium 1995-ci ilin fevralında yaranıb, saziş 2 dekabr 1994-də parlament tərəfindən ratifikasiya olunub. İştirakçılar arasında bp, SOCAR, Chevron, INPEX, Equinor, ExxonMobil, TPAO, ITOCHU və ONGC Videsh göstərilir (2017-ci il məlumatı). Pay bölgüsü sonradan dəyişib: 2026-da ITOCHU payını SOCAR-a satıb, ona görə faizlər burada verilmir.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Azerbaijan_International_Operating_Company",
+    "https://en.apa.az/energy-and-industry/socar-acquires-itochus-participating-interest-in-the-azeri-chirag-gunashli-project-518784"
+   ],
+   "tax": {
+    "rank": 34,
+    "million_azn": 37.7
+   }
+  },
+  {
+   "id": "pmd-group",
+   "name": "\"PMD GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://pmdprojects.az",
+   "activity": "Yaşayış və kommersiya binaları, otellər, kənd təsərrüfatı və sənaye obyektləri layihələndirir və tikir; təmir və təmir-texniki xidmət göstərir; tikinti layihələrinin idarəsini aparır (planlaşdırma, xərc, podratçı seçimi, keyfiyyət və HSE nəzarəti).",
+   "phone": "+994 12 505 04 00",
+   "email": null,
+   "address": "Bakı, Neftçilər pr. 153 (Port Baku); İstanbul ofisi də var",
+   "founded": null,
+   "note": "Saytda \"PMD Projects LLC\" yazılıb, \"PMD Group\" adı səhifədə yoxdur. Qrupla əlaqə kataloq nəticələrindən görünür, ona görə \"ehtimal\". Saytda adı çəkilən layihələr: Hilton Garden Inn, Ağdam yaşayış kompleksi, AFEZ.",
+   "sources": [
+    "https://pmdprojects.az/en/about-us/"
+   ],
+   "tax": {
+    "rank": 36,
+    "million_azn": 34.8
+   }
+  },
+  {
+   "id": "azerbaycan-hava-yollari",
+   "name": "\"AZƏRBAYCAN HAVA YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azal.az",
+   "activity": "Azərbaycanın mülki aviasiya sahəsində aparıcı təşkilat: strateji planlaşdırma, təhlükəsizlik və keyfiyyətə uyğunluq, aviasiya infrastrukturunun inkişafı. Əməliyyat törəmə şirkəti milli aviaşirkət AZAL-dır.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı, Heydər Əliyev Beynəlxalq Hava Limanı (baş ofis)",
+   "founded": null,
+   "note": "Saytda \"Azerbaijan Airlines (AZAL)\" CJSC (QSC). Təsis ili, donanma sayı, telefon və e-poçt bu səhifədə yoxdur.",
+   "sources": [
+    "https://www.azal.az/en/airline/about-us/"
+   ],
+   "tax": {
+    "rank": 37,
+    "million_azn": 34.5
+   }
+  },
+  {
+   "id": "azpetrol-ltd",
+   "name": "\"AZPETROL LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://azpetrol.az",
+   "activity": "Yanacaqdoldurma məntəqələri şəbəkəsi: yanacağın pərakəndə və topdan satışı. 110 məntəqə qeyd edilir.",
+   "phone": "957",
+   "email": null,
+   "address": null,
+   "founded": "1997",
+   "note": "Saytda \"Azpetrol Ltd\" MMC. İlk məntəqə 15 iyul 1997-ci ildə Bakıda açılıb, \"təsis ili\" sözü işlənməyib.",
+   "sources": [
+    "https://azpetrol.az/en/about-us"
+   ],
+   "tax": {
+    "rank": 38,
+    "million_azn": 32.6
+   }
+  },
+  {
+   "id": "azerbaycan-demir-yollari",
+   "name": "\"AZƏRBAYCAN DƏMİR YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://ady.az",
+   "activity": "Dövlətə məxsus dəmir yolu operatoru: yük, sərnişin, poçt və baqaj daşımaları, dəmir yolu infrastrukturunun və hərəkətin idarəsi, kadr hazırlığı. İstismar uzunluğu 2 139,85 km.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": "2009",
+   "note": "Saytda \"Azərbaycan Dəmir Yolları\" CJSC (səhifədə QSC yazılmayıb). 2009-da Azərbaycan Dövlət Dəmir Yolunun yenidən təşkili ilə yaranıb. Əlaqə məlumatı bu səhifədə yoxdur.",
+   "sources": [
+    "https://corp.ady.az/about-us"
+   ],
+   "tax": {
+    "rank": 39,
+    "million_azn": 32.4
+   }
+  },
+  {
+   "id": "bank-respublika",
+   "name": "\"BANK RESPUBLİKA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.bankrespublika.az",
+   "activity": "Pərakəndə və korporativ bank xidmətləri: hesablaşma-kassa, kreditlər, əmanətlər, kartlar, pul köçürmələri, rəqəmsal bank, seyflər. Əsas fokus kiçik və orta bizneslə işdir, mikromaliyyədə aparıcı mövqe iddiasındadır.",
+   "phone": "144",
+   "email": "info@bankrespublika.az",
+   "address": "Bakı, Xaqani küç. 21 (baş ofis)",
+   "founded": "1992",
+   "note": "Saytda hüquqi forma göstərilməyib. Fəaliyyətə 22 may 1992-də başlayıb.",
+   "sources": [
+    "https://www.bankrespublika.az/en/pages/about-us"
+   ],
+   "tax": {
+    "rank": 40,
+    "million_azn": 32.1
+   }
+  },
+  {
+   "id": "azerbaycan-respublikasinin-dovlet-neft-s-2",
+   "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT NEFT ŞİRKƏTİNİN (SOCAR) \"NEFTQAZTİKİNTİ\" TRESTİ",
+   "confidence": "confirmed",
+   "site": "https://www.socar.az/az/page/neftqaztikinti-tresti",
+   "activity": "SOCAR-ın tərkibində trest: dəniz və quruda neft-qaz yataqlarında tikinti, quraşdırma və təmir işləri; boru kəmərləri, platformalar, kompressor stansiyaları, terminallar, yollar və körpülər; qaynaq və dağıdıcı olmayan nəzarət xidmətləri.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Məlumat SOCAR-ın öz səhifəsindən. Hazırkı trestin təsis ili göstərilməyib, əvvəlki trestlər 1949 (Azərdənizneftinşaat) və 1979 (Xəzərdənizneftqaztikinti) ilə bağlıdır. Adı çəkilən layihələr: Qaradağ qaz anbarı kompressor stansiyası, Bulla-dəniz və Günəşli özülləri, Bakı Gəmi Zavodunun tikintisi, Qalmaz qaz anbarı.",
+   "sources": [
+    "https://www.socar.az/az/page/neftqaztikinti-tresti"
+   ],
+   "tax": {
+    "rank": 41,
+    "million_azn": 31.8
+   }
+  },
+  {
+   "id": "socar-dovnstream-management",
+   "name": "\"SOCAR DOVNSTREAM MANAGEMENT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://socardownstream.az",
+   "activity": "SOCAR-ın neft-qaz emalı və neft-kimya müəssisələrini idarə edir: emal, istehsal, əməliyyat, keyfiyyətə nəzarət və əmək təhlükəsizliyi. Müəssisələrin yenidən qurulması, müasirləşdirilməsi və idarəsi üçün yaradılıb, 2035-ə qədər downstream strategiyasını dəstəkləyir.",
+   "phone": "+994 12 521 01 29 (mətbuat)",
+   "email": "info@socardownstream.az",
+   "address": "Bakı, Oqtay Vəliyev küç. 1, AZ1060",
+   "founded": "2019",
+   "note": "Saytda \"SOCAR Downstream Management\" LLC (MMC). 27 dekabr 2019-da yaradılıb. İdarə etdiyi obyektlər: Heydər Əliyev adına Neft Emalı Zavodu, Etilen-Polietilen zavodu, Karbamid, Metanol, Polipropilen və Yüksək sıxlıqlı polietilen zavodları, Qaz emalı zavodu. Ümumi telefon göstərilməyib, mətbuat xətti verilib.",
+   "sources": [
+    "https://socardownstream.az/en/page/about-us",
+    "https://socardownstream.az/en/page/contact-us"
+   ],
+   "tax": {
+    "rank": 42,
+    "million_azn": 31.0
+   }
+  },
+  {
+   "id": "unibank-kommersiya-banki",
+   "name": "\"UNİBANK KOMMERSİYA BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://unibank.az",
+   "activity": "Fiziki və hüquqi şəxslərə bank xidmətləri: kartlar, kreditlər, əmanətlər, pul köçürmələri və UBank mobil tətbiqi.",
+   "phone": "117",
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"Unibank CB\" ASC (OJSC) yazılıb. Lisenziya №73, 14 dekabr 2010 (təsis tarixi deyil). Ünvan və e-poçt ana səhifədə yoxdur.",
+   "sources": [
+    "https://unibank.az/en"
+   ],
+   "tax": {
+    "rank": 43,
+    "million_azn": 30.6
+   }
+  },
+  {
+   "id": "holcim-azerbaycan",
+   "name": "HOLCİM (AZƏRBAYCAN) AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.holcim.az",
+   "activity": "Azərbaycanda sement və klinker istehsal edir, yerli bazarı yerli və beynəlxalq standartlara uyğun məhsulla təmin edir. Holcim qrupunun üzvüdür.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"Holcim Azerbaijan\" OJSC (ASC). Holcim-in Azərbaycana sərmayələri 1999-da başlayıb, indiki adı 20 aprel 2012-dən (əvvəlki ad Garadagh Cement OJSC). Əlaqə məlumatı və zavod gücü bu səhifədə yoxdur.",
+   "sources": [
+    "https://www.holcim.az/en/about-us"
+   ],
+   "tax": {
+    "rank": 44,
+    "million_azn": 29.9
+   }
+  },
+  {
+   "id": "carlsberg-azerbaijan",
+   "name": "\"CARLSBERG AZERBAİJAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://carlsbergazerbaijan.az",
+   "activity": "Ölkənin ən böyük pivə zavodunu idarə edir, yerli içki istehsalçısıdır. Əsas yerli brend Xirdalan-dır. 2026-da Azərbaycanda PepsiCo-nun rəsmi şüşələmə tərəfdaşı olub.",
+   "phone": null,
+   "email": null,
+   "address": "Abşeron rayonu, Xırdalan, Şamaxı yolu 1",
+   "founded": "1969",
+   "note": "Saytda \"Carlsberg Azerbaijan\" LLC (MMC). 1969-da Bakı Pivə Zavodu kimi qurulub, 2008-də Carlsberg qrupuna qoşulub, 2017-dən indiki adla. Ümumi telefon və e-poçt saytda göstərilməyib.",
+   "sources": [
+    "https://www.carlsberggroup.com/who-we-are/about-the-carlsberg-group/global-presence/azerbaijan/",
+    "https://carlsbergazerbaijan.az/en/contact/contact-information/"
+   ],
+   "tax": {
+    "rank": 45,
+    "million_azn": 29.1
+   }
+  },
+  {
+   "id": "sun-food",
+   "name": "\"SUN FOOD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://azersun.com",
+   "activity": "Ehtimal olunur ki, Azərsun Holdinqin qida istehsalı qrupuna daxildir. Holdinq Azərbaycanın ən böyük qida istehsalçısı və ixracatçısı kimi təqdim edilir (28 qida brendi), qida, pərakəndə satış, kənd təsərrüfatı və kağız/qablaşdırma sahələrində fəaliyyət göstərir.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Qrup haqqında məlumatdır: \"Sun Food\" adlı hüquqi şəxs Azərsun səhifəsində adı ilə çəkilmir (Wikipedia: holdinq 1991-də yaranıb). Şirkət səviyyəsində telefon və e-poçt təsdiqlənməyib.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Azersun_Holding"
+   ],
+   "tax": {
+    "rank": 47,
+    "million_azn": 28.3
+   }
+  },
+  {
+   "id": "aciq-sehmdar-cemiyyeti-xalq-banki",
+   "name": "AÇIQ SƏHMDAR CƏMİYYƏTİ \"XALQ\" BANKI",
+   "confidence": "confirmed",
+   "site": "https://www.xalqbank.az",
+   "activity": "Fərdi və korporativ bank xidmətləri: kartlar, istehlak və ipoteka kreditləri, əmanətlər, pul köçürmələri (UPT, Western Union), XalqOnline internet bankçılığı və cari hesablar.",
+   "phone": "138",
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda hüquqi forma göstərilməyib. Bank lisenziyası 27 dekabr 2004 tarixlidir (təsis tarixi deyil). 138 nömrəsi saytda xüsusi \"qaynar xətt\" kimi etiketlənməyib.",
+   "sources": [
+    "https://www.xalqbank.az/en"
+   ],
+   "tax": {
+    "rank": 49,
+    "million_azn": 28.1
+   }
+  },
+  {
+   "id": "bp-eksploreysn-sah-deniz-limited-sirketi",
+   "name": "\"BP EKSPLOREYŞN (ŞAH DƏNİZ) LİMİTED\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.bp.com/en_az",
+   "activity": "bp qrupunun Azərbaycandakı neft-qaz fəaliyyəti: Xəzər dənizində Azəri-Çıraq-Günəşli (Bakıdan təxminən 100 km şərqdə) və Şahdəniz (Bakıdan təxminən 70 km cənub-şərqdə) yataqları. bp ACG işlərində operatordur. Şahdəniz üzrə bp texniki operator olmuş, Cənubi Qafqaz boru kəmərinin (SCP) texniki operatorluğu 2021-də SOCAR-a keçib.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Azərbaycandakı filial/nümayəndəlikdir, yazılan məlumat bp qrupunun Azərbaycan fəaliyyəti üzrədir. Bu konkret hüquqi şəxsin dəqiq rolu (hansı layihədə hansı vəzifəni daşıdığı) mənbədən ayrıca təsdiqlənməyib.",
+   "sources": [
+    "https://www.bp.com/en_az/azerbaijan/home.html",
+    "https://socarmidstream.az/media/the-transition-of-scpc-technical-operatorship-from-bp-to-socar-finalizes/"
+   ],
+   "tax": {
+    "rank": 50,
+    "million_azn": 27.8
+   }
+  },
+  {
+   "id": "accessbank",
+   "name": "\"ACCESSBANK\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.accessbank.az",
+   "activity": "Əsasən fərdi bank xidməti: kreditlər, əmanətlər, debet və kredit kartları, pul köçürmələri, onlayn və mobil bank; biznes kreditləri və biznes xidmətləri də təklif edir.",
+   "phone": "151",
+   "email": null,
+   "address": "Bakı, Yasamal rayonu, Tbilisi pr. 3",
+   "founded": null,
+   "note": "Saytda \"AccessBank\" QSC (CJSC). Lisenziya 25 oktyabr 2002 tarixlidir (təsis ili kimi qəbul edilməyib).",
+   "sources": [
+    "https://www.accessbank.az/en"
+   ],
+   "tax": {
+    "rank": 51,
+    "million_azn": 27.6
+   }
+  },
+  {
+   "id": "bakcell",
+   "name": "\"BAKCELL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.bakcell.com",
+   "activity": "Mobil rabitə operatoru: tariflər, internet və rouminq paketləri, eSIM, balans artırma və mobil tətbiq.",
+   "phone": "555 / +994 12 498 89 89",
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"Bakcell\" LLC (MMC). Ünvan, təsis ili və abunəçi sayı ana səhifədə yoxdur.",
+   "sources": [
+    "https://www.bakcell.com/en"
+   ],
+   "tax": {
+    "rank": 54,
+    "million_azn": 26.5
+   }
+  },
+  {
+   "id": "baku-steel-company",
+   "name": "\"BAKU STEEL COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.bakusteel.com",
+   "activity": "Polad zavodu: ərimə və fasiləsiz tökmə texnologiyası. İldə 800 min ton gücündədir, 20-dən çox ölkəyə ixrac edir. Məhsullar: dairəvi və kvadrat çubuqlar, tikinti armaturu, tikişsiz borular, ferrosilisium, profillər, məftil.",
+   "phone": "+994 12 490 08 00",
+   "email": "info@bakusteel.com",
+   "address": "Bakı, Dərnəgül, Mir Cəlal küç. 15, AZ1029",
+   "founded": null,
+   "note": "Saytda \"Baku Steel Company\" CJSC (QSC). Təsis ili saytda yoxdur.",
+   "sources": [
+    "https://www.bakusteel.com/en/pages/bsc-today"
+   ],
+   "tax": {
+    "rank": 55,
+    "million_azn": 26.2
+   }
+  },
+  {
+   "id": "oba-market",
+   "name": "\"OBA MARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://oba.az",
+   "activity": "Ölkə üzrə ucuz qiymətli məhəllə ərzaq mağazaları şəbəkəsi: gündəlik istehlak malları, özəl marka və brend məhsullar. Veysəloğlu Qrupunun tərkibindədir.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": "2016",
+   "note": "Saytda \"OBA Market\" LLC (MMC). 11 mart 2016-da təsis olunub. 2023 qeydində 1300-dən çox mağaza göstərilib, cari say verilməyib.",
+   "sources": [
+    "https://oba.az/en/haqqimizda/"
+   ],
+   "tax": {
+    "rank": 57,
+    "million_azn": 25.9
+   }
+  },
+  {
+   "id": "asg-business-aviation",
+   "name": "\"ASG BUSİNESS AVİATİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://asg.az",
+   "activity": "ASG Group (Aviation Services Group) tərkibində biznes aviasiya şirkəti. Qrupa yerüstü xidmət, aviaməhsul təchizatı (catering), biznes aviasiya, logistika və tikinti şirkətləri daxildir.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Qrupun saytında hüquqi forma göstərilməyib. Əlaqə məlumatı və təsis ili bu səhifədə yoxdur.",
+   "sources": [
+    "https://asg.az/about"
+   ],
+   "tax": {
+    "rank": 58,
+    "million_azn": 25.1
+   }
+  },
+  {
+   "id": "azerbaycan-xezer-deniz-gemiciliyi",
+   "name": "\"AZƏRBAYCAN XƏZƏR DƏNİZ GƏMİÇİLİYİ\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://asco.az",
+   "activity": "Dövlətə məxsus Xəzər dəniz daşımaları şirkəti: yük və sərnişin bərə daşımaları (Bakı-Türkmənbaşı, Bakı-Aktau), neft hasilatı şirkətlərinə dəniz dəstəyi.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Məlumat Vikipediyadan (öz saytı asco.az kimi göstərilir, açılmadı). 98 yük gəmisi və 188 dəniz dəstək gəmisi, ana şirkət AZCON Holding. Predecessor 1858-də yaranıb, bu tarixi şirkətin təsis ili kimi yazmıram. Saytın ünvanı Vikipediyadan götürülüb, CenPo onu açıb yoxlamayıb.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Azerbaijan_Caspian_Shipping_Company"
+   ],
+   "tax": {
+    "rank": 59,
+    "million_azn": 24.0
+   }
+  },
+  {
+   "id": "bos-self",
+   "name": "\"BOS ŞELF\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "http://www.bos-shelf.com",
+   "activity": "Dəniz neft-qaz tikintisi: Bakı Dərin Sular Özülləri Zavodunu idarə edir, Xəzərdə iri dəniz özülləri (jacket) tikir, o cümlədən Şahdəniz-2 layihəsi üçün.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Məlumat axtarış nəticələrindəki səhifə başlıqlarından. Saytın səhifələri avtomatik açıla bilmədi (yönləndirmə), hüquqi forma, əlaqə və təsis ili yoxlanmayıb.",
+   "sources": [
+    "http://www.bos-shelf.com/"
+   ],
+   "tax": {
+    "rank": 60,
+    "million_azn": 23.6
+   }
+  },
+  {
+   "id": "azvirt",
+   "name": "\"AZVİRT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://azvirt.com",
+   "activity": "Yol tikintisi podratçısı: tədqiqat, layihələndirmə və tikinti xidmətləri; hava limanı infrastrukturu və körpülər tikir, iri regional layihələrdə baş podratçı kimi çıxış edir.",
+   "phone": "+994 12 499 85 80",
+   "email": null,
+   "address": "Bakı, Bakıxanov, B. Bünyatov küç. 26B, AZ1040",
+   "founded": "1995",
+   "note": "Saytda \"AzVirt\" LLC (MMC). 1995-də alman-Azərbaycan birgə müəssisəsi kimi yaranıb, 2004-də MMC kimi yenidən qeydiyyatdan keçib. E-poçt saytda gizlədilib.",
+   "sources": [
+    "https://azvirt.com/en/about_company"
+   ],
+   "tax": {
+    "rank": 61,
+    "million_azn": 22.5
+   }
+  },
+  {
+   "id": "silk-vey-vest-aviasirketi",
+   "name": "\"SİLK VEY VEST AVİAŞİRKƏTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.silkwaywest.com",
+   "activity": "Yük aviaşirkəti: əsasən hava yükdaşıması, o cümlədən dərman və temperatura həssas yüklər. Marşrutlar Avropa, MDB, Yaxın Şərq, Mərkəzi və Şərqi Asiya və Amerikanı əhatə edir. Baza: Heydər Əliyev Beynəlxalq Hava Limanı.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": "2012",
+   "note": "Saytda hüquqi forma yoxdur. Donanma sayı saytda iki yerdə fərqlidir (13 və 14 yük təyyarəsi), ona görə rəqəm verilmir.",
+   "sources": [
+    "https://www.silkwaywest.com/about/silk-way-west-airlines/"
+   ],
+   "tax": {
+    "rank": 62,
+    "million_azn": 22.3
+   }
+  },
+  {
+   "id": "azerenerji",
+   "name": "\"AZƏRENERJİ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://azerenerji.gov.az",
+   "activity": "Dövlətə məxsus ASC: ölkənin ən böyük elektrik enerjisi istehsalçısı. Su elektrik və əsasən istilik elektrik stansiyalarında enerji istehsal edir, ən böyük paylayıcı şəbəkəni idarə edir (regional şəbəkələr özəlləşdirilir).",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": "1996",
+   "note": "Məlumat Vikipediyadan. Səhifədə sayt azerenerji.gov.az kimi göstərilib, açıla bilmədi. 1996-da səhmdar cəmiyyət kimi yenidən yaradılıb, sələfləri 1935-ə qədər gedir. Saytın ünvanı Vikipediyadan götürülüb, CenPo onu açıb yoxlamayıb.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Azerenerji"
+   ],
+   "tax": {
+    "rank": 63,
+    "million_azn": 22.2
+   }
+  },
+  {
+   "id": "azerbaycan-supermarket",
+   "name": "\"AZƏRBAYCAN SUPERMARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.bravosupermarket.az",
+   "activity": "Supermarket pərakəndə satışı: Hiper, Super, Market və Bravo formatlı mağazalar, onlayn mağaza, hədiyyə və loyallıq kartları.",
+   "phone": "*2266",
+   "email": null,
+   "address": "Bakı, Nizami rayonu, Heydər Əliyev pr. 172",
+   "founded": null,
+   "note": "Sayt \"Bravo Supermarket Network\" yazır, \"Azərbaycan Supermarket\" MMC adı və hüquqi forma səhifədə yoxdur, brend ilə hüquqi şəxs bağlantısı kataloqlardan görünür. WhatsApp xətti yalnız mesaj üçündür.",
+   "sources": [
+    "https://www.bravosupermarket.az/en/customerservice/"
+   ],
+   "tax": {
+    "rank": 66,
+    "million_azn": 21.2
+   }
+  },
+  {
+   "id": "azersun-kagiz-ve-karton-istehsalat-korpo",
+   "name": "\"AZƏRSUN KAĞIZ VƏ KARTON İSTEHSALAT KORPORASİYASI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://azersun.com",
+   "activity": "Azərsun Holdinqin kağız və karton istehsalı sahəsi: kağız təkrar emalı fabriki və gigiyenik kağız (təmizlik kağızları) istehsalı.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Holdinqin saytı səhifəni avtomatik oxumağa icazə vermədi, məlumat yalnız səhifə başlıqlarından. Hüquqi forma kataloqda ASC kimi görünür, saytdan təsdiqlənməyib.",
+   "sources": [
+    "https://azersun.com/az/activity-fields/qeyri-qida/azersun-kagiz-ve-karton-istehsalat-korporasiyasi"
+   ],
+   "tax": {
+    "rank": 67,
+    "million_azn": 21.2
+   }
+  },
+  {
+   "id": "al-market",
+   "name": "\"AL MARKET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://almarket.az",
+   "activity": "Supermarket şəbəkəsi (AL Market), saytında \"mağazalarımız\" bölməsi var.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt axtarışda tapıldı, səhifə açılmadı, hüquqi forma və əlaqə məlumatı yoxlanmayıb.",
+   "sources": [
+    "https://almarket.az/"
+   ],
+   "tax": {
+    "rank": 70,
+    "million_azn": 20.0
+   }
+  },
+  {
+   "id": "pasa-heyat-sigorta",
+   "name": "\"PAŞA HƏYAT SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://pasha-life.az",
+   "activity": "Həyat sığortası: yığım (endowment) həyat sığortası, icbari, korporativ, uşaq və kredit həyat sığortası; onlayn müraciət və ödəniş xidməti.",
+   "phone": "942",
+   "email": "office@pasha-life.az",
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"PAŞA Həyat\" (ingiliscə PASHA Life Insurance Company), hüquqi forma göstərilməyib. WhatsApp: +994 51 230 00 00. Ünvan və təsis ili ana səhifədə yoxdur.",
+   "sources": [
+    "https://pasha-life.az/en/"
+   ],
+   "tax": {
+    "rank": 71,
+    "million_azn": 19.7
+   }
+  },
+  {
+   "id": "qarabag-dircelis-fondu",
+   "name": "\"QARABAĞ DİRÇƏLİŞ FONDU\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "confidence": "confirmed",
+   "site": "https://qdf.gov.az",
+   "activity": "Publik hüquqi şəxs statuslu fond, rəsmi sayt qdf.gov.az. Saytın bölmələri: ümumi məlumat, qanunvericilik, ianə imkanları.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytın səhifəsi robot qaydaları ilə oxunmadı, fəaliyyət təsviri genişləndirilməyib. Fond fərmanla yaradılıb (xəbər başlığına əsasən).",
+   "sources": [
+    "https://qdf.gov.az/"
+   ],
+   "tax": {
+    "rank": 74,
+    "million_azn": 19.0
+   }
+  },
+  {
+   "id": "pasa-development",
+   "name": "\"PAŞA DEVELOPMENT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://pasharealestate.az",
+   "activity": "Lüks yaşayış, kommersiya və qarışıq təyinatlı daşınmaz əmlak layihələrini inkişaf etdirir və idarə edir, otellər, ticarət mərkəzləri və əmlak idarəsi xidməti göstərir. Türkiyə, Monteneqro, Gürcüstan və Özbəkistanda da layihələr var.",
+   "phone": "+994 51 201 32 32",
+   "email": "sales.office@pre.az",
+   "address": "Bakı, Neftçilər pr. 64, Crescent Offices, AZ1010",
+   "founded": null,
+   "note": "Saytda \"PASHA Development\" yazılıb, hüquqi forma göstərilməyib. Portfeldə adı çəkilənlər: The Crescent Residences, The Ritz-Carlton Residences, The Residences at The St. Regis Baku, Port Baku Mall, Crescent Mall.",
+   "sources": [
+    "https://pasharealestate.az/az/haqqimizda"
+   ],
+   "tax": {
+    "rank": 75,
+    "million_azn": 18.6
+   }
+  },
+  {
+   "id": "bazarstore",
+   "name": "\"BAZARSTORE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://bazarstore.az",
+   "activity": "Onlayn və oflayn supermarket şəbəkəsi. Azərsun Holdinqin fəaliyyət sahələri siyahısında göstərilir.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytın \"haqqımızda\" səhifəsi açılmadı, məlumat axtarış nəticələrinin başlıqlarındandır.",
+   "sources": [
+    "https://azersun.com/en/activity-fields/bazarstore"
+   ],
+   "tax": {
+    "rank": 77,
+    "million_azn": 17.8
+   }
+  },
+  {
+   "id": "turkiye-petrolleri-anonim-ortakligi-sirk",
+   "name": "\"TÜRKİYE PETROLLERİ ANONİM ORTAKLIĞI\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "confirmed",
+   "site": "https://www.tpao.gov.tr",
+   "activity": "Türkiyənin milli neft şirkətinin Azərbaycandakı filialı. Azəri-Çıraq-Günəşli layihəsində 5,73 % pay saxlayır (1994-cü il 12 dekabr tarixli birgə işlənmə və pay bölgüsü sazişi əsasında).",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Məlumat TPAO-nun öz Azərbaycan səhifəsindən. Bakıdakı ofisin ünvanı, telefon və e-poçt səhifədə yoxdur.",
+   "sources": [
+    "https://www.tpao.gov.tr/en/azerbaijan"
+   ],
+   "tax": {
+    "rank": 79,
+    "million_azn": 17.0
+   }
+  },
+  {
+   "id": "delta-telekom-ltd-mehdud-mesuliyyetli-mu",
+   "name": "\"DELTA TELEKOM LTD\" MƏHDUD MƏSULİYYƏTLİ MÜƏSSİSƏSİ",
+   "confidence": "confirmed",
+   "site": "https://www.delta-telecom.net",
+   "activity": "2000-ci ildən telekommunikasiya və İT provayderi: data mərkəzi, internet, telefoniya, IP TV, peyk (VSAT), ötürmə (DWDM/SDH) və kibertəhlükəsizlik xidmətləri.",
+   "phone": "(012) 404 12 12",
+   "email": "office@delta-telecom.net",
+   "address": "Bakı, Müzəffər Həsənov küç. 69, AZ1012",
+   "founded": "2000",
+   "note": "Saytda \"Delta Telecom LTD\" (MMC). 2000-ci ildən fəaliyyət göstərdiyi qeyd edilib.",
+   "sources": [
+    "https://www.delta-telecom.net/en/elaqe"
+   ],
+   "tax": {
+    "rank": 80,
+    "million_azn": 17.0
+   }
+  },
+  {
+   "id": "azer-turk-bank",
+   "name": "\"AZƏR-TÜRK BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://atb.az",
+   "activity": "Fərdi və biznes bank xidmətləri: kreditlər, kartlar, əmanətlər, onlayn ödəniş. Mərkəzi Bankın lisenziyası əsasında fəaliyyət göstərir.",
+   "phone": "945",
+   "email": null,
+   "address": "Bakı, C. Məmmədquluzadə küç. 85",
+   "founded": null,
+   "note": "Saytda \"Azər-Türk Bank\" ASC. Lisenziya tarixi 29.06.1995 (təsis ili kimi qəbul edilməyib). Səhmdarların adları saytda yoxdur.",
+   "sources": [
+    "https://atb.az/bank/"
+   ],
+   "tax": {
+    "rank": 82,
+    "million_azn": 16.4
+   }
+  },
+  {
+   "id": "itocu-oyl-eksploreysn-azerbaycan-ink-kom",
+   "name": "\"İTOÇU OYL EKSPLOREYŞN (AZƏRBAYCAN) İNK.\" KOMPANİYASININ AZƏRBAYCAN RESPUBLİKASINDAKI \"CİECO AZƏRBAYCAN\" NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.itochu.co.jp",
+   "activity": "ITOCHU qrupunun Azərbaycandakı neft kəşfiyyatı və hasilatı şirkətinin filialı, Azəri-Çıraq-Günəşli layihəsində iştirakçı olub.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "ITOCHU Corporation 3,65 % ACG payını SOCAR-a satıb (elan 3 avqust 2026). Bu səbəbdən filialın fəaliyyəti dəyişə bilər.",
+   "sources": [
+    "https://en.apa.az/energy-and-industry/socar-acquires-itochus-participating-interest-in-the-azeri-chirag-gunashli-project-518784"
+   ],
+   "tax": {
+    "rank": 83,
+    "million_azn": 15.9
+   }
+  },
+  {
+   "id": "mcdonald-s-azerbaycan",
+   "name": "\"MCDONALD\"S AZƏRBAYCAN\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.mcdonalds.az",
+   "activity": "McDonald's Azərbaycan: sürətli xidmət restoranları şəbəkəsi.",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytda hüquqi şəxsin adı, restoran sayı və əlaqə məlumatı göstərilməyib. Hüquqi şəxslə brend bağlantısı ad uyğunluğuna əsaslanır.",
+   "sources": [
+    "https://www.mcdonalds.az/en/about-our-food"
+   ],
+   "tax": {
+    "rank": 84,
+    "million_azn": 15.9
+   }
+  },
+  {
+   "id": "genceserab-2",
+   "name": "\"GƏNCƏŞƏRAB-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.ganjasharab.com",
+   "activity": "Təbii terrua şərabları, konyak və araq istehsal edir. Öz üzüm bağları 400 hektardır, istehsal prosesi üzümün qəbulundan şüşələməyə qədər nəzarət altındadır. Gəncədə yerləşir.",
+   "phone": null,
+   "email": null,
+   "address": "Gəncə",
+   "founded": "1984",
+   "note": "Saytda ad \"Gəncə-Şərab\" yazılıb, \"Gəncəşərab-2\" adı və hüquqi forma saytda yoxdur (kataloqda ASC). Zavod 1984-də qurulub, 1998-də tam yenidən qurulub.",
+   "sources": [
+    "https://www.ganjasharab.com/zavod-haqqinda"
+   ],
+   "tax": {
+    "rank": 86,
+    "million_azn": 15.6
+   }
+  },
+  {
+   "id": "azertelekom",
+   "name": "\"AZƏRTELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://aztelekom.az",
+   "activity": "Biznes, təşkilat və fərdi abunəçilər üçün genişzolaqlı internet, televiziya və telefon bağlantısı.",
+   "phone": "170",
+   "email": null,
+   "address": "Bakı, Tbilisi pr. 107, AZ1122",
+   "founded": null,
+   "note": "Saytda ad \"Aztelekom\" kimi yazılıb, vergi siyahısında \"Azərtelekom\" MMC: adın eyni hüquqi şəxsə aid olması təsdiqlənməyib, ona görə məlumat ehtimal kimi saxlanılıb.",
+   "sources": [
+    "https://aztelekom.az/az-en/about-us"
+   ],
+   "tax": {
+    "rank": 87,
+    "million_azn": 15.5
+   }
+  },
+  {
+   "id": "polat-yol-yapi-sanayi-ve-ticaret-anonim",
+   "name": "\"POLAT YOL YAPI SANAYİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+   "confidence": "confirmed",
+   "site": "http://www.polatyol.com",
+   "activity": "Türkiyə mənşəli podratçı: yaşayış, ticarət, xəstəxana, otel və fabrik binaları, həmçinin yollar, magistrallar, körpülər, bəndlər, tunellər, boru kəmərləri, su təmizləmə qurğuları, hidroelektrik stansiyaları və hava limanları. Elektrik, enerji, mədən, daşınmaz əmlak və otel idarəçiliyi sahələrində törəmə şirkətləri var.",
+   "phone": "+90 216 325 06 86 (baş ofis)",
+   "email": null,
+   "address": "Baş ofis: Hasanpaşa mah., Uzunçayır yolu cad. 6, Kadıköy, İstanbul. Bakıda filial.",
+   "founded": null,
+   "note": "Azərbaycan filialı vergi siyahısında \"Polat Yol Yapı Sanayi və Ticarət A.Ş.-nin Azərbaycan Respublikasındakı filialı\" kimi göstərilir. Məlumat Türkiyə Podratçılar Birliyinin (TMB) üzv səhifəsinə əsaslanır, çünki şirkətin öz saytı yönləndirmə dövrəsi səbəbindən oxunmadı. Filialın ayrıca telefon və e-poçtu yoxlanmayıb.",
+   "sources": [
+    "https://www.tmb.org.tr/en/m/607548eb48f09d7885756cd8/polat-yol-yapi-sanayi-ve-ticaret-a-s"
+   ],
+   "tax": {
+    "rank": 88,
+    "million_azn": 15.4
+   }
+  },
+  {
+   "id": "azertrans-ltd",
+   "name": "\"AZERTRANS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.azertrans.az",
+   "activity": "Saytda Bakı və Səngəçal neft terminalları göstərilir; fəaliyyət təsviri açıq yazılmayıb, ona görə təsvir bununla məhdudlaşdırılıb.",
+   "phone": "+994 12 437 28 27",
+   "email": "office@azertrans.az",
+   "address": "Bakı, Böyük Qala küç. 37, AZ1000",
+   "founded": null,
+   "note": "Saytın alt hissəsində \"Azertrans LTD\" yazılıb. Faks: +994 12 497 63 11.",
+   "sources": [
+    "https://www.azertrans.az/en/elaqe/"
+   ],
+   "tax": {
+    "rank": 89,
+    "million_azn": 15.3
+   }
+  },
+  {
+   "id": "caspian-geo",
+   "name": "\"CASPİAN GEO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://casgeo.com",
+   "activity": "Xəzər regionunda quru və dəniz layihələri üçün seysmik məlumatların toplanması və emalı xidmətləri göstərir; bir neçə seysmik texnologiya tətbiq edir.",
+   "phone": "+994 12 311 39 10",
+   "email": "caspian.geo@casgeo.az",
+   "address": null,
+   "founded": null,
+   "note": "Saytda \"Caspian Geo\" yazılıb, hüquqi forma göstərilməyib. Şirkətin kökləri 1995-ci ildə \"Caspian Geophysical\" adı ilə göstərilir, bu təsis ili kimi qəbul edilməyib.",
+   "sources": [
+    "https://casgeo.com/about"
+   ],
+   "tax": {
+    "rank": 91,
+    "million_azn": 15.2
+   }
+  },
+  {
+   "id": "yelo-bank",
+   "name": "\"YELO BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://yelo.az",
+   "activity": "Fərdi şəxslər və sahibkarlar üçün bank xidmətləri: kreditlər, kartlar, əmanətlər, pul köçürmələri, POS-terminal və mikrokreditlər.",
+   "phone": "981",
+   "email": "bank@yelo.az",
+   "address": "Bakı, Zərdabi küç. 81k",
+   "founded": null,
+   "note": "Saytda hüquqi forma göstərilməyib. Mərkəzi Bankın lisenziyası: 17 yanvar 2020, № 203 (təsis ili kimi qəbul edilməyib).",
+   "sources": [
+    "https://yelo.az/en/about-bank/"
+   ],
+   "tax": {
+    "rank": 92,
+    "million_azn": 15.0
+   }
+  },
+  {
+   "id": "bank-of-baku",
+   "name": "\"BANK OF BAKU\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://www.bankofbaku.com",
+   "activity": "Pərakəndə, KOS və korporativ bank xidmətləri: istehlak kreditləri, kartlar, əmanətlər, KOS maliyyələşməsi; Dostbank tətbiqi və internet bankçılıq. 21 filialdan ibarət şəbəkə.",
+   "phone": "145",
+   "email": null,
+   "address": null,
+   "founded": "1994",
+   "note": "Saytda hüquqi forma və baş ofis ünvanı göstərilməyib. Məlumat mərkəzi: 145.",
+   "sources": [
+    "https://www.bankofbaku.com/en/about-the-bank/who-we-are"
+   ],
+   "tax": {
+    "rank": 93,
+    "million_azn": 15.0
+   }
+  },
+  {
+   "id": "trendyol-azerbaycan",
+   "name": "\"TRENDYOL AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "probable",
+   "site": "https://www.trendyol.com.az",
+   "activity": "Onlayn alış-veriş platforması (Trendyol Azərbaycan).",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Saytın əlaqə səhifəsi robot qaydaları səbəbindən oxunmadı, hüquqi forma və əlaqə məlumatı yoxlanmayıb.",
+   "sources": [
+    "https://www.trendyol.com.az/"
+   ],
+   "tax": {
+    "rank": 94,
+    "million_azn": 14.9
+   }
+  },
+  {
+   "id": "dh-neft-servis-tikinti",
+   "name": "\"DH NEFT SERVİS TİKİNTİ\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://dh-nst.com",
+   "activity": "Neft-qaz və digər sənaye sahələrində obyektlərin layihələndirilməsi, tikintisi, yenidən qurulması, təmiri və servis xidmətləri.",
+   "phone": "+994 12 310 80 50",
+   "email": "office@dh-nst.com",
+   "address": "Bakı, Akademik Şəfayət Mehdiyev küç. 93, AZ1141 (ikinci ünvan: Şamsi Rəhimov küç. 15, AZ1069)",
+   "founded": null,
+   "note": "Saytda ad \"DH Neft Servis Tikinti\" QSC kimi, alt hissədə isə \"DH Oil Service Construction\" MMC kimi yazılıb: hüquqi formada uyğunsuzluq var, vergi siyahısında QSC göstərilir.",
+   "sources": [
+    "https://dh-nst.com/en/about"
+   ],
+   "tax": {
+    "rank": 97,
+    "million_azn": 13.9
+   }
+  },
+  {
+   "id": "bp-payplaynz-btc-limited-sirketinin-azer",
+   "name": "BP PAYPLAYNZ (BTC) LİMİTED ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI NÜMAYƏNDƏLİYİ",
+   "confidence": "probable",
+   "site": "https://www.bp.com/en_az",
+   "activity": "bp qrupunun Azərbaycandakı boru kəməri biznesi ilə bağlı filialı. Adında BTC (Bakı-Tbilisi-Ceyhan) qeyd olunub, bp-nin səhifəsində BTC ayrıca təsvir edilməyib.",
+   "phone": null,
+   "email": null,
+   "address": "Bakı",
+   "founded": null,
+   "note": "Azərbaycandakı filial/nümayəndəlikdir, yazılan məlumat bp qrupunun Azərbaycan fəaliyyəti üzrədir. Bu konkret hüquqi şəxsin dəqiq rolu (hansı layihədə hansı vəzifəni daşıdığı) mənbədən ayrıca təsdiqlənməyib.",
+   "sources": [
+    "https://www.bp.com/en_az/azerbaijan/home.html"
+   ],
+   "tax": {
+    "rank": 100,
+    "million_azn": 12.6
+   }
+  }
+ ]
+}

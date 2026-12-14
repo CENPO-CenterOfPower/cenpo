@@ -55,6 +55,7 @@ DATASETS = {
     "industry.json": ("b2g", "official", "Ministry of Economy industrial parks list"),
     "laws.json": ("b2g", "official", "Register of links to official texts on e-qanun.az"),
     "top-taxpayers.json": ("b2g", "mixed", "State Tax Service list unchanged; the group of each row is a CenPo reading of the name"),
+    "companies.json": ("b2b", "mixed", "Ranks from two official lists (State Tax Service; etender.gov.az, CenPo arithmetic) beside what each company's own site says about itself, which CenPo has not checked"),
     "cities.json": ("base", "none", "City and district points for the map"),
     "states.json": ("base", "none", "Economic regions of the map"),
     "world.json": ("base", "none", "Map geometry"),

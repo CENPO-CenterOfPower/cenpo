@@ -19,7 +19,7 @@ import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
 import { section, setSection, onSection, isSection, ORDER as SECTION_ORDER } from "./sections.js";
-import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, t, setLang, localizeData, localizeDocument } from "./i18n.js";
+import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, PAGES_COMPANIES, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -1344,7 +1344,7 @@ async function main() {
     b2b: {
       kick: "B2B", head: "Şirkətlər",
       text: "Şirkətlərin özlərinin bəyan etdiyi məlumat: fəaliyyət sahəsi, layihələr, kataloq. Etibarı bəyan qədərdir və rəsmi qeydlə yan-yana göstəriləcək, rəsmi rəqəmlərlə toplanmayacaq.",
-      badge: "Bəyan olunub, CenPo yoxlamayıb", status: "Hələ boşdur: üzvlük pilot mərhələdədir, ictimai şirkət profili yoxdur.",
+      badge: "Bəyan olunub, CenPo yoxlamayıb", status: "Açıqdır: tender qalibləri və ən böyük vergi ödəyiciləri, öz saytlarındakı məlumatla. Üzvlük pilot mərhələdədir.",
     },
     b2c: {
       kick: "B2C", head: "Şəxslər",
@@ -1360,6 +1360,7 @@ async function main() {
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     secPanel.append(el("p", "sp-kick", c.kick), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
     const actions = el("div", "sp-actions");
+    if (id === "b2b") { const prof = el("a", "sp-main", t("Şirkət profilləri")); prof.href = PAGES_COMPANIES[LANG]; actions.append(prof); }
     const reg = el("a", "sp-main", t("Qeydiyyat")); reg.href = PAGES_JOIN[LANG] + "#register";
     const login = el("a", null, t("Daxil ol")); login.href = PAGES_JOIN[LANG] + "#login";
     const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g"));

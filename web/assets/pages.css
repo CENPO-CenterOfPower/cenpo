@@ -249,3 +249,14 @@ code { font-family: var(--mono); font-size: .92em; }
 .brand-sep { width: 1px; height: 20px; background: #2c3548; }
 .brand-text { font: 500 15px "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .01em; color: var(--ink); }
 @media (max-width: 700px) { .brand-sep, .brand-text { display: none; } }
+
+/* B2B company profiles (/az/sirketler/ …): one collapsible card per company, kept compact */
+.cos { display: grid; gap: 8px; margin-top: 12px; }
+.co { border: 1px solid var(--line, rgba(127,127,127,.28)); border-radius: 10px; padding: 10px 14px; }
+.co > summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-weight: 600; }
+.co .nm { overflow-wrap: anywhere; }
+.co .rk { margin: 8px 0 0; font-size: 13px; opacity: .8; }
+.co dl { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr); gap: 4px 14px; margin: 10px 0 2px; }
+.co dt { opacity: .7; font-size: 13px; }
+.co dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .co dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .co dd { margin-bottom: 6px; } }
