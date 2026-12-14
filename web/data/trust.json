@@ -73,6 +73,12 @@
    "basis": "Central Bank of Azerbaijan, unchanged"
   },
   {
+   "file": "buyers.json",
+   "layer": "b2g",
+   "trust": "estimate",
+   "basis": "CenPo arithmetic on rows of the public contract list of etender.gov.az; natural-person suppliers are counted, never named; no tax numbers"
+  },
+  {
    "file": "cities.json",
    "layer": "base",
    "trust": "none",

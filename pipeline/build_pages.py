@@ -68,6 +68,7 @@ PRICES = _cpi.build(UNITS)
 MSME = _msme.build(UNITS)
 BANK = _banking.build(UNITS)
 import taxpayers as _taxpayers  # noqa: E402  (the State Tax Service's list of the 100 largest taxpayers)
+import buyers as _buyers  # noqa: E402  (the 100 largest buyers of public contracts, etender.gov.az)
 import companies as _companies  # noqa: E402  (B2B profiles of tender winners and largest taxpayers that have an own site)
 import trust as _trust  # noqa: E402  (who says what: trust level and layer of every public data file)
 
@@ -1760,6 +1761,7 @@ def index_page(lang, fact_items):
 {invest_teaser(lang)}
 {tax_teaser(lang)}
 {co_teaser(lang)}
+{buy_teaser(lang)}
 {lay_teaser(lang) if lay_ready() else ""}
 {laws_teaser(lang)}
 {extra}
@@ -3454,6 +3456,230 @@ def write_co_json():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# The 100 largest buyers of public contracts (/az/alicilar/, /en/buyers/ …) and one page per buyer (/az/alicilar/<id>/): CenPo's
+# arithmetic on the public contract list of etender.gov.az; pipeline/buyers.py holds the rules. Named suppliers are legal entities
+# only; natural persons are counted, never named. A named supplier links to its company profile when it has one.
+BUY_SLUG = {"az": "alicilar", "en": "buyers", "tr": "alicilar", "zh": "buyers", "ru": "buyers"}
+for _l in LANGS:
+    PATHS[_l]["buyers"] = f"/{_l}/{BUY_SLUG[_l]}/"
+BUYT = {
+    "az": {"nav": "Dövlət alıcıları", "kicker": "Açıq portal datası", "h1": "Dövlət alıcıları: kim nə qədər alır, kimdən",
+           "title": "Dövlət alıcıları: ən böyük 100 alıcı qurum, müqavilə məbləği və təchizatçılar · CenPo",
+           "desc": "etender.gov.az-ın açıq müqavilə siyahısına görə ən böyük 100 alıcı qurum: müqavilə sayı, məbləğ, satınalma üsulu, illər və ən böyük təchizatçılar; ilk 100 ümumi məbləğin {p} təşkil edir.",
+           "lede": "Portalın açıq müqavilə siyahısında {buyers} alıcı var. Aşağıda məbləğinə görə ən böyük 100-ü: hər birinin səhifəsində illər üzrə məbləğ, satınalma üsulları və ən böyük təchizatçılar. Hamısı portalın özünün dərc etdiyi sətirlərdən CenPo-nun hesabıdır; şərh və proqnoz yoxdur.",
+           "cards": [("Alıcı", "portalın açıq siyahısında"), ("İlk 100-ün payı", "ümumi məbləğin"), ("Ümumi məbləğ", "2020–2026, düzəlişlə"), ("Oxunub", "portalın açıq siyahısı")],
+           "th": ["Yer", "Alıcı qurum", "Müqavilə", "Məbləğ, mln ₼", "Pay", "İlk 5 təchizatçının payı"], "n_h": "Bütün 100 alıcı",
+           "d_cards": [("Məbləğ", "{a}–{b}"), ("Müqavilə", "AZN müqavilələr"), ("Hüquqi təchizatçı", "ada görə say"), ("İlk 5-in payı", "alıcının məbləğindən")],
+           "years_h": "İllər üzrə məbləğ", "yth": ["İl", "Məbləğ, mln ₼"], "meth_h": "Satınalma üsulu", "mth": ["Üsul", "Müqavilə", "Məbləğ, mln ₼", "Pay"],
+           "types": {"open": "Açıq tender", "single": "Tək mənbə (Single Source)", "quote": "Kotirovka", "direct": "Birbaşa satınalma", "other": "Digər"},
+           "sup_h": "Ən böyük təchizatçılar (hüquqi şəxslər)", "sth": ["Təchizatçı", "Müqavilə", "Məbləğ, mln ₼", "Pay"],
+           "sup_link": "Şirkət profili", "notes_h": "Bu alıcının qeydləri",
+           "nat": "Fiziki şəxs təchizatçılar adla göstərilmir: {c} müqavilə, {m} mln ₼.", "unc": "Növü təyin olunmayan təchizatçılar adla göstərilmir: {c} müqavilə, {m} mln ₼.",
+           "fix": "{c} müqavilənin məbləği öz elanının qiymətindən 30–100,5 dəfə böyük olduğu üçün (ehtimal olunan texniki səhv) yüzdə biri ilə sayılıb: portalda {p} mln ₼, CenPo hesabı {q} mln ₼.",
+           "unv": "{c} iri müqavilə (100 mln ₼ və yuxarı) elanı toplanmadığı üçün yoxlanmadan sayılıb.",
+           "all": "Bütün alıcılar", "back": "← Siyahıya qayıt", "single_note": "«Tək mənbə» və «Birbaşa» açıq rəqabətsiz üsullardır; bu, qaydasızlıq demək deyil, yalnız satınalma üsulunun adıdır.",
+           "read": "Portalın siyahısı {d} tarixinədək oxunub.", "method_h": "Qaydalar",
+           "method": ["Mənbə: {portal} ictimai müqavilə siyahısı. Yalnız AZN müqavilələr; natamam sətirlər, sıfır və mənfi məbləğlər çıxarılıb; 2020–2026.",
+                      "Məbləği öz elanının qiymətindən 30–100,5 dəfə böyük olan müqavilələr (ehtimal olunan qəpik/manat yazılış səhvi) yüzdə biri ilə sayılıb, portalın məbləği yanında göstərilir. 1 mlrd ₼ və yuxarı tək müqavilələr cəmlərdən kənardadır.",
+                      "Təchizatçı hüquqi şəxsdirsə adı göstərilir. Fiziki şəxslər yalnız say və məbləğlə sayılır, vergi nömrələri dərc olunmur.",
+                      "Hamısı CenPo-nun hesabıdır («təxmin»), rəsmi rəqəm deyil. Şərh və proqnoz yoxdur. Eyni data açıq fayl kimi: {json}."],
+           "teaser": "Ən böyük 100 dövlət alıcısı: məbləğ, satınalma üsulu, illər və ən böyük təchizatçılar, portalın açıq siyahısından.", "open": "Alıcılara bax →"},
+    "en": {"nav": "Public buyers", "kicker": "Open portal data", "h1": "Public buyers: who buys how much, and from whom",
+           "title": "Public buyers: the 100 largest contracting bodies, amounts and suppliers · CenPo",
+           "desc": "The 100 largest buyers on the open contract list of etender.gov.az: contracts, amounts, procurement method, years and largest suppliers; the top 100 make up {p} of the total.",
+           "lede": "The portal's open contract list has {buyers} buyers. Below are the 100 largest by amount: each page shows the amount by year, the procurement methods and the largest suppliers. All of it is CenPo's arithmetic on rows the portal itself publishes; no commentary and no forecasts.",
+           "cards": [("Buyers", "on the portal's open list"), ("Share of the top 100", "of the total amount"), ("Total amount", "2020–2026, corrected"), ("Read", "the portal's open list")],
+           "th": ["Rank", "Buyer", "Contracts", "Amount, million AZN", "Share", "Share of the top 5 suppliers"], "n_h": "All 100 buyers",
+           "d_cards": [("Amount", "{a}–{b}"), ("Contracts", "AZN contracts"), ("Legal suppliers", "counted by name"), ("Top 5 share", "of the buyer's amount")],
+           "years_h": "Amount by year", "yth": ["Year", "Amount, million AZN"], "meth_h": "Procurement method", "mth": ["Method", "Contracts", "Amount, million AZN", "Share"],
+           "types": {"open": "Open tender", "single": "Single Source", "quote": "Request for quotations", "direct": "Direct purchase", "other": "Other"},
+           "sup_h": "Largest suppliers (legal entities)", "sth": ["Supplier", "Contracts", "Amount, million AZN", "Share"],
+           "sup_link": "Company profile", "notes_h": "Notes on this buyer",
+           "nat": "Natural-person suppliers are not named: {c} contracts, {m} million AZN.", "unc": "Suppliers of unclassified type are not named: {c} contracts, {m} million AZN.",
+           "fix": "{c} contracts were counted at one hundredth because their amount is 30–100.5 times the price of their own announcement (a probable recording error): the portal shows {p} million AZN, CenPo's calculation is {q} million AZN.",
+           "unv": "{c} large contracts (100 million AZN and above) were counted unchecked because their announcement was not collected.",
+           "all": "All buyers", "back": "← Back to the list", "single_note": "'Single Source' and 'Direct' are methods without open competition; this does not mean irregularity, it is only the name of the method.",
+           "read": "The portal's list was read through {d}.", "method_h": "Rules",
+           "method": ["Source: the public contract list of {portal}. AZN contracts only; incomplete rows, zero and negative amounts left out; 2020–2026.",
+                      "Contracts whose amount is 30–100.5 times the price of their own announcement (a probable qepik/manat recording error) are counted at one hundredth, with the portal's figure shown beside it. Single contracts of 1 bn AZN and above are kept out of the totals.",
+                      "A supplier is named only if it is a legal entity. Natural persons are counted only, and tax numbers are not published.",
+                      "All of it is CenPo's calculation ('estimate'), not an official figure. No commentary and no forecasts. The same data as an open file: {json}."],
+           "teaser": "The 100 largest public buyers: amount, procurement method, years and largest suppliers, from the portal's open list.", "open": "See the buyers →"},
+    "tr": {"nav": "Kamu alıcıları", "kicker": "Açık portal verisi", "h1": "Kamu alıcıları: kim ne kadar alıyor, kimden",
+           "title": "Kamu alıcıları: en büyük 100 alıcı kurum, sözleşme tutarı ve tedarikçiler · CenPo",
+           "desc": "etender.gov.az'ın açık sözleşme listesine göre en büyük 100 alıcı kurum: sözleşme sayısı, tutar, alım yöntemi, yıllar ve en büyük tedarikçiler; ilk 100 toplam tutarın {p}'ini oluşturuyor.",
+           "lede": "Portalın açık sözleşme listesinde {buyers} alıcı var. Aşağıda tutara göre en büyük 100'ü: her sayfada yıllara göre tutar, alım yöntemleri ve en büyük tedarikçiler. Hepsi portalın kendi yayımladığı satırlardan CenPo'nun hesabıdır; yorum ve tahmin yoktur.",
+           "cards": [("Alıcı", "portalın açık listesinde"), ("İlk 100'ün payı", "toplam tutarın"), ("Toplam tutar", "2020–2026, düzeltmeli"), ("Okundu", "portalın açık listesi")],
+           "th": ["Sıra", "Alıcı kurum", "Sözleşme", "Tutar, milyon manat", "Pay", "İlk 5 tedarikçinin payı"], "n_h": "100 alıcının tamamı",
+           "d_cards": [("Tutar", "{a}–{b}"), ("Sözleşme", "manat sözleşmeler"), ("Tüzel tedarikçi", "adıyla sayılan"), ("İlk 5'in payı", "alıcının tutarından")],
+           "years_h": "Yıllara göre tutar", "yth": ["Yıl", "Tutar, milyon manat"], "meth_h": "Alım yöntemi", "mth": ["Yöntem", "Sözleşme", "Tutar, milyon manat", "Pay"],
+           "types": {"open": "Açık ihale", "single": "Tek kaynak (Single Source)", "quote": "Fiyat teklifi (kotirovka)", "direct": "Doğrudan alım", "other": "Diğer"},
+           "sup_h": "En büyük tedarikçiler (tüzel kişiler)", "sth": ["Tedarikçi", "Sözleşme", "Tutar, milyon manat", "Pay"],
+           "sup_link": "Şirket profili", "notes_h": "Bu alıcıya ilişkin notlar",
+           "nat": "Gerçek kişi tedarikçiler adıyla gösterilmez: {c} sözleşme, {m} milyon manat.", "unc": "Türü belirlenemeyen tedarikçiler adıyla gösterilmez: {c} sözleşme, {m} milyon manat.",
+           "fix": "{c} sözleşmenin tutarı kendi ilanındaki bedelin 30–100,5 katı olduğu için (olası kayıt hatası) yüzde biriyle sayıldı: portalda {p} milyon manat, CenPo hesabı {q} milyon manat.",
+           "unv": "{c} büyük sözleşme (100 milyon manat ve üzeri) ilanı toplanmadığı için denetlenmeden sayıldı.",
+           "all": "Tüm alıcılar", "back": "← Listeye dön", "single_note": "'Tek kaynak' ve 'Doğrudan' açık rekabetsiz yöntemlerdir; bu usulsüzlük anlamına gelmez, yalnızca yöntemin adıdır.",
+           "read": "Portalın listesi {d} tarihine kadar okundu.", "method_h": "Kurallar",
+           "method": ["Kaynak: {portal} kamu sözleşme listesi. Yalnızca manat sözleşmeler; eksik satırlar, sıfır ve negatif tutarlar çıkarıldı; 2020–2026.",
+                      "Tutarı kendi ilanındaki bedelin 30–100,5 katı olan sözleşmeler (olası kuruş/manat kayıt hatası) yüzde biriyle sayıldı, portalın tutarı yanında gösterilir. 1 milyar manat ve üzeri tek sözleşmeler toplamların dışındadır.",
+                      "Tedarikçi tüzel kişiyse adı gösterilir. Gerçek kişiler yalnızca sayı ve tutarla sayılır, vergi numaraları yayımlanmaz.",
+                      "Hepsi CenPo'nun hesabıdır ('tahmin'), resmî rakam değildir. Yorum ve tahmin yoktur. Aynı veri açık dosya olarak: {json}."],
+           "teaser": "En büyük 100 kamu alıcısı: tutar, alım yöntemi, yıllar ve en büyük tedarikçiler, portalın açık listesinden.", "open": "Alıcılara bak →"},
+    "zh": {"nav": "公共采购方", "kicker": "开放门户数据", "h1": "公共采购方：谁买了多少、向谁买",
+           "title": "公共采购方：最大 100 个采购机构、合同金额与供应商 · CenPo",
+           "desc": "按 etender.gov.az 公开合同列表排列的最大 100 个采购机构：合同数、金额、采购方式、年份和最大供应商；前 100 名占总金额的{p}。",
+           "lede": "门户的公开合同列表中共有 {buyers} 个采购方。下面是按金额排列的前 100 名：每个页面显示各年金额、采购方式和最大供应商。全部是 CenPo 对门户自己公布的数据行所做的计算；没有评论和预测。",
+           "cards": [("采购方", "门户公开列表中"), ("前 100 名占比", "占总金额"), ("总金额", "2020–2026，经修正"), ("读取", "门户公开列表")],
+           "th": ["排名", "采购机构", "合同数", "金额（百万马纳特）", "占比", "前 5 名供应商占比"], "n_h": "全部 100 个采购方",
+           "d_cards": [("金额", "{a}–{b}"), ("合同数", "马纳特合同"), ("法人供应商", "按名称统计"), ("前 5 名占比", "占该采购方金额")],
+           "years_h": "各年金额", "yth": ["年份", "金额（百万马纳特）"], "meth_h": "采购方式", "mth": ["方式", "合同数", "金额（百万马纳特）", "占比"],
+           "types": {"open": "公开招标", "single": "单一来源（Single Source）", "quote": "询价（kotirovka）", "direct": "直接采购", "other": "其他"},
+           "sup_h": "最大供应商（法人）", "sth": ["供应商", "合同数", "金额（百万马纳特）", "占比"],
+           "sup_link": "企业档案", "notes_h": "关于该采购方的说明",
+           "nat": "自然人供应商不列名：{c} 份合同，{m} 百万马纳特。", "unc": "类型未确定的供应商不列名：{c} 份合同，{m} 百万马纳特。",
+           "fix": "{c} 份合同的金额是其自身公告估价的 30–100.5 倍（可能的录入错误），按百分之一计入：门户显示 {p} 百万马纳特，CenPo 计算为 {q} 百万马纳特。",
+           "unv": "{c} 份大额合同（1 亿马纳特及以上）因未收集到公告，未经核对即计入。",
+           "all": "全部采购方", "back": "← 返回列表", "single_note": "“单一来源”和“直接采购”是不经公开竞争的方式；这并不意味着违规，只是采购方式的名称。",
+           "read": "门户列表读取至 {d}。", "method_h": "规则",
+           "method": ["来源：{portal} 的公开合同列表。仅马纳特合同；不完整的行、零和负金额已剔除；2020–2026。",
+                      "金额为自身公告估价 30–100.5 倍的合同（可能的 qepik/马纳特录入错误）按百分之一计入，门户金额并列显示。单笔 10 亿马纳特及以上的合同不计入合计。",
+                      "供应商是法人时才列名。自然人只统计数量和金额，不公布税号。",
+                      "全部为 CenPo 的计算（“估算”），不是官方数字。没有评论和预测。同样的数据以开放文件提供：{json}。"],
+           "teaser": "最大 100 个公共采购方：金额、采购方式、年份和最大供应商，来自门户的公开列表。", "open": "查看采购方 →"},
+    "ru": {"nav": "Государственные заказчики", "kicker": "Открытые данные портала", "h1": "Государственные заказчики: кто сколько закупает и у кого",
+           "title": "Государственные заказчики: 100 крупнейших, суммы контрактов и поставщики · CenPo",
+           "desc": "100 крупнейших заказчиков по открытому списку контрактов etender.gov.az: число контрактов, сумма, способ закупки, годы и крупнейшие поставщики; первая сотня даёт {p} общей суммы.",
+           "lede": "В открытом списке контрактов портала {buyers} заказчиков. Ниже 100 крупнейших по сумме: на странице каждого — сумма по годам, способы закупки и крупнейшие поставщики. Всё это расчёт CenPo по строкам, которые публикует сам портал; без комментариев и прогнозов.",
+           "cards": [("Заказчиков", "в открытом списке портала"), ("Доля первой сотни", "от общей суммы"), ("Общая сумма", "2020–2026, с поправкой"), ("Прочитано", "открытый список портала")],
+           "th": ["Место", "Заказчик", "Контрактов", "Сумма, млн манатов", "Доля", "Доля первых 5 поставщиков"], "n_h": "Все 100 заказчиков",
+           "d_cards": [("Сумма", "{a}–{b}"), ("Контрактов", "контракты в манатах"), ("Поставщики-юрлица", "число по названию"), ("Доля первых 5", "от суммы заказчика")],
+           "years_h": "Сумма по годам", "yth": ["Год", "Сумма, млн манатов"], "meth_h": "Способ закупки", "mth": ["Способ", "Контрактов", "Сумма, млн манатов", "Доля"],
+           "types": {"open": "Открытый тендер", "single": "Единственный источник (Single Source)", "quote": "Запрос котировок", "direct": "Прямая закупка", "other": "Другое"},
+           "sup_h": "Крупнейшие поставщики (юридические лица)", "sth": ["Поставщик", "Контрактов", "Сумма, млн манатов", "Доля"],
+           "sup_link": "Профиль компании", "notes_h": "Примечания к этому заказчику",
+           "nat": "Поставщики — физические лица не называются: {c} контрактов, {m} млн манатов.", "unc": "Поставщики неопределённого типа не называются: {c} контрактов, {m} млн манатов.",
+           "fix": "{c} контрактов посчитаны в одну сотую, так как их сумма в 30–100,5 раза больше цены собственного объявления (вероятная ошибка записи): на портале {p} млн манатов, расчёт CenPo {q} млн манатов.",
+           "unv": "{c} крупных контрактов (от 100 млн манатов) посчитаны без проверки, так как их объявление не собрано.",
+           "all": "Все заказчики", "back": "← К списку", "single_note": "«Единственный источник» и «Прямая закупка» — способы без открытой конкуренции; это не означает нарушение, это лишь название способа.",
+           "read": "Список портала прочитан по {d}.", "method_h": "Правила",
+           "method": ["Источник: публичный список контрактов {portal}. Только контракты в манатах; неполные строки, нулевые и отрицательные суммы исключены; 2020–2026.",
+                      "Контракты, сумма которых в 30–100,5 раза больше цены собственного объявления (вероятная ошибка записи гяпик/манат), посчитаны в одну сотую, рядом показана цифра портала. Отдельные контракты от 1 млрд манатов в итоги не входят.",
+                      "Поставщик назван, только если это юридическое лицо. Физические лица только считаются, налоговые номера не публикуются.",
+                      "Всё это расчёт CenPo («оценка»), не официальная цифра. Без комментариев и прогнозов. Те же данные как открытый файл: {json}."],
+           "teaser": "100 крупнейших госзаказчиков: сумма, способ закупки, годы и крупнейшие поставщики по открытому списку портала.", "open": "Смотреть заказчиков →"},
+}
+BUY = _buyers.build()
+
+
+def _fold(s):
+    s = re.sub(r"[“”„‟«»\"'`]", "", s).lower()
+    for a, b in (("ə", "e"), ("ı", "i"), ("ö", "o"), ("ü", "u"), ("ş", "s"), ("ç", "c"), ("ğ", "g"), ("i̇", "i")):
+        s = s.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+CO_BY_NAME = {_fold(r["name"]): r for r in CO["companies"]}
+
+
+def buy_teaser(lang):
+    t = BUYT[lang]
+    return f'<section><h2><a href="{PATHS[lang]["buyers"]}">{t["nav"]}</a></h2><p>{esc(t["teaser"])} <a href="{PATHS[lang]["buyers"]}">{t["open"]}</a></p></section>'
+
+
+def _buy_path(lang, b):
+    return f'{PATHS[lang]["buyers"]}{b["id"]}/'
+
+
+def buyers_page(lang):
+    t = BUYT[lang]
+    alts = {l: PATHS[l]["buyers"] for l in LANGS}
+    meta = BUY["meta"]
+    p = rate(BUY["top100_share_pct"], lang)
+    vals = [num(meta["buyers_total"], lang), p, num(meta["total_million_azn"], lang, 0), date_l(".".join(reversed(meta["collected_through"].split("-"))), lang)]
+    cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}</div><div class="v">{v}</div><div class="d">{esc(c[1])}</div></div>' for c, v in zip(t["cards"], vals))
+    th = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4, 5) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"]))
+    rows = "".join(
+        f'<tr><td class="n">{b["rank"]}</td><td><a href="{_buy_path(lang, b)}">{esc(b["name"])}</a></td><td class="n">{num(b["contracts"], lang)}</td>'
+        f'<td class="n">{num(b["million_azn"], lang, 1)}</td><td class="n">{rate(b["share_of_all_pct"], lang)}</td><td class="n">{rate(b["top5_share_pct"], lang)}</td></tr>'
+        for b in BUY["buyers"])
+    link = f'<a href="{_buyers.PORTAL}" rel="noopener">etender.gov.az</a>'
+    js = '<a href="/data/buyers.json"><code>/data/buyers.json</code></a>'
+    method = "".join(f"<li>{esc(m).format(portal=link, json=js)}</li>" for m in t["method"])
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'].format(buyers=num(meta['buyers_total'], lang)))}</p><p class="dim">{tag("estimate", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(meta['collected_through'].split('-'))), lang)))}</p></header>
+<div class="cards cards4">{cards}</div>
+<section><h2>{esc(t['n_h'])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></section>
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
+    desc = t["desc"].format(p=p)
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": desc, "url": SITE + alts[lang],
+              "inLanguage": HREFLANG[lang], "isAccessibleForFree": True, "isBasedOn": _buyers.PORTAL,
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": meta["collected_through"],
+              "spatialCoverage": "Azerbaijan",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/buyers.json"}]}
+    write(alts, lang, page(lang, alts, t["title"], desc, body, jsonld=jsonld, crumbs=[("CenPo", PATHS[lang]["index"]), (t["nav"], None)]))
+
+
+def buyer_page(lang, b):
+    t = BUYT[lang]
+    alts = {l: _buy_path(l, b) for l in LANGS}
+    tot = b["million_azn"]
+    vals = [num(tot, lang, 1), num(b["contracts"], lang), num(b["distinct_legal_suppliers"], lang), rate(b["top5_share_pct"], lang)]
+    dets = [t["d_cards"][0][1].format(a=b["first_year"], b=b["last_year"]), t["d_cards"][1][1], t["d_cards"][2][1], t["d_cards"][3][1]]
+    labs = [f'{t["d_cards"][0][0]}, {CO_UNIT[lang]}', t["d_cards"][1][0], t["d_cards"][2][0], t["d_cards"][3][0]]
+    cards = "".join(f'<div class="card"><div class="l">{esc(l)}</div><div class="v">{v}</div><div class="d">{esc(d)}</div></div>' for l, v, d in zip(labs, vals, dets))
+    yrows = "".join(f'<tr><td>{y}</td><td class="n">{num(v, lang, 1)}</td></tr>' for y, v in b["years"].items())
+    mrows = "".join(
+        f'<tr><td>{esc(t["types"][k])}</td><td class="n">{num(b["types"][k]["contracts"], lang)}</td><td class="n">{num(b["types"][k]["million_azn"], lang, 1)}</td>'
+        f'<td class="n">{rate(b["types"][k]["share_pct"], lang)}</td></tr>' for k in _buyers.TYPES if k in b["types"])
+
+    def sup(s):
+        c = CO_BY_NAME.get(_fold(s["name"]))
+        nm = esc(s["name"])
+        if c:
+            nm = f'{nm} <a class="dim" href="{PATHS[lang]["companies"]}#c-{c["id"]}">{esc(t["sup_link"])}</a>'
+        return (f'<tr><td>{nm}</td><td class="n">{num(s["contracts"], lang)}</td><td class="n">{num(s["million_azn"], lang, 1)}</td>'
+                f'<td class="n">{rate(s["share_pct"], lang)}</td></tr>')
+    srows = "".join(sup(s) for s in b["top_suppliers"])
+    notes = []
+    nat, unc, fix = b["natural_person_suppliers"], b["unclassified_suppliers"], b["corrected_scale_errors"]
+    if nat["contracts"]:
+        notes.append(t["nat"].format(c=num(nat["contracts"], lang), m=num(nat["million_azn"], lang, 1)))
+    if unc["contracts"]:
+        notes.append(t["unc"].format(c=num(unc["contracts"], lang), m=num(unc["million_azn"], lang, 1)))
+    if fix["contracts"]:
+        notes.append(t["fix"].format(c=num(fix["contracts"], lang), p=num(fix["million_azn_portal"], lang, 1), q=num(fix["million_azn_corrected"], lang, 1)))
+    if b["unverified_large_contracts"]:
+        notes.append(t["unv"].format(c=num(b["unverified_large_contracts"], lang)))
+    if "single" in b["types"] or "direct" in b["types"]:
+        notes.append(t["single_note"])
+    notes_html = f'<section><h2>{esc(t["notes_h"])}</h2><ul class="src">' + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul></section>" if notes else ""
+    link = f'<a href="{_buyers.PORTAL}" rel="noopener">etender.gov.az</a>'
+    js = '<a href="/data/buyers.json"><code>/data/buyers.json</code></a>'
+    method = "".join(f"<li>{esc(m).format(portal=link, json=js)}</li>" for m in t["method"])
+    meta = BUY["meta"]
+    body = f"""<header class="hero"><p class="kicker">{esc(t['nav'])}</p><h1>{esc(b['name'])}</h1>
+<p class="dim">{tag("estimate", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(meta['collected_through'].split('-'))), lang)))} · <a href="{PATHS[lang]['buyers']}">{esc(t['back'])}</a></p></header>
+<div class="cards cards4">{cards}</div>
+<section><h2>{esc(t['sup_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['sth'][0])}</th>{"".join(f'<th class="n" scope="col">{esc(h)}</th>' for h in t['sth'][1:])}</tr></thead><tbody>{srows}</tbody></table></div></section>
+<section><h2>{esc(t['meth_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['mth'][0])}</th>{"".join(f'<th class="n" scope="col">{esc(h)}</th>' for h in t['mth'][1:])}</tr></thead><tbody>{mrows}</tbody></table></div></section>
+<section><h2>{esc(t['years_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['yth'][0])}</th><th class="n" scope="col">{esc(t['yth'][1])}</th></tr></thead><tbody>{yrows}</tbody></table></div></section>
+{notes_html}
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul><p><a href="{PATHS[lang]['buyers']}">{esc(t['back'])}</a></p></section>"""
+    title = f'{b["name"]}: {t["nav"]} · CenPo'
+    desc = f'{b["name"]}: {num(b["contracts"], lang)} · {num(tot, lang, 1)} {CO_UNIT[lang]}, {b["first_year"]}–{b["last_year"]}.'
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": b["name"], "description": desc, "url": SITE + alts[lang],
+              "inLanguage": HREFLANG[lang], "isAccessibleForFree": True, "isBasedOn": _buyers.PORTAL,
+              "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": meta["collected_through"], "spatialCoverage": "Azerbaijan"}
+    crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], PATHS[lang]["buyers"]), (b["name"], None)]
+    write(alts, lang, page(lang, alts, title, desc, body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_buyers_json():
+    (DATA / "buyers.json").write_text(json.dumps(BUY, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # Join page (/az/qosul/, /en/join/ …): where the map's "Güc mərkəzinə qoşul" board leads. Membership is not open yet: the page says so,
 # lists the rules that are planned (and that the final terms will be published when membership opens), and gives a contact. It has no
 # form and keeps nothing; "Qeydiyyat" and "Daxil ol" on the board are anchors on this page until accounts exist.
@@ -3887,6 +4113,9 @@ def main():
         invest_page(lang)
         tax_page(lang)
         co_page(lang)
+        buyers_page(lang)
+        for _b in BUY["buyers"]:
+            buyer_page(lang, _b)
         join_page(lang)
         if lay_ready():
             layers_page(lang)
@@ -3901,6 +4130,7 @@ def main():
     write_invest_json()
     write_tax_json()
     write_co_json()
+    write_buyers_json()
     (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
