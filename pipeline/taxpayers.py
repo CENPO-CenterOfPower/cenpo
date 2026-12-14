@@ -60,6 +60,7 @@ def build() -> dict:
         "title": "CenPo: the 100 largest taxpayers of Azerbaijan, 2025 (State Tax Service list)",
         "license": "Official list published by the State Tax Service; CenPo's grouping is under CC BY 4.0",
         "year": YEAR, "unit": "million AZN", "read_on": READ_ON,
+        "layer": "b2g", "trust": "mixed",  # the list is official; the group of each row is a CenPo reading of the name (see trust.json)
         "source": {"name": "State Tax Service under the Ministry of Economy of Azerbaijan", "page": PAGE, "file": FILE, "file_sha256": FILE_SHA256,
                    "csv_sha256": hashlib.sha256(raw).hexdigest()},
         "note": ("The list is the State Tax Service's own: rank, taxpayer name, tax receipts in million manat, for taxpayers that agreed to "

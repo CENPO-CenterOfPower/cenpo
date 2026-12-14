@@ -257,3 +257,19 @@ def test_top_taxpayers_list():
         html = (ROOT / "web" / lang / slug / "index.html").read_text(encoding="utf-8")
         assert html.count("<tr>") >= 106, lang  # 5 group rows + 100 taxpayers + the two header rows
         assert "7" in html and "/data/top-taxpayers.json" in html
+
+
+def test_trust_registry():
+    """Every public data file declares who says what; trust.json is the generated, complete register."""
+    import sys
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import trust
+    reg = json.loads((D / "trust.json").read_text(encoding="utf-8"))
+    files = sorted(p.name for p in D.glob("*.json") if p.name != "trust.json")
+    assert [d["file"] for d in reg["datasets"]] == files
+    for d in reg["datasets"]:
+        assert d["layer"] in trust.LAYERS and d["trust"] in trust.LEVELS and d["basis"]
+    assert {"official", "mixed", "declared", "verified", "person"} <= set(reg["levels"])
+    assert reg["layers"]["b2b"]["status"] == "planned" and reg["layers"]["b2c"]["status"] == "planned"
+    tax = json.loads((D / "top-taxpayers.json").read_text(encoding="utf-8"))
+    assert (tax["layer"], tax["trust"]) == ("b2g", "mixed")

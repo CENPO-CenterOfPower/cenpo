@@ -4,6 +4,8 @@
  "year": 2025,
  "unit": "million AZN",
  "read_on": "2026-12-13",
+ "layer": "b2g",
+ "trust": "mixed",
  "source": {
   "name": "State Tax Service under the Ministry of Economy of Azerbaijan",
   "page": "https://www.taxes.gov.az/az/page/gelecek-strategiyalarplanlar",
