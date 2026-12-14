@@ -3399,12 +3399,12 @@ def co_page(lang):
     th1 = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["tender_th"]))
     th2 = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["tax_th"]))
     rows1 = "".join(
-        f'<tr><td class="n">{r["tender"]["rank"]}</td><td>{link(r)}</td><td class="n">{num(r["tender"]["contracts"], lang)}</td>'
-        f'<td class="n">{num(r["tender"]["million_azn"], lang, 1)}{" †" if r["tender"]["unverified_large"] else ""}</td>'
-        f'<td class="n">{r["tax"]["rank"] if "tax" in r else "–"}</td></tr>' for r in tender)
+        f'<tr><td class="n" data-v="{r["tender"]["rank"]}">{r["tender"]["rank"]}</td><td>{link(r)}</td><td class="n" data-v="{r["tender"]["contracts"]}">{num(r["tender"]["contracts"], lang)}</td>'
+        f'<td class="n" data-v="{r["tender"]["million_azn"]}">{num(r["tender"]["million_azn"], lang, 1)}{" †" if r["tender"]["unverified_large"] else ""}</td>'
+        f'<td class="n" data-v="{r["tax"]["rank"] if "tax" in r else 9999}">{r["tax"]["rank"] if "tax" in r else "–"}</td></tr>' for r in tender)
     rows2 = "".join(
-        f'<tr><td class="n">{r["tax"]["rank"]}</td><td>{link(r)}</td><td class="n">{num(r["tax"]["million_azn"], lang, 1)}</td>'
-        f'<td class="n">{r["tender"]["rank"] if "tender" in r else "–"}</td></tr>' for r in tax)
+        f'<tr><td class="n" data-v="{r["tax"]["rank"]}">{r["tax"]["rank"]}</td><td>{link(r)}</td><td class="n" data-v="{r["tax"]["million_azn"]}">{num(r["tax"]["million_azn"], lang, 1)}</td>'
+        f'<td class="n" data-v="{r["tender"]["rank"] if "tender" in r else 9999}">{r["tender"]["rank"] if "tender" in r else "–"}</td></tr>' for r in tax)
 
     def profile(r):
         d = []
@@ -3436,8 +3436,8 @@ def co_page(lang):
     body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
 <p class="lede">{esc(t['lede'])}</p><p class="dim">{esc(t['gap'])}</p></header>
 <div class="cards cards4">{cards}</div>
-<section><h2>{esc(t['tender_h'])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{th1}</tr></thead><tbody>{rows1}</tbody></table></div></section>
-<section><h2>{esc(t['tax_h'])} {tag("official", lang)}</h2><div class="tbl"><table><thead><tr>{th2}</tr></thead><tbody>{rows2}</tbody></table></div></section>
+<section><h2>{esc(t['tender_h'])} {tag("estimate", lang)}</h2>{filter_row(lang, "tbl-tender", "companies.csv")}<div class="tbl"><table class="sortable" id="tbl-tender"><thead><tr>{th1}</tr></thead><tbody>{rows1}</tbody></table></div></section>
+<section><h2>{esc(t['tax_h'])} {tag("official", lang)}</h2>{filter_row(lang, "tbl-tax")}<div class="tbl"><table class="sortable" id="tbl-tax"><thead><tr>{th2}</tr></thead><tbody>{rows2}</tbody></table></div></section>
 <section><h2>{esc(t['prof_h'])}</h2>{az_note}<div class="cos">{profiles}</div></section>
 <section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul>
 <p>{esc(t['join'])} <a href="{PATHS[lang]['join']}">{esc(t['join_a'])} →</a></p></section>"""
@@ -3585,6 +3585,22 @@ def _buy_path(lang, b):
     return f'{PATHS[lang]["buyers"]}{b["id"]}/'
 
 
+UXT = {
+    "az": {"ph": "Axtar…", "aria": "Cədvəldə axtar", "csv": "CSV yüklə", "sort": "Sütun başlığına klikləməklə çeşidləyin."},
+    "en": {"ph": "Search…", "aria": "Search the table", "csv": "Download CSV", "sort": "Click a column heading to sort."},
+    "tr": {"ph": "Ara…", "aria": "Tabloda ara", "csv": "CSV indir", "sort": "Sıralamak için sütun başlığına tıklayın."},
+    "zh": {"ph": "搜索…", "aria": "在表格中搜索", "csv": "下载 CSV", "sort": "点击列标题可排序。"},
+    "ru": {"ph": "Поиск…", "aria": "Поиск по таблице", "csv": "Скачать CSV", "sort": "Нажмите на заголовок столбца для сортировки."},
+}
+
+
+def filter_row(lang, tid, csv=None):
+    u = UXT[lang]
+    dl = f' · <a href="/data/{csv}" download>{esc(u["csv"])}</a>' if csv else ""
+    return (f'<p class="filter-row"><input type="search" class="filter" data-filter="{tid}" placeholder="{esc(u["ph"])}" aria-label="{esc(u["aria"])}"> '
+            f'<span class="dim">{esc(u["sort"])}{dl}</span></p>')
+
+
 GEOT = {
     "az": {"th": "Ünvan", "office": "Elanlardakı ünvan: {p} ({b}). Bu qurumun ünvanıdır, pulun xərcləndiyi yer demək deyil.",
            "basis": {"address": "elan ünvanına görə", "name": "adına görə"},
@@ -3667,13 +3683,13 @@ def geo_buyer_block(lang, b):
 
 def geo_places_block(lang):
     g, u = GEOT[lang], CO_UNIT[lang]
-    rows = "".join(f'<tr><td>{_plink(e["place"], lang)}</td><td class="n">{num(e["buyers"], lang)}</td><td class="n">{num(e["million_azn"], lang, 1)}</td>'
-                   f'<td class="n">{rate(e["share_pct"], lang)}</td></tr>' for e in BUY["by_place"])
+    rows = "".join(f'<tr><td>{_plink(e["place"], lang)}</td><td class="n" data-v="{e["buyers"]}">{num(e["buyers"], lang)}</td><td class="n" data-v="{e["million_azn"]}">{num(e["million_azn"], lang, 1)}</td>'
+                   f'<td class="n" data-v="{e["share_pct"]}">{rate(e["share_pct"], lang)}</td></tr>' for e in BUY["by_place"])
     un = BUY["unplaced"]
     rows += (f'<tr><td>{esc(g["unplaced"])}</td><td class="n">{num(un["buyers"], lang)}</td><td class="n">{num(un["million_azn"], lang, 1)}</td>'
              f'<td class="n">{rate(un["share_pct"], lang)}</td></tr>')
     hs = "".join(f'<th{"" if i == 0 else " class=\"n\""} scope="col">{esc(h.format(u=u))}</th>' for i, h in enumerate(g["place_th"]))
-    return (f'<section><h2>{esc(g["place_h"])} {tag("estimate", lang)}</h2><div class="tbl"><table><thead><tr>{hs}</tr></thead><tbody>{rows}</tbody></table></div>'
+    return (f'<section><h2>{esc(g["place_h"])} {tag("estimate", lang)}</h2><div class="tbl"><table class="sortable"><thead><tr>{hs}</tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p class="dim">{esc(g["place_note"])}</p></section>')
 
 
@@ -3705,8 +3721,8 @@ def buyers_page(lang):
     cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}</div><div class="v">{v}</div><div class="d">{esc(c[1])}</div></div>' for c, v in zip(t["cards"], vals))
     th = "".join(f'<th{" class=\"n\"" if i in (0, 2, 3, 4, 5) else ""} scope="col">{esc(h)}</th>' for i, h in enumerate(t["th"] + [GEOT[lang]["th"]]))
     rows = "".join(
-        f'<tr><td class="n">{b["rank"]}</td><td><a href="{_buy_path(lang, b)}">{esc(b["name"])}</a></td><td class="n">{num(b["contracts"], lang)}</td>'
-        f'<td class="n">{num(b["million_azn"], lang, 1)}</td><td class="n">{rate(b["share_of_all_pct"], lang)}</td><td class="n">{rate(b["top5_share_pct"], lang)}</td>'
+        f'<tr><td class="n" data-v="{b["rank"]}">{b["rank"]}</td><td><a href="{_buy_path(lang, b)}">{esc(b["name"])}</a></td><td class="n" data-v="{b["contracts"]}">{num(b["contracts"], lang)}</td>'
+        f'<td class="n" data-v="{b["million_azn"]}">{num(b["million_azn"], lang, 1)}</td><td class="n" data-v="{b["share_of_all_pct"]}">{rate(b["share_of_all_pct"], lang)}</td><td class="n" data-v="{b["top5_share_pct"]}">{rate(b["top5_share_pct"], lang)}</td>'
         f'<td>{_plink(b["office"]["place"], lang) if b.get("office") else "–"}</td></tr>'
         for b in BUY["buyers"])
     link = f'<a href="{_buyers.PORTAL}" rel="noopener">etender.gov.az</a>'
@@ -3715,7 +3731,7 @@ def buyers_page(lang):
     body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
 <p class="lede">{esc(t['lede'].format(buyers=num(meta['buyers_total'], lang)))}</p><p class="dim">{tag("estimate", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(meta['collected_through'].split('-'))), lang)))}</p></header>
 <div class="cards cards4">{cards}</div>
-<section><h2>{esc(t['n_h'])}</h2><div class="tbl"><table><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></section>
+<section><h2>{esc(t['n_h'])}</h2>{filter_row(lang, "tbl-buyers", "buyers.csv")}<div class="tbl"><table class="sortable" id="tbl-buyers"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></section>
 {geo_places_block(lang)}
 <section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
     desc = t["desc"].format(p=p)
@@ -3781,6 +3797,22 @@ def buyer_page(lang, b):
               "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"}, "dateModified": meta["collected_through"], "spatialCoverage": "Azerbaijan"}
     crumbs = [("CenPo", PATHS[lang]["index"]), (t["nav"], PATHS[lang]["buyers"]), (b["name"], None)]
     write(alts, lang, page(lang, alts, title, desc, body, jsonld=jsonld, crumbs=crumbs))
+
+
+def write_csvs():
+    import csv
+    def out(name, header, rows):
+        with open(DATA / name, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+    out("buyers.csv", ["rank", "id", "name", "contracts", "million_azn", "share_of_all_pct", "top5_share_pct", "first_year", "last_year", "office_place", "office_basis"],
+        [[b["rank"], b["id"], b["name"], b["contracts"], b["million_azn"], b["share_of_all_pct"], b["top5_share_pct"], b["first_year"], b["last_year"],
+          (b.get("office") or {}).get("place", ""), (b.get("office") or {}).get("basis", "")] for b in BUY["buyers"]])
+    out("companies.csv", ["id", "name", "confidence", "site", "phone", "email", "address", "founded", "tender_rank", "tender_million_azn", "tender_contracts", "tax_rank", "tax_million_azn"],
+        [[r["id"], r["name"], r["confidence"], r["site"], r.get("phone", ""), r.get("email", ""), r.get("address", ""), r.get("founded", ""),
+          r.get("tender", {}).get("rank", ""), r.get("tender", {}).get("million_azn", ""), r.get("tender", {}).get("contracts", ""),
+          r.get("tax", {}).get("rank", ""), r.get("tax", {}).get("million_azn", "")] for r in CO["companies"]])
 
 
 def write_buyers_json():
@@ -4239,6 +4271,7 @@ def main():
     write_tax_json()
     write_co_json()
     write_buyers_json()
+    write_csvs()
     (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "prices.json").write_text(json.dumps(PRICES, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

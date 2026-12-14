@@ -68,3 +68,17 @@
   openTarget();
   window.addEventListener("hashchange", openTarget);
 })();
+
+// Live table filter: <input class="filter" data-filter="table-id"> hides the rows whose text does not contain what is typed.
+(function () {
+  document.querySelectorAll("input[data-filter]").forEach(function (inp) {
+    var table = document.getElementById(inp.getAttribute("data-filter"));
+    if (!table || !table.tBodies[0]) return;
+    inp.addEventListener("input", function () {
+      var q = inp.value.trim().toLocaleLowerCase(document.documentElement.lang || "az");
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (r) {
+        r.style.display = !q || r.textContent.toLocaleLowerCase(document.documentElement.lang || "az").indexOf(q) !== -1 ? "" : "none";
+      });
+    });
+  });
+})();
