@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "53f2faee",
+ "generated_from_commit": "e95363a0",
  "files": [
   {
    "path": "/data/banking.json",
@@ -22,12 +22,19 @@
   },
   {
    "path": "/data/buyers.json",
-   "bytes": 194491,
-   "sha256": "f237445477ae66ea425323069c7e795d0924f913e657aa144921242208c3c7e8",
+   "bytes": 200803,
+   "sha256": "7f46b4f0446b54cf9ff5fe03570146696f99180324610ed59e88e73533a28cc5",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 1,
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "e95363a0",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/e95363a0eeaa18a3467efed71d90d1fe19367d1f",
+     "change": "Buyer pages: group suppliers by tax number, link profiles by id, open the targeted profile card",
+     "pr": 102
+    },
     {
      "date": "2026-12-15",
      "commit": "53f2faee",
