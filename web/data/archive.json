@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "e95363a0",
+ "generated_from_commit": "4b4937b1",
  "files": [
   {
    "path": "/data/banking.json",
@@ -22,12 +22,19 @@
   },
   {
    "path": "/data/buyers.json",
-   "bytes": 200803,
-   "sha256": "7f46b4f0446b54cf9ff5fe03570146696f99180324610ed59e88e73533a28cc5",
+   "bytes": 216129,
+   "sha256": "f252246996a4c43d2422857f6d0b1aebabf6e845808741220fe9a456ad603edc",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 2,
+   "versions": 3,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "4b4937b1",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/4b4937b15a756087532b34ca141d34b318e09309",
+     "change": "Buyers: office place, districts named in tender titles, place table, buyer block on city and district pages",
+     "pr": 103
+    },
     {
      "date": "2026-12-15",
      "commit": "e95363a0",
