@@ -260,3 +260,7 @@ code { font-family: var(--mono); font-size: .92em; }
 .co dt { opacity: .7; font-size: 13px; }
 .co dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .co dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .co dd { margin-bottom: 6px; } }
+
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0 10px; }
+.filter { flex: 0 1 320px; min-width: 0; padding: 9px 12px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.filter:focus { outline: 2px solid var(--link); outline-offset: 1px; }
