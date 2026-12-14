@@ -30,6 +30,8 @@ def build() -> dict:
         assert abs(sum(x["years"].values()) - x["million_azn"]) < 0.5, (x["id"], "years do not add up")
         for s in x["top_suppliers"]:
             assert not PERSON.search(s["name"]), (x["id"], "a natural person among the named suppliers", s["name"])
+            assert "company_id" not in s or re.fullmatch(r"[a-z0-9-]+", s["company_id"]), (x["id"], "bad company_id", s.get("company_id"))
+        assert len({s.get("company_id") or s["name"] for s in x["top_suppliers"]}) == len(x["top_suppliers"]), (x["id"], "a supplier is listed twice")
     d["top100_million_azn"] = round(sum(x["million_azn"] for x in b), 2)
     d["top100_share_pct"] = round(100 * d["top100_million_azn"] / d["meta"]["total_million_azn"], 1)
     return d

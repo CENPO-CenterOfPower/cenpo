@@ -3,12 +3,13 @@
   "collected_through": "2026-12-13",
   "rows_used": 103292,
   "buyers_total": 3953,
-  "total_million_azn": 36910.22,
-  "flagged_corrected": 100
+  "total_million_azn": 36907.34,
+  "flagged_corrected": 101
  },
  "buyers": [
   {
    "rank": 1,
+   "id": "tikilmekde-olan-obyektlerin-mudiriyyeti",
    "name": "\"TİKİLMƏKDƏ OLAN OBYEKTLƏRİN MÜDİRİYYƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 192,
    "million_azn": 2611.61,
@@ -42,13 +43,21 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 104,
+   "distinct_legal_suppliers": 74,
    "top_suppliers": [
     {
      "name": "\"Nort Vest Konstrakşn\" MMC",
-     "contracts": 6,
-     "million_azn": 595.84,
-     "share_pct": 22.8
+     "contracts": 7,
+     "million_azn": 600.08,
+     "share_pct": 23,
+     "company_id": "nort-vest-konstraksn"
+    },
+    {
+     "name": "\"Euroline\" QSC",
+     "contracts": 8,
+     "million_azn": 300.07,
+     "share_pct": 11.5,
+     "company_id": "euroline"
     },
     {
      "name": "MUĞANSUTİKİNTİ MMC",
@@ -57,25 +66,21 @@
      "share_pct": 9
     },
     {
+     "name": "Avro-Asiya İnşaat Korporasiyası \"Evrascon\" ASC",
+     "contracts": 10,
+     "million_azn": 208.72,
+     "share_pct": 8,
+     "company_id": "avro-asiya-insaat-korporasiyasi-evrascon"
+    },
+    {
      "name": "\"ENSOL\" MMC",
-     "contracts": 2,
-     "million_azn": 183.48,
-     "share_pct": 7
-    },
-    {
-     "name": "\"Euroline\" QSC",
-     "contracts": 1,
-     "million_azn": 165,
-     "share_pct": 6.3
-    },
-    {
-     "name": "\"ELİT-S\" MMC",
-     "contracts": 1,
-     "million_azn": 119,
-     "share_pct": 4.6
+     "contracts": 6,
+     "million_azn": 196.15,
+     "share_pct": 7.5,
+     "company_id": "ensol"
     }
    ],
-   "top5_share_pct": 49.7,
+   "top5_share_pct": 59,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -89,11 +94,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 7,
-   "id": "tikilmekde-olan-obyektlerin-mudiriyyeti"
+   "unverified_large_contracts": 7
   },
   {
    "rank": 2,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyinin-tese",
    "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİNİN TƏSƏRRÜFAT HESABLI ƏSASLI TİKİNTİ VƏ TƏCHİZAT İDARƏSİ",
    "contracts": 500,
    "million_azn": 2395.53,
@@ -131,58 +136,60 @@
      "share_pct": 11.5
     }
    },
-   "distinct_legal_suppliers": 218,
+   "distinct_legal_suppliers": 126,
    "top_suppliers": [
     {
      "name": "\"SİMPLEX\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 16,
-     "million_azn": 475.51,
-     "share_pct": 19.8
+     "contracts": 44,
+     "million_azn": 571.79,
+     "share_pct": 23.9,
+     "company_id": "simplex"
     },
     {
      "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 118,
-     "share_pct": 4.9
+     "contracts": 7,
+     "million_azn": 202.8,
+     "share_pct": 8.5,
+     "company_id": "bestcomp-group"
     },
     {
-     "name": "\" FƏRİD\" FİRMASI",
-     "contracts": 13,
-     "million_azn": 88.24,
-     "share_pct": 3.7
-    },
-    {
-     "name": "Simplex QSC",
+     "name": "\"VEST-LTD\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 14,
-     "million_azn": 82.6,
-     "share_pct": 3.4
+     "million_azn": 133.57,
+     "share_pct": 5.6
     },
     {
-     "name": "Bestcomp Group QSC",
-     "contracts": 2,
-     "million_azn": 78.14,
-     "share_pct": 3.3
+     "name": "\"S.H. İNŞAAT XİDMƏTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 24,
+     "million_azn": 104.51,
+     "share_pct": 4.4
+    },
+    {
+     "name": "\"MÜHƏNDİSLİK TİKİNTİ TƏCHİZAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 27,
+     "million_azn": 101.01,
+     "share_pct": 4.2
     }
    ],
-   "top5_share_pct": 35.2,
+   "top5_share_pct": 46.5,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
    },
    "unclassified_suppliers": {
-    "contracts": 8,
-    "million_azn": 47.95
+    "contracts": 3,
+    "million_azn": 7.73
    },
    "corrected_scale_errors": {
     "contracts": 1,
     "million_azn_portal": 111.47,
     "million_azn_corrected": 1.11
    },
-   "unverified_large_contracts": 2,
-   "id": "azerbaycan-respublikasi-tehsil-nazirliyinin-tese"
+   "unverified_large_contracts": 2
   },
   {
    "rank": 3,
+   "id": "azerenerji",
    "name": "\"AZƏRENERJİ\" AÇIQ TİPLİ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 140,
    "million_azn": 1918.2,
@@ -215,25 +222,27 @@
      "share_pct": 40.7
     }
    },
-   "distinct_legal_suppliers": 55,
+   "distinct_legal_suppliers": 50,
    "top_suppliers": [
     {
      "name": "\"AZERTEXNOLAYN\" MMC",
      "contracts": 1,
      "million_azn": 557.87,
-     "share_pct": 29.1
+     "share_pct": 29.1,
+     "company_id": "azertexnolayn"
     },
     {
      "name": "\"AZCONSTRUCTION\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 7,
-     "million_azn": 334.66,
-     "share_pct": 17.4
+     "contracts": 8,
+     "million_azn": 365.41,
+     "share_pct": 19
     },
     {
      "name": "\"ELECTRO İNDUSTRİES\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 8,
-     "million_azn": 190.57,
-     "share_pct": 9.9
+     "contracts": 9,
+     "million_azn": 244.41,
+     "share_pct": 12.7,
+     "company_id": "electro-industries"
     },
     {
      "name": "\"YEO ELEKTRİK OTOMASYON\" ANONİM ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLAİLI",
@@ -248,7 +257,7 @@
      "share_pct": 5.6
     }
    ],
-   "top5_share_pct": 70.1,
+   "top5_share_pct": 74.5,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.74
@@ -262,11 +271,11 @@
     "million_azn_portal": 5457.02,
     "million_azn_corrected": 54.57
    },
-   "unverified_large_contracts": 1,
-   "id": "azerenerji"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 4,
+   "id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki",
    "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 274,
    "million_azn": 1650.31,
@@ -295,19 +304,20 @@
      "share_pct": 44.4
     }
    },
-   "distinct_legal_suppliers": 168,
+   "distinct_legal_suppliers": 117,
    "top_suppliers": [
     {
      "name": "\"Qarabağ Enerji Təchizat\" MMC",
-     "contracts": 1,
-     "million_azn": 294.11,
-     "share_pct": 17.8
+     "contracts": 2,
+     "million_azn": 297.05,
+     "share_pct": 18,
+     "company_id": "qarabag-enerji-techizat"
     },
     {
      "name": "\"Conkago j.s.a\" şirkətinin Azərbaycan Respublikasındakı Filialı və \"İMA Energy\" MMC-nin hüquqi şəxs yaratmadan birgə fəaliyyət aparmaq üçün hüquqi şəxslərin müqavilə əsasında yaratdığı müvəqqəti birliyi",
-     "contracts": 1,
-     "million_azn": 235.4,
-     "share_pct": 14.3
+     "contracts": 2,
+     "million_azn": 242.07,
+     "share_pct": 14.7
     },
     {
      "name": "\"SEA BREEZE CONSTRUCTİON\" MMC",
@@ -319,34 +329,36 @@
      "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 3,
      "million_azn": 99.14,
-     "share_pct": 6
+     "share_pct": 6,
+     "company_id": "smts"
     },
     {
      "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 97.21,
-     "share_pct": 5.9
+     "share_pct": 5.9,
+     "company_id": "tvm-insaat"
     }
    ],
-   "top5_share_pct": 50.8,
+   "top5_share_pct": 51.3,
    "natural_person_suppliers": {
     "contracts": 7,
     "million_azn": 1.43
    },
    "unclassified_suppliers": {
-    "contracts": 5,
-    "million_azn": 4.49
+    "contracts": 4,
+    "million_azn": 2.81
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2,
-   "id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki"
+   "unverified_large_contracts": 2
   },
   {
    "rank": 5,
+   "id": "innovasiya-ve-techizat-merkezi",
    "name": "\"İNNOVASİYA VƏ TƏCHİZAT MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 424,
    "million_azn": 1405.23,
@@ -389,58 +401,63 @@
      "share_pct": 0.3
     }
    },
-   "distinct_legal_suppliers": 181,
+   "distinct_legal_suppliers": 111,
    "top_suppliers": [
     {
-     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 51,
-     "million_azn": 190.86,
-     "share_pct": 13.6
-    },
-    {
-     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 11,
-     "million_azn": 146.08,
-     "share_pct": 10.4
-    },
-    {
      "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 9,
-     "million_azn": 139.92,
-     "share_pct": 10
+     "contracts": 17,
+     "million_azn": 258.79,
+     "share_pct": 18.4,
+     "company_id": "avromed-company"
+    },
+    {
+     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 70,
+     "million_azn": 256.63,
+     "share_pct": 18.3,
+     "company_id": "zeytun-pharmaceuticals"
     },
     {
      "name": "\"Medsol\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 102.75,
-     "share_pct": 7.3
+     "contracts": 28,
+     "million_azn": 198.13,
+     "share_pct": 14.1,
+     "company_id": "medsol"
     },
     {
-     "name": "\"MEDSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 18,
-     "million_azn": 81.42,
-     "share_pct": 5.8
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 22,
+     "million_azn": 156.81,
+     "share_pct": 11.2,
+     "company_id": "azeri-med"
+    },
+    {
+     "name": "\"AZFAR MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 94.35,
+     "share_pct": 6.7,
+     "company_id": "azfar-med"
     }
    ],
-   "top5_share_pct": 47,
+   "top5_share_pct": 68.7,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 4.41
    },
    "unclassified_suppliers": {
-    "contracts": 12,
-    "million_azn": 30.67
+    "contracts": 10,
+    "million_azn": 16.72
    },
    "corrected_scale_errors": {
     "contracts": 1,
     "million_azn_portal": 166.64,
     "million_azn_corrected": 1.67
    },
-   "unverified_large_contracts": 1,
-   "id": "innovasiya-ve-techizat-merkezi"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 6,
+   "id": "mecburi-kockunlerin-sosial-inkisaf-fondu",
    "name": "MƏCBURİ KÖÇKÜNLƏRİN SOSİAL İNKİŞAF FONDU",
    "contracts": 213,
    "million_azn": 948.61,
@@ -483,13 +500,13 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 95,
+   "distinct_legal_suppliers": 73,
    "top_suppliers": [
     {
      "name": "\"Bakı Abadlıq Xidməti\" ММC",
-     "contracts": 4,
-     "million_azn": 185.98,
-     "share_pct": 19.6
+     "contracts": 5,
+     "million_azn": 192.99,
+     "share_pct": 20.3
     },
     {
      "name": "\"AMAZONE\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -499,42 +516,42 @@
     },
     {
      "name": "\"Diadem\" MMC",
-     "contracts": 1,
-     "million_azn": 70.26,
-     "share_pct": 7.4
+     "contracts": 2,
+     "million_azn": 113.26,
+     "share_pct": 11.9
     },
     {
-     "name": "\"Diadem\" QSC",
-     "contracts": 1,
-     "million_azn": 43,
-     "share_pct": 4.5
+     "name": "\"MİNERA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 53.15,
+     "share_pct": 5.6
     },
     {
      "name": "\"TUNEL-METRO İNŞAAT \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 9,
-     "million_azn": 41.61,
-     "share_pct": 4.4
+     "contracts": 11,
+     "million_azn": 48.44,
+     "share_pct": 5.1
     }
    ],
-   "top5_share_pct": 48.8,
+   "top5_share_pct": 55.9,
    "natural_person_suppliers": {
     "contracts": 10,
     "million_azn": 0.13
    },
    "unclassified_suppliers": {
-    "contracts": 5,
-    "million_azn": 76.42
+    "contracts": 2,
+    "million_azn": 70.26
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "mecburi-kockunlerin-sosial-inkisaf-fondu"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 7,
+   "id": "mida",
    "name": "\"MİDA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 270,
    "million_azn": 901.88,
@@ -572,40 +589,42 @@
      "share_pct": 1.8
     }
    },
-   "distinct_legal_suppliers": 175,
+   "distinct_legal_suppliers": 126,
    "top_suppliers": [
     {
      "name": "Hünər İnşaat Firması",
-     "contracts": 6,
-     "million_azn": 83.71,
-     "share_pct": 9.3
+     "contracts": 7,
+     "million_azn": 106.78,
+     "share_pct": 11.8,
+     "company_id": "huner-insaat-firmasi"
     },
     {
      "name": "Amal Group MMC",
-     "contracts": 4,
-     "million_azn": 52.63,
-     "share_pct": 5.8
+     "contracts": 8,
+     "million_azn": 103.99,
+     "share_pct": 11.5,
+     "company_id": "amal-group"
     },
     {
      "name": "HN Construction MMC",
-     "contracts": 3,
-     "million_azn": 42.47,
-     "share_pct": 4.7
+     "contracts": 6,
+     "million_azn": 84.84,
+     "share_pct": 9.4
     },
     {
-     "name": "HN Construction QSC",
-     "contracts": 3,
-     "million_azn": 42.38,
-     "share_pct": 4.7
+     "name": "Enerji Qrup MMC",
+     "contracts": 9,
+     "million_azn": 69.15,
+     "share_pct": 7.7
     },
     {
-     "name": "T.T.Ş İnşaat MMC",
-     "contracts": 3,
-     "million_azn": 36.52,
-     "share_pct": 4
+     "name": "Yar İnşaat Təmir-Tikinti MMC, DDlar İnşaat QSC konsorsium",
+     "contracts": 6,
+     "million_azn": 51.28,
+     "share_pct": 5.7
     }
    ],
-   "top5_share_pct": 28.6,
+   "top5_share_pct": 46.1,
    "natural_person_suppliers": {
     "contracts": 8,
     "million_azn": 0.23
@@ -619,11 +638,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "mida"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 8,
+   "id": "icbari-tibbi-sigorta-uzre-dovlet-agentliyi-publi",
    "name": "\"İCBARİ TİBBİ SIĞORTA ÜZRƏ DÖVLƏT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXS",
    "contracts": 525,
    "million_azn": 866.01,
@@ -666,58 +685,61 @@
      "share_pct": 11.9
     }
    },
-   "distinct_legal_suppliers": 230,
+   "distinct_legal_suppliers": 171,
    "top_suppliers": [
     {
      "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 107.25,
-     "share_pct": 12.4
+     "contracts": 25,
+     "million_azn": 182.99,
+     "share_pct": 21.1,
+     "company_id": "avromed-company"
+    },
+    {
+     "name": "\"Paşa - K\" Firması",
+     "contracts": 13,
+     "million_azn": 87.79,
+     "share_pct": 10.1
     },
     {
      "name": "\"Zeytun Pharmaceuticals\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 11,
-     "million_azn": 38.46,
-     "share_pct": 4.4
+     "contracts": 23,
+     "million_azn": 85.05,
+     "share_pct": 9.8,
+     "company_id": "zeytun-pharmaceuticals"
     },
     {
-     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 29.59,
-     "share_pct": 3.4
+     "name": "\"Referans Pharmaceuticals\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 25,
+     "million_azn": 52.29,
+     "share_pct": 6
     },
     {
-     "name": "\"Avromed Company\" Qapalı Səhmdar Cəmiyyəti",
-     "contracts": 6,
-     "million_azn": 25.74,
-     "share_pct": 3
-    },
-    {
-     "name": "\"Azfar Med\" Qapalı Səhmdar Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 23.45,
-     "share_pct": 2.7
+     "name": "\"Medsol\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 18,
+     "million_azn": 37.61,
+     "share_pct": 4.3,
+     "company_id": "medsol"
     }
    ],
-   "top5_share_pct": 25.9,
+   "top5_share_pct": 51.5,
    "natural_person_suppliers": {
     "contracts": 32,
     "million_azn": 1.78
    },
    "unclassified_suppliers": {
-    "contracts": 78,
-    "million_azn": 177.52
+    "contracts": 1,
+    "million_azn": 0.02
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "icbari-tibbi-sigorta-uzre-dovlet-agentliyi-publi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 9,
+   "id": "tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt",
    "name": "TİKİLMƏKDƏ OLAN MELIORASİYA VƏ İRRİQASİYA OBYEKTLƏRİNİN BİRLƏŞMİŞ MÜDİRİYYƏTİ",
    "contracts": 119,
    "million_azn": 793.92,
@@ -752,25 +774,28 @@
      "share_pct": 31.9
     }
    },
-   "distinct_legal_suppliers": 70,
+   "distinct_legal_suppliers": 48,
    "top_suppliers": [
     {
      "name": "\"Nort Vest Konstrakşn\" MMC",
      "contracts": 1,
      "million_azn": 188.75,
-     "share_pct": 23.8
+     "share_pct": 23.8,
+     "company_id": "nort-vest-konstraksn"
     },
     {
      "name": "\"CENGİZ\" İNŞAAT SƏNAYE VƏ TİCARƏT A.Ş",
      "contracts": 1,
      "million_azn": 128.21,
-     "share_pct": 16.1
+     "share_pct": 16.1,
+     "company_id": "cengiz-insaat-senaye-ve-ticaret-a-s"
     },
     {
      "name": "\"Körpü-Bina-Tikinti\" MMC",
-     "contracts": 3,
-     "million_azn": 73.61,
-     "share_pct": 9.3
+     "contracts": 8,
+     "million_azn": 106.88,
+     "share_pct": 13.5,
+     "company_id": "korpu-bina-tikinti"
     },
     {
      "name": "\"Suryapı AZ\" MMC və \"Sur Yapı Endüstri Sanayi və Ticarət Anonim şirkətinin Azərbaycan Respublikasındakı nümayəndəliyi\" birgə müəssisəsi",
@@ -780,12 +805,12 @@
     },
     {
      "name": "\"Gidromaşservis\" QSC",
-     "contracts": 2,
-     "million_azn": 48.97,
-     "share_pct": 6.2
+     "contracts": 3,
+     "million_azn": 49.85,
+     "share_pct": 6.3
     }
    ],
-   "top5_share_pct": 62.2,
+   "top5_share_pct": 66.5,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -799,11 +824,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2,
-   "id": "tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt"
+   "unverified_large_contracts": 2
   },
   {
    "rank": 10,
+   "id": "azerisiq",
    "name": "\"AZƏRİŞIQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 168,
    "million_azn": 765.98,
@@ -841,40 +866,41 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 85,
+   "distinct_legal_suppliers": 62,
    "top_suppliers": [
     {
-     "name": "\"HARMONY İNDUSTRİAL CONSTRUCTİON AND ENGİNEERİNG GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 17,
-     "million_azn": 106.71,
-     "share_pct": 13.9
-    },
-    {
      "name": "\"SMART ENERGY SERVİCES\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 15,
-     "million_azn": 103.57,
-     "share_pct": 13.5
+     "contracts": 17,
+     "million_azn": 130.19,
+     "share_pct": 17
     },
     {
-     "name": "\"İNTEGRAS\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 10,
-     "million_azn": 42.01,
-     "share_pct": 5.5
+     "name": "\"HARMONY İNDUSTRİAL CONSTRUCTİON AND ENGİNEERİNG GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 19,
+     "million_azn": 121.79,
+     "share_pct": 15.9,
+     "company_id": "harmony-industrial-construction-and-engi"
     },
     {
      "name": "\"ENERJI CONSTRUCTION\" MMC",
-     "contracts": 5,
-     "million_azn": 40.3,
-     "share_pct": 5.3
+     "contracts": 9,
+     "million_azn": 71.15,
+     "share_pct": 9.3
     },
     {
-     "name": "\"İMA-ENERGY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 37.4,
-     "share_pct": 4.9
+     "name": "\"ŞANS CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 9,
+     "million_azn": 51.04,
+     "share_pct": 6.7
+    },
+    {
+     "name": "\"AMFA CONSTRUCTİON\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 42.69,
+     "share_pct": 5.6
     }
    ],
-   "top5_share_pct": 43.1,
+   "top5_share_pct": 54.4,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -888,11 +914,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerisiq"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 11,
+   "id": "azerbaycan-respublikasinin-ipoteka-ve-kredit-zem",
    "name": "AZƏRBAYCAN RESPUBLİKASININ İPOTEKA VƏ KREDİT ZƏMANƏT FONDU",
    "contracts": 155,
    "million_azn": 750.46,
@@ -935,13 +961,14 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 105,
+   "distinct_legal_suppliers": 81,
    "top_suppliers": [
     {
      "name": "\"KÖRPÜ-BİNA-TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 121.29,
-     "share_pct": 16.2
+     "share_pct": 16.2,
+     "company_id": "korpu-bina-tikinti"
     },
     {
      "name": "\"CİTY CONSTRUCTİON GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -957,36 +984,37 @@
     },
     {
      "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 4.82,
+     "contracts": 4,
+     "million_azn": 4.84,
      "share_pct": 0.6
     },
     {
      "name": "\"Cybernet\" MMC",
-     "contracts": 4,
-     "million_azn": 2.7,
-     "share_pct": 0.4
+     "contracts": 9,
+     "million_azn": 4.26,
+     "share_pct": 0.6,
+     "company_id": "cybernet"
     }
    ],
-   "top5_share_pct": 34.1,
+   "top5_share_pct": 34.3,
    "natural_person_suppliers": {
     "contracts": 6,
     "million_azn": 476.66
    },
    "unclassified_suppliers": {
-    "contracts": 4,
-    "million_azn": 0.59
+    "contracts": 2,
+    "million_azn": 0.24
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2,
-   "id": "azerbaycan-respublikasinin-ipoteka-ve-kredit-zem"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 12,
+   "id": "azersu",
    "name": "\"AZƏRSU\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 344,
    "million_azn": 721.26,
@@ -1022,40 +1050,44 @@
      "share_pct": 3.8
     }
    },
-   "distinct_legal_suppliers": 205,
+   "distinct_legal_suppliers": 188,
    "top_suppliers": [
     {
      "name": "\"Nort Vest Konstrakşn\" MMC",
-     "contracts": 3,
-     "million_azn": 103.81,
-     "share_pct": 14.4
+     "contracts": 4,
+     "million_azn": 152.47,
+     "share_pct": 21.1,
+     "company_id": "nort-vest-konstraksn"
     },
     {
      "name": "\"PROTEAN CONSTRUCTION\" ASC",
-     "contracts": 4,
-     "million_azn": 59.63,
-     "share_pct": 8.3
+     "contracts": 8,
+     "million_azn": 100.98,
+     "share_pct": 14,
+     "company_id": "protean-construction"
     },
     {
      "name": "\"Maqro Construction MMC-nin Azərbaycan Respublikasındaki filialı və AKM Yapı Taahhüt Sanayti ve Ticaret Şirketi\" Birgə Müəssisəsi",
      "contracts": 1,
      "million_azn": 49.48,
-     "share_pct": 6.9
-    },
-    {
-     "name": "\"NORT VEST KONSTRAKŞN \" MMC",
-     "contracts": 1,
-     "million_azn": 48.66,
-     "share_pct": 6.7
+     "share_pct": 6.9,
+     "company_id": "maqro-construction-mmc-nin-azerbaycan-re"
     },
     {
      "name": "\"NARDARAN İNVEST\" MMC, \"Eren İnşaat Sanayi ve Ticaret Anonim Şirketi\"nin Azərbaycan Respublikasındakı Filialı və \"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ birgə müəssisəsi",
      "contracts": 2,
      "million_azn": 39.96,
      "share_pct": 5.5
+    },
+    {
+     "name": "\"T.T.Ş. İnşaat\" MMC",
+     "contracts": 2,
+     "million_azn": 38.95,
+     "share_pct": 5.4,
+     "company_id": "t-t-s-insaat"
     }
    ],
-   "top5_share_pct": 41.8,
+   "top5_share_pct": 52.9,
    "natural_person_suppliers": {
     "contracts": 9,
     "million_azn": 3.29
@@ -1069,11 +1101,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azersu"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 13,
+   "id": "azeraluminium",
    "name": "\"AZƏRALÜMİNİUM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 483,
    "million_azn": 620.47,
@@ -1109,58 +1141,58 @@
      "share_pct": 3.9
     }
    },
-   "distinct_legal_suppliers": 179,
+   "distinct_legal_suppliers": 140,
    "top_suppliers": [
     {
      "name": "\"SOYUZKONTAKT-TRANS\" MMM",
-     "contracts": 1,
-     "million_azn": 15.71,
-     "share_pct": 2.5
+     "contracts": 3,
+     "million_azn": 17.05,
+     "share_pct": 2.7
     },
     {
      "name": "\"ADY KONTEYNER\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 6,
-     "million_azn": 8.73,
-     "share_pct": 1.4
+     "contracts": 7,
+     "million_azn": 11.63,
+     "share_pct": 1.9
     },
     {
      "name": "\"KHAZAR TRADING COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 12,
-     "million_azn": 2.97,
-     "share_pct": 0.5
-    },
-    {
-     "name": "\"ADY KONTEYNER\" MMC",
-     "contracts": 1,
-     "million_azn": 2.9,
+     "contracts": 16,
+     "million_azn": 3.14,
      "share_pct": 0.5
     },
     {
      "name": "\"AZENERQOSERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 13,
-     "million_azn": 2.25,
+     "contracts": 15,
+     "million_azn": 2.53,
      "share_pct": 0.4
+    },
+    {
+     "name": "\"GLOBAL CONSTRUCTİON AND TRADE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 19,
+     "million_azn": 2.13,
+     "share_pct": 0.3
     }
    ],
-   "top5_share_pct": 5.2,
+   "top5_share_pct": 5.9,
    "natural_person_suppliers": {
     "contracts": 39,
     "million_azn": 2.67
    },
    "unclassified_suppliers": {
-    "contracts": 95,
-    "million_azn": 553.4
+    "contracts": 92,
+    "million_azn": 553.24
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "azeraluminium"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 14,
+   "id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa",
    "name": "\"CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 163,
    "million_azn": 585.93,
@@ -1194,8 +1226,15 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 106,
+   "distinct_legal_suppliers": 76,
    "top_suppliers": [
+    {
+     "name": "AMAL GROUP MMC",
+     "contracts": 4,
+     "million_azn": 102.12,
+     "share_pct": 17.4,
+     "company_id": "amal-group"
+    },
     {
      "name": "\"AS İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
@@ -1206,19 +1245,15 @@
      "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 66.99,
-     "share_pct": 11.4
+     "share_pct": 11.4,
+     "company_id": "19-sayli-tikinti-temir-idaresi"
     },
     {
      "name": "\"PROTEAN CONSTRUCTION\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 57.99,
-     "share_pct": 9.9
-    },
-    {
-     "name": "AMAL GROUP MMC",
-     "contracts": 2,
-     "million_azn": 48.45,
-     "share_pct": 8.3
+     "share_pct": 9.9,
+     "company_id": "protean-construction"
     },
     {
      "name": "\"SEA BREEZE CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -1227,25 +1262,25 @@
      "share_pct": 5.9
     }
    ],
-   "top5_share_pct": 47.4,
+   "top5_share_pct": 56.6,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.01
    },
    "unclassified_suppliers": {
-    "contracts": 6,
-    "million_azn": 115.97
+    "contracts": 5,
+    "million_azn": 115.91
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 15,
+   "id": "baki-seher-esasli-tikinti-ve-temir",
    "name": "\"BAKI ŞƏHƏR ƏSASLI TİKİNTİ VƏ TƏMİR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 96,
    "million_azn": 561.81,
@@ -1281,19 +1316,19 @@
      "share_pct": 10.4
     }
    },
-   "distinct_legal_suppliers": 64,
+   "distinct_legal_suppliers": 48,
    "top_suppliers": [
     {
      "name": "\"XEZER-CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 7,
-     "million_azn": 135.7,
-     "share_pct": 24.2
+     "contracts": 9,
+     "million_azn": 207.41,
+     "share_pct": 36.9
     },
     {
-     "name": "\"Xezer Construction\" MMC",
-     "contracts": 1,
-     "million_azn": 58,
-     "share_pct": 10.3
+     "name": "\"Star Construction-12\" QSC",
+     "contracts": 4,
+     "million_azn": 42.92,
+     "share_pct": 7.6
     },
     {
      "name": "\"Trilliant Engineering\" MMC",
@@ -1314,7 +1349,7 @@
      "share_pct": 4.7
     }
    ],
-   "top5_share_pct": 50.3,
+   "top5_share_pct": 60.4,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.12
@@ -1328,11 +1363,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "baki-seher-esasli-tikinti-ve-temir"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 16,
+   "id": "dovlet-mesgulluq-agentliyi",
    "name": "\"DÖVLƏT MƏŞĞULLUQ AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 294,
    "million_azn": 551.32,
@@ -1375,25 +1410,13 @@
      "share_pct": 2.2
     }
    },
-   "distinct_legal_suppliers": 157,
+   "distinct_legal_suppliers": 128,
    "top_suppliers": [
     {
      "name": "\"AGRO BEST\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 261.48,
-     "share_pct": 47.4
-    },
-    {
-     "name": "\"Agro Best\" QSC",
-     "contracts": 2,
-     "million_azn": 77.72,
-     "share_pct": 14.1
-    },
-    {
-     "name": "\"Agro Best\" QSC və \"Az Nest\" QSC konsorsiumu",
-     "contracts": 1,
-     "million_azn": 65.99,
-     "share_pct": 12
+     "contracts": 9,
+     "million_azn": 412.23,
+     "share_pct": 74.8
     },
     {
      "name": "\"Aqri Kon\" QSC və \"Agro Best\" QSC konsorsiumu",
@@ -1406,9 +1429,21 @@
      "contracts": 1,
      "million_azn": 14.51,
      "share_pct": 2.6
+    },
+    {
+     "name": "\"ABŞERON EXPRESS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 8.72,
+     "share_pct": 1.6
+    },
+    {
+     "name": "\"EXCELLENT TRADE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 7.17,
+     "share_pct": 1.3
     }
    ],
-   "top5_share_pct": 83.5,
+   "top5_share_pct": 87.6,
    "natural_person_suppliers": {
     "contracts": 14,
     "million_azn": 6.23
@@ -1422,11 +1457,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "dovlet-mesgulluq-agentliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 17,
+   "id": "azergold",
    "name": "\"AZERGOLD\" QAPALI SƏHMDAR CƏMİYYƏTİ",
    "contracts": 339,
    "million_azn": 520.08,
@@ -1463,13 +1498,14 @@
      "share_pct": 0.6
     }
    },
-   "distinct_legal_suppliers": 209,
+   "distinct_legal_suppliers": 173,
    "top_suppliers": [
     {
      "name": "\"Star Mining\" MMC",
      "contracts": 2,
      "million_azn": 151.31,
-     "share_pct": 29.1
+     "share_pct": 29.1,
+     "company_id": "star-mining"
     },
     {
      "name": "\"Global Mining\" MMC",
@@ -1479,24 +1515,26 @@
     },
     {
      "name": "\"Azeri Mining Group\" MMC",
-     "contracts": 1,
-     "million_azn": 49.03,
-     "share_pct": 9.4
+     "contracts": 3,
+     "million_azn": 49.27,
+     "share_pct": 9.5,
+     "company_id": "azeri-mining-group"
+    },
+    {
+     "name": "\"Blasto\" QSC",
+     "contracts": 4,
+     "million_azn": 42.28,
+     "share_pct": 8.1
     },
     {
      "name": "\"Maqro Construction\" Məhdud Məsuliyyətli Cəmiyyətinin Azərbaycan Respublikasindakı filialı",
      "contracts": 1,
      "million_azn": 40.76,
-     "share_pct": 7.8
-    },
-    {
-     "name": "\"Blasto\" QSC",
-     "contracts": 2,
-     "million_azn": 40.54,
-     "share_pct": 7.8
+     "share_pct": 7.8,
+     "company_id": "maqro-construction-mmc-nin-azerbaycan-re"
     }
    ],
-   "top5_share_pct": 68,
+   "top5_share_pct": 68.4,
    "natural_person_suppliers": {
     "contracts": 37,
     "million_azn": 1.39
@@ -1510,11 +1548,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azergold"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 18,
+   "id": "baki-metropoliteni",
    "name": "\"Bakı Metropoliteni\" Qapalı Səhmdar Cəmiyyəti",
    "contracts": 602,
    "million_azn": 452.29,
@@ -1557,7 +1595,7 @@
      "share_pct": 4.7
     }
    },
-   "distinct_legal_suppliers": 288,
+   "distinct_legal_suppliers": 247,
    "top_suppliers": [
     {
      "name": "\"Yüksel Proje\" MMC",
@@ -1569,7 +1607,8 @@
      "name": "\"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 31.68,
-     "share_pct": 7
+     "share_pct": 7,
+     "company_id": "avro-asiya-insaat-korporasiyasi-evrascon"
     },
     {
      "name": "\"METPROF\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -1579,9 +1618,9 @@
     },
     {
      "name": "\"LEADİNG SUPPLY SOLUTİONS\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 26.37,
-     "share_pct": 5.8
+     "contracts": 5,
+     "million_azn": 26.94,
+     "share_pct": 6
     },
     {
      "name": "\"SUPERİOR PRODUCTS CASPİAN\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -1590,25 +1629,25 @@
      "share_pct": 4
     }
    ],
-   "top5_share_pct": 31.2,
+   "top5_share_pct": 31.3,
    "natural_person_suppliers": {
     "contracts": 14,
     "million_azn": 0.83
    },
    "unclassified_suppliers": {
-    "contracts": 47,
-    "million_azn": 120.46
+    "contracts": 44,
+    "million_azn": 119.21
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "baki-metropoliteni"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 19,
+   "id": "azerbaycan-respublikasi-iqtisadiyyat-nazirliyini",
    "name": "\"AZƏRBAYCAN RESPUBLİKASI İQTİSADİYYAT NAZİRLİYİNİN TİKİNTİ-TƏCHİZAT BİRLİYİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 590,
    "million_azn": 418.77,
@@ -1649,13 +1688,14 @@
      "share_pct": 2
     }
    },
-   "distinct_legal_suppliers": 291,
+   "distinct_legal_suppliers": 223,
    "top_suppliers": [
     {
      "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 45,
-     "million_azn": 73.58,
-     "share_pct": 17.6
+     "contracts": 55,
+     "million_azn": 91.31,
+     "share_pct": 21.8,
+     "company_id": "caspel"
     },
     {
      "name": "\"M-NAF\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -1667,40 +1707,42 @@
      "name": "\"HOVERS GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 23.52,
-     "share_pct": 5.6
+     "share_pct": 5.6,
+     "company_id": "hovers-group"
     },
     {
      "name": "\"AZSERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 18.16,
-     "share_pct": 4.3
+     "contracts": 7,
+     "million_azn": 21.93,
+     "share_pct": 5.2
     },
     {
-     "name": "\"Caspel\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 10,
-     "million_azn": 17.73,
-     "share_pct": 4.2
+     "name": "\"CYBERNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 20.69,
+     "share_pct": 4.9,
+     "company_id": "cybernet"
     }
    ],
-   "top5_share_pct": 39.2,
+   "top5_share_pct": 45.1,
    "natural_person_suppliers": {
     "contracts": 7,
     "million_azn": 0.47
    },
    "unclassified_suppliers": {
-    "contracts": 34,
-    "million_azn": 10.71
+    "contracts": 33,
+    "million_azn": 10.66
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-iqtisadiyyat-nazirliyini"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 20,
+   "id": "milli-onkologiya-merkezi",
    "name": "MİLLİ ONKOLOGİYA MƏRKƏZİ",
    "contracts": 130,
    "million_azn": 413.09,
@@ -1743,40 +1785,42 @@
      "share_pct": 16.9
     }
    },
-   "distinct_legal_suppliers": 76,
+   "distinct_legal_suppliers": 51,
    "top_suppliers": [
     {
      "name": "\"AZƏRİ MED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 34,
+     "million_azn": 381.96,
+     "share_pct": 92.5,
+     "company_id": "azeri-med"
+    },
+    {
+     "name": "\"SOLAMEDİCAL\" MMC",
      "contracts": 4,
-     "million_azn": 138.8,
-     "share_pct": 33.6
+     "million_azn": 17.84,
+     "share_pct": 4.3,
+     "company_id": "solamedical"
     },
     {
-     "name": "AZƏRİ-MED MMC",
+     "name": "\"SAK Engineering\" MMC",
      "contracts": 1,
-     "million_azn": 50.32,
-     "share_pct": 12.2
+     "million_azn": 3,
+     "share_pct": 0.7
     },
     {
-     "name": "AZƏRİ-MED QSC",
-     "contracts": 7,
-     "million_azn": 49.99,
-     "share_pct": 12.1
+     "name": "\"MÜHAFİZƏ-MN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 1.66,
+     "share_pct": 0.4
     },
     {
-     "name": "Azəri-Med QSC",
-     "contracts": 10,
-     "million_azn": 47.52,
-     "share_pct": 11.5
-    },
-    {
-     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 8,
-     "million_azn": 45.8,
-     "share_pct": 11.1
+     "name": "\"BAKI PLASTİK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 0.25,
+     "share_pct": 0.1
     }
    ],
-   "top5_share_pct": 80.5,
+   "top5_share_pct": 98,
    "natural_person_suppliers": {
     "contracts": 7,
     "million_azn": 0.3
@@ -1790,11 +1834,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "milli-onkologiya-merkezi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 21,
+   "id": "iqtisadi-zonalarin-inkisafi-agentliyi",
    "name": "\"İQTİSADİ ZONALARIN İNKİŞAFI AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 169,
    "million_azn": 393.31,
@@ -1835,40 +1879,42 @@
      "share_pct": 94.7
     }
    },
-   "distinct_legal_suppliers": 115,
+   "distinct_legal_suppliers": 92,
    "top_suppliers": [
     {
      "name": "Global İnteriors Group MMC",
-     "contracts": 1,
-     "million_azn": 118.22,
-     "share_pct": 30.1
-    },
-    {
-     "name": "\"Global İnteriors Group\" MMC",
-     "contracts": 1,
-     "million_azn": 118.22,
-     "share_pct": 30.1
+     "contracts": 2,
+     "million_azn": 236.44,
+     "share_pct": 60.1,
+     "company_id": "global-interiors-group"
     },
     {
      "name": "İma-Energy QSC",
-     "contracts": 1,
-     "million_azn": 67.37,
-     "share_pct": 17.1
-    },
-    {
-     "name": "\"İma-Energy\" QSC",
-     "contracts": 1,
-     "million_azn": 67.37,
-     "share_pct": 17.1
+     "contracts": 2,
+     "million_azn": 134.73,
+     "share_pct": 34.3,
+     "company_id": "ima-energy"
     },
     {
      "name": "\"Promaction\" MMC",
      "contracts": 1,
      "million_azn": 4.46,
      "share_pct": 1.1
+    },
+    {
+     "name": "\"KAPİTAL SECURİTY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 4.31,
+     "share_pct": 1.1
+    },
+    {
+     "name": "\"FORTİS İNDUSTRİAL SOLUTİONS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 2.48,
+     "share_pct": 0.6
     }
    ],
-   "top5_share_pct": 95.5,
+   "top5_share_pct": 97.2,
    "natural_person_suppliers": {
     "contracts": 6,
     "million_azn": 0.15
@@ -1882,11 +1928,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2,
-   "id": "iqtisadi-zonalarin-inkisafi-agentliyi"
+   "unverified_large_contracts": 2
   },
   {
    "rank": 22,
+   "id": "naxcivan-mr-tehsil-nazirliyi",
    "name": "NAXÇIVAN MR TƏHSİL NAZİRLİYİ",
    "contracts": 51,
    "million_azn": 369.6,
@@ -1921,13 +1967,13 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 42,
+   "distinct_legal_suppliers": 33,
    "top_suppliers": [
     {
      "name": "\"APF TİKİNTİ\" Məhdudu Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 355.96,
-     "share_pct": 96.3
+     "contracts": 2,
+     "million_azn": 359.52,
+     "share_pct": 97.3
     },
     {
      "name": "\"BEETECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -1936,25 +1982,25 @@
      "share_pct": 1.4
     },
     {
-     "name": "\"APF TİKİNTİ\" Məhdudu Məsuliyyətli Cəmiyyəti\"",
-     "contracts": 1,
-     "million_azn": 3.56,
-     "share_pct": 1
-    },
-    {
      "name": "\"BESTTEXNİK\" MMC",
-     "contracts": 1,
-     "million_azn": 0.58,
-     "share_pct": 0.2
+     "contracts": 3,
+     "million_azn": 1.3,
+     "share_pct": 0.4
     },
     {
-     "name": "\"BESTTEXNİK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "name": "\"HALAL-P\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
-     "million_azn": 0.58,
-     "share_pct": 0.2
+     "million_azn": 0.49,
+     "share_pct": 0.1
+    },
+    {
+     "name": "\"CƏNUB-2000\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.48,
+     "share_pct": 0.1
     }
    ],
-   "top5_share_pct": 99,
+   "top5_share_pct": 99.3,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.14
@@ -1968,11 +2014,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "naxcivan-mr-tehsil-nazirliyi"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 23,
+   "id": "azerbaycan-respublikasi-gencler-ve-idman-nazirli",
    "name": "AZƏRBAYCAN RESPUBLİKASI GƏNCLƏR VƏ İDMAN NAZİRLİYİ",
    "contracts": 295,
    "million_azn": 353.52,
@@ -2015,13 +2061,13 @@
      "share_pct": 6.3
     }
    },
-   "distinct_legal_suppliers": 196,
+   "distinct_legal_suppliers": 143,
    "top_suppliers": [
     {
      "name": "\"İnşaatçı 3\" MMC",
-     "contracts": 2,
-     "million_azn": 86.88,
-     "share_pct": 24.6
+     "contracts": 8,
+     "million_azn": 132.89,
+     "share_pct": 37.6
     },
     {
      "name": "\"PMD Project\" Məhdud Məsuliyyətli Cəmiyyət və \"İnşaatçı 3\" Məhdud Məsuliyyətli Cəmiyyət konsorsiumu",
@@ -2030,25 +2076,26 @@
      "share_pct": 17.1
     },
     {
-     "name": "\"İnşaatçı 3\" Məhdud Məsuliyyətli Cəmiyyət",
-     "contracts": 5,
-     "million_azn": 42.94,
-     "share_pct": 12.1
-    },
-    {
      "name": "Yevlax şəhərində Olimpiya İdman Kompleksinin tikintisi üzrə malların (işlərin və xidmətlərin) satın alınması",
-     "contracts": 1,
-     "million_azn": 18.2,
-     "share_pct": 5.1
+     "contracts": 9,
+     "million_azn": 34.67,
+     "share_pct": 9.8,
+     "company_id": "hovers-group"
     },
     {
      "name": "\"Planet Construction\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 4,
-     "million_azn": 17.75,
-     "share_pct": 5
+     "contracts": 9,
+     "million_azn": 26.51,
+     "share_pct": 7.5
+    },
+    {
+     "name": "\"Modern Construction\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 18.76,
+     "share_pct": 5.3
     }
    ],
-   "top5_share_pct": 64,
+   "top5_share_pct": 77.3,
    "natural_person_suppliers": {
     "contracts": 7,
     "million_azn": 0.15
@@ -2062,11 +2109,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-gencler-ve-idman-nazirli"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 24,
+   "id": "din-nin-maddi-texniki-teminat-bas-idaresi",
    "name": "DİN-nin Maddi -Texniki Təminat Baş İdarəsi",
    "contracts": 101,
    "million_azn": 334.4,
@@ -2109,13 +2156,14 @@
      "share_pct": 9.2
     }
    },
-   "distinct_legal_suppliers": 61,
+   "distinct_legal_suppliers": 50,
    "top_suppliers": [
     {
      "name": "\"ESEN TEKSTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 7,
-     "million_azn": 91.67,
-     "share_pct": 27.4
+     "contracts": 9,
+     "million_azn": 123.73,
+     "share_pct": 37,
+     "company_id": "esen-tekstil"
     },
     {
      "name": "\"CAPİTAL CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -2124,16 +2172,16 @@
      "share_pct": 11.8
     },
     {
-     "name": "Esen Tekstil MMC",
-     "contracts": 2,
-     "million_azn": 32.06,
-     "share_pct": 9.6
+     "name": "TÜRKƏR LTD ŞİRKƏTİ",
+     "contracts": 9,
+     "million_azn": 32.8,
+     "share_pct": 9.8
     },
     {
-     "name": "TÜRKƏR LTD ŞİRKƏTİ",
+     "name": "Elmanado MMC",
      "contracts": 5,
-     "million_azn": 22.23,
-     "share_pct": 6.6
+     "million_azn": 26.08,
+     "share_pct": 7.8
     },
     {
      "name": "\"EN GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -2142,7 +2190,7 @@
      "share_pct": 6.2
     }
    ],
-   "top5_share_pct": 61.7,
+   "top5_share_pct": 72.6,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 0.1
@@ -2156,11 +2204,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "din-nin-maddi-texniki-teminat-bas-idaresi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 25,
+   "id": "azerbaycan-yerustu-neqliyyat-agentliyi",
    "name": "\"AZƏRBAYCAN YERÜSTÜ NƏQLİYYAT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 221,
    "million_azn": 319.62,
@@ -2201,40 +2249,42 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 133,
+   "distinct_legal_suppliers": 97,
    "top_suppliers": [
     {
      "name": "\"STP-BTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 65.53,
-     "share_pct": 20.5
-    },
-    {
-     "name": "STP-BTECH MMC",
-     "contracts": 2,
-     "million_azn": 45.01,
-     "share_pct": 14.1
-    },
-    {
-     "name": "\"STP-BTECH\" MMC",
-     "contracts": 2,
-     "million_azn": 32.3,
-     "share_pct": 10.1
+     "contracts": 8,
+     "million_azn": 163.43,
+     "share_pct": 51.1,
+     "company_id": "stp-btech"
     },
     {
      "name": "\"Archico\" MMC",
-     "contracts": 2,
-     "million_azn": 20.56,
-     "share_pct": 6.4
+     "contracts": 4,
+     "million_azn": 46.42,
+     "share_pct": 14.5,
+     "company_id": "archico"
     },
     {
      "name": "\"AZ SOFTVARE SYSTEM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 17.97,
-     "share_pct": 5.6
+     "contracts": 11,
+     "million_azn": 40.49,
+     "share_pct": 12.7
+    },
+    {
+     "name": "Fövqəladə Hallar Nazirliyinin Tikintidə Təhlükəsizliyə Nəzarət Dövlət Agentliyinin \"Azərdövlətlayihə\" Dövlət Baş Layihə İnstitutu",
+     "contracts": 1,
+     "million_azn": 13.73,
+     "share_pct": 4.3
+    },
+    {
+     "name": "Yol Xətt Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 5.53,
+     "share_pct": 1.7
     }
    ],
-   "top5_share_pct": 56.7,
+   "top5_share_pct": 84.3,
    "natural_person_suppliers": {
     "contracts": 22,
     "million_azn": 0.38
@@ -2248,11 +2298,11 @@
     "million_azn_portal": 22.3,
     "million_azn_corrected": 0.22
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-yerustu-neqliyyat-agentliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 26,
+   "id": "bakubus",
    "name": "\"BAKUBUS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 58,
    "million_azn": 313.73,
@@ -2283,7 +2333,7 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 42,
+   "distinct_legal_suppliers": 39,
    "top_suppliers": [
     {
      "name": "\"Azerbaijan Energy Automotive Factory\" MMC",
@@ -2292,16 +2342,16 @@
      "share_pct": 37.8
     },
     {
+     "name": "Bakelektro ASC",
+     "contracts": 3,
+     "million_azn": 27.34,
+     "share_pct": 8.7
+    },
+    {
      "name": "\"İNTEGRAS\" MMC",
      "contracts": 1,
      "million_azn": 24.18,
      "share_pct": 7.7
-    },
-    {
-     "name": "Bakelektro ASC",
-     "contracts": 2,
-     "million_azn": 15.08,
-     "share_pct": 4.8
     },
     {
      "name": "\"UFC MÜHƏNDİSLİK\" MMC",
@@ -2316,25 +2366,25 @@
      "share_pct": 4.1
     }
    ],
-   "top5_share_pct": 59.1,
+   "top5_share_pct": 63,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
    },
    "unclassified_suppliers": {
-    "contracts": 3,
-    "million_azn": 90.37
+    "contracts": 2,
+    "million_azn": 90.35
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "bakubus"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 27,
+   "id": "senaye-techizat-servis",
    "name": "\"SƏNAYE TƏCHİZAT SERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 17,
    "million_azn": 307.02,
@@ -2404,11 +2454,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "senaye-techizat-servis"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 28,
+   "id": "azerbaycan-respublikasinin-minatemizleme-agentli",
    "name": "\"AZƏRBAYCAN RESPUBLİKASININ MİNATƏMİZLƏMƏ AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 477,
    "million_azn": 291.07,
@@ -2450,13 +2500,19 @@
      "share_pct": 12.8
     }
    },
-   "distinct_legal_suppliers": 265,
+   "distinct_legal_suppliers": 224,
    "top_suppliers": [
     {
      "name": "\"Azerbaijan Demining Company\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 28.14,
-     "share_pct": 9.7
+     "contracts": 4,
+     "million_azn": 43.54,
+     "share_pct": 15
+    },
+    {
+     "name": "\"İmprotex İndustries\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 31.9,
+     "share_pct": 11
     },
     {
      "name": "\"DELTA CLEARİNG SOLUTİONS\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -2465,25 +2521,19 @@
      "share_pct": 8.1
     },
     {
-     "name": "\"İmprotex İndustries\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 20.51,
-     "share_pct": 7
-    },
-    {
      "name": "\"SAFE POINT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 15.4,
-     "share_pct": 5.3
+     "contracts": 3,
+     "million_azn": 18.54,
+     "share_pct": 6.4
     },
     {
-     "name": "\"QAYA SAFETY SOLUTIONS\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 15.4,
-     "share_pct": 5.3
+     "name": "\"ALPHADEMINING\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 18.54,
+     "share_pct": 6.4
     }
    ],
-   "top5_share_pct": 35.4,
+   "top5_share_pct": 46.8,
    "natural_person_suppliers": {
     "contracts": 9,
     "million_azn": 0.5
@@ -2497,11 +2547,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-minatemizleme-agentli"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 29,
+   "id": "dovlet-sosial-mudafie-fondu",
    "name": "\"DÖVLƏT SOSİAL MÜDAFİƏ FONDU\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 262,
    "million_azn": 288.35,
@@ -2539,40 +2589,44 @@
      "share_pct": 2.9
     }
    },
-   "distinct_legal_suppliers": 153,
+   "distinct_legal_suppliers": 126,
    "top_suppliers": [
     {
      "name": "\"KAPİTAL BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 52.58,
-     "share_pct": 18.2
-    },
-    {
-     "name": "Kapital Bank ASC",
-     "contracts": 3,
-     "million_azn": 47.79,
-     "share_pct": 16.6
+     "contracts": 6,
+     "million_azn": 111.39,
+     "share_pct": 38.6,
+     "company_id": "azerisiq"
     },
     {
      "name": "\"AZƏRBAYCAN BEYNƏLXALQ BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 46.55,
-     "share_pct": 16.1
+     "contracts": 6,
+     "million_azn": 102.38,
+     "share_pct": 35.5,
+     "company_id": "abb-asc-merkezi-filiali"
     },
     {
-     "name": "Azərbaycan Beynəlxalq Bankı ASC",
-     "contracts": 2,
-     "million_azn": 36.54,
-     "share_pct": 12.7
+     "name": "CONCO QSC",
+     "contracts": 1,
+     "million_azn": 7.17,
+     "share_pct": 2.5,
+     "company_id": "conco"
     },
     {
-     "name": "\"Azərbaycan Beynəlxalq Bankı\" ASC",
-     "contracts": 2,
-     "million_azn": 19.29,
-     "share_pct": 6.7
+     "name": "\"BAKI AVRASİYA UNİVERSİTETİ\"",
+     "contracts": 6,
+     "million_azn": 4.31,
+     "share_pct": 1.5
+    },
+    {
+     "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 3.85,
+     "share_pct": 1.3,
+     "company_id": "b2b-group"
     }
    ],
-   "top5_share_pct": 70.3,
+   "top5_share_pct": 79.5,
    "natural_person_suppliers": {
     "contracts": 32,
     "million_azn": 23.79
@@ -2586,11 +2640,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "dovlet-sosial-mudafie-fondu"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 30,
+   "id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar",
    "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 49,
    "million_azn": 269.41,
@@ -2619,13 +2673,14 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 43,
+   "distinct_legal_suppliers": 41,
    "top_suppliers": [
     {
      "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 135.92,
-     "share_pct": 50.5
+     "share_pct": 50.5,
+     "company_id": "tvm-insaat"
     },
     {
      "name": "\"Şəms-95\" MMC",
@@ -2643,13 +2698,15 @@
      "name": "\"EL-SEYM İNŞAAT\" QSC",
      "contracts": 1,
      "million_azn": 16.56,
-     "share_pct": 6.1
+     "share_pct": 6.1,
+     "company_id": "el-seym-insaat"
     },
     {
      "name": "\"Körpü-Bina-Tikinti\" MMC",
      "contracts": 1,
      "million_azn": 8.56,
-     "share_pct": 3.2
+     "share_pct": 3.2,
+     "company_id": "korpu-bina-tikinti"
     }
    ],
    "top5_share_pct": 88.1,
@@ -2666,11 +2723,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 31,
+   "id": "azerbaycan-respublikasi-dovlet-serhed-xidmeti",
    "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT SƏRHƏD XİDMƏTİ",
    "contracts": 653,
    "million_azn": 265.98,
@@ -2708,19 +2765,25 @@
      "share_pct": 1.9
     }
    },
-   "distinct_legal_suppliers": 224,
+   "distinct_legal_suppliers": 199,
    "top_suppliers": [
     {
-     "name": "\"ME.GA.AN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 26,
-     "million_azn": 19.77,
-     "share_pct": 7.4
+     "name": "\"Babayev Group Company\" MMC",
+     "contracts": 20,
+     "million_azn": 25.51,
+     "share_pct": 9.6
     },
     {
-     "name": "\"Babayev Group Company\" MMC",
-     "contracts": 1,
-     "million_azn": 17.6,
-     "share_pct": 6.6
+     "name": "\"ME.GA.AN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 27,
+     "million_azn": 19.86,
+     "share_pct": 7.5
+    },
+    {
+     "name": "\"FORİELLA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 12,
+     "million_azn": 17.01,
+     "share_pct": 6.4
     },
     {
      "name": "\"MEGA TEXTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -2729,37 +2792,31 @@
      "share_pct": 6
     },
     {
-     "name": "\"FORİELLA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 10,
-     "million_azn": 15.62,
-     "share_pct": 5.9
-    },
-    {
      "name": "\"VİTTA ELMİ-TEXNİKİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 15,
-     "million_azn": 15.15,
-     "share_pct": 5.7
+     "contracts": 16,
+     "million_azn": 15.64,
+     "share_pct": 5.9
     }
    ],
-   "top5_share_pct": 31.6,
+   "top5_share_pct": 35.3,
    "natural_person_suppliers": {
     "contracts": 24,
     "million_azn": 3.38
    },
    "unclassified_suppliers": {
-    "contracts": 3,
-    "million_azn": 1.74
+    "contracts": 2,
+    "million_azn": 1.56
    },
    "corrected_scale_errors": {
     "contracts": 3,
     "million_azn_portal": 49.27,
     "million_azn_corrected": 0.49
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-dovlet-serhed-xidmeti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 32,
+   "id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda",
    "name": "\"XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 207,
    "million_azn": 253.32,
@@ -2793,40 +2850,40 @@
      "share_pct": 0.6
     }
    },
-   "distinct_legal_suppliers": 146,
+   "distinct_legal_suppliers": 95,
    "top_suppliers": [
     {
      "name": "\"ŞİNKAR HOLDİNG\" MMC",
-     "contracts": 1,
-     "million_azn": 23.53,
-     "share_pct": 9.3
+     "contracts": 6,
+     "million_azn": 35.32,
+     "share_pct": 13.9
     },
     {
      "name": "\"AZEKON CONSTRUCTİON\" MMC",
-     "contracts": 1,
-     "million_azn": 22.42,
-     "share_pct": 8.8
-    },
-    {
-     "name": "\"PLATİN - M\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 8.78,
-     "share_pct": 3.5
+     "contracts": 2,
+     "million_azn": 23.83,
+     "share_pct": 9.4
     },
     {
      "name": "\"MİNT SERVİCES\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 8.07,
-     "share_pct": 3.2
+     "contracts": 6,
+     "million_azn": 14.16,
+     "share_pct": 5.6
     },
     {
-     "name": "SALMANOĞLU-İNŞAAT MMC",
-     "contracts": 2,
-     "million_azn": 7.6,
-     "share_pct": 3
+     "name": "AEF GROUP MMC",
+     "contracts": 3,
+     "million_azn": 13.7,
+     "share_pct": 5.4
+    },
+    {
+     "name": "BƏRPA-AS MMC",
+     "contracts": 7,
+     "million_azn": 11.99,
+     "share_pct": 4.7
     }
    ],
-   "top5_share_pct": 27.8,
+   "top5_share_pct": 39.1,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.02
@@ -2840,11 +2897,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 33,
+   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy",
    "name": "AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİ",
    "contracts": 408,
    "million_azn": 252.64,
@@ -2887,58 +2944,60 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 212,
+   "distinct_legal_suppliers": 149,
    "top_suppliers": [
     {
      "name": "\"CYBERNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 16,
-     "million_azn": 67.17,
-     "share_pct": 26.6
+     "contracts": 25,
+     "million_azn": 94.23,
+     "share_pct": 37.3,
+     "company_id": "cybernet"
     },
     {
      "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 24,
-     "million_azn": 24.85,
-     "share_pct": 9.8
-    },
-    {
-     "name": "\"Caspel\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 15,
-     "million_azn": 22.25,
-     "share_pct": 8.8
-    },
-    {
-     "name": "\"Cybernet\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 7,
-     "million_azn": 20.59,
-     "share_pct": 8.2
+     "contracts": 53,
+     "million_azn": 55.64,
+     "share_pct": 22,
+     "company_id": "caspel"
     },
     {
      "name": "\"NOOGA DEVELOPMENT AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 11.23,
-     "share_pct": 4.4
+     "contracts": 6,
+     "million_azn": 13.8,
+     "share_pct": 5.5
+    },
+    {
+     "name": "\"MİNT SERVİCES\" MMC",
+     "contracts": 2,
+     "million_azn": 4.77,
+     "share_pct": 1.9
+    },
+    {
+     "name": "\"FAKTOR QRUP-S-1\" QSC",
+     "contracts": 2,
+     "million_azn": 2.99,
+     "share_pct": 1.2
     }
    ],
-   "top5_share_pct": 57.8,
+   "top5_share_pct": 67.9,
    "natural_person_suppliers": {
     "contracts": 16,
     "million_azn": 0.59
    },
    "unclassified_suppliers": {
-    "contracts": 26,
-    "million_azn": 33.43
+    "contracts": 24,
+    "million_azn": 33.08
    },
    "corrected_scale_errors": {
     "contracts": 3,
     "million_azn_portal": 972.91,
     "million_azn_corrected": 9.73
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 34,
+   "id": "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa",
    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 2 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 13,
    "million_azn": 252.01,
@@ -2971,7 +3030,7 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 13,
+   "distinct_legal_suppliers": 10,
    "top_suppliers": [
     {
      "name": "\"Bakı Abadlıq Xidməti\" MMC",
@@ -2993,14 +3052,14 @@
     },
     {
      "name": "\"PROJECTS UNITY\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 0.26,
+     "contracts": 2,
+     "million_azn": 0.32,
      "share_pct": 0.1
     },
     {
      "name": "\"Toyota Abşeron Center\" MMC",
-     "contracts": 1,
-     "million_azn": 0.24,
+     "contracts": 2,
+     "million_azn": 0.26,
      "share_pct": 0.1
     }
    ],
@@ -3018,11 +3077,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 35,
+   "id": "sehiyyenin-teminat-merkezi",
    "name": "\"SƏHİYYƏNİN TƏMİNAT MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 110,
    "million_azn": 246.68,
@@ -3057,40 +3116,45 @@
      "share_pct": 4.1
     }
    },
-   "distinct_legal_suppliers": 60,
+   "distinct_legal_suppliers": 47,
    "top_suppliers": [
     {
      "name": "\"EPİDBİOMED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 6,
      "million_azn": 57.9,
-     "share_pct": 23.5
-    },
-    {
-     "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 10,
-     "million_azn": 42.3,
-     "share_pct": 17.1
+     "share_pct": 23.5,
+     "company_id": "epidbiomed"
     },
     {
      "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 9,
-     "million_azn": 36.12,
-     "share_pct": 14.6
+     "contracts": 11,
+     "million_azn": 46.12,
+     "share_pct": 18.7,
+     "company_id": "zeytun-pharmaceuticals"
+    },
+    {
+     "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 42.71,
+     "share_pct": 17.3,
+     "company_id": "labservis-ltd"
+    },
+    {
+     "name": "\"ARASH MEDİCAL COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 14.14,
+     "share_pct": 5.7,
+     "company_id": "arash-medical-company"
     },
     {
      "name": "\"MEDSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 3,
      "million_azn": 13.18,
-     "share_pct": 5.3
-    },
-    {
-     "name": "\"DIALUR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 11.83,
-     "share_pct": 4.8
+     "share_pct": 5.3,
+     "company_id": "medsol"
     }
    ],
-   "top5_share_pct": 65.4,
+   "top5_share_pct": 70.6,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -3104,11 +3168,11 @@
     "million_azn_portal": 367.32,
     "million_azn_corrected": 3.67
    },
-   "unverified_large_contracts": 0,
-   "id": "sehiyyenin-teminat-merkezi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 36,
+   "id": "azerbaycan-respublikasi-sehiyye-nazirliyinin-tik",
    "name": "AZƏRBAYCAN RESPUBLİKASI SƏHİYYƏ NAZİRLİYİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏRİNİN MÜDİRİYYƏTİ",
    "contracts": 38,
    "million_azn": 243.25,
@@ -3139,40 +3203,42 @@
      "share_pct": 47.9
     }
    },
-   "distinct_legal_suppliers": 26,
+   "distinct_legal_suppliers": 19,
    "top_suppliers": [
     {
      "name": "UNİ KO QSC",
-     "contracts": 1,
-     "million_azn": 70,
-     "share_pct": 28.8
+     "contracts": 4,
+     "million_azn": 117.4,
+     "share_pct": 48.3,
+     "company_id": "uni-ko"
     },
     {
      "name": "EL-SEYM İNŞAAT QSC",
-     "contracts": 1,
-     "million_azn": 45.15,
-     "share_pct": 18.6
-    },
-    {
-     "name": "\"UNİ KO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 37.94,
-     "share_pct": 15.6
-    },
-    {
-     "name": "\"PRO CONSTRUCTİON COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 6,
-     "million_azn": 24.32,
-     "share_pct": 10
+     "contracts": 3,
+     "million_azn": 64.93,
+     "share_pct": 26.7,
+     "company_id": "el-seym-insaat"
     },
     {
      "name": "Fərid İnşaat Firması",
+     "contracts": 3,
+     "million_azn": 25.24,
+     "share_pct": 10.4
+    },
+    {
+     "name": "\"PRO CONSTRUCTİON COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 24.33,
+     "share_pct": 10
+    },
+    {
+     "name": "\"EUROGLASS ART\" MMC",
      "contracts": 1,
-     "million_azn": 21.42,
-     "share_pct": 8.8
+     "million_azn": 4.48,
+     "share_pct": 1.8
     }
    ],
-   "top5_share_pct": 81.7,
+   "top5_share_pct": 97.2,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -3186,11 +3252,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-sehiyye-nazirliyinin-tik"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 37,
+   "id": "baki-dovlet-universiteti",
    "name": "\"BAKI DÖVLƏT UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 176,
    "million_azn": 240.2,
@@ -3231,7 +3297,7 @@
      "share_pct": 0.5
     }
    },
-   "distinct_legal_suppliers": 105,
+   "distinct_legal_suppliers": 86,
    "top_suppliers": [
     {
      "name": "\"EVEREST-2022\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -3246,6 +3312,12 @@
      "share_pct": 10.2
     },
     {
+     "name": "\"LEADİNG CONSTRUCTİON COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 20.17,
+     "share_pct": 8.4
+    },
+    {
      "name": "\"UNIVERSAL PRO\" Qapalı Səhmdar Cəmiyyəti",
      "contracts": 1,
      "million_azn": 12.4,
@@ -3253,18 +3325,12 @@
     },
     {
      "name": "\"VEST-LTD\" Qapalı Səhmdar Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 10.96,
+     "contracts": 3,
+     "million_azn": 10.99,
      "share_pct": 4.6
-    },
-    {
-     "name": "\"LEADİNG CONSTRUCTİON COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 10.09,
-     "share_pct": 4.2
     }
    ],
-   "top5_share_pct": 84.9,
+   "top5_share_pct": 89.1,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.01
@@ -3278,11 +3344,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "baki-dovlet-universiteti"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 38,
+   "id": "susa-seheri-dovlet-qorugu-idaresi",
    "name": "\"ŞUŞA ŞƏHƏRİ DÖVLƏT QORUĞU İDARƏSİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 121,
    "million_azn": 229.03,
@@ -3324,58 +3390,63 @@
      "share_pct": 4.3
     }
    },
-   "distinct_legal_suppliers": 89,
+   "distinct_legal_suppliers": 83,
    "top_suppliers": [
     {
      "name": "\"DİLER İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 3,
      "million_azn": 66.43,
-     "share_pct": 29
+     "share_pct": 29,
+     "company_id": "diler-insaat"
     },
     {
      "name": "\"ARCHİCO\" MMC",
      "contracts": 2,
      "million_azn": 40.59,
-     "share_pct": 17.7
+     "share_pct": 17.7,
+     "company_id": "archico"
     },
     {
      "name": "\"GM CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 39.7,
-     "share_pct": 17.3
+     "share_pct": 17.3,
+     "company_id": "gm-construction"
     },
     {
      "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 30.85,
-     "share_pct": 13.5
+     "share_pct": 13.5,
+     "company_id": "crystal-insaat"
     },
     {
-     "name": "\"Conrad\" MMC və \"Kaizen\" MMC (Konsorsium)",
-     "contracts": 1,
-     "million_azn": 7.81,
-     "share_pct": 3.4
+     "name": "\"CONCO\" QSC",
+     "contracts": 2,
+     "million_azn": 14.69,
+     "share_pct": 6.4,
+     "company_id": "conco"
     }
    ],
-   "top5_share_pct": 80.9,
+   "top5_share_pct": 83.9,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.03
    },
    "unclassified_suppliers": {
-    "contracts": 3,
-    "million_azn": 7.63
+    "contracts": 0,
+    "million_azn": 0
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "susa-seheri-dovlet-qorugu-idaresi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 39,
+   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi",
    "name": "AZƏRBAYCAN RESPUBLİKASININ KƏND TƏSƏRRÜFATI NAZİRLİYİ YANINDA AQRAR XİDMƏTLƏR AGENTLİYİ",
    "contracts": 272,
    "million_azn": 207.67,
@@ -3418,19 +3489,20 @@
      "share_pct": 1.9
     }
    },
-   "distinct_legal_suppliers": 168,
+   "distinct_legal_suppliers": 136,
    "top_suppliers": [
     {
      "name": "\"EMA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 107.9,
-     "share_pct": 52
+     "contracts": 6,
+     "million_azn": 108.43,
+     "share_pct": 52.2
     },
     {
      "name": "\"EPİDBİOMED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 6,
      "million_azn": 9.55,
-     "share_pct": 4.6
+     "share_pct": 4.6,
+     "company_id": "epidbiomed"
     },
     {
      "name": "\"MAYBO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -3439,19 +3511,19 @@
      "share_pct": 2.6
     },
     {
+     "name": "\"Diamond Motors\" MMC",
+     "contracts": 3,
+     "million_azn": 4.58,
+     "share_pct": 2.2
+    },
+    {
      "name": "Türkiye Cumhuriyyeti ŞAP Enstitutu",
      "contracts": 1,
      "million_azn": 4.33,
      "share_pct": 2.1
-    },
-    {
-     "name": "\"Diamond Motors\" MMC",
-     "contracts": 2,
-     "million_azn": 2.42,
-     "share_pct": 1.2
     }
    ],
-   "top5_share_pct": 62.4,
+   "top5_share_pct": 63.7,
    "natural_person_suppliers": {
     "contracts": 13,
     "million_azn": 1.03
@@ -3465,11 +3537,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 40,
+   "id": "azerbaycan-respublikasi-sabran-rayon-icra-hakimi",
    "name": "AZƏRBAYCAN RESPUBLİKASI ŞABRAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ ŞABRAN ŞƏHƏRİ ÜZRƏ NÜMAYƏNDƏSİ",
    "contracts": 64,
    "million_azn": 202.19,
@@ -3506,13 +3578,14 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 41,
+   "distinct_legal_suppliers": 36,
    "top_suppliers": [
     {
      "name": "\"ŞABRAN-D\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 122.08,
-     "share_pct": 60.4
+     "share_pct": 60.4,
+     "company_id": "sabran-d"
     },
     {
      "name": "\"GÖYGÖL TƏMİR-TİKİNTİ TƏCHİZAT T.R.\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -3528,9 +3601,9 @@
     },
     {
      "name": "\"VEDİBASAR İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 1.24,
-     "share_pct": 0.6
+     "contracts": 3,
+     "million_azn": 1.33,
+     "share_pct": 0.7
     },
     {
      "name": "\"İS.M.M.\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -3553,11 +3626,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-sabran-rayon-icra-hakimi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 41,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyi-nezdind",
    "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ NƏZDİNDƏ TƏHSİL SİSTEMİNİN İNFORMASİYALAŞDIRILMASI İDARƏSİ",
    "contracts": 182,
    "million_azn": 191.55,
@@ -3595,58 +3668,58 @@
      "share_pct": 25.5
     }
    },
-   "distinct_legal_suppliers": 86,
+   "distinct_legal_suppliers": 54,
    "top_suppliers": [
     {
      "name": "\"TEXNO LYUKS M\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 8,
-     "million_azn": 35.58,
-     "share_pct": 18.6
+     "contracts": 13,
+     "million_azn": 69.43,
+     "share_pct": 36.2
     },
     {
      "name": "Azedunet MMC",
-     "contracts": 3,
-     "million_azn": 23.09,
-     "share_pct": 12.1
+     "contracts": 18,
+     "million_azn": 54.08,
+     "share_pct": 28.2
     },
     {
      "name": "\"EDUMEDİA-AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 11,
-     "million_azn": 17.51,
-     "share_pct": 9.1
+     "contracts": 19,
+     "million_azn": 25.23,
+     "share_pct": 13.2
     },
     {
-     "name": "\"TEXNO LYUKS M\" MMC",
-     "contracts": 3,
-     "million_azn": 17.07,
-     "share_pct": 8.9
-    },
-    {
-     "name": "\"Texno Lyuks M\" MMC",
+     "name": "\"BTH\" MMC",
      "contracts": 2,
-     "million_azn": 16.78,
-     "share_pct": 8.8
+     "million_azn": 6.99,
+     "share_pct": 3.6
+    },
+    {
+     "name": "\"PROFESSİONAL İT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 5.65,
+     "share_pct": 2.9
     }
    ],
-   "top5_share_pct": 57.4,
+   "top5_share_pct": 84.3,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.11
    },
    "unclassified_suppliers": {
-    "contracts": 4,
-    "million_azn": 2
+    "contracts": 3,
+    "million_azn": 1.6
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-tehsil-nazirliyi-nezdind"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 42,
+   "id": "regional-su-meliorasiya-xidmeti",
    "name": "\"REGİONAL SU MELİORASİYA XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 362,
    "million_azn": 188.77,
@@ -3680,7 +3753,7 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 177,
+   "distinct_legal_suppliers": 152,
    "top_suppliers": [
     {
      "name": "\"RAMMA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
@@ -3692,7 +3765,8 @@
      "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 3,
      "million_azn": 21.02,
-     "share_pct": 11.1
+     "share_pct": 11.1,
+     "company_id": "az-tex-import"
     },
     {
      "name": "\"KASKAD - HİDRO M\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -3701,19 +3775,19 @@
      "share_pct": 7.4
     },
     {
+     "name": "Gəncə Cihazqayırma Zavodu\" Açıq Səhmdar Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 6.39,
+     "share_pct": 3.4
+    },
+    {
      "name": "\"AZSUR GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 36,
      "million_azn": 6.27,
      "share_pct": 3.3
-    },
-    {
-     "name": "\"AQUALİNK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 5.63,
-     "share_pct": 3
     }
    ],
-   "top5_share_pct": 40.3,
+   "top5_share_pct": 40.7,
    "natural_person_suppliers": {
     "contracts": 6,
     "million_azn": 0.08
@@ -3727,11 +3801,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "regional-su-meliorasiya-xidmeti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 43,
+   "id": "azerbaycan-respublikasi-mudafie-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLİKASI MÜDAFİƏ NAZİRLİYİ",
    "contracts": 259,
    "million_azn": 182.65,
@@ -3756,8 +3830,20 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 132,
+   "distinct_legal_suppliers": 113,
    "top_suppliers": [
+    {
+     "name": "\"TEXNOLOG\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 9,
+     "million_azn": 11.11,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"İNPORT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 10.37,
+     "share_pct": 5.7
+    },
     {
      "name": "\"ME.GA.AN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 4,
@@ -3765,31 +3851,20 @@
      "share_pct": 5.1
     },
     {
-     "name": "\"İNPORT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 7.4,
-     "share_pct": 4.1
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 8.33,
+     "share_pct": 4.6,
+     "company_id": "azeri-med"
     },
     {
      "name": "\"EPTAL GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 7,
      "million_azn": 7.37,
      "share_pct": 4
-    },
-    {
-     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 7.29,
-     "share_pct": 4
-    },
-    {
-     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 6.99,
-     "share_pct": 3.8
     }
    ],
-   "top5_share_pct": 21,
+   "top5_share_pct": 25.5,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.31
@@ -3803,11 +3878,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-mudafie-nazirliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 44,
+   "id": "daskesen-demir-filiz",
    "name": "\" DAŞKƏSƏN DƏMİR FİLİZ \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 249,
    "million_azn": 176.5,
@@ -3849,40 +3924,41 @@
      "share_pct": 5.8
     }
    },
-   "distinct_legal_suppliers": 179,
+   "distinct_legal_suppliers": 152,
    "top_suppliers": [
     {
      "name": "\"AZERİ MİNİNG GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 118.95,
-     "share_pct": 67.4
+     "contracts": 2,
+     "million_azn": 118.97,
+     "share_pct": 67.4,
+     "company_id": "azeri-mining-group"
     },
     {
      "name": "\"AZDAĞMƏDƏNİSTİSMAR\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 12.39,
-     "share_pct": 7
+     "contracts": 2,
+     "million_azn": 19.81,
+     "share_pct": 11.2
     },
     {
      "name": "\"Encotec\" MMC",
-     "contracts": 1,
-     "million_azn": 8.12,
-     "share_pct": 4.6
-    },
-    {
-     "name": "\"AZDAĞMƏDƏNİSTİSMAR\" MMC",
-     "contracts": 1,
-     "million_azn": 7.42,
-     "share_pct": 4.2
+     "contracts": 2,
+     "million_azn": 9.81,
+     "share_pct": 5.6
     },
     {
      "name": "\"BÜRO VERİTAS AZERİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 2.45,
-     "share_pct": 1.4
+     "contracts": 3,
+     "million_azn": 3.42,
+     "share_pct": 1.9
+    },
+    {
+     "name": "\"PREMİUM TRANSPORT AGENCY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 1.64,
+     "share_pct": 0.9
     }
    ],
-   "top5_share_pct": 84.6,
+   "top5_share_pct": 87.1,
    "natural_person_suppliers": {
     "contracts": 11,
     "million_azn": 0.83
@@ -3896,11 +3972,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "daskesen-demir-filiz"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 45,
+   "id": "dayaniqli-ve-operativ-sosial-teminat-agentliyi",
    "name": "\"DAYANIQLI VƏ OPERATİV SOSİAL TƏMİNAT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 320,
    "million_azn": 175.33,
@@ -3943,19 +4019,21 @@
      "share_pct": 22.4
     }
    },
-   "distinct_legal_suppliers": 154,
+   "distinct_legal_suppliers": 133,
    "top_suppliers": [
     {
      "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 33,
-     "million_azn": 42.06,
-     "share_pct": 24
+     "contracts": 35,
+     "million_azn": 45.57,
+     "share_pct": 26,
+     "company_id": "b2b-group"
     },
     {
      "name": "\"CONCO\" QSC",
      "contracts": 1,
      "million_azn": 11.97,
-     "share_pct": 6.8
+     "share_pct": 6.8,
+     "company_id": "conco"
     },
     {
      "name": "\"İNNOVA İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -3970,13 +4048,13 @@
      "share_pct": 4.8
     },
     {
-     "name": "″B2B GROUP″ MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 3.48,
-     "share_pct": 2
+     "name": "\"MAC CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 3.06,
+     "share_pct": 1.7
     }
    ],
-   "top5_share_pct": 43.5,
+   "top5_share_pct": 45.3,
    "natural_person_suppliers": {
     "contracts": 12,
     "million_azn": 12.23
@@ -3990,11 +4068,11 @@
     "million_azn_portal": 51.27,
     "million_azn_corrected": 0.51
    },
-   "unverified_large_contracts": 0,
-   "id": "dayaniqli-ve-operativ-sosial-teminat-agentliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 46,
+   "id": "erazi-tikinti-planlasdirma-merkezi",
    "name": "ƏRAZİ TİKİNTİ-PLANLAŞDIRMA MƏRKƏZİ",
    "contracts": 279,
    "million_azn": 172.72,
@@ -4037,58 +4115,58 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 126,
+   "distinct_legal_suppliers": 83,
    "top_suppliers": [
     {
+     "name": "\"AZ GRAFT CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 18.47,
+     "share_pct": 10.7
+    },
+    {
+     "name": "\"İNŞAAT SERVİS-2\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 10,
+     "million_azn": 15,
+     "share_pct": 8.7
+    },
+    {
      "name": "Parlaq-N MMC",
-     "contracts": 3,
+     "contracts": 5,
+     "million_azn": 13.78,
+     "share_pct": 8
+    },
+    {
+     "name": "Real-İnşaat MMC",
+     "contracts": 5,
      "million_azn": 10.8,
      "share_pct": 6.3
     },
     {
-     "name": "\"AZ GRAFT CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 4,
-     "million_azn": 9.83,
-     "share_pct": 5.7
-    },
-    {
-     "name": "AZ GRAFT CONSTRUCTION MMC",
-     "contracts": 3,
-     "million_azn": 8.19,
-     "share_pct": 4.7
-    },
-    {
-     "name": "\"İNŞAAT SERVİS-2\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 7,
-     "million_azn": 7.82,
-     "share_pct": 4.5
-    },
-    {
      "name": "\"AZ-CASPİAN CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 7.45,
-     "share_pct": 4.3
+     "contracts": 3,
+     "million_azn": 8.51,
+     "share_pct": 4.9
     }
    ],
-   "top5_share_pct": 25.5,
+   "top5_share_pct": 38.5,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.4
    },
    "unclassified_suppliers": {
-    "contracts": 22,
-    "million_azn": 47.78
+    "contracts": 21,
+    "million_azn": 46.49
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "erazi-tikinti-planlasdirma-merkezi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 47,
+   "id": "esasli-tikinti-ve-techizat",
    "name": "\"ƏSASLI TİKİNTİ VƏ TƏCHİZAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 554,
    "million_azn": 164.98,
@@ -4128,31 +4206,32 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 274,
+   "distinct_legal_suppliers": 223,
    "top_suppliers": [
     {
      "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 42.98,
-     "share_pct": 26.1
+     "contracts": 2,
+     "million_azn": 50.88,
+     "share_pct": 30.8,
+     "company_id": "crystal-insaat"
     },
     {
      "name": "Cronos Construction MMC",
-     "contracts": 1,
-     "million_azn": 17.65,
-     "share_pct": 10.7
+     "contracts": 2,
+     "million_azn": 17.81,
+     "share_pct": 10.8
     },
     {
-     "name": "\"CRYSTAL İNŞAAT\" Açıq Səhmdar Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 7.9,
-     "share_pct": 4.8
+     "name": "\"PAŞA TRAVEL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 14,
+     "million_azn": 6.33,
+     "share_pct": 3.8
     },
     {
      "name": "\"ADMEDİA.AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 7,
-     "million_azn": 6.14,
-     "share_pct": 3.7
+     "contracts": 8,
+     "million_azn": 6.32,
+     "share_pct": 3.8
     },
     {
      "name": "CYBER POİNT\" Məhdud Məsuliyyətli Cəmiyyəti və \"MAS\" Məhdud Məsuliyyətli Cəmiyyəti konsorsiumu",
@@ -4161,25 +4240,25 @@
      "share_pct": 2.8
     }
    ],
-   "top5_share_pct": 48,
+   "top5_share_pct": 52.1,
    "natural_person_suppliers": {
     "contracts": 62,
     "million_azn": 3.17
    },
    "unclassified_suppliers": {
-    "contracts": 52,
-    "million_azn": 9.79
+    "contracts": 37,
+    "million_azn": 6.91
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "esasli-tikinti-ve-techizat"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 48,
+   "id": "azerbaycan-respublikasi-emek-ve-ehalinin-sosial",
    "name": "AZƏRBAYCAN RESPUBLİKASI ƏMƏK VƏ ƏHALİNİN SOSİAL MÜDAFİƏSİ NAZİRLİYİ",
    "contracts": 299,
    "million_azn": 164.92,
@@ -4222,24 +4301,24 @@
      "share_pct": 11.9
     }
    },
-   "distinct_legal_suppliers": 181,
+   "distinct_legal_suppliers": 131,
    "top_suppliers": [
     {
      "name": "\"Avalon-12\" QSC",
-     "contracts": 1,
-     "million_azn": 34.54,
-     "share_pct": 20.9
+     "contracts": 4,
+     "million_azn": 40.94,
+     "share_pct": 24.8
     },
     {
      "name": "\"MAC Construction\" QSC",
-     "contracts": 1,
-     "million_azn": 29.32,
-     "share_pct": 17.8
+     "contracts": 9,
+     "million_azn": 30.68,
+     "share_pct": 18.6
     },
     {
      "name": "\"Az AVS\" QSC",
-     "contracts": 1,
-     "million_azn": 19.88,
+     "contracts": 2,
+     "million_azn": 19.9,
      "share_pct": 12.1
     },
     {
@@ -4255,13 +4334,13 @@
      "share_pct": 4.9
     }
    ],
-   "top5_share_pct": 60.8,
+   "top5_share_pct": 65.5,
    "natural_person_suppliers": {
     "contracts": 19,
     "million_azn": 25.04
    },
    "unclassified_suppliers": {
-    "contracts": 5,
+    "contracts": 4,
     "million_azn": 0.01
    },
    "corrected_scale_errors": {
@@ -4269,11 +4348,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-emek-ve-ehalinin-sosial"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 49,
+   "id": "milli-hematologiya-ve-transfuziologiya-merkezi",
    "name": "\"MİLLİ HEMATOLOGİYA VƏ TRANSFUZİOLOGİYA MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 135,
    "million_azn": 163.16,
@@ -4316,40 +4395,43 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 93,
+   "distinct_legal_suppliers": 70,
    "top_suppliers": [
     {
      "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 61.54,
-     "share_pct": 37.7
-    },
-    {
-     "name": "\"AVROMED COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 38.59,
-     "share_pct": 23.6
-    },
-    {
-     "name": "Avromed Company QSC",
-     "contracts": 1,
-     "million_azn": 36.6,
-     "share_pct": 22.4
-    },
-    {
-     "name": "Avromed Company MMC",
-     "contracts": 1,
-     "million_azn": 10.54,
-     "share_pct": 6.5
+     "contracts": 8,
+     "million_azn": 149,
+     "share_pct": 91.3,
+     "company_id": "avromed-company"
     },
     {
      "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 5.97,
-     "share_pct": 3.7
+     "contracts": 5,
+     "million_azn": 5.99,
+     "share_pct": 3.7,
+     "company_id": "labservis-ltd"
+    },
+    {
+     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 3.03,
+     "share_pct": 1.9,
+     "company_id": "solamedical"
+    },
+    {
+     "name": "AzlnTelecom MMC",
+     "contracts": 5,
+     "million_azn": 0.92,
+     "share_pct": 0.6
+    },
+    {
+     "name": "\"SPEKTR MED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 0.68,
+     "share_pct": 0.4
     }
    ],
-   "top5_share_pct": 93.9,
+   "top5_share_pct": 97.8,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 0.48
@@ -4363,11 +4445,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "milli-hematologiya-ve-transfuziologiya-merkezi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 50,
+   "id": "azerbaycan-meliorasiya-ve-su-teserrufati-aciq-se",
    "name": "Azərbaycan Meliorasiya və Su Təsərrüfatı Açıq Səhmdar Cəmiyyətinin Tikilməkdə olan meliorasiya və irriqasiya obyektlərinin birləşmiş müdiriyyəti",
    "contracts": 31,
    "million_azn": 162.97,
@@ -4384,13 +4466,14 @@
      "share_pct": 100
     }
    },
-   "distinct_legal_suppliers": 26,
+   "distinct_legal_suppliers": 24,
    "top_suppliers": [
     {
      "name": "\" Körpü-BinaTikinti \" MMC",
-     "contracts": 1,
-     "million_azn": 45.14,
-     "share_pct": 27.7
+     "contracts": 2,
+     "million_azn": 59.55,
+     "share_pct": 36.5,
+     "company_id": "korpu-bina-tikinti"
     },
     {
      "name": "\" Akkord STİK \" ASC",
@@ -4399,25 +4482,26 @@
      "share_pct": 17.1
     },
     {
-     "name": "\"Körpü-Bina-Tikinti\" MMC",
-     "contracts": 1,
-     "million_azn": 14.41,
-     "share_pct": 8.8
-    },
-    {
      "name": "\"Euroline\" QSC",
      "contracts": 1,
      "million_azn": 13.99,
-     "share_pct": 8.6
+     "share_pct": 8.6,
+     "company_id": "euroline"
     },
     {
      "name": "\"MUĞANSUTİKİNTİ\" MMC-NİN QARAGÜNEY TİKİNTİ FİLİALI",
      "contracts": 2,
      "million_azn": 9.71,
      "share_pct": 6
+    },
+    {
+     "name": "\"Bakelektro\" ASC",
+     "contracts": 1,
+     "million_azn": 8.89,
+     "share_pct": 5.5
     }
    ],
-   "top5_share_pct": 68.2,
+   "top5_share_pct": 73.7,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -4431,11 +4515,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-meliorasiya-ve-su-teserrufati-aciq-se"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 51,
+   "id": "sosial-xidmetler-agentliyi",
    "name": "\"SOSİAL XİDMƏTLƏR AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 278,
    "million_azn": 158.45,
@@ -4478,19 +4562,13 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 149,
+   "distinct_legal_suppliers": 123,
    "top_suppliers": [
     {
      "name": "\"MİDA\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 30.22,
-     "share_pct": 19.1
-    },
-    {
-     "name": "Azərbaycan Respublikasının Mənzil İnşaatı Dövlət Agentliyinin tabeliyində \"MİDA\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 13.82,
-     "share_pct": 8.7
+     "contracts": 6,
+     "million_azn": 54.9,
+     "share_pct": 34.6
     },
     {
      "name": "\"GULAY-FOOD\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -4499,37 +4577,44 @@
      "share_pct": 3.9
     },
     {
-     "name": "\"MİDA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 5.49,
-     "share_pct": 3.5
+     "name": "Protez-Ortopedik İstehsalat və Reabilitasiya Mərkəzi",
+     "contracts": 2,
+     "million_azn": 5.94,
+     "share_pct": 3.7
     },
     {
-     "name": "\"MİDA\" MMC",
-     "contracts": 1,
-     "million_azn": 5.37,
-     "share_pct": 3.4
+     "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 9,
+     "million_azn": 4.23,
+     "share_pct": 2.7,
+     "company_id": "b2b-group"
+    },
+    {
+     "name": "\"AZƏRMAŞ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 4.02,
+     "share_pct": 2.5
     }
    ],
-   "top5_share_pct": 38.5,
+   "top5_share_pct": 47.5,
    "natural_person_suppliers": {
     "contracts": 25,
     "million_azn": 44.76
    },
    "unclassified_suppliers": {
-    "contracts": 4,
-    "million_azn": 0.73
+    "contracts": 1,
+    "million_azn": 0.03
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "sosial-xidmetler-agentliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 52,
+   "id": "azerbaycan-respublikasinin-dovlet-turizm-agentli",
    "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT TURİZM AGENTLİYİ",
    "contracts": 618,
    "million_azn": 156.83,
@@ -4572,31 +4657,32 @@
      "share_pct": 12.2
     }
    },
-   "distinct_legal_suppliers": 243,
+   "distinct_legal_suppliers": 196,
    "top_suppliers": [
+    {
+     "name": "\"MAX PRİNT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 10,
+     "million_azn": 13.03,
+     "share_pct": 8.3
+    },
+    {
+     "name": "\"MAX GROUP MS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 7.66,
+     "share_pct": 4.9
+    },
+    {
+     "name": "\"MAQRO CONSTRUCTION\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+     "contracts": 2,
+     "million_azn": 6.63,
+     "share_pct": 4.2,
+     "company_id": "maqro-construction-mmc-nin-azerbaycan-re"
+    },
     {
      "name": "Bakı Abadlıq Xidməti MMC",
      "contracts": 1,
      "million_azn": 6.63,
      "share_pct": 4.2
-    },
-    {
-     "name": "\"MAX PRİNT\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 6.58,
-     "share_pct": 4.2
-    },
-    {
-     "name": "\"MAX GROUP MS\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 6.47,
-     "share_pct": 4.1
-    },
-    {
-     "name": "\"MAX PRİNT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 7,
-     "million_azn": 6.45,
-     "share_pct": 4.1
     },
     {
      "name": "Bakı Media Mərkəzi Məhdud Məsuliyyətli Cəmiyyəti",
@@ -4605,7 +4691,7 @@
      "share_pct": 3.8
     }
    ],
-   "top5_share_pct": 20.5,
+   "top5_share_pct": 25.5,
    "natural_person_suppliers": {
     "contracts": 12,
     "million_azn": 0.36
@@ -4619,11 +4705,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-dovlet-turizm-agentli"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 53,
+   "id": "azerbaycan-respublikasi-sehiyye-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLIKASI SƏHİYYƏ NAZİRLİYİ",
    "contracts": 194,
    "million_azn": 150.73,
@@ -4666,7 +4752,7 @@
      "share_pct": 1.1
     }
    },
-   "distinct_legal_suppliers": 130,
+   "distinct_legal_suppliers": 100,
    "top_suppliers": [
     {
      "name": "Fərid-İnşaat firması",
@@ -4676,21 +4762,24 @@
     },
     {
      "name": "Arash Medical Company Qapalı Səhmdar Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 19.43,
-     "share_pct": 12.9
+     "contracts": 8,
+     "million_azn": 29.55,
+     "share_pct": 19.6,
+     "company_id": "arash-medical-company"
     },
     {
      "name": "\"EL-SEYM İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 17.33,
-     "share_pct": 11.5
+     "share_pct": 11.5,
+     "company_id": "el-seym-insaat"
     },
     {
      "name": "\"UNİ KO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 12.3,
-     "share_pct": 8.2
+     "share_pct": 8.2,
+     "company_id": "uni-ko"
     },
     {
      "name": "\"AZMEDTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -4699,25 +4788,25 @@
      "share_pct": 6.2
     }
    ],
-   "top5_share_pct": 65.8,
+   "top5_share_pct": 72.5,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.07
    },
    "unclassified_suppliers": {
-    "contracts": 12,
-    "million_azn": 18.91
+    "contracts": 11,
+    "million_azn": 18.89
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-sehiyye-nazirliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 54,
+   "id": "azerbaycan-respublikasi-fovqelade-hallar-nazirli",
    "name": "AZƏRBAYCAN RESPUBLİKASI FÖVQƏLADƏ HALLAR NAZİRLİYİNİN MADDİ TEXNİKİ-TƏCHİZAT İDARƏSİ",
    "contracts": 193,
    "million_azn": 150.72,
@@ -4757,25 +4846,27 @@
      "share_pct": 6.7
     }
    },
-   "distinct_legal_suppliers": 115,
+   "distinct_legal_suppliers": 88,
    "top_suppliers": [
     {
      "name": "Bakı Gəmiqayırma Zavodu\" MMC",
      "contracts": 1,
      "million_azn": 63.91,
-     "share_pct": 42.4
-    },
-    {
-     "name": "\"QAFQAZNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 11,
-     "million_azn": 10.75,
-     "share_pct": 7.1
+     "share_pct": 42.4,
+     "company_id": "baki-gemiqayirma-zavodu"
     },
     {
      "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
-     "contracts": 3,
-     "million_azn": 10.42,
-     "share_pct": 6.9
+     "contracts": 5,
+     "million_azn": 18.26,
+     "share_pct": 12.1,
+     "company_id": "gence-avtomobil-zavodu-istehsalat-birliy"
+    },
+    {
+     "name": "\"QAFQAZNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 12,
+     "million_azn": 10.91,
+     "share_pct": 7.2
     },
     {
      "name": "\"MYSUPPLİER İTHALAT İHRACAT TİCARET ANONİM\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
@@ -4784,19 +4875,19 @@
      "share_pct": 6.1
     },
     {
-     "name": "\"GƏNCƏ AVTOMOBİL ZAVODU\" İSTEHSALAT BİRLİYİ",
-     "contracts": 1,
-     "million_azn": 7.18,
-     "share_pct": 4.8
+     "name": "\"SK SERVİS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 4.87,
+     "share_pct": 3.2
     }
    ],
-   "top5_share_pct": 67.3,
+   "top5_share_pct": 71.1,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.22
    },
    "unclassified_suppliers": {
-    "contracts": 6,
+    "contracts": 5,
     "million_azn": 6.18
    },
    "corrected_scale_errors": {
@@ -4804,11 +4895,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-fovqelade-hallar-nazirli"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 55,
+   "id": "azerbaycan-respublikasinin-dovlet-gomruk-komites",
    "name": "Azərbaycan Respublikasının Dövlət Gömrük Komitəsi",
    "contracts": 94,
    "million_azn": 143.12,
@@ -4844,13 +4935,26 @@
      "share_pct": 8.4
     }
    },
-   "distinct_legal_suppliers": 56,
+   "distinct_legal_suppliers": 42,
    "top_suppliers": [
     {
+     "name": "\"FF Construction\" MMC",
+     "contracts": 2,
+     "million_azn": 18.68,
+     "share_pct": 13.1
+    },
+    {
+     "name": "As İnşaat MMC",
+     "contracts": 2,
+     "million_azn": 17.2,
+     "share_pct": 12
+    },
+    {
      "name": "\"B2B GROUP\" MMC",
-     "contracts": 1,
-     "million_azn": 12.04,
-     "share_pct": 8.4
+     "contracts": 2,
+     "million_azn": 12.26,
+     "share_pct": 8.6,
+     "company_id": "b2b-group"
     },
     {
      "name": "ALFA-R ENGİNEERİNG MMC",
@@ -4859,43 +4963,31 @@
      "share_pct": 6.6
     },
     {
-     "name": "As İnşaat MMC",
-     "contracts": 1,
-     "million_azn": 9.2,
-     "share_pct": 6.4
-    },
-    {
-     "name": "\"As İnşaat\" MMC",
-     "contracts": 1,
-     "million_azn": 8,
-     "share_pct": 5.6
-    },
-    {
-     "name": "\"FF Construction\" MMC",
-     "contracts": 1,
-     "million_azn": 4.59,
-     "share_pct": 3.2
+     "name": "\"TEYMUR COLLECTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 1.5,
+     "share_pct": 1
     }
    ],
-   "top5_share_pct": 30.2,
+   "top5_share_pct": 41.3,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.02
    },
    "unclassified_suppliers": {
-    "contracts": 15,
-    "million_azn": 90.74
+    "contracts": 14,
+    "million_azn": 76.64
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-dovlet-gomruk-komites"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 56,
+   "id": "fovqelade-hallar-nazirliyi-tikintide-tehlukesizl",
    "name": "FÖVQƏLADƏ HALLAR NAZİRLİYİ TİKİNTİDƏ TƏHLÜKƏSİZLİYƏ NƏZARƏT DÖVLƏT AGENTLİYİNİN TİKİLMƏKDƏ OLAN OBYEKTLƏRİN BİRLƏŞMİŞ MÜDRİYYƏTİ",
    "contracts": 208,
    "million_azn": 140.77,
@@ -4937,40 +5029,40 @@
      "share_pct": 5.7
     }
    },
-   "distinct_legal_suppliers": 111,
+   "distinct_legal_suppliers": 59,
    "top_suppliers": [
     {
      "name": "\"Azəri Biznes\" MMC",
-     "contracts": 5,
-     "million_azn": 24.9,
-     "share_pct": 17.7
+     "contracts": 9,
+     "million_azn": 33.7,
+     "share_pct": 23.9
     },
     {
      "name": "\"Agrega\" MMC",
-     "contracts": 2,
-     "million_azn": 18.83,
-     "share_pct": 13.4
+     "contracts": 3,
+     "million_azn": 19.01,
+     "share_pct": 13.5
+    },
+    {
+     "name": "\"FİM GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 10.26,
+     "share_pct": 7.3
     },
     {
      "name": "\"TƏMƏL TİKİNTİ\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 17,
-     "million_azn": 6.78,
-     "share_pct": 4.8
+     "contracts": 27,
+     "million_azn": 8.52,
+     "share_pct": 6
     },
     {
-     "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 5.9,
-     "share_pct": 4.2
-    },
-    {
-     "name": "\"AZƏRİ BİZNES\"MMC",
-     "contracts": 1,
-     "million_azn": 5.24,
-     "share_pct": 3.7
+     "name": "\"HİDROQAZMA\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 6.56,
+     "share_pct": 4.7
     }
    ],
-   "top5_share_pct": 43.8,
+   "top5_share_pct": 55.4,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -4984,11 +5076,11 @@
     "million_azn_portal": 435,
     "million_azn_corrected": 4.35
    },
-   "unverified_large_contracts": 0,
-   "id": "fovqelade-hallar-nazirliyi-tikintide-tehlukesizl"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 57,
+   "id": "gence-seheri-icra-hakimiyyeti",
    "name": "GƏNCƏ ŞƏHƏRİ İCRA HAKİMİYYƏTİ",
    "contracts": 65,
    "million_azn": 140.37,
@@ -5026,40 +5118,42 @@
      "share_pct": 19.1
     }
    },
-   "distinct_legal_suppliers": 46,
+   "distinct_legal_suppliers": 36,
    "top_suppliers": [
     {
      "name": "\"Rövşən Oğuz Qrup\"MMC",
-     "contracts": 5,
-     "million_azn": 48.75,
-     "share_pct": 34.7
-    },
-    {
-     "name": "\"Rövşən Oğuz Qrup\" MMC",
-     "contracts": 4,
-     "million_azn": 34.72,
-     "share_pct": 24.7
-    },
-    {
-     "name": "\"RÖVŞƏN OĞUZ QRUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
-     "contracts": 1,
-     "million_azn": 16.3,
-     "share_pct": 11.6
-    },
-    {
-     "name": "\"RÖVŞƏN OĞUZ QRUP\" MMC",
-     "contracts": 2,
-     "million_azn": 12.38,
-     "share_pct": 8.8
+     "contracts": 13,
+     "million_azn": 112.33,
+     "share_pct": 80,
+     "company_id": "rovsen-oguz-qrup"
     },
     {
      "name": "\"GƏNCƏ KÖRPÜ TİKİNTİ-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 9.49,
-     "share_pct": 6.8
+     "share_pct": 6.8,
+     "company_id": "gence-korpu-tikinti-2"
+    },
+    {
+     "name": "\"ALİANS\"MMC",
+     "contracts": 1,
+     "million_azn": 8.51,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"ƏRDAGI\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
+     "contracts": 3,
+     "million_azn": 5.07,
+     "share_pct": 3.6
+    },
+    {
+     "name": "\"GÖYGÖL TİKİNTİ\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0.97,
+     "share_pct": 0.7
     }
    ],
-   "top5_share_pct": 86.7,
+   "top5_share_pct": 97.1,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.26
@@ -5073,11 +5167,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "gence-seheri-icra-hakimiyyeti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 58,
+   "id": "ordubad-rayon-icra-hakimiyyeti",
    "name": "ORDUBAD RAYON İCRA HAKİMİYYƏTİ",
    "contracts": 33,
    "million_azn": 136.69,
@@ -5107,40 +5201,40 @@
      "share_pct": 0.7
     }
    },
-   "distinct_legal_suppliers": 26,
+   "distinct_legal_suppliers": 20,
    "top_suppliers": [
     {
      "name": "Naxçıvan Yol Təmir Tikinti İstismar MMC",
-     "contracts": 5,
-     "million_azn": 131.07,
-     "share_pct": 95.9
-    },
-    {
-     "name": "Naxçıvan Yol Təmir Tikinti İstismar",
-     "contracts": 1,
-     "million_azn": 2.77,
-     "share_pct": 2
-    },
-    {
-     "name": "\"Naxçıvan Yol Təmir Tikinti İstismar\" MMC",
-     "contracts": 1,
-     "million_azn": 1.25,
-     "share_pct": 0.9
+     "contracts": 7,
+     "million_azn": 135.08,
+     "share_pct": 98.8
     },
     {
      "name": "\"VNM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 0.27,
-     "share_pct": 0.2
+     "contracts": 2,
+     "million_azn": 0.55,
+     "share_pct": 0.4
     },
     {
-     "name": "″VNM İNŞAAT″ MƏHDUD MƏSULİYYƏTLİ",
+     "name": "\"ALFA MOTORS COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 0.35,
+     "share_pct": 0.3
+    },
+    {
+     "name": "\"Cahan-İnşaat\" MMC",
      "contracts": 1,
-     "million_azn": 0.27,
-     "share_pct": 0.2
+     "million_azn": 0.14,
+     "share_pct": 0.1
+    },
+    {
+     "name": "Kon-lay Project MMC",
+     "contracts": 1,
+     "million_azn": 0.07,
+     "share_pct": 0.1
     }
    ],
-   "top5_share_pct": 99.2,
+   "top5_share_pct": 99.6,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.02
@@ -5154,11 +5248,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1,
-   "id": "ordubad-rayon-icra-hakimiyyeti"
+   "unverified_large_contracts": 1
   },
   {
    "rank": 59,
+   "id": "aqroservis",
    "name": "\"AQROSERVİS\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 266,
    "million_azn": 136.4,
@@ -5201,13 +5295,14 @@
      "share_pct": 31
     }
    },
-   "distinct_legal_suppliers": 173,
+   "distinct_legal_suppliers": 135,
    "top_suppliers": [
     {
      "name": "Caspian Event Organisers MMC",
-     "contracts": 3,
-     "million_azn": 36.28,
-     "share_pct": 26.6
+     "contracts": 6,
+     "million_azn": 36.6,
+     "share_pct": 26.8,
+     "company_id": "caspian-event-organisers"
     },
     {
      "name": "\"AGROMOTORS AZƏRBAYCAN\" MMC",
@@ -5216,16 +5311,17 @@
      "share_pct": 12.3
     },
     {
-     "name": "\"GRAND MOTORS COMPANY\" QSC",
-     "contracts": 3,
-     "million_azn": 13.1,
-     "share_pct": 9.6
+     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+     "contracts": 6,
+     "million_azn": 15.73,
+     "share_pct": 11.5,
+     "company_id": "gence-avtomobil-zavodu-istehsalat-birliy"
     },
     {
-     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
-     "contracts": 3,
-     "million_azn": 12.05,
-     "share_pct": 8.8
+     "name": "\"GRAND MOTORS COMPANY\" QSC",
+     "contracts": 4,
+     "million_azn": 13.18,
+     "share_pct": 9.7
     },
     {
      "name": "Socarın \"Marketinq və İqtisadi Əməliyyatlar\" İdarəsi",
@@ -5234,25 +5330,25 @@
      "share_pct": 4.6
     }
    ],
-   "top5_share_pct": 61.9,
+   "top5_share_pct": 64.9,
    "natural_person_suppliers": {
     "contracts": 15,
     "million_azn": 1.31
    },
    "unclassified_suppliers": {
-    "contracts": 19,
-    "million_azn": 20.42
+    "contracts": 18,
+    "million_azn": 20.2
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "aqroservis"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 60,
+   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy-2",
    "name": "AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA ƏMLAK MƏSƏLƏLƏRİ DÖVLƏT XİDMƏTİ",
    "contracts": 137,
    "million_azn": 135.39,
@@ -5295,40 +5391,42 @@
      "share_pct": 2.9
     }
    },
-   "distinct_legal_suppliers": 88,
+   "distinct_legal_suppliers": 62,
    "top_suppliers": [
     {
      "name": "GESCO ASC",
-     "contracts": 1,
-     "million_azn": 71.7,
-     "share_pct": 53
-    },
-    {
-     "name": "\"GESCO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 14.37,
-     "share_pct": 10.6
-    },
-    {
-     "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 12.28,
-     "share_pct": 9.1
-    },
-    {
-     "name": "\"GESCO\" ASC",
-     "contracts": 2,
-     "million_azn": 9.27,
-     "share_pct": 6.8
+     "contracts": 6,
+     "million_azn": 99.22,
+     "share_pct": 73.3,
+     "company_id": "gesco"
     },
     {
      "name": "Azərbaycan Respublikasının İqtisadiyyat Nazirliyinin tabeliyində olan İnformasiya Texnologiyaları və Məlumat İdarəetmə Mərkəzi Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 9,
+     "million_azn": 16.7,
+     "share_pct": 12.3
+    },
+    {
+     "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 4,
-     "million_azn": 7.2,
-     "share_pct": 5.3
+     "million_azn": 12.57,
+     "share_pct": 9.3,
+     "company_id": "smts"
+    },
+    {
+     "name": "\"AÇAR QİYMƏTLƏNDİRMƏ MƏRKƏZİ\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 1.64,
+     "share_pct": 1.2
+    },
+    {
+     "name": "\"UNİSELL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 0.47,
+     "share_pct": 0.3
     }
    ],
-   "top5_share_pct": 84.8,
+   "top5_share_pct": 96.5,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.03
@@ -5342,11 +5440,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy-2"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 61,
+   "id": "iri-seherlerin-birlesmis-su-techizati-xidmeti",
    "name": "\"İRİ ŞƏHƏRLƏRİN BİRLƏŞMİŞ SU TƏCHİZATI XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 285,
    "million_azn": 135.18,
@@ -5380,19 +5478,19 @@
      "share_pct": 39.1
     }
    },
-   "distinct_legal_suppliers": 208,
+   "distinct_legal_suppliers": 178,
    "top_suppliers": [
     {
      "name": "\"Gəncə Cihazqayırma Zavodu\" Açıq Səhmdar Cəmiyyəti",
-     "contracts": 4,
-     "million_azn": 15.95,
-     "share_pct": 11.8
+     "contracts": 5,
+     "million_azn": 16.45,
+     "share_pct": 12.2
     },
     {
      "name": "\"Aqualink\" MMC",
-     "contracts": 1,
-     "million_azn": 11.99,
-     "share_pct": 8.9
+     "contracts": 5,
+     "million_azn": 13.21,
+     "share_pct": 9.8
     },
     {
      "name": "\"Delta Telekom LTD\" MMM",
@@ -5404,16 +5502,18 @@
      "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 6,
      "million_azn": 8.74,
-     "share_pct": 6.5
+     "share_pct": 6.5,
+     "company_id": "az-tex-import"
     },
     {
      "name": "\"AVROASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 5.2,
-     "share_pct": 3.8
+     "share_pct": 3.8,
+     "company_id": "avro-asiya-insaat-korporasiyasi-evrascon"
     }
    ],
-   "top5_share_pct": 38.7,
+   "top5_share_pct": 40,
    "natural_person_suppliers": {
     "contracts": 6,
     "million_azn": 1.47
@@ -5427,11 +5527,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "iri-seherlerin-birlesmis-su-techizati-xidmeti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 62,
+   "id": "azeristiliktechizat",
    "name": "\"AZƏRİSTİLİKTƏCHİZAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 190,
    "million_azn": 131.82,
@@ -5469,25 +5569,26 @@
      "share_pct": 0.7
     }
    },
-   "distinct_legal_suppliers": 128,
+   "distinct_legal_suppliers": 99,
    "top_suppliers": [
     {
      "name": "\"Makro 2000 Editim Teknolojileri İnşaat Taahhüt İç və Dış Ticaret Anonim Şirketi\"-nin Azarbaycan Respublikasındakı filialı",
      "contracts": 1,
      "million_azn": 91.56,
-     "share_pct": 69.5
-    },
-    {
-     "name": "\"EL-Rado\" MMC",
-     "contracts": 2,
-     "million_azn": 8.09,
-     "share_pct": 6.1
+     "share_pct": 69.5,
+     "company_id": "makro-2000-egitim-teknolojileri-insaat-t"
     },
     {
      "name": "\"İdeal TM\" QSC",
-     "contracts": 1,
-     "million_azn": 4.39,
-     "share_pct": 3.3
+     "contracts": 7,
+     "million_azn": 8.8,
+     "share_pct": 6.7
+    },
+    {
+     "name": "\"EL-Rado\" MMC",
+     "contracts": 5,
+     "million_azn": 8.55,
+     "share_pct": 6.5
     },
     {
      "name": "\"AZKLİMATEX MÜHƏNDİSLİK\" MMC",
@@ -5496,13 +5597,13 @@
      "share_pct": 3.1
     },
     {
-     "name": "\"İDEAL TM\" QSC",
-     "contracts": 3,
-     "million_azn": 2.47,
-     "share_pct": 1.9
+     "name": "Ak Piping Materials MMC",
+     "contracts": 6,
+     "million_azn": 2.79,
+     "share_pct": 2.1
     }
    ],
-   "top5_share_pct": 83.9,
+   "top5_share_pct": 87.8,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 0.15
@@ -5516,11 +5617,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azeristiliktechizat"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 63,
+   "id": "texnoloji-istehsalat-komplektlesdirme-idaresi",
    "name": "TEXNOLOJİ İSTEHSALAT KOMPLEKTLƏŞDİRMƏ İDARƏSİ",
    "contracts": 80,
    "million_azn": 128.34,
@@ -5556,25 +5657,25 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 60,
+   "distinct_legal_suppliers": 46,
    "top_suppliers": [
     {
      "name": "Kaskad hidro MMC",
-     "contracts": 2,
-     "million_azn": 19.69,
-     "share_pct": 15.3
+     "contracts": 12,
+     "million_azn": 30.04,
+     "share_pct": 23.4
     },
     {
      "name": "Ramma MMC",
-     "contracts": 1,
-     "million_azn": 15.66,
-     "share_pct": 12.2
+     "contracts": 2,
+     "million_azn": 20.57,
+     "share_pct": 16
     },
     {
-     "name": "Kaskad-hidro MMC",
-     "contracts": 3,
-     "million_azn": 7.32,
-     "share_pct": 5.7
+     "name": "\"Caspian Equipment Company\" QSC",
+     "contracts": 2,
+     "million_azn": 19.47,
+     "share_pct": 15.2
     },
     {
      "name": "Grand Motors Company QSC",
@@ -5586,28 +5687,29 @@
      "name": "\"Gəncə avtomobil Zavodu\" İB",
      "contracts": 1,
      "million_azn": 5.17,
-     "share_pct": 4
+     "share_pct": 4,
+     "company_id": "gence-avtomobil-zavodu-istehsalat-birliy"
     }
    ],
-   "top5_share_pct": 42.9,
+   "top5_share_pct": 64.3,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
    },
    "unclassified_suppliers": {
-    "contracts": 1,
-    "million_azn": 16.72
+    "contracts": 0,
+    "million_azn": 0
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "texnoloji-istehsalat-komplektlesdirme-idaresi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 64,
+   "id": "gence-seher-menzil-kommunal-teserrufati-istehsal",
    "name": "GƏNCƏ ŞƏHƏR MƏNZİL-KOMMUNAL TƏSƏRRÜFATI İSTEHSALAT BİRLİYİ",
    "contracts": 88,
    "million_azn": 118,
@@ -5645,19 +5747,20 @@
      "share_pct": 9.6
     }
    },
-   "distinct_legal_suppliers": 57,
+   "distinct_legal_suppliers": 55,
    "top_suppliers": [
     {
      "name": "\"GƏNCƏ KÖRPÜ TİKİNTİ-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 8,
      "million_azn": 53.25,
-     "share_pct": 45.1
+     "share_pct": 45.1,
+     "company_id": "gence-korpu-tikinti-2"
     },
     {
      "name": "\"LK MACHINERY\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 28.79,
-     "share_pct": 24.4
+     "contracts": 3,
+     "million_azn": 28.9,
+     "share_pct": 24.5
     },
     {
      "name": "\"ƏRDAGI\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
@@ -5673,12 +5776,12 @@
     },
     {
      "name": "\"ELVİ.M.M. SERVİCES GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 3.04,
+     "contracts": 5,
+     "million_azn": 3.11,
      "share_pct": 2.6
     }
    ],
-   "top5_share_pct": 83.6,
+   "top5_share_pct": 83.8,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.06
@@ -5692,11 +5795,11 @@
     "million_azn_portal": 19.13,
     "million_azn_corrected": 0.19
    },
-   "unverified_large_contracts": 0,
-   "id": "gence-seher-menzil-kommunal-teserrufati-istehsal"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 65,
+   "id": "protez-ortopedik-istehsalat-ve-reabilitasiya-mer",
    "name": "\"PROTEZ-ORTOPEDİK İSTEHSALAT VƏ REABİLİTASİYA MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 80,
    "million_azn": 117.77,
@@ -5733,13 +5836,13 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 45,
+   "distinct_legal_suppliers": 43,
    "top_suppliers": [
     {
      "name": "\"ZN TRADE\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 11,
-     "million_azn": 64.51,
-     "share_pct": 54.8
+     "contracts": 12,
+     "million_azn": 72.28,
+     "share_pct": 61.4
     },
     {
      "name": "\"Prima Trading\" MMC",
@@ -5748,10 +5851,10 @@
      "share_pct": 14.2
     },
     {
-     "name": "\"ZN Trade\" MMC",
-     "contracts": 1,
-     "million_azn": 7.76,
-     "share_pct": 6.6
+     "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 5.17,
+     "share_pct": 4.4
     },
     {
      "name": "\"EXCELLENT TRADE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
@@ -5760,13 +5863,13 @@
      "share_pct": 3.3
     },
     {
-     "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "name": "\"ENDLESS GOODS\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 3,
-     "million_azn": 3.07,
-     "share_pct": 2.6
+     "million_azn": 1.18,
+     "share_pct": 1
     }
    ],
-   "top5_share_pct": 81.5,
+   "top5_share_pct": 84.3,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.1
@@ -5780,11 +5883,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "protez-ortopedik-istehsalat-ve-reabilitasiya-mer"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 66,
+   "id": "azerbaycan-respublikasi-edliyye-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLİKASI ƏDLİYYƏ NAZİRLİYİ",
    "contracts": 405,
    "million_azn": 112.48,
@@ -5819,40 +5922,43 @@
      "share_pct": 1.3
     }
    },
-   "distinct_legal_suppliers": 159,
+   "distinct_legal_suppliers": 115,
    "top_suppliers": [
     {
      "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 3,
      "million_azn": 27.34,
-     "share_pct": 24.3
+     "share_pct": 24.3,
+     "company_id": "tvm-insaat"
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" QSC",
+     "contracts": 13,
+     "million_azn": 23.91,
+     "share_pct": 21.3,
+     "company_id": "bestcomp-group"
     },
     {
      "name": "\"EUROLİNE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 21.65,
-     "share_pct": 19.2
-    },
-    {
-     "name": "\"BESTCOMP GROUP\" QSC",
-     "contracts": 6,
-     "million_azn": 14.39,
-     "share_pct": 12.8
-    },
-    {
-     "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 7,
-     "million_azn": 9.52,
-     "share_pct": 8.5
+     "share_pct": 19.2,
+     "company_id": "euroline"
     },
     {
      "name": "\"EVRODİZAYN\" QSC",
      "contracts": 3,
      "million_azn": 8.62,
      "share_pct": 7.7
+    },
+    {
+     "name": "\"DCTEK\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 2.55,
+     "share_pct": 2.3
     }
    ],
-   "top5_share_pct": 72.5,
+   "top5_share_pct": 74.7,
    "natural_person_suppliers": {
     "contracts": 117,
     "million_azn": 5.11
@@ -5866,11 +5972,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-edliyye-nazirliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 67,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi",
    "name": "AZƏRBAYCAN RESPUBLİKASİ DÖVLƏT GÖMRÜK KOMİTƏSİ",
    "contracts": 210,
    "million_azn": 106.88,
@@ -5904,7 +6010,7 @@
      "share_pct": 0.3
     }
    },
-   "distinct_legal_suppliers": 71,
+   "distinct_legal_suppliers": 51,
    "top_suppliers": [
     {
      "name": "\"AZDEV ENGİNEERİNG CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -5920,24 +6026,25 @@
     },
     {
      "name": "B2B Group MMC",
-     "contracts": 1,
-     "million_azn": 3.07,
-     "share_pct": 2.9
+     "contracts": 4,
+     "million_azn": 3.75,
+     "share_pct": 3.5,
+     "company_id": "b2b-group"
+    },
+    {
+     "name": "″AUTOUNİVERSAL″ MMC",
+     "contracts": 3,
+     "million_azn": 3.35,
+     "share_pct": 3.1
     },
     {
      "name": "\"TEYMUR COLLECTION\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 4,
      "million_azn": 2.78,
      "share_pct": 2.6
-    },
-    {
-     "name": "AVTOMATIKAAZ MMC",
-     "contracts": 1,
-     "million_azn": 2.42,
-     "share_pct": 2.3
     }
    ],
-   "top5_share_pct": 29.1,
+   "top5_share_pct": 30.6,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.02
@@ -5951,11 +6058,11 @@
     "million_azn_portal": 1.58,
     "million_azn_corrected": 0.02
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 68,
+   "id": "naxcivan-yol-techizat",
    "name": "\"NAXÇIVAN YOL TƏCHİZAT\"MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 49,
    "million_azn": 103.58,
@@ -5988,7 +6095,7 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 38,
+   "distinct_legal_suppliers": 33,
    "top_suppliers": [
     {
      "name": "\"ELTA DEVELOPMENT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
@@ -6000,7 +6107,8 @@
      "name": "\"POLAT YOL YAPI SANAYİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
      "contracts": 1,
      "million_azn": 22.85,
-     "share_pct": 22.1
+     "share_pct": 22.1,
+     "company_id": "polat-yol-yapi-sanayi-ve-ticaret-anonim"
     },
     {
      "name": "\"SOCAR PETROLEUM\" QSC",
@@ -6010,9 +6118,10 @@
     },
     {
      "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 7.48,
-     "share_pct": 7.2
+     "contracts": 2,
+     "million_azn": 7.91,
+     "share_pct": 7.6,
+     "company_id": "az-tex-import"
     },
     {
      "name": "\"İMPROTEX TRUCKS AND BUSES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -6021,7 +6130,7 @@
      "share_pct": 6.7
     }
    ],
-   "top5_share_pct": 93.3,
+   "top5_share_pct": 93.7,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.02
@@ -6035,11 +6144,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "naxcivan-yol-techizat"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 69,
+   "id": "azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLİKASI ELM VƏ TƏHSİL NAZİRLİYİ",
    "contracts": 473,
    "million_azn": 97.18,
@@ -6075,58 +6184,58 @@
      "share_pct": 0.6
     }
    },
-   "distinct_legal_suppliers": 148,
+   "distinct_legal_suppliers": 99,
    "top_suppliers": [
     {
      "name": "\"ÇAŞIOĞLU ELM-İSTEHSALAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 8,
-     "million_azn": 13.21,
-     "share_pct": 13.6
-    },
-    {
-     "name": "\"TƏHSİL\" NƏŞRİYYAT POLİQRAFİYA MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 7.55,
-     "share_pct": 7.8
+     "contracts": 10,
+     "million_azn": 13.63,
+     "share_pct": 14
     },
     {
      "name": "\"ŞƏRQ-QƏRB\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 6.98,
-     "share_pct": 7.2
+     "contracts": 11,
+     "million_azn": 11.55,
+     "share_pct": 11.9
     },
     {
      "name": "\"Təhsildə İnnovativ Texnologiyalar Əlavə Təhsil Mərkəzi\" MMC",
-     "contracts": 4,
-     "million_azn": 6.26,
-     "share_pct": 6.4
+     "contracts": 5,
+     "million_azn": 9.26,
+     "share_pct": 9.5
+    },
+    {
+     "name": "\"TƏHSİL\" NƏŞRİYYAT POLİQRAFİYA MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 8.69,
+     "share_pct": 8.9
     },
     {
      "name": "\"Code\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 4,
-     "million_azn": 4.98,
-     "share_pct": 5.1
+     "contracts": 5,
+     "million_azn": 6.42,
+     "share_pct": 6.6
     }
    ],
-   "top5_share_pct": 40.1,
+   "top5_share_pct": 51,
    "natural_person_suppliers": {
     "contracts": 235,
     "million_azn": 0.83
    },
    "unclassified_suppliers": {
-    "contracts": 8,
-    "million_azn": 4.28
+    "contracts": 7,
+    "million_azn": 4.22
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 70,
+   "id": "azerbaycan-respublikasi-din-daxili-qosunlar-bas",
    "name": "AZƏRBAYCAN RESPUBLİKASI DİN DAXİLİ QOŞUNLAR BAŞ İDARƏSİ",
    "contracts": 213,
    "million_azn": 92.6,
@@ -6169,40 +6278,41 @@
      "share_pct": 24.1
     }
    },
-   "distinct_legal_suppliers": 118,
+   "distinct_legal_suppliers": 94,
    "top_suppliers": [
     {
      "name": "\"Buta Tikiş\" MMC",
-     "contracts": 1,
-     "million_azn": 21.57,
-     "share_pct": 23.3
+     "contracts": 3,
+     "million_azn": 24.3,
+     "share_pct": 26.2
     },
     {
      "name": "\"ESEN TEKSTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 5,
      "million_azn": 16.31,
-     "share_pct": 17.6
-    },
-    {
-     "name": "\"TEXİNVEST\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 3.87,
-     "share_pct": 4.2
+     "share_pct": 17.6,
+     "company_id": "esen-tekstil"
     },
     {
      "name": "\"COOL VENT GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 3.24,
-     "share_pct": 3.5
+     "contracts": 5,
+     "million_azn": 4.09,
+     "share_pct": 4.4
     },
     {
-     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
-     "contracts": 1,
-     "million_azn": 3.09,
-     "share_pct": 3.3
+     "name": "\"TEXİNVEST\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 3.95,
+     "share_pct": 4.3
+    },
+    {
+     "name": "\"QARDAŞLAR MEBEL\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 3.26,
+     "share_pct": 3.5
     }
    ],
-   "top5_share_pct": 51.9,
+   "top5_share_pct": 56.1,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.01
@@ -6216,11 +6326,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-din-daxili-qosunlar-bas"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 71,
+   "id": "azerbaycan-respublikasinin-prezidenti-yaninda-ve",
    "name": "AZƏRBAYCAN RESPUBLİKASININ PREZİDENTİ YANINDA VƏTƏNDAŞLARA XİDMƏT VƏ SOSİAL İNNOVASİYALAR ÜZRƏ DÖVLƏT AGENTLİYİ",
    "contracts": 273,
    "million_azn": 92.56,
@@ -6261,13 +6371,13 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 83,
+   "distinct_legal_suppliers": 75,
    "top_suppliers": [
     {
      "name": "\"TƏMİZLİYİN İNCİSİ\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 14,
-     "million_azn": 12.8,
-     "share_pct": 13.8
+     "contracts": 41,
+     "million_azn": 18.06,
+     "share_pct": 19.5
     },
     {
      "name": "\"BEETECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -6282,10 +6392,10 @@
      "share_pct": 7.3
     },
     {
-     "name": "\"PARLAQ MƏKAN\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 27,
-     "million_azn": 5.26,
-     "share_pct": 5.7
+     "name": "\"İNCİ GROUP OF COMPANİES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 4.75,
+     "share_pct": 5.1
     },
     {
      "name": "\"NUR-E.A.\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -6294,7 +6404,7 @@
      "share_pct": 4.9
     }
    ],
-   "top5_share_pct": 43.6,
+   "top5_share_pct": 48.7,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -6308,11 +6418,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-prezidenti-yaninda-ve"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 72,
+   "id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa",
    "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 29,
    "million_azn": 90.28,
@@ -6346,40 +6456,44 @@
      "share_pct": 0.2
     }
    },
-   "distinct_legal_suppliers": 23,
+   "distinct_legal_suppliers": 22,
    "top_suppliers": [
     {
      "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
-     "contracts": 1,
-     "million_azn": 45.74,
-     "share_pct": 50.7
+     "contracts": 3,
+     "million_azn": 52.15,
+     "share_pct": 57.8,
+     "company_id": "19-sayli-tikinti-temir-idaresi"
     },
     {
      "name": "Crystal İnşaat ASC",
      "contracts": 1,
      "million_azn": 14.19,
-     "share_pct": 15.7
+     "share_pct": 15.7,
+     "company_id": "crystal-insaat"
     },
     {
      "name": "Protean Construction ASC",
      "contracts": 1,
      "million_azn": 11.5,
-     "share_pct": 12.7
-    },
-    {
-     "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 6.41,
-     "share_pct": 7.1
+     "share_pct": 12.7,
+     "company_id": "protean-construction"
     },
     {
      "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 3.71,
-     "share_pct": 4.1
+     "share_pct": 4.1,
+     "company_id": "ricon"
+    },
+    {
+     "name": "KƏMALƏ-A FİRMASI",
+     "contracts": 1,
+     "million_azn": 2.05,
+     "share_pct": 2.3
     }
    ],
-   "top5_share_pct": 90.3,
+   "top5_share_pct": 92.6,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.24
@@ -6393,11 +6507,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 73,
+   "id": "baki-saglamliq-merkezi-publik-huquqi-sexs",
    "name": "BAKI SAĞLAMLIQ MƏRKƏZİ PUBLİK HÜQUQİ ŞƏXS",
    "contracts": 277,
    "million_azn": 88.44,
@@ -6440,40 +6554,42 @@
      "share_pct": 0.5
     }
    },
-   "distinct_legal_suppliers": 169,
+   "distinct_legal_suppliers": 124,
    "top_suppliers": [
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 14,
+     "million_azn": 55.05,
+     "share_pct": 62.2,
+     "company_id": "azeri-med"
+    },
     {
      "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 13,
      "million_azn": 24.29,
-     "share_pct": 27.5
+     "share_pct": 27.5,
+     "company_id": "solamedical"
     },
     {
-     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "name": "\"EUROCLİMA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 1.28,
+     "share_pct": 1.5
+    },
+    {
+     "name": "\"BESAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.72,
+     "share_pct": 0.8
+    },
+    {
+     "name": "\"ÇİNAR-SERVİS\" İSTEHSALAT KOMMERSİYA FİRMASI",
      "contracts": 4,
-     "million_azn": 19.85,
-     "share_pct": 22.4
-    },
-    {
-     "name": "\"Azəri Med\" QSC",
-     "contracts": 3,
-     "million_azn": 16.62,
-     "share_pct": 18.8
-    },
-    {
-     "name": "\"AZƏRİ MED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 7.62,
-     "share_pct": 8.6
-    },
-    {
-     "name": "\"AZƏRİ MED\" MMC",
-     "contracts": 2,
-     "million_azn": 7.35,
-     "share_pct": 8.3
+     "million_azn": 0.56,
+     "share_pct": 0.6
     }
    ],
-   "top5_share_pct": 85.6,
+   "top5_share_pct": 92.6,
    "natural_person_suppliers": {
     "contracts": 10,
     "million_azn": 0.15
@@ -6487,11 +6603,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "baki-saglamliq-merkezi-publik-huquqi-sexs"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 74,
+   "id": "azerbaycan-respublikasi-dovlet-sehersalma-ve-arx",
    "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT ŞƏHƏRSALMA VƏ ARXİTERTURA KOMİTƏSİ",
    "contracts": 257,
    "million_azn": 86.6,
@@ -6534,58 +6650,59 @@
      "share_pct": 23.8
     }
    },
-   "distinct_legal_suppliers": 137,
+   "distinct_legal_suppliers": 102,
    "top_suppliers": [
+    {
+     "name": "\"Real-İnşaat\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 11.13,
+     "share_pct": 12.8
+    },
+    {
+     "name": "\"Azərdövlətlayihə\" Dövlət Baş Layihə İnstitutu",
+     "contracts": 18,
+     "million_azn": 7.9,
+     "share_pct": 9.1
+    },
     {
      "name": "\"CONCO\" Qapalı Səhmdar Cəmiyyəti",
      "contracts": 2,
      "million_azn": 7.07,
-     "share_pct": 8.2
+     "share_pct": 8.2,
+     "company_id": "conco"
+    },
+    {
+     "name": "\"PARLAQ-N\" Məhdud Məsuliyyətli cəmiyyətinin 1 saylı filialı",
+     "contracts": 2,
+     "million_azn": 6.98,
+     "share_pct": 8.1
     },
     {
      "name": "\"RABİTƏİNŞAAT\" Açıq Səhmdar Cəmiyyəti",
      "contracts": 2,
      "million_azn": 6.89,
      "share_pct": 8
-    },
-    {
-     "name": "\"Caspian Event Organisers\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 4,
-     "million_azn": 6.83,
-     "share_pct": 7.9
-    },
-    {
-     "name": "\"Azərdövlətlayihə\" Dövlət Baş Layihə İnstitutu",
-     "contracts": 12,
-     "million_azn": 6.42,
-     "share_pct": 7.4
-    },
-    {
-     "name": "\"AZ GRAFT CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 5.63,
-     "share_pct": 6.5
     }
    ],
-   "top5_share_pct": 37.9,
+   "top5_share_pct": 46.2,
    "natural_person_suppliers": {
     "contracts": 16,
     "million_azn": 0.15
    },
    "unclassified_suppliers": {
-    "contracts": 12,
-    "million_azn": 17.41
+    "contracts": 8,
+    "million_azn": 9.25
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-dovlet-sehersalma-ve-arx"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 75,
+   "id": "baki-neqliyyat-agentliyi-publik-huquqi-sexs",
    "name": "BAKI NƏQLİYYAT AGENTLİYİ PUBLİK HÜQUQİ ŞƏXS",
    "contracts": 84,
    "million_azn": 79.66,
@@ -6620,19 +6737,19 @@
      "share_pct": 2.4
     }
    },
-   "distinct_legal_suppliers": 59,
+   "distinct_legal_suppliers": 52,
    "top_suppliers": [
     {
      "name": "\"MİNERA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 18.22,
+     "contracts": 3,
+     "million_azn": 18.27,
      "share_pct": 22.9
     },
     {
      "name": "\"YOL XƏTT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 10.46,
-     "share_pct": 13.1
+     "contracts": 3,
+     "million_azn": 16.01,
+     "share_pct": 20.1
     },
     {
      "name": "\"ARIS\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -6653,25 +6770,25 @@
      "share_pct": 7.6
     }
    ],
-   "top5_share_pct": 61.5,
+   "top5_share_pct": 68.5,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.04
    },
    "unclassified_suppliers": {
-    "contracts": 1,
-    "million_azn": 0.2
+    "contracts": 0,
+    "million_azn": 0
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "baki-neqliyyat-agentliyi-publik-huquqi-sexs"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 76,
+   "id": "iqtisadiyyat-nazirliyi-yaninda-dovlet-vergi-xidm",
    "name": "İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİNİN AKSİZLİ VƏ MARKALANMALI MALLARIN DÖVRİYYƏSİNƏ NƏZARƏT BAŞ İDARƏSİ",
    "contracts": 3,
    "million_azn": 78.67,
@@ -6701,7 +6818,8 @@
      "name": "\"TT Technologies\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 78.66,
-     "share_pct": 100
+     "share_pct": 100,
+     "company_id": "tt-technologies"
     },
     {
      "name": "AZPETROL LTD MMC",
@@ -6730,11 +6848,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "iqtisadiyyat-nazirliyi-yaninda-dovlet-vergi-xidm"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 77,
+   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi-2",
    "name": "Azərbaycan Respublikasının Kənd Təsərrüfatı Nazirliyi",
    "contracts": 242,
    "million_azn": 73.86,
@@ -6777,7 +6895,7 @@
      "share_pct": 5.2
     }
    },
-   "distinct_legal_suppliers": 150,
+   "distinct_legal_suppliers": 122,
    "top_suppliers": [
     {
      "name": "\"MCKINSEY AND COMPANY (AZERBAIJAN), INC\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
@@ -6799,18 +6917,19 @@
     },
     {
      "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 8,
-     "million_azn": 4.66,
-     "share_pct": 6.3
+     "contracts": 12,
+     "million_azn": 6.08,
+     "share_pct": 8.2,
+     "company_id": "caspel"
     },
     {
      "name": "\"ESTET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 4.38,
-     "share_pct": 5.9
+     "contracts": 6,
+     "million_azn": 4.48,
+     "share_pct": 6.1
     }
    ],
-   "top5_share_pct": 64.6,
+   "top5_share_pct": 66.7,
    "natural_person_suppliers": {
     "contracts": 16,
     "million_azn": 0.21
@@ -6824,11 +6943,11 @@
     "million_azn_portal": 15.42,
     "million_azn_corrected": 0.15
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi-2"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 78,
+   "id": "azerbaycan-qida-tehlukesizliyi-institutu",
    "name": "AZƏRBAYCAN QİDA TƏHLÜKƏSİZLİYİ İNSTİTUTU PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 290,
    "million_azn": 68.02,
@@ -6871,19 +6990,13 @@
      "share_pct": 6.7
     }
    },
-   "distinct_legal_suppliers": 173,
+   "distinct_legal_suppliers": 130,
    "top_suppliers": [
     {
      "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 17,
-     "million_azn": 33.27,
-     "share_pct": 48.9
-    },
-    {
-     "name": "\"Avaz Group\" MMC",
-     "contracts": 2,
-     "million_azn": 4.23,
-     "share_pct": 6.2
+     "contracts": 20,
+     "million_azn": 37.52,
+     "share_pct": 55.2
     },
     {
      "name": "\"UĞUR TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -6893,36 +7006,42 @@
     },
     {
      "name": "\"SEM-AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 1.89,
-     "share_pct": 2.8
+     "contracts": 5,
+     "million_azn": 2.65,
+     "share_pct": 3.9
     },
     {
      "name": "\"PLASTPROF\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 4,
      "million_azn": 1.53,
      "share_pct": 2.2
+    },
+    {
+     "name": "\"ANT BAKU\" MMC",
+     "contracts": 2,
+     "million_azn": 1.04,
+     "share_pct": 1.5
     }
    ],
-   "top5_share_pct": 64.3,
+   "top5_share_pct": 67,
    "natural_person_suppliers": {
     "contracts": 17,
     "million_azn": 0.59
    },
    "unclassified_suppliers": {
-    "contracts": 12,
-    "million_azn": 0.42
+    "contracts": 11,
+    "million_azn": 0.39
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-qida-tehlukesizliyi-institutu"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 79,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t",
    "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİ TİBBİ XİDMƏT İDARƏSİNİN MƏRKƏZİ HOSPİTALI",
    "contracts": 244,
    "million_azn": 66.76,
@@ -6959,40 +7078,42 @@
      "share_pct": 9
     }
    },
-   "distinct_legal_suppliers": 154,
+   "distinct_legal_suppliers": 112,
    "top_suppliers": [
     {
      "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 8,
-     "million_azn": 29.08,
-     "share_pct": 43.6
+     "contracts": 24,
+     "million_azn": 37.71,
+     "share_pct": 56.5,
+     "company_id": "azeri-med"
     },
     {
-     "name": "Azərimed Qapalı Səhmdar Cəmiyyəti",
-     "contracts": 8,
-     "million_azn": 5.99,
-     "share_pct": 9
+     "name": "\"MEDSNAB\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 4.37,
+     "share_pct": 6.5
     },
     {
      "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 8,
      "million_azn": 4.1,
-     "share_pct": 6.1
-    },
-    {
-     "name": "\"MEDSNAB\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 3.61,
-     "share_pct": 5.4
+     "share_pct": 6.1,
+     "company_id": "solamedical"
     },
     {
      "name": "\"İMAGO CO\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 3.49,
-     "share_pct": 5.2
+     "contracts": 5,
+     "million_azn": 4.05,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"PAŞA-K\" FİRMASI",
+     "contracts": 7,
+     "million_azn": 3.96,
+     "share_pct": 5.9
     }
    ],
-   "top5_share_pct": 69.3,
+   "top5_share_pct": 81.2,
    "natural_person_suppliers": {
     "contracts": 6,
     "million_azn": 0.07
@@ -7006,11 +7127,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 80,
+   "id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme",
    "name": "\"LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 70,
    "million_azn": 66.74,
@@ -7044,19 +7165,26 @@
      "share_pct": 68.3
     }
    },
-   "distinct_legal_suppliers": 58,
+   "distinct_legal_suppliers": 48,
    "top_suppliers": [
     {
      "name": "\"HOVERS GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 41.27,
-     "share_pct": 61.8
+     "share_pct": 61.8,
+     "company_id": "hovers-group"
     },
     {
      "name": "Azərbaycan Respublikası Fövqəladə Hallar Nazirliyi Tikintidə Təhlükəsizliyə Nəzarət Dövlət Agentliyinin Azərinşaatlayihə DBLKTİ",
-     "contracts": 4,
-     "million_azn": 3.71,
-     "share_pct": 5.6
+     "contracts": 6,
+     "million_azn": 5.97,
+     "share_pct": 8.9
+    },
+    {
+     "name": "\"Azin Construction\" MMC",
+     "contracts": 2,
+     "million_azn": 3.29,
+     "share_pct": 4.9
     },
     {
      "name": "″GEOPROJECT″ MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7069,15 +7197,9 @@
      "contracts": 1,
      "million_azn": 2.56,
      "share_pct": 3.8
-    },
-    {
-     "name": "\"Azin Construction\" MMC",
-     "contracts": 1,
-     "million_azn": 1.84,
-     "share_pct": 2.8
     }
    ],
-   "top5_share_pct": 77.8,
+   "top5_share_pct": 83.4,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -7091,11 +7213,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 81,
+   "id": "azerbaycan-respublikasinin-ekologiya-ve-tebii-se",
    "name": "AZƏRBAYCAN RESPUBLİKASININ EKOLOGİYA VƏ TƏBİİ SƏRVƏTLƏR NAZİRLİYİ",
    "contracts": 226,
    "million_azn": 63.21,
@@ -7133,13 +7255,14 @@
      "share_pct": 42.1
     }
    },
-   "distinct_legal_suppliers": 142,
+   "distinct_legal_suppliers": 108,
    "top_suppliers": [
     {
      "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
      "contracts": 3,
      "million_azn": 45.48,
-     "share_pct": 72
+     "share_pct": 72,
+     "company_id": "gence-avtomobil-zavodu-istehsalat-birliy"
     },
     {
      "name": "\"MET-AK\" MMC",
@@ -7172,7 +7295,7 @@
     "million_azn": 0.1
    },
    "unclassified_suppliers": {
-    "contracts": 3,
+    "contracts": 2,
     "million_azn": 0.04
    },
    "corrected_scale_errors": {
@@ -7180,11 +7303,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-ekologiya-ve-tebii-se"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 82,
+   "id": "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus",
    "name": "QOBUSTAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ QOBUSTAN ŞƏHƏRİ ÜZRƏ İCRA NÜMAYƏNDƏLİYİ",
    "contracts": 39,
    "million_azn": 62.98,
@@ -7226,19 +7349,14 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 26,
+   "distinct_legal_suppliers": 20,
    "top_suppliers": [
     {
      "name": "\"AZTİMONT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 59.63,
-     "share_pct": 94.7
-    },
-    {
-     "name": "\"AZƏRTİKİNTİ-QURAŞDIRMA-SERVİS-23\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 0.6,
-     "share_pct": 1
+     "contracts": 3,
+     "million_azn": 60.23,
+     "share_pct": 95.6,
+     "company_id": "aztimont"
     },
     {
      "name": "OMAR NN GROUR MMC",
@@ -7257,9 +7375,15 @@
      "contracts": 3,
      "million_azn": 0.39,
      "share_pct": 0.6
+    },
+    {
+     "name": "QOBUSTAN RAYON KOMMUNAL MÜƏSSİSƏLƏRİ KOMBİNATI",
+     "contracts": 4,
+     "million_azn": 0.28,
+     "share_pct": 0.4
     }
    ],
-   "top5_share_pct": 97.7,
+   "top5_share_pct": 98.2,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.02
@@ -7273,11 +7397,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 83,
+   "id": "azerbaycan-respublikasinin-merkezi-banki",
    "name": "AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI",
    "contracts": 380,
    "million_azn": 62.62,
@@ -7315,7 +7439,7 @@
      "share_pct": 0.5
     }
    },
-   "distinct_legal_suppliers": 226,
+   "distinct_legal_suppliers": 190,
    "top_suppliers": [
     {
      "name": "\"GT SOLYUŞNZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7330,31 +7454,31 @@
      "share_pct": 11.4
     },
     {
+     "name": "\"BUZ TECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 2.69,
+     "share_pct": 4.3
+    },
+    {
+     "name": "\"SİNAM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 2.39,
+     "share_pct": 3.8
+    },
+    {
      "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 2.09,
      "share_pct": 3.3
-    },
-    {
-     "name": "\"SİNAM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 2.05,
-     "share_pct": 3.3
-    },
-    {
-     "name": "\"BUZ TECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 2,
-     "million_azn": 1.99,
-     "share_pct": 3.2
     }
    ],
-   "top5_share_pct": 32.9,
+   "top5_share_pct": 34.5,
    "natural_person_suppliers": {
     "contracts": 20,
     "million_azn": 0.41
    },
    "unclassified_suppliers": {
-    "contracts": 11,
+    "contracts": 10,
     "million_azn": 16.17
    },
    "corrected_scale_errors": {
@@ -7362,11 +7486,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-merkezi-banki"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 84,
+   "id": "kurdemir-suvarma-sistemleri-idaresi",
    "name": "KÜRDƏMİR SUVARMA SİSTEMLƏRİ İDARƏSİ",
    "contracts": 24,
    "million_azn": 62.43,
@@ -7401,13 +7525,14 @@
      "share_pct": 1.5
     }
    },
-   "distinct_legal_suppliers": 18,
+   "distinct_legal_suppliers": 15,
    "top_suppliers": [
     {
      "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 30.96,
-     "share_pct": 49.6
+     "contracts": 2,
+     "million_azn": 31.16,
+     "share_pct": 49.9,
+     "company_id": "ricon"
     },
     {
      "name": "\"ART-PROJE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7416,25 +7541,25 @@
      "share_pct": 45.1
     },
     {
+     "name": "KÜRDƏMİR RAYON MELİOSERVİS İDARƏSİ",
+     "contracts": 3,
+     "million_azn": 0.55,
+     "share_pct": 0.9
+    },
+    {
      "name": "\"MNK TRADİNG\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 2,
      "million_azn": 0.41,
      "share_pct": 0.7
     },
     {
-     "name": "KÜRDƏMİR RAYON MELİOSERVİS İDARƏSİ",
+     "name": "\"AZTİKİNTİSERVİS\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 2,
-     "million_azn": 0.4,
+     "million_azn": 0.36,
      "share_pct": 0.6
-    },
-    {
-     "name": "\"KARVAN 86\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 2,
-     "million_azn": 0.3,
-     "share_pct": 0.5
     }
    ],
-   "top5_share_pct": 96.4,
+   "top5_share_pct": 97.1,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.5
@@ -7448,11 +7573,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "kurdemir-suvarma-sistemleri-idaresi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 85,
+   "id": "baki-telefon-rabitesi",
    "name": "\"BAKI TELEFON RABİTƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 119,
    "million_azn": 61.28,
@@ -7482,19 +7607,26 @@
      "share_pct": 34.8
     }
    },
-   "distinct_legal_suppliers": 85,
+   "distinct_legal_suppliers": 83,
    "top_suppliers": [
     {
      "name": "\"AZİNVEST İNŞAAT\" QSC",
      "contracts": 1,
      "million_azn": 11.75,
-     "share_pct": 19.2
+     "share_pct": 19.2,
+     "company_id": "azinvest-insaat"
     },
     {
      "name": "R.İ.S.K. Elmi İstehsalat Şirkəti QSC",
-     "contracts": 1,
-     "million_azn": 10.25,
-     "share_pct": 16.7
+     "contracts": 4,
+     "million_azn": 10.47,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"Nokia Solutions and Netvorks Bakı\" MMC",
+     "contracts": 2,
+     "million_azn": 7.78,
+     "share_pct": 12.7
     },
     {
      "name": "\"AZƏRMAŞ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7507,33 +7639,27 @@
      "contracts": 1,
      "million_azn": 4.13,
      "share_pct": 6.7
-    },
-    {
-     "name": "\"HUAVEİ TECHNOLOGİES AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 3.3,
-     "share_pct": 5.4
     }
    ],
-   "top5_share_pct": 56,
+   "top5_share_pct": 63.7,
    "natural_person_suppliers": {
     "contracts": 2,
     "million_azn": 0.18
    },
    "unclassified_suppliers": {
-    "contracts": 7,
-    "million_azn": 11
+    "contracts": 2,
+    "million_azn": 0.92
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "baki-telefon-rabitesi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 86,
+   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k",
    "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİ MƏNZİL İSTİSMAR DEPARTAMENTİ",
    "contracts": 208,
    "million_azn": 55.07,
@@ -7571,7 +7697,7 @@
      "share_pct": 2.6
     }
    },
-   "distinct_legal_suppliers": 113,
+   "distinct_legal_suppliers": 95,
    "top_suppliers": [
     {
      "name": "\"TUNEL-METRO İNŞAAT \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7593,18 +7719,18 @@
     },
     {
      "name": "\"KRAL TƏMİR TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 2.01,
-     "share_pct": 3.6
+     "contracts": 7,
+     "million_azn": 3.14,
+     "share_pct": 5.7
     },
     {
-     "name": "\"TURAN.İ.O\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "name": "\"QARABAĞ TƏMİR-TİKİNTİ\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 6,
-     "million_azn": 1.8,
-     "share_pct": 3.3
+     "million_azn": 2.03,
+     "share_pct": 3.7
     }
    ],
-   "top5_share_pct": 31.5,
+   "top5_share_pct": 33.9,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.02
@@ -7618,11 +7744,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 87,
+   "id": "sumqayit-seher-icra-hakimiyyeti",
    "name": "SUMQAYIT ŞƏHƏR İCRA HAKİMİYYƏTİ",
    "contracts": 134,
    "million_azn": 54.76,
@@ -7665,7 +7791,7 @@
      "share_pct": 13.3
     }
    },
-   "distinct_legal_suppliers": 82,
+   "distinct_legal_suppliers": 73,
    "top_suppliers": [
     {
      "name": "\"AS-Təmir Tikinti\" MMC",
@@ -7677,7 +7803,14 @@
      "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 6.93,
-     "share_pct": 12.7
+     "share_pct": 12.7,
+     "company_id": "az-tex-import"
+    },
+    {
+     "name": "\"M-HOUSE CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 3.21,
+     "share_pct": 5.9
     },
     {
      "name": "\"MSDIS HOLDING\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -7686,19 +7819,13 @@
      "share_pct": 5.1
     },
     {
-     "name": "\"M-HOUSE CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 2.73,
-     "share_pct": 5
-    },
-    {
      "name": "\"SAFARI\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 3,
      "million_azn": 2.5,
      "share_pct": 4.6
     }
    ],
-   "top5_share_pct": 52.8,
+   "top5_share_pct": 53.7,
    "natural_person_suppliers": {
     "contracts": 4,
     "million_azn": 0.23
@@ -7712,11 +7839,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "sumqayit-seher-icra-hakimiyyeti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 88,
+   "id": "aztelekom",
    "name": "\"AZTELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 142,
    "million_azn": 50.27,
@@ -7757,7 +7884,7 @@
      "share_pct": 0.5
     }
    },
-   "distinct_legal_suppliers": 103,
+   "distinct_legal_suppliers": 98,
    "top_suppliers": [
     {
      "name": "\"R.İ.S.K. Elmi İstehsalat Şirkəti\" QSC",
@@ -7773,9 +7900,10 @@
     },
     {
      "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 2.57,
-     "share_pct": 5.1
+     "contracts": 2,
+     "million_azn": 2.77,
+     "share_pct": 5.5,
+     "company_id": "bestcomp-group"
     },
     {
      "name": "\"BUTA SUPPLY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -7790,7 +7918,7 @@
      "share_pct": 3.6
     }
    ],
-   "top5_share_pct": 47.8,
+   "top5_share_pct": 48.2,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 0.53
@@ -7804,11 +7932,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "aztelekom"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 89,
+   "id": "azerbaycan-respublikasinin-kosmik-agentliyi-azer",
    "name": "\"AZƏRBAYCAN RESPUBLİKASININ KOSMİK AGENTLİYİ (AZƏRKOSMOS)\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 298,
    "million_azn": 48.36,
@@ -7849,7 +7977,7 @@
      "share_pct": 16.6
     }
    },
-   "distinct_legal_suppliers": 97,
+   "distinct_legal_suppliers": 95,
    "top_suppliers": [
     {
      "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
@@ -7864,16 +7992,16 @@
      "share_pct": 6.3
     },
     {
+     "name": "\"AZBA TRADİNG AND SERVİCES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.89,
+     "share_pct": 6
+    },
+    {
      "name": "\"QALA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 2.24,
      "share_pct": 4.6
-    },
-    {
-     "name": "\"AZBA TRADİNG AND SERVİCES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 1,
-     "million_azn": 1.93,
-     "share_pct": 4
     },
     {
      "name": "\"Evrodizayn\" QSC",
@@ -7882,25 +8010,25 @@
      "share_pct": 3.8
     }
    ],
-   "top5_share_pct": 28,
+   "top5_share_pct": 30,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 0.18
    },
    "unclassified_suppliers": {
-    "contracts": 167,
-    "million_azn": 20.7
+    "contracts": 163,
+    "million_azn": 20.59
    },
    "corrected_scale_errors": {
     "contracts": 0,
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasinin-kosmik-agentliyi-azer"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 90,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesini",
    "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
    "contracts": 318,
    "million_azn": 48.17,
@@ -7940,7 +8068,7 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 220,
+   "distinct_legal_suppliers": 167,
    "top_suppliers": [
     {
      "name": "\"Meqaplus\" firması",
@@ -7958,40 +8086,41 @@
      "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 5.01,
-     "share_pct": 10.4
+     "share_pct": 10.4,
+     "company_id": "tvm-insaat"
+    },
+    {
+     "name": "\"STRİX\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 2.26,
+     "share_pct": 4.7
     },
     {
      "name": "\"STOCK BAKU\" QSC",
      "contracts": 2,
      "million_azn": 1.69,
      "share_pct": 3.5
-    },
-    {
-     "name": "\"STRİX\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 1,
-     "million_azn": 1.15,
-     "share_pct": 2.4
     }
    ],
-   "top5_share_pct": 49.8,
+   "top5_share_pct": 52.1,
    "natural_person_suppliers": {
     "contracts": 26,
     "million_azn": 0.49
    },
    "unclassified_suppliers": {
-    "contracts": 26,
-    "million_azn": 2.12
+    "contracts": 23,
+    "million_azn": 2.1
    },
    "corrected_scale_errors": {
     "contracts": 2,
     "million_azn_portal": 29.69,
     "million_azn_corrected": 0.3
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesini"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 91,
+   "id": "fovqelade-hallar-nazirliyinin-esasli-tikinti-ida",
    "name": "FÖVQƏLADƏ HALLAR NAZİRLİYİNİN ƏSASLI TİKİNTİ İDARƏSİ",
    "contracts": 70,
    "million_azn": 47.61,
@@ -8026,13 +8155,19 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 35,
+   "distinct_legal_suppliers": 30,
    "top_suppliers": [
     {
      "name": "\"LİTOSFER\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 4,
-     "million_azn": 11.31,
-     "share_pct": 23.7
+     "contracts": 6,
+     "million_azn": 15.58,
+     "share_pct": 32.7
+    },
+    {
+     "name": "\"FİM GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 11.47,
+     "share_pct": 24.1
     },
     {
      "name": "\"AZƏRİ BİZNES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -8041,25 +8176,21 @@
      "share_pct": 14
     },
     {
-     "name": "\"FİM GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 6.11,
-     "share_pct": 12.8
+     "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 3.29,
+     "share_pct": 6.9,
+     "company_id": "tvm-insaat"
     },
     {
-     "name": "\"Fim Group\" MMC",
-     "contracts": 3,
-     "million_azn": 5.25,
-     "share_pct": 11
-    },
-    {
-     "name": "\"Litosfer\"MMC",
-     "contracts": 2,
-     "million_azn": 4.28,
-     "share_pct": 9
+     "name": "\"MAKRO 2000 EĞİTİM TEKNOLOJİLERİ İNŞAAT TAAHHÜT İÇ VE DIŞ TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+     "contracts": 1,
+     "million_azn": 2.06,
+     "share_pct": 4.3,
+     "company_id": "makro-2000-egitim-teknolojileri-insaat-t"
     }
    ],
-   "top5_share_pct": 70.6,
+   "top5_share_pct": 82.1,
    "natural_person_suppliers": {
     "contracts": 5,
     "million_azn": 1
@@ -8073,11 +8204,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "fovqelade-hallar-nazirliyinin-esasli-tikinti-ida"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 92,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ",
    "contracts": 54,
    "million_azn": 47.21,
@@ -8101,8 +8232,14 @@
      "share_pct": 0.5
     }
    },
-   "distinct_legal_suppliers": 30,
+   "distinct_legal_suppliers": 25,
    "top_suppliers": [
+    {
+     "name": "\"ŞƏRQ-QƏRB\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 11.88,
+     "share_pct": 25.2
+    },
     {
      "name": "\"ÇAŞIOĞLU ELM-İSTEHSALAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 8,
@@ -8113,7 +8250,8 @@
      "name": "\"TAİS İKF\" MMC",
      "contracts": 1,
      "million_azn": 9.07,
-     "share_pct": 19.2
+     "share_pct": 19.2,
+     "company_id": "tais-ikf"
     },
     {
      "name": "\"TƏHSİL\" NƏŞRİYYAT POLİQRAFİYA MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -8122,19 +8260,13 @@
      "share_pct": 17.5
     },
     {
-     "name": "\"ŞƏRQ-QƏRB\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 6,
-     "million_azn": 8.1,
-     "share_pct": 17.2
-    },
-    {
      "name": "\"RADİUS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 4,
      "million_azn": 3.86,
      "share_pct": 8.2
     }
    ],
-   "top5_share_pct": 84.8,
+   "top5_share_pct": 92.8,
    "natural_person_suppliers": {
     "contracts": 1,
     "million_azn": 0.01
@@ -8148,11 +8280,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-tehsil-nazirliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 93,
+   "id": "aqrolizinq",
    "name": "\"AQROLİZİNQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 15,
    "million_azn": 46.77,
@@ -8179,7 +8311,7 @@
      "share_pct": 0.4
     }
    },
-   "distinct_legal_suppliers": 15,
+   "distinct_legal_suppliers": 14,
    "top_suppliers": [
     {
      "name": "\"AZFERT\" MMC",
@@ -8197,7 +8329,8 @@
      "name": "Gəncə Avtomobil Zavodu İB",
      "contracts": 1,
      "million_azn": 5.8,
-     "share_pct": 12.4
+     "share_pct": 12.4,
+     "company_id": "gence-avtomobil-zavodu-istehsalat-birliy"
     },
     {
      "name": "\"Ş.A.R. AQRO\" MMC",
@@ -8226,11 +8359,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "aqrolizinq"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 94,
+   "id": "respublika-tecili-ve-texiresalinmaz-tibbi-yardim",
    "name": "\"RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 117,
    "million_azn": 46.41,
@@ -8265,13 +8398,13 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 78,
+   "distinct_legal_suppliers": 65,
    "top_suppliers": [
     {
      "name": "\"CASPİAN EXPERT GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 5,
-     "million_azn": 27.69,
-     "share_pct": 59.7
+     "contracts": 7,
+     "million_azn": 28.04,
+     "share_pct": 60.4
     },
     {
      "name": "\"İMPORT SUPPLY COMPANY \" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -8283,22 +8416,24 @@
      "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 4,
      "million_azn": 2.35,
-     "share_pct": 5.1
+     "share_pct": 5.1,
+     "company_id": "az-tex-import"
     },
     {
      "name": "\"AZ BATTERY\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 1.31,
+     "contracts": 4,
+     "million_azn": 1.32,
      "share_pct": 2.8
     },
     {
-     "name": "\"BEST VALVES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 1.02,
-     "share_pct": 2.2
+     "name": "\"Azpetrol Ltd.\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 1.28,
+     "share_pct": 2.8,
+     "company_id": "azpetrol-ltd"
     }
    ],
-   "top5_share_pct": 75.4,
+   "top5_share_pct": 76.7,
    "natural_person_suppliers": {
     "contracts": 3,
     "million_azn": 0.4
@@ -8312,11 +8447,11 @@
     "million_azn_portal": 96.01,
     "million_azn_corrected": 0.96
    },
-   "unverified_large_contracts": 0,
-   "id": "respublika-tecili-ve-texiresalinmaz-tibbi-yardim"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 95,
+   "id": "azerbaycan-respublikasi-bas-prokurorlugu",
    "name": "AZƏRBAYCAN RESPUBLİKASI BAŞ PROKURORLUĞU",
    "contracts": 280,
    "million_azn": 45.61,
@@ -8359,7 +8494,7 @@
      "share_pct": 3.4
     }
    },
-   "distinct_legal_suppliers": 160,
+   "distinct_legal_suppliers": 127,
    "top_suppliers": [
     {
      "name": "\"AZƏRAQRARTİKİNTİ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
@@ -8371,13 +8506,14 @@
      "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 7.72,
-     "share_pct": 16.9
+     "share_pct": 16.9,
+     "company_id": "crystal-insaat"
     },
     {
      "name": "\"BAKİNİTY DİSTRİBUTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 11,
-     "million_azn": 2.6,
-     "share_pct": 5.7
+     "contracts": 12,
+     "million_azn": 2.9,
+     "share_pct": 6.3
     },
     {
      "name": "\"SAFARI\" Məhdud Məsuliyyətli Cəmiyyəti",
@@ -8392,7 +8528,7 @@
      "share_pct": 4.5
     }
    ],
-   "top5_share_pct": 54.2,
+   "top5_share_pct": 54.9,
    "natural_person_suppliers": {
     "contracts": 29,
     "million_azn": 0.53
@@ -8406,11 +8542,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-bas-prokurorlugu"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 96,
+   "id": "azerbaycan-demir-yollari",
    "name": "\"AZƏRBAYCAN DƏMİR YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
    "contracts": 11,
    "million_azn": 45.58,
@@ -8463,7 +8599,8 @@
      "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 1,
      "million_azn": 1.13,
-     "share_pct": 2.5
+     "share_pct": 2.5,
+     "company_id": "b2b-group"
     },
     {
      "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -8486,11 +8623,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-demir-yollari"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 97,
+   "id": "azerbaycan-dovlet-neft-ve-senaye-universiteti",
    "name": "\"AZƏRBAYCAN DÖVLƏT NEFT VƏ SƏNAYE UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 158,
    "million_azn": 44.74,
@@ -8524,7 +8661,7 @@
      "share_pct": 0.1
     }
    },
-   "distinct_legal_suppliers": 99,
+   "distinct_legal_suppliers": 84,
    "top_suppliers": [
     {
      "name": "\"KONEKS CONSTRUCTİON\" MMC",
@@ -8542,13 +8679,15 @@
      "name": "\"SİMPLEX\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 3,
      "million_azn": 2.33,
-     "share_pct": 5.2
+     "share_pct": 5.2,
+     "company_id": "simplex"
     },
     {
      "name": "\"GESCO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
      "contracts": 2,
      "million_azn": 1.31,
-     "share_pct": 2.9
+     "share_pct": 2.9,
+     "company_id": "gesco"
     },
     {
      "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -8571,11 +8710,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-dovlet-neft-ve-senaye-universiteti"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 98,
+   "id": "innovasiya-ve-reqemsal-inkisaf-agentliyi",
    "name": "\"İNNOVASİYA VƏ RƏQƏMSAL İNKİŞAF AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 192,
    "million_azn": 43.89,
@@ -8610,13 +8749,14 @@
      "share_pct": 0
     }
    },
-   "distinct_legal_suppliers": 133,
+   "distinct_legal_suppliers": 111,
    "top_suppliers": [
     {
      "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
      "contracts": 1,
      "million_azn": 5.92,
-     "share_pct": 13.5
+     "share_pct": 13.5,
+     "company_id": "bestcomp-group"
     },
     {
      "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
@@ -8631,19 +8771,19 @@
      "share_pct": 6.3
     },
     {
+     "name": "\"SMARTIT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 2.73,
+     "share_pct": 6.2
+    },
+    {
      "name": "\"SİNAM\" MMC",
      "contracts": 1,
      "million_azn": 2.56,
      "share_pct": 5.8
-    },
-    {
-     "name": "\"SMARTIT\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 5,
-     "million_azn": 1.91,
-     "share_pct": 4.4
     }
    ],
-   "top5_share_pct": 38.5,
+   "top5_share_pct": 40.4,
    "natural_person_suppliers": {
     "contracts": 8,
     "million_azn": 1.2
@@ -8657,11 +8797,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "innovasiya-ve-reqemsal-inkisaf-agentliyi"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 99,
+   "id": "ask-suse",
    "name": "\"ASK ŞÜŞƏ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 23,
    "million_azn": 43.79,
@@ -8737,11 +8877,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "ask-suse"
+   "unverified_large_contracts": 0
   },
   {
    "rank": 100,
+   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2",
    "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏR MÜDİRİYYƏTİ",
    "contracts": 87,
    "million_azn": 43.17,
@@ -8779,19 +8919,19 @@
      "share_pct": 7.9
     }
    },
-   "distinct_legal_suppliers": 62,
+   "distinct_legal_suppliers": 47,
    "top_suppliers": [
     {
      "name": "\"İNTERKABEL\" FİRMASI",
-     "contracts": 5,
-     "million_azn": 13.99,
-     "share_pct": 32.4
+     "contracts": 6,
+     "million_azn": 14.11,
+     "share_pct": 32.7
     },
     {
      "name": "\"RELİABLE OİL SERVİCES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 3,
-     "million_azn": 3.61,
-     "share_pct": 8.4
+     "contracts": 4,
+     "million_azn": 5.61,
+     "share_pct": 13
     },
     {
      "name": "\"Enerji Construction\" MMC",
@@ -8800,19 +8940,19 @@
      "share_pct": 4.9
     },
     {
-     "name": "\"Reliable Oil Services\" MMC",
-     "contracts": 1,
-     "million_azn": 2,
-     "share_pct": 4.6
-    },
-    {
      "name": "\"NURTEL ELEKTRİK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 3,
      "million_azn": 1.9,
      "share_pct": 4.4
+    },
+    {
+     "name": "\"RADA CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 1.68,
+     "share_pct": 3.9
     }
    ],
-   "top5_share_pct": 54.7,
+   "top5_share_pct": 58.8,
    "natural_person_suppliers": {
     "contracts": 0,
     "million_azn": 0
@@ -8826,8 +8966,7 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0,
-   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2"
+   "unverified_large_contracts": 0
   }
  ],
  "top100_million_azn": 31638.13,

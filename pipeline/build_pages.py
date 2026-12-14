@@ -3572,14 +3572,7 @@ BUYT = {
 BUY = _buyers.build()
 
 
-def _fold(s):
-    s = re.sub(r"[“”„‟«»\"'`]", "", s).lower()
-    for a, b in (("ə", "e"), ("ı", "i"), ("ö", "o"), ("ü", "u"), ("ş", "s"), ("ç", "c"), ("ğ", "g"), ("i̇", "i")):
-        s = s.replace(a, b)
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
-
-
-CO_BY_NAME = {_fold(r["name"]): r for r in CO["companies"]}
+CO_BY_ID = {r["id"]: r for r in CO["companies"]}
 
 
 def buy_teaser(lang):
@@ -3634,8 +3627,8 @@ def buyer_page(lang, b):
         f'<td class="n">{rate(b["types"][k]["share_pct"], lang)}</td></tr>' for k in _buyers.TYPES if k in b["types"])
 
     def sup(s):
-        c = CO_BY_NAME.get(_fold(s["name"]))
-        nm = esc(s["name"])
+        c = CO_BY_ID.get(s.get("company_id"))
+        nm = esc(c["name"] if c else s["name"])
         if c:
             nm = f'{nm} <a class="dim" href="{PATHS[lang]["companies"]}#c-{c["id"]}">{esc(t["sup_link"])}</a>'
         return (f'<tr><td>{nm}</td><td class="n">{num(s["contracts"], lang)}</td><td class="n">{num(s["million_azn"], lang, 1)}</td>'

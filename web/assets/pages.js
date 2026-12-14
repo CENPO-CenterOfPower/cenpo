@@ -54,3 +54,17 @@
     open.querySelector("summary").focus();
   });
 })();
+
+// A link such as /sirketler/#c-simplex points at a collapsed <details> card: open it and scroll to it, on arrival and on a later hash change.
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent((location.hash || "").slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el || el.tagName !== "DETAILS") return;
+    el.open = true;
+    el.scrollIntoView({ block: "start" });
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
+})();
