@@ -1,0 +1,8833 @@
+{
+ "meta": {
+  "collected_through": "2026-12-13",
+  "rows_used": 103292,
+  "buyers_total": 3953,
+  "total_million_azn": 36910.22,
+  "flagged_corrected": 100
+ },
+ "buyers": [
+  {
+   "rank": 1,
+   "name": "\"TİKİLMƏKDƏ OLAN OBYEKTLƏRİN MÜDİRİYYƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 192,
+   "million_azn": 2611.61,
+   "share_of_all_pct": 7.08,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 998.32,
+    "2025": 1410.98,
+    "2026": 202.32
+   },
+   "types": {
+    "open": {
+     "contracts": 77,
+     "million_azn": 622.84,
+     "share_pct": 23.8
+    },
+    "direct": {
+     "contracts": 43,
+     "million_azn": 0.4,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 69,
+     "million_azn": 1988.27,
+     "share_pct": 76.1
+    },
+    "quote": {
+     "contracts": 3,
+     "million_azn": 0.1,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 104,
+   "top_suppliers": [
+    {
+     "name": "\"Nort Vest Konstrakşn\" MMC",
+     "contracts": 6,
+     "million_azn": 595.84,
+     "share_pct": 22.8
+    },
+    {
+     "name": "MUĞANSUTİKİNTİ MMC",
+     "contracts": 1,
+     "million_azn": 235,
+     "share_pct": 9
+    },
+    {
+     "name": "\"ENSOL\" MMC",
+     "contracts": 2,
+     "million_azn": 183.48,
+     "share_pct": 7
+    },
+    {
+     "name": "\"Euroline\" QSC",
+     "contracts": 1,
+     "million_azn": 165,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"ELİT-S\" MMC",
+     "contracts": 1,
+     "million_azn": 119,
+     "share_pct": 4.6
+    }
+   ],
+   "top5_share_pct": 49.7,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 72.74
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 7,
+   "id": "tikilmekde-olan-obyektlerin-mudiriyyeti"
+  },
+  {
+   "rank": 2,
+   "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİNİN TƏSƏRRÜFAT HESABLI ƏSASLI TİKİNTİ VƏ TƏCHİZAT İDARƏSİ",
+   "contracts": 500,
+   "million_azn": 2395.53,
+   "share_of_all_pct": 6.49,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 44.03,
+    "2021": 439.65,
+    "2022": 334.34,
+    "2023": 540.71,
+    "2024": 355.1,
+    "2025": 410.04,
+    "2026": 271.67
+   },
+   "types": {
+    "open": {
+     "contracts": 320,
+     "million_azn": 1932.6,
+     "share_pct": 80.7
+    },
+    "single": {
+     "contracts": 80,
+     "million_azn": 186.14,
+     "share_pct": 7.8
+    },
+    "quote": {
+     "contracts": 6,
+     "million_azn": 0.12,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 94,
+     "million_azn": 276.68,
+     "share_pct": 11.5
+    }
+   },
+   "distinct_legal_suppliers": 218,
+   "top_suppliers": [
+    {
+     "name": "\"SİMPLEX\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 16,
+     "million_azn": 475.51,
+     "share_pct": 19.8
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 118,
+     "share_pct": 4.9
+    },
+    {
+     "name": "\" FƏRİD\" FİRMASI",
+     "contracts": 13,
+     "million_azn": 88.24,
+     "share_pct": 3.7
+    },
+    {
+     "name": "Simplex QSC",
+     "contracts": 14,
+     "million_azn": 82.6,
+     "share_pct": 3.4
+    },
+    {
+     "name": "Bestcomp Group QSC",
+     "contracts": 2,
+     "million_azn": 78.14,
+     "share_pct": 3.3
+    }
+   ],
+   "top5_share_pct": 35.2,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 8,
+    "million_azn": 47.95
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 111.47,
+    "million_azn_corrected": 1.11
+   },
+   "unverified_large_contracts": 2,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyinin-tese"
+  },
+  {
+   "rank": 3,
+   "name": "\"AZƏRENERJİ\" AÇIQ TİPLİ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 140,
+   "million_azn": 1918.2,
+   "share_of_all_pct": 5.2,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 1.52,
+    "2021": 10.23,
+    "2022": 20.11,
+    "2023": 20.46,
+    "2024": 174.48,
+    "2025": 1166.43,
+    "2026": 524.98
+   },
+   "types": {
+    "direct": {
+     "contracts": 2,
+     "million_azn": 60.32,
+     "share_pct": 3.1
+    },
+    "open": {
+     "contracts": 124,
+     "million_azn": 1077.22,
+     "share_pct": 56.2
+    },
+    "single": {
+     "contracts": 14,
+     "million_azn": 780.66,
+     "share_pct": 40.7
+    }
+   },
+   "distinct_legal_suppliers": 55,
+   "top_suppliers": [
+    {
+     "name": "\"AZERTEXNOLAYN\" MMC",
+     "contracts": 1,
+     "million_azn": 557.87,
+     "share_pct": 29.1
+    },
+    {
+     "name": "\"AZCONSTRUCTION\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 334.66,
+     "share_pct": 17.4
+    },
+    {
+     "name": "\"ELECTRO İNDUSTRİES\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 190.57,
+     "share_pct": 9.9
+    },
+    {
+     "name": "\"YEO ELEKTRİK OTOMASYON\" ANONİM ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLAİLI",
+     "contracts": 1,
+     "million_azn": 153.85,
+     "share_pct": 8
+    },
+    {
+     "name": "\"FARCON\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 107.62,
+     "share_pct": 5.6
+    }
+   ],
+   "top5_share_pct": 70.1,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.74
+   },
+   "unclassified_suppliers": {
+    "contracts": 8,
+    "million_azn": 97.19
+   },
+   "corrected_scale_errors": {
+    "contracts": 2,
+    "million_azn_portal": 5457.02,
+    "million_azn_corrected": 54.57
+   },
+   "unverified_large_contracts": 1,
+   "id": "azerenerji"
+  },
+  {
+   "rank": 4,
+   "name": "AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 274,
+   "million_azn": 1650.31,
+   "share_of_all_pct": 4.47,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 410.96,
+    "2025": 1141.93,
+    "2026": 97.42
+   },
+   "types": {
+    "single": {
+     "contracts": 190,
+     "million_azn": 916.71,
+     "share_pct": 55.5
+    },
+    "quote": {
+     "contracts": 9,
+     "million_azn": 0.29,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 75,
+     "million_azn": 733.31,
+     "share_pct": 44.4
+    }
+   },
+   "distinct_legal_suppliers": 168,
+   "top_suppliers": [
+    {
+     "name": "\"Qarabağ Enerji Təchizat\" MMC",
+     "contracts": 1,
+     "million_azn": 294.11,
+     "share_pct": 17.8
+    },
+    {
+     "name": "\"Conkago j.s.a\" şirkətinin Azərbaycan Respublikasındakı Filialı və \"İMA Energy\" MMC-nin hüquqi şəxs yaratmadan birgə fəaliyyət aparmaq üçün hüquqi şəxslərin müqavilə əsasında yaratdığı müvəqqəti birliyi",
+     "contracts": 1,
+     "million_azn": 235.4,
+     "share_pct": 14.3
+    },
+    {
+     "name": "\"SEA BREEZE CONSTRUCTİON\" MMC",
+     "contracts": 2,
+     "million_azn": 111.93,
+     "share_pct": 6.8
+    },
+    {
+     "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 99.14,
+     "share_pct": 6
+    },
+    {
+     "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 97.21,
+     "share_pct": 5.9
+    }
+   ],
+   "top5_share_pct": 50.8,
+   "natural_person_suppliers": {
+    "contracts": 7,
+    "million_azn": 1.43
+   },
+   "unclassified_suppliers": {
+    "contracts": 5,
+    "million_azn": 4.49
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 2,
+   "id": "agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki"
+  },
+  {
+   "rank": 5,
+   "name": "\"İNNOVASİYA VƏ TƏCHİZAT MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 424,
+   "million_azn": 1405.23,
+   "share_of_all_pct": 3.81,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 36.11,
+    "2021": 115.27,
+    "2022": 30.99,
+    "2023": 4.54,
+    "2024": 365.11,
+    "2025": 670.15,
+    "2026": 183.07
+   },
+   "types": {
+    "direct": {
+     "contracts": 9,
+     "million_azn": 0.39,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 309,
+     "million_azn": 1312.8,
+     "share_pct": 93.4
+    },
+    "single": {
+     "contracts": 84,
+     "million_azn": 77.41,
+     "share_pct": 5.5
+    },
+    "quote": {
+     "contracts": 14,
+     "million_azn": 10.57,
+     "share_pct": 0.8
+    },
+    "other": {
+     "contracts": 8,
+     "million_azn": 4.07,
+     "share_pct": 0.3
+    }
+   },
+   "distinct_legal_suppliers": 181,
+   "top_suppliers": [
+    {
+     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 51,
+     "million_azn": 190.86,
+     "share_pct": 13.6
+    },
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 146.08,
+     "share_pct": 10.4
+    },
+    {
+     "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 139.92,
+     "share_pct": 10
+    },
+    {
+     "name": "\"Medsol\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 102.75,
+     "share_pct": 7.3
+    },
+    {
+     "name": "\"MEDSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 18,
+     "million_azn": 81.42,
+     "share_pct": 5.8
+    }
+   ],
+   "top5_share_pct": 47,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 4.41
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 30.67
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 166.64,
+    "million_azn_corrected": 1.67
+   },
+   "unverified_large_contracts": 1,
+   "id": "innovasiya-ve-techizat-merkezi"
+  },
+  {
+   "rank": 6,
+   "name": "MƏCBURİ KÖÇKÜNLƏRİN SOSİAL İNKİŞAF FONDU",
+   "contracts": 213,
+   "million_azn": 948.61,
+   "share_of_all_pct": 2.57,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 280.28,
+    "2021": 43.35,
+    "2022": 1.81,
+    "2023": 232.71,
+    "2024": 245.67,
+    "2025": 129.7,
+    "2026": 15.09
+   },
+   "types": {
+    "open": {
+     "contracts": 101,
+     "million_azn": 455.57,
+     "share_pct": 48
+    },
+    "single": {
+     "contracts": 67,
+     "million_azn": 490.52,
+     "share_pct": 51.7
+    },
+    "quote": {
+     "contracts": 32,
+     "million_azn": 0.56,
+     "share_pct": 0.1
+    },
+    "direct": {
+     "contracts": 7,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 6,
+     "million_azn": 1.94,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 95,
+   "top_suppliers": [
+    {
+     "name": "\"Bakı Abadlıq Xidməti\" ММC",
+     "contracts": 4,
+     "million_azn": 185.98,
+     "share_pct": 19.6
+    },
+    {
+     "name": "\"AMAZONE\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 122.07,
+     "share_pct": 12.9
+    },
+    {
+     "name": "\"Diadem\" MMC",
+     "contracts": 1,
+     "million_azn": 70.26,
+     "share_pct": 7.4
+    },
+    {
+     "name": "\"Diadem\" QSC",
+     "contracts": 1,
+     "million_azn": 43,
+     "share_pct": 4.5
+    },
+    {
+     "name": "\"TUNEL-METRO İNŞAAT \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 41.61,
+     "share_pct": 4.4
+    }
+   ],
+   "top5_share_pct": 48.8,
+   "natural_person_suppliers": {
+    "contracts": 10,
+    "million_azn": 0.13
+   },
+   "unclassified_suppliers": {
+    "contracts": 5,
+    "million_azn": 76.42
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "mecburi-kockunlerin-sosial-inkisaf-fondu"
+  },
+  {
+   "rank": 7,
+   "name": "\"MİDA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 270,
+   "million_azn": 901.88,
+   "share_of_all_pct": 2.44,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 262.35,
+    "2021": 47.39,
+    "2022": 106.81,
+    "2023": 320.6,
+    "2024": 75.01,
+    "2025": 39.7,
+    "2026": 50.01
+   },
+   "types": {
+    "open": {
+     "contracts": 158,
+     "million_azn": 860.54,
+     "share_pct": 95.4
+    },
+    "single": {
+     "contracts": 20,
+     "million_azn": 22.39,
+     "share_pct": 2.5
+    },
+    "quote": {
+     "contracts": 85,
+     "million_azn": 2.88,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 7,
+     "million_azn": 16.07,
+     "share_pct": 1.8
+    }
+   },
+   "distinct_legal_suppliers": 175,
+   "top_suppliers": [
+    {
+     "name": "Hünər İnşaat Firması",
+     "contracts": 6,
+     "million_azn": 83.71,
+     "share_pct": 9.3
+    },
+    {
+     "name": "Amal Group MMC",
+     "contracts": 4,
+     "million_azn": 52.63,
+     "share_pct": 5.8
+    },
+    {
+     "name": "HN Construction MMC",
+     "contracts": 3,
+     "million_azn": 42.47,
+     "share_pct": 4.7
+    },
+    {
+     "name": "HN Construction QSC",
+     "contracts": 3,
+     "million_azn": 42.38,
+     "share_pct": 4.7
+    },
+    {
+     "name": "T.T.Ş İnşaat MMC",
+     "contracts": 3,
+     "million_azn": 36.52,
+     "share_pct": 4
+    }
+   ],
+   "top5_share_pct": 28.6,
+   "natural_person_suppliers": {
+    "contracts": 8,
+    "million_azn": 0.23
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "mida"
+  },
+  {
+   "rank": 8,
+   "name": "\"İCBARİ TİBBİ SIĞORTA ÜZRƏ DÖVLƏT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXS",
+   "contracts": 525,
+   "million_azn": 866.01,
+   "share_of_all_pct": 2.35,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 3.2,
+    "2021": 191.11,
+    "2022": 301.9,
+    "2023": 360.84,
+    "2024": 3.01,
+    "2025": 4,
+    "2026": 1.94
+   },
+   "types": {
+    "single": {
+     "contracts": 77,
+     "million_azn": 7.17,
+     "share_pct": 0.8
+    },
+    "open": {
+     "contracts": 373,
+     "million_azn": 755.34,
+     "share_pct": 87.2
+    },
+    "quote": {
+     "contracts": 17,
+     "million_azn": 0.15,
+     "share_pct": 0
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0.1,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 57,
+     "million_azn": 103.25,
+     "share_pct": 11.9
+    }
+   },
+   "distinct_legal_suppliers": 230,
+   "top_suppliers": [
+    {
+     "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 107.25,
+     "share_pct": 12.4
+    },
+    {
+     "name": "\"Zeytun Pharmaceuticals\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 11,
+     "million_azn": 38.46,
+     "share_pct": 4.4
+    },
+    {
+     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 29.59,
+     "share_pct": 3.4
+    },
+    {
+     "name": "\"Avromed Company\" Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 25.74,
+     "share_pct": 3
+    },
+    {
+     "name": "\"Azfar Med\" Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 23.45,
+     "share_pct": 2.7
+    }
+   ],
+   "top5_share_pct": 25.9,
+   "natural_person_suppliers": {
+    "contracts": 32,
+    "million_azn": 1.78
+   },
+   "unclassified_suppliers": {
+    "contracts": 78,
+    "million_azn": 177.52
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "icbari-tibbi-sigorta-uzre-dovlet-agentliyi-publi"
+  },
+  {
+   "rank": 9,
+   "name": "TİKİLMƏKDƏ OLAN MELIORASİYA VƏ İRRİQASİYA OBYEKTLƏRİNİN BİRLƏŞMİŞ MÜDİRİYYƏTİ",
+   "contracts": 119,
+   "million_azn": 793.92,
+   "share_of_all_pct": 2.15,
+   "first_year": "2021",
+   "last_year": "2024",
+   "years": {
+    "2021": 33.89,
+    "2022": 571.52,
+    "2023": 169.05,
+    "2024": 19.47
+   },
+   "types": {
+    "other": {
+     "contracts": 12,
+     "million_azn": 415.9,
+     "share_pct": 52.4
+    },
+    "single": {
+     "contracts": 26,
+     "million_azn": 124.9,
+     "share_pct": 15.7
+    },
+    "quote": {
+     "contracts": 8,
+     "million_azn": 0.17,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 73,
+     "million_azn": 252.95,
+     "share_pct": 31.9
+    }
+   },
+   "distinct_legal_suppliers": 70,
+   "top_suppliers": [
+    {
+     "name": "\"Nort Vest Konstrakşn\" MMC",
+     "contracts": 1,
+     "million_azn": 188.75,
+     "share_pct": 23.8
+    },
+    {
+     "name": "\"CENGİZ\" İNŞAAT SƏNAYE VƏ TİCARƏT A.Ş",
+     "contracts": 1,
+     "million_azn": 128.21,
+     "share_pct": 16.1
+    },
+    {
+     "name": "\"Körpü-Bina-Tikinti\" MMC",
+     "contracts": 3,
+     "million_azn": 73.61,
+     "share_pct": 9.3
+    },
+    {
+     "name": "\"Suryapı AZ\" MMC və \"Sur Yapı Endüstri Sanayi və Ticarət Anonim şirkətinin Azərbaycan Respublikasındakı nümayəndəliyi\" birgə müəssisəsi",
+     "contracts": 1,
+     "million_azn": 54,
+     "share_pct": 6.8
+    },
+    {
+     "name": "\"Gidromaşservis\" QSC",
+     "contracts": 2,
+     "million_azn": 48.97,
+     "share_pct": 6.2
+    }
+   ],
+   "top5_share_pct": 62.2,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 6,
+    "million_azn": 60.23
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 2,
+   "id": "tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt"
+  },
+  {
+   "rank": 10,
+   "name": "\"AZƏRİŞIQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 168,
+   "million_azn": 765.98,
+   "share_of_all_pct": 2.08,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 28.63,
+    "2021": 103.59,
+    "2022": 97.2,
+    "2023": 91.89,
+    "2024": 178.33,
+    "2025": 5.97,
+    "2026": 260.39
+   },
+   "types": {
+    "open": {
+     "contracts": 123,
+     "million_azn": 611.86,
+     "share_pct": 79.9
+    },
+    "single": {
+     "contracts": 10,
+     "million_azn": 17.39,
+     "share_pct": 2.3
+    },
+    "other": {
+     "contracts": 19,
+     "million_azn": 136.12,
+     "share_pct": 17.8
+    },
+    "quote": {
+     "contracts": 16,
+     "million_azn": 0.62,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 85,
+   "top_suppliers": [
+    {
+     "name": "\"HARMONY İNDUSTRİAL CONSTRUCTİON AND ENGİNEERİNG GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 17,
+     "million_azn": 106.71,
+     "share_pct": 13.9
+    },
+    {
+     "name": "\"SMART ENERGY SERVİCES\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 15,
+     "million_azn": 103.57,
+     "share_pct": 13.5
+    },
+    {
+     "name": "\"İNTEGRAS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 10,
+     "million_azn": 42.01,
+     "share_pct": 5.5
+    },
+    {
+     "name": "\"ENERJI CONSTRUCTION\" MMC",
+     "contracts": 5,
+     "million_azn": 40.3,
+     "share_pct": 5.3
+    },
+    {
+     "name": "\"İMA-ENERGY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 37.4,
+     "share_pct": 4.9
+    }
+   ],
+   "top5_share_pct": 43.1,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.19
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerisiq"
+  },
+  {
+   "rank": 11,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ İPOTEKA VƏ KREDİT ZƏMANƏT FONDU",
+   "contracts": 155,
+   "million_azn": 750.46,
+   "share_of_all_pct": 2.03,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.46,
+    "2021": 4.37,
+    "2022": 0.87,
+    "2023": 1.22,
+    "2024": 307.97,
+    "2025": 279.2,
+    "2026": 156.37
+   },
+   "types": {
+    "single": {
+     "contracts": 37,
+     "million_azn": 10.34,
+     "share_pct": 1.4
+    },
+    "direct": {
+     "contracts": 16,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 93,
+     "million_azn": 738.3,
+     "share_pct": 98.4
+    },
+    "quote": {
+     "contracts": 6,
+     "million_azn": 0.1,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 1.69,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 105,
+   "top_suppliers": [
+    {
+     "name": "\"KÖRPÜ-BİNA-TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 121.29,
+     "share_pct": 16.2
+    },
+    {
+     "name": "\"CİTY CONSTRUCTİON GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 109.46,
+     "share_pct": 14.6
+    },
+    {
+     "name": "MAKSİMUS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 17.8,
+     "share_pct": 2.4
+    },
+    {
+     "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 4.82,
+     "share_pct": 0.6
+    },
+    {
+     "name": "\"Cybernet\" MMC",
+     "contracts": 4,
+     "million_azn": 2.7,
+     "share_pct": 0.4
+    }
+   ],
+   "top5_share_pct": 34.1,
+   "natural_person_suppliers": {
+    "contracts": 6,
+    "million_azn": 476.66
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.59
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 2,
+   "id": "azerbaycan-respublikasinin-ipoteka-ve-kredit-zem"
+  },
+  {
+   "rank": 12,
+   "name": "\"AZƏRSU\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 344,
+   "million_azn": 721.26,
+   "share_of_all_pct": 1.95,
+   "first_year": "2020",
+   "last_year": "2024",
+   "years": {
+    "2020": 68.81,
+    "2021": 201.94,
+    "2022": 298.31,
+    "2023": 139.01,
+    "2024": 13.19
+   },
+   "types": {
+    "quote": {
+     "contracts": 53,
+     "million_azn": 1.46,
+     "share_pct": 0.2
+    },
+    "open": {
+     "contracts": 282,
+     "million_azn": 692.15,
+     "share_pct": 96
+    },
+    "single": {
+     "contracts": 3,
+     "million_azn": 0.15,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 6,
+     "million_azn": 27.5,
+     "share_pct": 3.8
+    }
+   },
+   "distinct_legal_suppliers": 205,
+   "top_suppliers": [
+    {
+     "name": "\"Nort Vest Konstrakşn\" MMC",
+     "contracts": 3,
+     "million_azn": 103.81,
+     "share_pct": 14.4
+    },
+    {
+     "name": "\"PROTEAN CONSTRUCTION\" ASC",
+     "contracts": 4,
+     "million_azn": 59.63,
+     "share_pct": 8.3
+    },
+    {
+     "name": "\"Maqro Construction MMC-nin Azərbaycan Respublikasındaki filialı və AKM Yapı Taahhüt Sanayti ve Ticaret Şirketi\" Birgə Müəssisəsi",
+     "contracts": 1,
+     "million_azn": 49.48,
+     "share_pct": 6.9
+    },
+    {
+     "name": "\"NORT VEST KONSTRAKŞN \" MMC",
+     "contracts": 1,
+     "million_azn": 48.66,
+     "share_pct": 6.7
+    },
+    {
+     "name": "\"NARDARAN İNVEST\" MMC, \"Eren İnşaat Sanayi ve Ticaret Anonim Şirketi\"nin Azərbaycan Respublikasındakı Filialı və \"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ birgə müəssisəsi",
+     "contracts": 2,
+     "million_azn": 39.96,
+     "share_pct": 5.5
+    }
+   ],
+   "top5_share_pct": 41.8,
+   "natural_person_suppliers": {
+    "contracts": 9,
+    "million_azn": 3.29
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 2.84
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azersu"
+  },
+  {
+   "rank": 13,
+   "name": "\"AZƏRALÜMİNİUM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 483,
+   "million_azn": 620.47,
+   "share_of_all_pct": 1.68,
+   "first_year": "2020",
+   "last_year": "2024",
+   "years": {
+    "2020": 6.12,
+    "2021": 76.01,
+    "2022": 176.59,
+    "2023": 359.27,
+    "2024": 2.48
+   },
+   "types": {
+    "quote": {
+     "contracts": 128,
+     "million_azn": 3.15,
+     "share_pct": 0.5
+    },
+    "open": {
+     "contracts": 222,
+     "million_azn": 505.75,
+     "share_pct": 81.5
+    },
+    "single": {
+     "contracts": 69,
+     "million_azn": 87.62,
+     "share_pct": 14.1
+    },
+    "other": {
+     "contracts": 64,
+     "million_azn": 23.95,
+     "share_pct": 3.9
+    }
+   },
+   "distinct_legal_suppliers": 179,
+   "top_suppliers": [
+    {
+     "name": "\"SOYUZKONTAKT-TRANS\" MMM",
+     "contracts": 1,
+     "million_azn": 15.71,
+     "share_pct": 2.5
+    },
+    {
+     "name": "\"ADY KONTEYNER\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 8.73,
+     "share_pct": 1.4
+    },
+    {
+     "name": "\"KHAZAR TRADING COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 12,
+     "million_azn": 2.97,
+     "share_pct": 0.5
+    },
+    {
+     "name": "\"ADY KONTEYNER\" MMC",
+     "contracts": 1,
+     "million_azn": 2.9,
+     "share_pct": 0.5
+    },
+    {
+     "name": "\"AZENERQOSERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 13,
+     "million_azn": 2.25,
+     "share_pct": 0.4
+    }
+   ],
+   "top5_share_pct": 5.2,
+   "natural_person_suppliers": {
+    "contracts": 39,
+    "million_azn": 2.67
+   },
+   "unclassified_suppliers": {
+    "contracts": 95,
+    "million_azn": 553.4
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "azeraluminium"
+  },
+  {
+   "rank": 14,
+   "name": "\"CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 163,
+   "million_azn": 585.93,
+   "share_of_all_pct": 1.59,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 242.93,
+    "2025": 220.54,
+    "2026": 122.47
+   },
+   "types": {
+    "single": {
+     "contracts": 110,
+     "million_azn": 189.06,
+     "share_pct": 32.3
+    },
+    "quote": {
+     "contracts": 15,
+     "million_azn": 0.36,
+     "share_pct": 0.1
+    },
+    "open": {
+     "contracts": 34,
+     "million_azn": 396.5,
+     "share_pct": 67.7
+    },
+    "direct": {
+     "contracts": 4,
+     "million_azn": 0.02,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 106,
+   "top_suppliers": [
+    {
+     "name": "\"AS İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 69.84,
+     "share_pct": 11.9
+    },
+    {
+     "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 66.99,
+     "share_pct": 11.4
+    },
+    {
+     "name": "\"PROTEAN CONSTRUCTION\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 57.99,
+     "share_pct": 9.9
+    },
+    {
+     "name": "AMAL GROUP MMC",
+     "contracts": 2,
+     "million_azn": 48.45,
+     "share_pct": 8.3
+    },
+    {
+     "name": "\"SEA BREEZE CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 34.41,
+     "share_pct": 5.9
+    }
+   ],
+   "top5_share_pct": 47.4,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.01
+   },
+   "unclassified_suppliers": {
+    "contracts": 6,
+    "million_azn": 115.97
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa"
+  },
+  {
+   "rank": 15,
+   "name": "\"BAKI ŞƏHƏR ƏSASLI TİKİNTİ VƏ TƏMİR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 96,
+   "million_azn": 561.81,
+   "share_of_all_pct": 1.52,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 28.6,
+    "2021": 115.46,
+    "2022": 185.91,
+    "2023": 5.43,
+    "2026": 226.4
+   },
+   "types": {
+    "open": {
+     "contracts": 68,
+     "million_azn": 501.44,
+     "share_pct": 89.3
+    },
+    "quote": {
+     "contracts": 8,
+     "million_azn": 0.19,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 8,
+     "million_azn": 1.86,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 12,
+     "million_azn": 58.32,
+     "share_pct": 10.4
+    }
+   },
+   "distinct_legal_suppliers": 64,
+   "top_suppliers": [
+    {
+     "name": "\"XEZER-CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 135.7,
+     "share_pct": 24.2
+    },
+    {
+     "name": "\"Xezer Construction\" MMC",
+     "contracts": 1,
+     "million_azn": 58,
+     "share_pct": 10.3
+    },
+    {
+     "name": "\"Trilliant Engineering\" MMC",
+     "contracts": 1,
+     "million_azn": 34.34,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"TİKİNTİ-TƏMİR-TƏCHİZAT-BƏRPA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 28.15,
+     "share_pct": 5
+    },
+    {
+     "name": "\"Kaspian-AZ\" MMC",
+     "contracts": 1,
+     "million_azn": 26.46,
+     "share_pct": 4.7
+    }
+   ],
+   "top5_share_pct": 50.3,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.12
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "baki-seher-esasli-tikinti-ve-temir"
+  },
+  {
+   "rank": 16,
+   "name": "\"DÖVLƏT MƏŞĞULLUQ AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 294,
+   "million_azn": 551.32,
+   "share_of_all_pct": 1.49,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 25.53,
+    "2021": 54.26,
+    "2022": 84.09,
+    "2023": 96.24,
+    "2024": 75.21,
+    "2025": 72.74,
+    "2026": 143.26
+   },
+   "types": {
+    "open": {
+     "contracts": 206,
+     "million_azn": 536.1,
+     "share_pct": 97.2
+    },
+    "quote": {
+     "contracts": 42,
+     "million_azn": 0.74,
+     "share_pct": 0.1
+    },
+    "direct": {
+     "contracts": 2,
+     "million_azn": 0.76,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 32,
+     "million_azn": 1.4,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 12,
+     "million_azn": 12.33,
+     "share_pct": 2.2
+    }
+   },
+   "distinct_legal_suppliers": 157,
+   "top_suppliers": [
+    {
+     "name": "\"AGRO BEST\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 261.48,
+     "share_pct": 47.4
+    },
+    {
+     "name": "\"Agro Best\" QSC",
+     "contracts": 2,
+     "million_azn": 77.72,
+     "share_pct": 14.1
+    },
+    {
+     "name": "\"Agro Best\" QSC və \"Az Nest\" QSC konsorsiumu",
+     "contracts": 1,
+     "million_azn": 65.99,
+     "share_pct": 12
+    },
+    {
+     "name": "\"Aqri Kon\" QSC və \"Agro Best\" QSC konsorsiumu",
+     "contracts": 1,
+     "million_azn": 40.4,
+     "share_pct": 7.3
+    },
+    {
+     "name": "\"AZ Nest\" QSC",
+     "contracts": 1,
+     "million_azn": 14.51,
+     "share_pct": 2.6
+    }
+   ],
+   "top5_share_pct": 83.5,
+   "natural_person_suppliers": {
+    "contracts": 14,
+    "million_azn": 6.23
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 1.64
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "dovlet-mesgulluq-agentliyi"
+  },
+  {
+   "rank": 17,
+   "name": "\"AZERGOLD\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 339,
+   "million_azn": 520.08,
+   "share_of_all_pct": 1.41,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 172.87,
+    "2021": 81.78,
+    "2022": 232.46,
+    "2023": 2.02,
+    "2025": 9.23,
+    "2026": 21.73
+   },
+   "types": {
+    "open": {
+     "contracts": 157,
+     "million_azn": 234.32,
+     "share_pct": 45.1
+    },
+    "single": {
+     "contracts": 3,
+     "million_azn": 29.23,
+     "share_pct": 5.6
+    },
+    "other": {
+     "contracts": 23,
+     "million_azn": 253.31,
+     "share_pct": 48.7
+    },
+    "quote": {
+     "contracts": 156,
+     "million_azn": 3.22,
+     "share_pct": 0.6
+    }
+   },
+   "distinct_legal_suppliers": 209,
+   "top_suppliers": [
+    {
+     "name": "\"Star Mining\" MMC",
+     "contracts": 2,
+     "million_azn": 151.31,
+     "share_pct": 29.1
+    },
+    {
+     "name": "\"Global Mining\" MMC",
+     "contracts": 1,
+     "million_azn": 71.98,
+     "share_pct": 13.8
+    },
+    {
+     "name": "\"Azeri Mining Group\" MMC",
+     "contracts": 1,
+     "million_azn": 49.03,
+     "share_pct": 9.4
+    },
+    {
+     "name": "\"Maqro Construction\" Məhdud Məsuliyyətli Cəmiyyətinin Azərbaycan Respublikasindakı filialı",
+     "contracts": 1,
+     "million_azn": 40.76,
+     "share_pct": 7.8
+    },
+    {
+     "name": "\"Blasto\" QSC",
+     "contracts": 2,
+     "million_azn": 40.54,
+     "share_pct": 7.8
+    }
+   ],
+   "top5_share_pct": 68,
+   "natural_person_suppliers": {
+    "contracts": 37,
+    "million_azn": 1.39
+   },
+   "unclassified_suppliers": {
+    "contracts": 11,
+    "million_azn": 22.48
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azergold"
+  },
+  {
+   "rank": 18,
+   "name": "\"Bakı Metropoliteni\" Qapalı Səhmdar Cəmiyyəti",
+   "contracts": 602,
+   "million_azn": 452.29,
+   "share_of_all_pct": 1.23,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 34.66,
+    "2021": 95.05,
+    "2022": 109.13,
+    "2023": 79.7,
+    "2024": 69.4,
+    "2025": 48.8,
+    "2026": 15.54
+   },
+   "types": {
+    "open": {
+     "contracts": 452,
+     "million_azn": 257.7,
+     "share_pct": 57
+    },
+    "quote": {
+     "contracts": 23,
+     "million_azn": 3.06,
+     "share_pct": 0.7
+    },
+    "single": {
+     "contracts": 104,
+     "million_azn": 170.34,
+     "share_pct": 37.7
+    },
+    "direct": {
+     "contracts": 4,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 19,
+     "million_azn": 21.17,
+     "share_pct": 4.7
+    }
+   },
+   "distinct_legal_suppliers": 288,
+   "top_suppliers": [
+    {
+     "name": "\"Yüksel Proje\" MMC",
+     "contracts": 2,
+     "million_azn": 37.97,
+     "share_pct": 8.4
+    },
+    {
+     "name": "\"AVRO-ASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 31.68,
+     "share_pct": 7
+    },
+    {
+     "name": "\"METPROF\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 27.13,
+     "share_pct": 6
+    },
+    {
+     "name": "\"LEADİNG SUPPLY SOLUTİONS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 26.37,
+     "share_pct": 5.8
+    },
+    {
+     "name": "\"SUPERİOR PRODUCTS CASPİAN\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 18.03,
+     "share_pct": 4
+    }
+   ],
+   "top5_share_pct": 31.2,
+   "natural_person_suppliers": {
+    "contracts": 14,
+    "million_azn": 0.83
+   },
+   "unclassified_suppliers": {
+    "contracts": 47,
+    "million_azn": 120.46
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "baki-metropoliteni"
+  },
+  {
+   "rank": 19,
+   "name": "\"AZƏRBAYCAN RESPUBLİKASI İQTİSADİYYAT NAZİRLİYİNİN TİKİNTİ-TƏCHİZAT BİRLİYİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 590,
+   "million_azn": 418.77,
+   "share_of_all_pct": 1.13,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 38.17,
+    "2023": 29.06,
+    "2024": 193.85,
+    "2025": 72.87,
+    "2026": 84.82
+   },
+   "types": {
+    "single": {
+     "contracts": 228,
+     "million_azn": 176.67,
+     "share_pct": 42.2
+    },
+    "open": {
+     "contracts": 252,
+     "million_azn": 230.5,
+     "share_pct": 55
+    },
+    "quote": {
+     "contracts": 86,
+     "million_azn": 2.87,
+     "share_pct": 0.7
+    },
+    "direct": {
+     "contracts": 14,
+     "million_azn": 0.39,
+     "share_pct": 0.1
+    },
+    "other": {
+     "contracts": 10,
+     "million_azn": 8.34,
+     "share_pct": 2
+    }
+   },
+   "distinct_legal_suppliers": 291,
+   "top_suppliers": [
+    {
+     "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 45,
+     "million_azn": 73.58,
+     "share_pct": 17.6
+    },
+    {
+     "name": "\"M-NAF\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 31.26,
+     "share_pct": 7.5
+    },
+    {
+     "name": "\"HOVERS GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 23.52,
+     "share_pct": 5.6
+    },
+    {
+     "name": "\"AZSERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 18.16,
+     "share_pct": 4.3
+    },
+    {
+     "name": "\"Caspel\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 10,
+     "million_azn": 17.73,
+     "share_pct": 4.2
+    }
+   ],
+   "top5_share_pct": 39.2,
+   "natural_person_suppliers": {
+    "contracts": 7,
+    "million_azn": 0.47
+   },
+   "unclassified_suppliers": {
+    "contracts": 34,
+    "million_azn": 10.71
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-iqtisadiyyat-nazirliyini"
+  },
+  {
+   "rank": 20,
+   "name": "MİLLİ ONKOLOGİYA MƏRKƏZİ",
+   "contracts": 130,
+   "million_azn": 413.09,
+   "share_of_all_pct": 1.12,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 6.23,
+    "2021": 41.12,
+    "2022": 36.09,
+    "2023": 37.71,
+    "2024": 51.43,
+    "2025": 46.82,
+    "2026": 193.68
+   },
+   "types": {
+    "open": {
+     "contracts": 58,
+     "million_azn": 316.19,
+     "share_pct": 76.5
+    },
+    "direct": {
+     "contracts": 9,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 20,
+     "million_azn": 0.34,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 29,
+     "million_azn": 26.7,
+     "share_pct": 6.5
+    },
+    "other": {
+     "contracts": 14,
+     "million_azn": 69.83,
+     "share_pct": 16.9
+    }
+   },
+   "distinct_legal_suppliers": 76,
+   "top_suppliers": [
+    {
+     "name": "\"AZƏRİ MED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 138.8,
+     "share_pct": 33.6
+    },
+    {
+     "name": "AZƏRİ-MED MMC",
+     "contracts": 1,
+     "million_azn": 50.32,
+     "share_pct": 12.2
+    },
+    {
+     "name": "AZƏRİ-MED QSC",
+     "contracts": 7,
+     "million_azn": 49.99,
+     "share_pct": 12.1
+    },
+    {
+     "name": "Azəri-Med QSC",
+     "contracts": 10,
+     "million_azn": 47.52,
+     "share_pct": 11.5
+    },
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 45.8,
+     "share_pct": 11.1
+    }
+   ],
+   "top5_share_pct": 80.5,
+   "natural_person_suppliers": {
+    "contracts": 7,
+    "million_azn": 0.3
+   },
+   "unclassified_suppliers": {
+    "contracts": 10,
+    "million_azn": 5.67
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "milli-onkologiya-merkezi"
+  },
+  {
+   "rank": 21,
+   "name": "\"İQTİSADİ ZONALARIN İNKİŞAFI AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 169,
+   "million_azn": 393.31,
+   "share_of_all_pct": 1.07,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 0.45,
+    "2023": 374.23,
+    "2024": 4.39,
+    "2025": 8.42,
+    "2026": 5.82
+   },
+   "types": {
+    "open": {
+     "contracts": 36,
+     "million_azn": 13.12,
+     "share_pct": 3.3
+    },
+    "direct": {
+     "contracts": 48,
+     "million_azn": 0.04,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 38,
+     "million_azn": 0.89,
+     "share_pct": 0.2
+    },
+    "single": {
+     "contracts": 42,
+     "million_azn": 6.66,
+     "share_pct": 1.7
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 372.61,
+     "share_pct": 94.7
+    }
+   },
+   "distinct_legal_suppliers": 115,
+   "top_suppliers": [
+    {
+     "name": "Global İnteriors Group MMC",
+     "contracts": 1,
+     "million_azn": 118.22,
+     "share_pct": 30.1
+    },
+    {
+     "name": "\"Global İnteriors Group\" MMC",
+     "contracts": 1,
+     "million_azn": 118.22,
+     "share_pct": 30.1
+    },
+    {
+     "name": "İma-Energy QSC",
+     "contracts": 1,
+     "million_azn": 67.37,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"İma-Energy\" QSC",
+     "contracts": 1,
+     "million_azn": 67.37,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"Promaction\" MMC",
+     "contracts": 1,
+     "million_azn": 4.46,
+     "share_pct": 1.1
+    }
+   ],
+   "top5_share_pct": 95.5,
+   "natural_person_suppliers": {
+    "contracts": 6,
+    "million_azn": 0.15
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 1.21
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 2,
+   "id": "iqtisadi-zonalarin-inkisafi-agentliyi"
+  },
+  {
+   "rank": 22,
+   "name": "NAXÇIVAN MR TƏHSİL NAZİRLİYİ",
+   "contracts": 51,
+   "million_azn": 369.6,
+   "share_of_all_pct": 1,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 0.69,
+    "2024": 5.43,
+    "2025": 362.17,
+    "2026": 1.32
+   },
+   "types": {
+    "single": {
+     "contracts": 15,
+     "million_azn": 360.31,
+     "share_pct": 97.5
+    },
+    "open": {
+     "contracts": 14,
+     "million_azn": 8.63,
+     "share_pct": 2.3
+    },
+    "quote": {
+     "contracts": 20,
+     "million_azn": 0.66,
+     "share_pct": 0.2
+    },
+    "direct": {
+     "contracts": 2,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 42,
+   "top_suppliers": [
+    {
+     "name": "\"APF TİKİNTİ\" Məhdudu Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 355.96,
+     "share_pct": 96.3
+    },
+    {
+     "name": "\"BEETECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 5.18,
+     "share_pct": 1.4
+    },
+    {
+     "name": "\"APF TİKİNTİ\" Məhdudu Məsuliyyətli Cəmiyyəti\"",
+     "contracts": 1,
+     "million_azn": 3.56,
+     "share_pct": 1
+    },
+    {
+     "name": "\"BESTTEXNİK\" MMC",
+     "contracts": 1,
+     "million_azn": 0.58,
+     "share_pct": 0.2
+    },
+    {
+     "name": "\"BESTTEXNİK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.58,
+     "share_pct": 0.2
+    }
+   ],
+   "top5_share_pct": 99,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.14
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "naxcivan-mr-tehsil-nazirliyi"
+  },
+  {
+   "rank": 23,
+   "name": "AZƏRBAYCAN RESPUBLİKASI GƏNCLƏR VƏ İDMAN NAZİRLİYİ",
+   "contracts": 295,
+   "million_azn": 353.52,
+   "share_of_all_pct": 0.96,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.24,
+    "2021": 0.78,
+    "2022": 3.33,
+    "2023": 26.99,
+    "2024": 49.55,
+    "2025": 235.51,
+    "2026": 37.12
+   },
+   "types": {
+    "quote": {
+     "contracts": 38,
+     "million_azn": 1.03,
+     "share_pct": 0.3
+    },
+    "single": {
+     "contracts": 158,
+     "million_azn": 306.25,
+     "share_pct": 86.6
+    },
+    "open": {
+     "contracts": 85,
+     "million_azn": 24,
+     "share_pct": 6.8
+    },
+    "direct": {
+     "contracts": 10,
+     "million_azn": 0.09,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 22.15,
+     "share_pct": 6.3
+    }
+   },
+   "distinct_legal_suppliers": 196,
+   "top_suppliers": [
+    {
+     "name": "\"İnşaatçı 3\" MMC",
+     "contracts": 2,
+     "million_azn": 86.88,
+     "share_pct": 24.6
+    },
+    {
+     "name": "\"PMD Project\" Məhdud Məsuliyyətli Cəmiyyət və \"İnşaatçı 3\" Məhdud Məsuliyyətli Cəmiyyət konsorsiumu",
+     "contracts": 1,
+     "million_azn": 60.51,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"İnşaatçı 3\" Məhdud Məsuliyyətli Cəmiyyət",
+     "contracts": 5,
+     "million_azn": 42.94,
+     "share_pct": 12.1
+    },
+    {
+     "name": "Yevlax şəhərində Olimpiya İdman Kompleksinin tikintisi üzrə malların (işlərin və xidmətlərin) satın alınması",
+     "contracts": 1,
+     "million_azn": 18.2,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"Planet Construction\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 17.75,
+     "share_pct": 5
+    }
+   ],
+   "top5_share_pct": 64,
+   "natural_person_suppliers": {
+    "contracts": 7,
+    "million_azn": 0.15
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 1.4
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-gencler-ve-idman-nazirli"
+  },
+  {
+   "rank": 24,
+   "name": "DİN-nin Maddi -Texniki Təminat Baş İdarəsi",
+   "contracts": 101,
+   "million_azn": 334.4,
+   "share_of_all_pct": 0.91,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 1.12,
+    "2021": 32.53,
+    "2022": 41.29,
+    "2023": 41.48,
+    "2024": 73.57,
+    "2025": 57.79,
+    "2026": 86.63
+   },
+   "types": {
+    "open": {
+     "contracts": 45,
+     "million_azn": 281.65,
+     "share_pct": 84.2
+    },
+    "quote": {
+     "contracts": 29,
+     "million_azn": 1.03,
+     "share_pct": 0.3
+    },
+    "direct": {
+     "contracts": 2,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 7,
+     "million_azn": 20.96,
+     "share_pct": 6.3
+    },
+    "other": {
+     "contracts": 18,
+     "million_azn": 30.75,
+     "share_pct": 9.2
+    }
+   },
+   "distinct_legal_suppliers": 61,
+   "top_suppliers": [
+    {
+     "name": "\"ESEN TEKSTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 91.67,
+     "share_pct": 27.4
+    },
+    {
+     "name": "\"CAPİTAL CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 39.51,
+     "share_pct": 11.8
+    },
+    {
+     "name": "Esen Tekstil MMC",
+     "contracts": 2,
+     "million_azn": 32.06,
+     "share_pct": 9.6
+    },
+    {
+     "name": "TÜRKƏR LTD ŞİRKƏTİ",
+     "contracts": 5,
+     "million_azn": 22.23,
+     "share_pct": 6.6
+    },
+    {
+     "name": "\"EN GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 20.71,
+     "share_pct": 6.2
+    }
+   ],
+   "top5_share_pct": 61.7,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.1
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "din-nin-maddi-texniki-teminat-bas-idaresi"
+  },
+  {
+   "rank": 25,
+   "name": "\"AZƏRBAYCAN YERÜSTÜ NƏQLİYYAT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 221,
+   "million_azn": 319.62,
+   "share_of_all_pct": 0.87,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 0.68,
+    "2023": 21.83,
+    "2024": 41.14,
+    "2025": 156.8,
+    "2026": 99.16
+   },
+   "types": {
+    "open": {
+     "contracts": 81,
+     "million_azn": 136.94,
+     "share_pct": 42.8
+    },
+    "direct": {
+     "contracts": 13,
+     "million_azn": 0.14,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 115,
+     "million_azn": 181.77,
+     "share_pct": 56.9
+    },
+    "quote": {
+     "contracts": 10,
+     "million_azn": 0.16,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 2,
+     "million_azn": 0.61,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 133,
+   "top_suppliers": [
+    {
+     "name": "\"STP-BTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 65.53,
+     "share_pct": 20.5
+    },
+    {
+     "name": "STP-BTECH MMC",
+     "contracts": 2,
+     "million_azn": 45.01,
+     "share_pct": 14.1
+    },
+    {
+     "name": "\"STP-BTECH\" MMC",
+     "contracts": 2,
+     "million_azn": 32.3,
+     "share_pct": 10.1
+    },
+    {
+     "name": "\"Archico\" MMC",
+     "contracts": 2,
+     "million_azn": 20.56,
+     "share_pct": 6.4
+    },
+    {
+     "name": "\"AZ SOFTVARE SYSTEM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 17.97,
+     "share_pct": 5.6
+    }
+   ],
+   "top5_share_pct": 56.7,
+   "natural_person_suppliers": {
+    "contracts": 22,
+    "million_azn": 0.38
+   },
+   "unclassified_suppliers": {
+    "contracts": 18,
+    "million_azn": 10.61
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 22.3,
+    "million_azn_corrected": 0.22
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-yerustu-neqliyyat-agentliyi"
+  },
+  {
+   "rank": 26,
+   "name": "\"BAKUBUS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 58,
+   "million_azn": 313.73,
+   "share_of_all_pct": 0.85,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 16.77,
+    "2021": 3.1,
+    "2024": 102.03,
+    "2025": 172.52,
+    "2026": 19.31
+   },
+   "types": {
+    "single": {
+     "contracts": 17,
+     "million_azn": 292.99,
+     "share_pct": 93.4
+    },
+    "open": {
+     "contracts": 24,
+     "million_azn": 20.3,
+     "share_pct": 6.5
+    },
+    "quote": {
+     "contracts": 17,
+     "million_azn": 0.44,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 42,
+   "top_suppliers": [
+    {
+     "name": "\"Azerbaijan Energy Automotive Factory\" MMC",
+     "contracts": 2,
+     "million_azn": 118.65,
+     "share_pct": 37.8
+    },
+    {
+     "name": "\"İNTEGRAS\" MMC",
+     "contracts": 1,
+     "million_azn": 24.18,
+     "share_pct": 7.7
+    },
+    {
+     "name": "Bakelektro ASC",
+     "contracts": 2,
+     "million_azn": 15.08,
+     "share_pct": 4.8
+    },
+    {
+     "name": "\"UFC MÜHƏNDİSLİK\" MMC",
+     "contracts": 1,
+     "million_azn": 14.67,
+     "share_pct": 4.7
+    },
+    {
+     "name": "\"Bakıyaşayıştikinti\" MMC",
+     "contracts": 1,
+     "million_azn": 12.92,
+     "share_pct": 4.1
+    }
+   ],
+   "top5_share_pct": 59.1,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 90.37
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "bakubus"
+  },
+  {
+   "rank": 27,
+   "name": "\"SƏNAYE TƏCHİZAT SERVİS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 17,
+   "million_azn": 307.02,
+   "share_of_all_pct": 0.83,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0,
+    "2021": 307.01,
+    "2024": 0,
+    "2025": 0.01,
+    "2026": 0
+   },
+   "types": {
+    "single": {
+     "contracts": 2,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 2,
+     "million_azn": 300.81,
+     "share_pct": 98
+    },
+    "direct": {
+     "contracts": 2,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 6,
+     "million_azn": 0.05,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 5,
+     "million_azn": 6.16,
+     "share_pct": 2
+    }
+   },
+   "distinct_legal_suppliers": 2,
+   "top_suppliers": [
+    {
+     "name": "\"SMART SOLYUŞNS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 6.16,
+     "share_pct": 2
+    },
+    {
+     "name": "\"SMART SOLYUŞNS GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   ],
+   "top5_share_pct": 2,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 300.86
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "senaye-techizat-servis"
+  },
+  {
+   "rank": 28,
+   "name": "\"AZƏRBAYCAN RESPUBLİKASININ MİNATƏMİZLƏMƏ AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 477,
+   "million_azn": 291.07,
+   "share_of_all_pct": 0.79,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 15.86,
+    "2022": 24.1,
+    "2023": 18.45,
+    "2024": 71.74,
+    "2025": 136.35,
+    "2026": 24.57
+   },
+   "types": {
+    "open": {
+     "contracts": 251,
+     "million_azn": 76.74,
+     "share_pct": 26.4
+    },
+    "single": {
+     "contracts": 124,
+     "million_azn": 176.29,
+     "share_pct": 60.6
+    },
+    "direct": {
+     "contracts": 23,
+     "million_azn": 0.03,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 53,
+     "million_azn": 0.74,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 26,
+     "million_azn": 37.27,
+     "share_pct": 12.8
+    }
+   },
+   "distinct_legal_suppliers": 265,
+   "top_suppliers": [
+    {
+     "name": "\"Azerbaijan Demining Company\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 28.14,
+     "share_pct": 9.7
+    },
+    {
+     "name": "\"DELTA CLEARİNG SOLUTİONS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 23.61,
+     "share_pct": 8.1
+    },
+    {
+     "name": "\"İmprotex İndustries\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 20.51,
+     "share_pct": 7
+    },
+    {
+     "name": "\"SAFE POINT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 15.4,
+     "share_pct": 5.3
+    },
+    {
+     "name": "\"QAYA SAFETY SOLUTIONS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 15.4,
+     "share_pct": 5.3
+    }
+   ],
+   "top5_share_pct": 35.4,
+   "natural_person_suppliers": {
+    "contracts": 9,
+    "million_azn": 0.5
+   },
+   "unclassified_suppliers": {
+    "contracts": 16,
+    "million_azn": 6.23
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-minatemizleme-agentli"
+  },
+  {
+   "rank": 29,
+   "name": "\"DÖVLƏT SOSİAL MÜDAFİƏ FONDU\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 262,
+   "million_azn": 288.35,
+   "share_of_all_pct": 0.78,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 8.29,
+    "2021": 30.11,
+    "2022": 24.24,
+    "2023": 55.69,
+    "2024": 50.36,
+    "2025": 52.43,
+    "2026": 67.23
+   },
+   "types": {
+    "single": {
+     "contracts": 31,
+     "million_azn": 25.62,
+     "share_pct": 8.9
+    },
+    "open": {
+     "contracts": 178,
+     "million_azn": 253.75,
+     "share_pct": 88
+    },
+    "quote": {
+     "contracts": 49,
+     "million_azn": 0.72,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 8.25,
+     "share_pct": 2.9
+    }
+   },
+   "distinct_legal_suppliers": 153,
+   "top_suppliers": [
+    {
+     "name": "\"KAPİTAL BANK\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 52.58,
+     "share_pct": 18.2
+    },
+    {
+     "name": "Kapital Bank ASC",
+     "contracts": 3,
+     "million_azn": 47.79,
+     "share_pct": 16.6
+    },
+    {
+     "name": "\"AZƏRBAYCAN BEYNƏLXALQ BANKI\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 46.55,
+     "share_pct": 16.1
+    },
+    {
+     "name": "Azərbaycan Beynəlxalq Bankı ASC",
+     "contracts": 2,
+     "million_azn": 36.54,
+     "share_pct": 12.7
+    },
+    {
+     "name": "\"Azərbaycan Beynəlxalq Bankı\" ASC",
+     "contracts": 2,
+     "million_azn": 19.29,
+     "share_pct": 6.7
+    }
+   ],
+   "top5_share_pct": 70.3,
+   "natural_person_suppliers": {
+    "contracts": 32,
+    "million_azn": 23.79
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "dovlet-sosial-mudafie-fondu"
+  },
+  {
+   "rank": 30,
+   "name": "QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 49,
+   "million_azn": 269.41,
+   "share_of_all_pct": 0.73,
+   "first_year": "2022",
+   "last_year": "2024",
+   "years": {
+    "2022": 0.06,
+    "2023": 259.71,
+    "2024": 9.64
+   },
+   "types": {
+    "single": {
+     "contracts": 9,
+     "million_azn": 6.7,
+     "share_pct": 2.5
+    },
+    "open": {
+     "contracts": 36,
+     "million_azn": 262.64,
+     "share_pct": 97.5
+    },
+    "quote": {
+     "contracts": 4,
+     "million_azn": 0.07,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 43,
+   "top_suppliers": [
+    {
+     "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 135.92,
+     "share_pct": 50.5
+    },
+    {
+     "name": "\"Şəms-95\" MMC",
+     "contracts": 1,
+     "million_azn": 42.49,
+     "share_pct": 15.8
+    },
+    {
+     "name": "\"6-CI MƏRTƏBƏ\" MÜSTƏQİL ŞİRKƏTİ",
+     "contracts": 1,
+     "million_azn": 33.71,
+     "share_pct": 12.5
+    },
+    {
+     "name": "\"EL-SEYM İNŞAAT\" QSC",
+     "contracts": 1,
+     "million_azn": 16.56,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"Körpü-Bina-Tikinti\" MMC",
+     "contracts": 1,
+     "million_azn": 8.56,
+     "share_pct": 3.2
+    }
+   ],
+   "top5_share_pct": 88.1,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar"
+  },
+  {
+   "rank": 31,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT SƏRHƏD XİDMƏTİ",
+   "contracts": 653,
+   "million_azn": 265.98,
+   "share_of_all_pct": 0.72,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 21.17,
+    "2021": 4.77,
+    "2022": 12.04,
+    "2023": 65.44,
+    "2024": 55.22,
+    "2025": 32.9,
+    "2026": 74.44
+   },
+   "types": {
+    "open": {
+     "contracts": 601,
+     "million_azn": 254.74,
+     "share_pct": 95.8
+    },
+    "single": {
+     "contracts": 18,
+     "million_azn": 3.64,
+     "share_pct": 1.4
+    },
+    "direct": {
+     "contracts": 18,
+     "million_azn": 2.67,
+     "share_pct": 1
+    },
+    "other": {
+     "contracts": 16,
+     "million_azn": 4.93,
+     "share_pct": 1.9
+    }
+   },
+   "distinct_legal_suppliers": 224,
+   "top_suppliers": [
+    {
+     "name": "\"ME.GA.AN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 26,
+     "million_azn": 19.77,
+     "share_pct": 7.4
+    },
+    {
+     "name": "\"Babayev Group Company\" MMC",
+     "contracts": 1,
+     "million_azn": 17.6,
+     "share_pct": 6.6
+    },
+    {
+     "name": "\"MEGA TEXTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 16,
+     "million_azn": 15.98,
+     "share_pct": 6
+    },
+    {
+     "name": "\"FORİELLA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 10,
+     "million_azn": 15.62,
+     "share_pct": 5.9
+    },
+    {
+     "name": "\"VİTTA ELMİ-TEXNİKİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 15,
+     "million_azn": 15.15,
+     "share_pct": 5.7
+    }
+   ],
+   "top5_share_pct": 31.6,
+   "natural_person_suppliers": {
+    "contracts": 24,
+    "million_azn": 3.38
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 1.74
+   },
+   "corrected_scale_errors": {
+    "contracts": 3,
+    "million_azn_portal": 49.27,
+    "million_azn_corrected": 0.49
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-dovlet-serhed-xidmeti"
+  },
+  {
+   "rank": 32,
+   "name": "\"XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 207,
+   "million_azn": 253.32,
+   "share_of_all_pct": 0.69,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 27.68,
+    "2025": 210.86,
+    "2026": 14.79
+   },
+   "types": {
+    "single": {
+     "contracts": 165,
+     "million_azn": 240.94,
+     "share_pct": 95.1
+    },
+    "quote": {
+     "contracts": 15,
+     "million_azn": 0.39,
+     "share_pct": 0.2
+    },
+    "open": {
+     "contracts": 19,
+     "million_azn": 10.47,
+     "share_pct": 4.1
+    },
+    "direct": {
+     "contracts": 8,
+     "million_azn": 1.52,
+     "share_pct": 0.6
+    }
+   },
+   "distinct_legal_suppliers": 146,
+   "top_suppliers": [
+    {
+     "name": "\"ŞİNKAR HOLDİNG\" MMC",
+     "contracts": 1,
+     "million_azn": 23.53,
+     "share_pct": 9.3
+    },
+    {
+     "name": "\"AZEKON CONSTRUCTİON\" MMC",
+     "contracts": 1,
+     "million_azn": 22.42,
+     "share_pct": 8.8
+    },
+    {
+     "name": "\"PLATİN - M\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 8.78,
+     "share_pct": 3.5
+    },
+    {
+     "name": "\"MİNT SERVİCES\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 8.07,
+     "share_pct": 3.2
+    },
+    {
+     "name": "SALMANOĞLU-İNŞAAT MMC",
+     "contracts": 2,
+     "million_azn": 7.6,
+     "share_pct": 3
+    }
+   ],
+   "top5_share_pct": 27.8,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.33
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "xankendi-seherinde-agdere-ve-xocali-rayonlarinda"
+  },
+  {
+   "rank": 33,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİ",
+   "contracts": 408,
+   "million_azn": 252.64,
+   "share_of_all_pct": 0.68,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 32.26,
+    "2021": 53.93,
+    "2022": 12.18,
+    "2023": 16.86,
+    "2024": 43.18,
+    "2025": 43.46,
+    "2026": 50.76
+   },
+   "types": {
+    "open": {
+     "contracts": 129,
+     "million_azn": 132.79,
+     "share_pct": 52.6
+    },
+    "direct": {
+     "contracts": 18,
+     "million_azn": 2.73,
+     "share_pct": 1.1
+    },
+    "quote": {
+     "contracts": 57,
+     "million_azn": 1.38,
+     "share_pct": 0.5
+    },
+    "single": {
+     "contracts": 202,
+     "million_azn": 114.8,
+     "share_pct": 45.4
+    },
+    "other": {
+     "contracts": 2,
+     "million_azn": 0.93,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 212,
+   "top_suppliers": [
+    {
+     "name": "\"CYBERNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 16,
+     "million_azn": 67.17,
+     "share_pct": 26.6
+    },
+    {
+     "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 24,
+     "million_azn": 24.85,
+     "share_pct": 9.8
+    },
+    {
+     "name": "\"Caspel\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 15,
+     "million_azn": 22.25,
+     "share_pct": 8.8
+    },
+    {
+     "name": "\"Cybernet\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 20.59,
+     "share_pct": 8.2
+    },
+    {
+     "name": "\"NOOGA DEVELOPMENT AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 11.23,
+     "share_pct": 4.4
+    }
+   ],
+   "top5_share_pct": 57.8,
+   "natural_person_suppliers": {
+    "contracts": 16,
+    "million_azn": 0.59
+   },
+   "unclassified_suppliers": {
+    "contracts": 26,
+    "million_azn": 33.43
+   },
+   "corrected_scale_errors": {
+    "contracts": 3,
+    "million_azn_portal": 972.91,
+    "million_azn_corrected": 9.73
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy"
+  },
+  {
+   "rank": 34,
+   "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 2 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 13,
+   "million_azn": 252.01,
+   "share_of_all_pct": 0.68,
+   "first_year": "2023",
+   "last_year": "2024",
+   "years": {
+    "2023": 250.7,
+    "2024": 1.31
+   },
+   "types": {
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 9,
+     "million_azn": 251.32,
+     "share_pct": 99.7
+    },
+    "open": {
+     "contracts": 2,
+     "million_azn": 0.66,
+     "share_pct": 0.3
+    },
+    "quote": {
+     "contracts": 1,
+     "million_azn": 0.02,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 13,
+   "top_suppliers": [
+    {
+     "name": "\"Bakı Abadlıq Xidməti\" MMC",
+     "contracts": 1,
+     "million_azn": 250,
+     "share_pct": 99.2
+    },
+    {
+     "name": "\"İNTEGRİS\" MMC",
+     "contracts": 1,
+     "million_azn": 0.87,
+     "share_pct": 0.3
+    },
+    {
+     "name": "YENİMOTOR MMC",
+     "contracts": 1,
+     "million_azn": 0.4,
+     "share_pct": 0.2
+    },
+    {
+     "name": "\"PROJECTS UNITY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0.26,
+     "share_pct": 0.1
+    },
+    {
+     "name": "\"Toyota Abşeron Center\" MMC",
+     "contracts": 1,
+     "million_azn": 0.24,
+     "share_pct": 0.1
+    }
+   ],
+   "top5_share_pct": 99.9,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa"
+  },
+  {
+   "rank": 35,
+   "name": "\"SƏHİYYƏNİN TƏMİNAT MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 110,
+   "million_azn": 246.68,
+   "share_of_all_pct": 0.67,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 35.89,
+    "2024": 84.22,
+    "2025": 72.69,
+    "2026": 53.87
+   },
+   "types": {
+    "direct": {
+     "contracts": 9,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 76,
+     "million_azn": 236.21,
+     "share_pct": 95.8
+    },
+    "quote": {
+     "contracts": 11,
+     "million_azn": 0.21,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 14,
+     "million_azn": 10.23,
+     "share_pct": 4.1
+    }
+   },
+   "distinct_legal_suppliers": 60,
+   "top_suppliers": [
+    {
+     "name": "\"EPİDBİOMED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 57.9,
+     "share_pct": 23.5
+    },
+    {
+     "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 10,
+     "million_azn": 42.3,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"ZEYTUN PHARMACEUTİCALS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 36.12,
+     "share_pct": 14.6
+    },
+    {
+     "name": "\"MEDSOL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 13.18,
+     "share_pct": 5.3
+    },
+    {
+     "name": "\"DIALUR\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 11.83,
+     "share_pct": 4.8
+    }
+   ],
+   "top5_share_pct": 65.4,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 3,
+    "million_azn_portal": 367.32,
+    "million_azn_corrected": 3.67
+   },
+   "unverified_large_contracts": 0,
+   "id": "sehiyyenin-teminat-merkezi"
+  },
+  {
+   "rank": 36,
+   "name": "AZƏRBAYCAN RESPUBLİKASI SƏHİYYƏ NAZİRLİYİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏRİNİN MÜDİRİYYƏTİ",
+   "contracts": 38,
+   "million_azn": 243.25,
+   "share_of_all_pct": 0.66,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 0,
+    "2022": 0,
+    "2024": 121.96,
+    "2025": 116.89,
+    "2026": 4.41
+   },
+   "types": {
+    "open": {
+     "contracts": 26,
+     "million_azn": 100.83,
+     "share_pct": 41.4
+    },
+    "direct": {
+     "contracts": 6,
+     "million_azn": 25.91,
+     "share_pct": 10.7
+    },
+    "single": {
+     "contracts": 6,
+     "million_azn": 116.51,
+     "share_pct": 47.9
+    }
+   },
+   "distinct_legal_suppliers": 26,
+   "top_suppliers": [
+    {
+     "name": "UNİ KO QSC",
+     "contracts": 1,
+     "million_azn": 70,
+     "share_pct": 28.8
+    },
+    {
+     "name": "EL-SEYM İNŞAAT QSC",
+     "contracts": 1,
+     "million_azn": 45.15,
+     "share_pct": 18.6
+    },
+    {
+     "name": "\"UNİ KO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 37.94,
+     "share_pct": 15.6
+    },
+    {
+     "name": "\"PRO CONSTRUCTİON COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 24.32,
+     "share_pct": 10
+    },
+    {
+     "name": "Fərid İnşaat Firması",
+     "contracts": 1,
+     "million_azn": 21.42,
+     "share_pct": 8.8
+    }
+   ],
+   "top5_share_pct": 81.7,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-sehiyye-nazirliyinin-tik"
+  },
+  {
+   "rank": 37,
+   "name": "\"BAKI DÖVLƏT UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 176,
+   "million_azn": 240.2,
+   "share_of_all_pct": 0.65,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 3.02,
+    "2023": 30.42,
+    "2024": 151.34,
+    "2025": 7.2,
+    "2026": 48.22
+   },
+   "types": {
+    "open": {
+     "contracts": 53,
+     "million_azn": 229.7,
+     "share_pct": 95.6
+    },
+    "single": {
+     "contracts": 91,
+     "million_azn": 9.13,
+     "share_pct": 3.8
+    },
+    "direct": {
+     "contracts": 10,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 17,
+     "million_azn": 0.25,
+     "share_pct": 0.1
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 1.12,
+     "share_pct": 0.5
+    }
+   },
+   "distinct_legal_suppliers": 105,
+   "top_suppliers": [
+    {
+     "name": "\"EVEREST-2022\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 145.9,
+     "share_pct": 60.7
+    },
+    {
+     "name": "\"KONEKS CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 24.56,
+     "share_pct": 10.2
+    },
+    {
+     "name": "\"UNIVERSAL PRO\" Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 12.4,
+     "share_pct": 5.2
+    },
+    {
+     "name": "\"VEST-LTD\" Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 10.96,
+     "share_pct": 4.6
+    },
+    {
+     "name": "\"LEADİNG CONSTRUCTİON COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 10.09,
+     "share_pct": 4.2
+    }
+   ],
+   "top5_share_pct": 84.9,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.01
+   },
+   "unclassified_suppliers": {
+    "contracts": 26,
+    "million_azn": 2.21
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "baki-dovlet-universiteti"
+  },
+  {
+   "rank": 38,
+   "name": "\"ŞUŞA ŞƏHƏRİ DÖVLƏT QORUĞU İDARƏSİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 121,
+   "million_azn": 229.03,
+   "share_of_all_pct": 0.62,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 0.19,
+    "2022": 56.22,
+    "2023": 15.22,
+    "2024": 6.18,
+    "2025": 76.53,
+    "2026": 74.68
+   },
+   "types": {
+    "open": {
+     "contracts": 51,
+     "million_azn": 213.23,
+     "share_pct": 93.1
+    },
+    "quote": {
+     "contracts": 54,
+     "million_azn": 1.14,
+     "share_pct": 0.5
+    },
+    "single": {
+     "contracts": 10,
+     "million_azn": 4.72,
+     "share_pct": 2.1
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 9.94,
+     "share_pct": 4.3
+    }
+   },
+   "distinct_legal_suppliers": 89,
+   "top_suppliers": [
+    {
+     "name": "\"DİLER İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 66.43,
+     "share_pct": 29
+    },
+    {
+     "name": "\"ARCHİCO\" MMC",
+     "contracts": 2,
+     "million_azn": 40.59,
+     "share_pct": 17.7
+    },
+    {
+     "name": "\"GM CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 39.7,
+     "share_pct": 17.3
+    },
+    {
+     "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 30.85,
+     "share_pct": 13.5
+    },
+    {
+     "name": "\"Conrad\" MMC və \"Kaizen\" MMC (Konsorsium)",
+     "contracts": 1,
+     "million_azn": 7.81,
+     "share_pct": 3.4
+    }
+   ],
+   "top5_share_pct": 80.9,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.03
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 7.63
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "susa-seheri-dovlet-qorugu-idaresi"
+  },
+  {
+   "rank": 39,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ KƏND TƏSƏRRÜFATI NAZİRLİYİ YANINDA AQRAR XİDMƏTLƏR AGENTLİYİ",
+   "contracts": 272,
+   "million_azn": 207.67,
+   "share_of_all_pct": 0.56,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 116.1,
+    "2021": 11.5,
+    "2022": 21.67,
+    "2023": 7.47,
+    "2024": 12.74,
+    "2025": 20.92,
+    "2026": 17.27
+   },
+   "types": {
+    "quote": {
+     "contracts": 55,
+     "million_azn": 14.29,
+     "share_pct": 6.9
+    },
+    "single": {
+     "contracts": 75,
+     "million_azn": 31.29,
+     "share_pct": 15.1
+    },
+    "open": {
+     "contracts": 113,
+     "million_azn": 157.72,
+     "share_pct": 75.9
+    },
+    "direct": {
+     "contracts": 25,
+     "million_azn": 0.33,
+     "share_pct": 0.2
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 4.04,
+     "share_pct": 1.9
+    }
+   },
+   "distinct_legal_suppliers": 168,
+   "top_suppliers": [
+    {
+     "name": "\"EMA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 107.9,
+     "share_pct": 52
+    },
+    {
+     "name": "\"EPİDBİOMED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 9.55,
+     "share_pct": 4.6
+    },
+    {
+     "name": "\"MAYBO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 5.44,
+     "share_pct": 2.6
+    },
+    {
+     "name": "Türkiye Cumhuriyyeti ŞAP Enstitutu",
+     "contracts": 1,
+     "million_azn": 4.33,
+     "share_pct": 2.1
+    },
+    {
+     "name": "\"Diamond Motors\" MMC",
+     "contracts": 2,
+     "million_azn": 2.42,
+     "share_pct": 1.2
+    }
+   ],
+   "top5_share_pct": 62.4,
+   "natural_person_suppliers": {
+    "contracts": 13,
+    "million_azn": 1.03
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 52.53
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi"
+  },
+  {
+   "rank": 40,
+   "name": "AZƏRBAYCAN RESPUBLİKASI ŞABRAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ ŞABRAN ŞƏHƏRİ ÜZRƏ NÜMAYƏNDƏSİ",
+   "contracts": 64,
+   "million_azn": 202.19,
+   "share_of_all_pct": 0.55,
+   "first_year": "2020",
+   "last_year": "2025",
+   "years": {
+    "2020": 39.68,
+    "2021": 128.15,
+    "2022": 31.17,
+    "2023": 0.4,
+    "2024": 0.95,
+    "2025": 1.84
+   },
+   "types": {
+    "quote": {
+     "contracts": 16,
+     "million_azn": 0.34,
+     "share_pct": 0.2
+    },
+    "single": {
+     "contracts": 8,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 28,
+     "million_azn": 201.82,
+     "share_pct": 99.8
+    },
+    "direct": {
+     "contracts": 12,
+     "million_azn": 0.01,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 41,
+   "top_suppliers": [
+    {
+     "name": "\"ŞABRAN-D\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 122.08,
+     "share_pct": 60.4
+    },
+    {
+     "name": "\"GÖYGÖL TƏMİR-TİKİNTİ TƏCHİZAT T.R.\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 70.73,
+     "share_pct": 35
+    },
+    {
+     "name": "\"BC İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 5.05,
+     "share_pct": 2.5
+    },
+    {
+     "name": "\"VEDİBASAR İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 1.24,
+     "share_pct": 0.6
+    },
+    {
+     "name": "\"İS.M.M.\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 0.79,
+     "share_pct": 0.4
+    }
+   ],
+   "top5_share_pct": 98.9,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-sabran-rayon-icra-hakimi"
+  },
+  {
+   "rank": 41,
+   "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ NƏZDİNDƏ TƏHSİL SİSTEMİNİN İNFORMASİYALAŞDIRILMASI İDARƏSİ",
+   "contracts": 182,
+   "million_azn": 191.55,
+   "share_of_all_pct": 0.52,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.55,
+    "2021": 18.69,
+    "2022": 23.64,
+    "2023": 21.82,
+    "2024": 25.33,
+    "2025": 45.35,
+    "2026": 56.18
+   },
+   "types": {
+    "open": {
+     "contracts": 79,
+     "million_azn": 105.23,
+     "share_pct": 54.9
+    },
+    "quote": {
+     "contracts": 20,
+     "million_azn": 0.32,
+     "share_pct": 0.2
+    },
+    "single": {
+     "contracts": 61,
+     "million_azn": 37.08,
+     "share_pct": 19.4
+    },
+    "other": {
+     "contracts": 22,
+     "million_azn": 48.92,
+     "share_pct": 25.5
+    }
+   },
+   "distinct_legal_suppliers": 86,
+   "top_suppliers": [
+    {
+     "name": "\"TEXNO LYUKS M\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 35.58,
+     "share_pct": 18.6
+    },
+    {
+     "name": "Azedunet MMC",
+     "contracts": 3,
+     "million_azn": 23.09,
+     "share_pct": 12.1
+    },
+    {
+     "name": "\"EDUMEDİA-AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 17.51,
+     "share_pct": 9.1
+    },
+    {
+     "name": "\"TEXNO LYUKS M\" MMC",
+     "contracts": 3,
+     "million_azn": 17.07,
+     "share_pct": 8.9
+    },
+    {
+     "name": "\"Texno Lyuks M\" MMC",
+     "contracts": 2,
+     "million_azn": 16.78,
+     "share_pct": 8.8
+    }
+   ],
+   "top5_share_pct": 57.4,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.11
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 2
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyi-nezdind"
+  },
+  {
+   "rank": 42,
+   "name": "\"REGİONAL SU MELİORASİYA XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 362,
+   "million_azn": 188.77,
+   "share_of_all_pct": 0.51,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 19.81,
+    "2025": 122.39,
+    "2026": 46.57
+   },
+   "types": {
+    "open": {
+     "contracts": 262,
+     "million_azn": 147.01,
+     "share_pct": 77.9
+    },
+    "single": {
+     "contracts": 74,
+     "million_azn": 40.44,
+     "share_pct": 21.4
+    },
+    "quote": {
+     "contracts": 17,
+     "million_azn": 0.5,
+     "share_pct": 0.3
+    },
+    "direct": {
+     "contracts": 9,
+     "million_azn": 0.82,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 177,
+   "top_suppliers": [
+    {
+     "name": "\"RAMMA\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 9,
+     "million_azn": 29.09,
+     "share_pct": 15.4
+    },
+    {
+     "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 21.02,
+     "share_pct": 11.1
+    },
+    {
+     "name": "\"KASKAD - HİDRO M\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 19,
+     "million_azn": 14.01,
+     "share_pct": 7.4
+    },
+    {
+     "name": "\"AZSUR GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 36,
+     "million_azn": 6.27,
+     "share_pct": 3.3
+    },
+    {
+     "name": "\"AQUALİNK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 5.63,
+     "share_pct": 3
+    }
+   ],
+   "top5_share_pct": 40.3,
+   "natural_person_suppliers": {
+    "contracts": 6,
+    "million_azn": 0.08
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 2.82
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "regional-su-meliorasiya-xidmeti"
+  },
+  {
+   "rank": 43,
+   "name": "AZƏRBAYCAN RESPUBLİKASI MÜDAFİƏ NAZİRLİYİ",
+   "contracts": 259,
+   "million_azn": 182.65,
+   "share_of_all_pct": 0.49,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 0.05,
+    "2024": 59.56,
+    "2025": 67.61,
+    "2026": 55.43
+   },
+   "types": {
+    "open": {
+     "contracts": 257,
+     "million_azn": 182.56,
+     "share_pct": 99.9
+    },
+    "quote": {
+     "contracts": 2,
+     "million_azn": 0.09,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 132,
+   "top_suppliers": [
+    {
+     "name": "\"ME.GA.AN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 9.32,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"İNPORT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 7.4,
+     "share_pct": 4.1
+    },
+    {
+     "name": "\"EPTAL GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 7.37,
+     "share_pct": 4
+    },
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 7.29,
+     "share_pct": 4
+    },
+    {
+     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 6.99,
+     "share_pct": 3.8
+    }
+   ],
+   "top5_share_pct": 21,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.31
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-mudafie-nazirliyi"
+  },
+  {
+   "rank": 44,
+   "name": "\" DAŞKƏSƏN DƏMİR FİLİZ \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 249,
+   "million_azn": 176.5,
+   "share_of_all_pct": 0.48,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 10.04,
+    "2022": 139.5,
+    "2023": 4.55,
+    "2024": 1.66,
+    "2025": 18.38,
+    "2026": 2.39
+   },
+   "types": {
+    "open": {
+     "contracts": 102,
+     "million_azn": 148.21,
+     "share_pct": 84
+    },
+    "single": {
+     "contracts": 51,
+     "million_azn": 16.67,
+     "share_pct": 9.4
+    },
+    "quote": {
+     "contracts": 74,
+     "million_azn": 1.32,
+     "share_pct": 0.7
+    },
+    "direct": {
+     "contracts": 17,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 10.28,
+     "share_pct": 5.8
+    }
+   },
+   "distinct_legal_suppliers": 179,
+   "top_suppliers": [
+    {
+     "name": "\"AZERİ MİNİNG GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 118.95,
+     "share_pct": 67.4
+    },
+    {
+     "name": "\"AZDAĞMƏDƏNİSTİSMAR\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 12.39,
+     "share_pct": 7
+    },
+    {
+     "name": "\"Encotec\" MMC",
+     "contracts": 1,
+     "million_azn": 8.12,
+     "share_pct": 4.6
+    },
+    {
+     "name": "\"AZDAĞMƏDƏNİSTİSMAR\" MMC",
+     "contracts": 1,
+     "million_azn": 7.42,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"BÜRO VERİTAS AZERİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 2.45,
+     "share_pct": 1.4
+    }
+   ],
+   "top5_share_pct": 84.6,
+   "natural_person_suppliers": {
+    "contracts": 11,
+    "million_azn": 0.83
+   },
+   "unclassified_suppliers": {
+    "contracts": 9,
+    "million_azn": 5.25
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "daskesen-demir-filiz"
+  },
+  {
+   "rank": 45,
+   "name": "\"DAYANIQLI VƏ OPERATİV SOSİAL TƏMİNAT AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 320,
+   "million_azn": 175.33,
+   "share_of_all_pct": 0.48,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 3.08,
+    "2021": 18.07,
+    "2022": 18.22,
+    "2023": 23.21,
+    "2024": 58.02,
+    "2025": 26.7,
+    "2026": 28.03
+   },
+   "types": {
+    "open": {
+     "contracts": 262,
+     "million_azn": 133.82,
+     "share_pct": 76.3
+    },
+    "single": {
+     "contracts": 28,
+     "million_azn": 1.82,
+     "share_pct": 1
+    },
+    "quote": {
+     "contracts": 24,
+     "million_azn": 0.48,
+     "share_pct": 0.3
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 39.19,
+     "share_pct": 22.4
+    }
+   },
+   "distinct_legal_suppliers": 154,
+   "top_suppliers": [
+    {
+     "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 33,
+     "million_azn": 42.06,
+     "share_pct": 24
+    },
+    {
+     "name": "\"CONCO\" QSC",
+     "contracts": 1,
+     "million_azn": 11.97,
+     "share_pct": 6.8
+    },
+    {
+     "name": "\"İNNOVA İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 10.29,
+     "share_pct": 5.9
+    },
+    {
+     "name": "\"AZCİS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 8.46,
+     "share_pct": 4.8
+    },
+    {
+     "name": "″B2B GROUP″ MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 3.48,
+     "share_pct": 2
+    }
+   ],
+   "top5_share_pct": 43.5,
+   "natural_person_suppliers": {
+    "contracts": 12,
+    "million_azn": 12.23
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 44.02
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 51.27,
+    "million_azn_corrected": 0.51
+   },
+   "unverified_large_contracts": 0,
+   "id": "dayaniqli-ve-operativ-sosial-teminat-agentliyi"
+  },
+  {
+   "rank": 46,
+   "name": "ƏRAZİ TİKİNTİ-PLANLAŞDIRMA MƏRKƏZİ",
+   "contracts": 279,
+   "million_azn": 172.72,
+   "share_of_all_pct": 0.47,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.36,
+    "2021": 33.95,
+    "2022": 45.93,
+    "2023": 45.4,
+    "2024": 22.5,
+    "2025": 23.92,
+    "2026": 0.66
+   },
+   "types": {
+    "quote": {
+     "contracts": 61,
+     "million_azn": 3.76,
+     "share_pct": 2.2
+    },
+    "direct": {
+     "contracts": 24,
+     "million_azn": 1.09,
+     "share_pct": 0.6
+    },
+    "open": {
+     "contracts": 19,
+     "million_azn": 11.97,
+     "share_pct": 6.9
+    },
+    "single": {
+     "contracts": 171,
+     "million_azn": 155.18,
+     "share_pct": 89.8
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 0.72,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 126,
+   "top_suppliers": [
+    {
+     "name": "Parlaq-N MMC",
+     "contracts": 3,
+     "million_azn": 10.8,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"AZ GRAFT CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 9.83,
+     "share_pct": 5.7
+    },
+    {
+     "name": "AZ GRAFT CONSTRUCTION MMC",
+     "contracts": 3,
+     "million_azn": 8.19,
+     "share_pct": 4.7
+    },
+    {
+     "name": "\"İNŞAAT SERVİS-2\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 7,
+     "million_azn": 7.82,
+     "share_pct": 4.5
+    },
+    {
+     "name": "\"AZ-CASPİAN CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 7.45,
+     "share_pct": 4.3
+    }
+   ],
+   "top5_share_pct": 25.5,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.4
+   },
+   "unclassified_suppliers": {
+    "contracts": 22,
+    "million_azn": 47.78
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "erazi-tikinti-planlasdirma-merkezi"
+  },
+  {
+   "rank": 47,
+   "name": "\"ƏSASLI TİKİNTİ VƏ TƏCHİZAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 554,
+   "million_azn": 164.98,
+   "share_of_all_pct": 0.45,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 7.73,
+    "2024": 28.62,
+    "2025": 67.37,
+    "2026": 61.25
+   },
+   "types": {
+    "open": {
+     "contracts": 168,
+     "million_azn": 99.68,
+     "share_pct": 60.4
+    },
+    "quote": {
+     "contracts": 37,
+     "million_azn": 1.27,
+     "share_pct": 0.8
+    },
+    "single": {
+     "contracts": 344,
+     "million_azn": 63.41,
+     "share_pct": 38.4
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 0.6,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 274,
+   "top_suppliers": [
+    {
+     "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 42.98,
+     "share_pct": 26.1
+    },
+    {
+     "name": "Cronos Construction MMC",
+     "contracts": 1,
+     "million_azn": 17.65,
+     "share_pct": 10.7
+    },
+    {
+     "name": "\"CRYSTAL İNŞAAT\" Açıq Səhmdar Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 7.9,
+     "share_pct": 4.8
+    },
+    {
+     "name": "\"ADMEDİA.AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 6.14,
+     "share_pct": 3.7
+    },
+    {
+     "name": "CYBER POİNT\" Məhdud Məsuliyyətli Cəmiyyəti və \"MAS\" Məhdud Məsuliyyətli Cəmiyyəti konsorsiumu",
+     "contracts": 1,
+     "million_azn": 4.54,
+     "share_pct": 2.8
+    }
+   ],
+   "top5_share_pct": 48,
+   "natural_person_suppliers": {
+    "contracts": 62,
+    "million_azn": 3.17
+   },
+   "unclassified_suppliers": {
+    "contracts": 52,
+    "million_azn": 9.79
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "esasli-tikinti-ve-techizat"
+  },
+  {
+   "rank": 48,
+   "name": "AZƏRBAYCAN RESPUBLİKASI ƏMƏK VƏ ƏHALİNİN SOSİAL MÜDAFİƏSİ NAZİRLİYİ",
+   "contracts": 299,
+   "million_azn": 164.92,
+   "share_of_all_pct": 0.45,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 85.9,
+    "2021": 38.16,
+    "2022": 14.11,
+    "2023": 16.22,
+    "2024": 5.55,
+    "2025": 1.18,
+    "2026": 3.8
+   },
+   "types": {
+    "direct": {
+     "contracts": 14,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 35,
+     "million_azn": 3.63,
+     "share_pct": 2.2
+    },
+    "open": {
+     "contracts": 123,
+     "million_azn": 140.65,
+     "share_pct": 85.3
+    },
+    "quote": {
+     "contracts": 119,
+     "million_azn": 1,
+     "share_pct": 0.6
+    },
+    "other": {
+     "contracts": 8,
+     "million_azn": 19.63,
+     "share_pct": 11.9
+    }
+   },
+   "distinct_legal_suppliers": 181,
+   "top_suppliers": [
+    {
+     "name": "\"Avalon-12\" QSC",
+     "contracts": 1,
+     "million_azn": 34.54,
+     "share_pct": 20.9
+    },
+    {
+     "name": "\"MAC Construction\" QSC",
+     "contracts": 1,
+     "million_azn": 29.32,
+     "share_pct": 17.8
+    },
+    {
+     "name": "\"Az AVS\" QSC",
+     "contracts": 1,
+     "million_azn": 19.88,
+     "share_pct": 12.1
+    },
+    {
+     "name": "\"Bakı-Mexanikləşdirmə-1\" ASC",
+     "contracts": 1,
+     "million_azn": 8.41,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"AZTEX CONSTRUCTİON\" MMC və \"MAC CONSTRUCTİON\" MMC konsorsiumu",
+     "contracts": 1,
+     "million_azn": 8.05,
+     "share_pct": 4.9
+    }
+   ],
+   "top5_share_pct": 60.8,
+   "natural_person_suppliers": {
+    "contracts": 19,
+    "million_azn": 25.04
+   },
+   "unclassified_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.01
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-emek-ve-ehalinin-sosial"
+  },
+  {
+   "rank": 49,
+   "name": "\"MİLLİ HEMATOLOGİYA VƏ TRANSFUZİOLOGİYA MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 135,
+   "million_azn": 163.16,
+   "share_of_all_pct": 0.44,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.06,
+    "2021": 0.32,
+    "2022": 0.78,
+    "2023": 41.76,
+    "2024": 40.52,
+    "2025": 35.41,
+    "2026": 44.31
+   },
+   "types": {
+    "open": {
+     "contracts": 32,
+     "million_azn": 149.93,
+     "share_pct": 91.9
+    },
+    "single": {
+     "contracts": 42,
+     "million_azn": 11.64,
+     "share_pct": 7.1
+    },
+    "quote": {
+     "contracts": 51,
+     "million_azn": 0.83,
+     "share_pct": 0.5
+    },
+    "direct": {
+     "contracts": 9,
+     "million_azn": 0.51,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.25,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 93,
+   "top_suppliers": [
+    {
+     "name": "\"AVROMED COMPANY\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 61.54,
+     "share_pct": 37.7
+    },
+    {
+     "name": "\"AVROMED COMPANY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 38.59,
+     "share_pct": 23.6
+    },
+    {
+     "name": "Avromed Company QSC",
+     "contracts": 1,
+     "million_azn": 36.6,
+     "share_pct": 22.4
+    },
+    {
+     "name": "Avromed Company MMC",
+     "contracts": 1,
+     "million_azn": 10.54,
+     "share_pct": 6.5
+    },
+    {
+     "name": "\"LABSERVİS LTD\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 5.97,
+     "share_pct": 3.7
+    }
+   ],
+   "top5_share_pct": 93.9,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.48
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.08
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "milli-hematologiya-ve-transfuziologiya-merkezi"
+  },
+  {
+   "rank": 50,
+   "name": "Azərbaycan Meliorasiya və Su Təsərrüfatı Açıq Səhmdar Cəmiyyətinin Tikilməkdə olan meliorasiya və irriqasiya obyektlərinin birləşmiş müdiriyyəti",
+   "contracts": 31,
+   "million_azn": 162.97,
+   "share_of_all_pct": 0.44,
+   "first_year": "2020",
+   "last_year": "2020",
+   "years": {
+    "2020": 162.97
+   },
+   "types": {
+    "open": {
+     "contracts": 31,
+     "million_azn": 162.97,
+     "share_pct": 100
+    }
+   },
+   "distinct_legal_suppliers": 26,
+   "top_suppliers": [
+    {
+     "name": "\" Körpü-BinaTikinti \" MMC",
+     "contracts": 1,
+     "million_azn": 45.14,
+     "share_pct": 27.7
+    },
+    {
+     "name": "\" Akkord STİK \" ASC",
+     "contracts": 1,
+     "million_azn": 27.89,
+     "share_pct": 17.1
+    },
+    {
+     "name": "\"Körpü-Bina-Tikinti\" MMC",
+     "contracts": 1,
+     "million_azn": 14.41,
+     "share_pct": 8.8
+    },
+    {
+     "name": "\"Euroline\" QSC",
+     "contracts": 1,
+     "million_azn": 13.99,
+     "share_pct": 8.6
+    },
+    {
+     "name": "\"MUĞANSUTİKİNTİ\" MMC-NİN QARAGÜNEY TİKİNTİ FİLİALI",
+     "contracts": 2,
+     "million_azn": 9.71,
+     "share_pct": 6
+    }
+   ],
+   "top5_share_pct": 68.2,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-meliorasiya-ve-su-teserrufati-aciq-se"
+  },
+  {
+   "rank": 51,
+   "name": "\"SOSİAL XİDMƏTLƏR AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 278,
+   "million_azn": 158.45,
+   "share_of_all_pct": 0.43,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 4.96,
+    "2021": 10.99,
+    "2022": 11.4,
+    "2023": 10.77,
+    "2024": 34.69,
+    "2025": 23.49,
+    "2026": 62.15
+   },
+   "types": {
+    "open": {
+     "contracts": 199,
+     "million_azn": 93.4,
+     "share_pct": 58.9
+    },
+    "single": {
+     "contracts": 32,
+     "million_azn": 63.5,
+     "share_pct": 40.1
+    },
+    "direct": {
+     "contracts": 8,
+     "million_azn": 0.55,
+     "share_pct": 0.3
+    },
+    "quote": {
+     "contracts": 38,
+     "million_azn": 0.82,
+     "share_pct": 0.5
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.18,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 149,
+   "top_suppliers": [
+    {
+     "name": "\"MİDA\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 30.22,
+     "share_pct": 19.1
+    },
+    {
+     "name": "Azərbaycan Respublikasının Mənzil İnşaatı Dövlət Agentliyinin tabeliyində \"MİDA\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 13.82,
+     "share_pct": 8.7
+    },
+    {
+     "name": "\"GULAY-FOOD\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 6.12,
+     "share_pct": 3.9
+    },
+    {
+     "name": "\"MİDA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 5.49,
+     "share_pct": 3.5
+    },
+    {
+     "name": "\"MİDA\" MMC",
+     "contracts": 1,
+     "million_azn": 5.37,
+     "share_pct": 3.4
+    }
+   ],
+   "top5_share_pct": 38.5,
+   "natural_person_suppliers": {
+    "contracts": 25,
+    "million_azn": 44.76
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.73
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "sosial-xidmetler-agentliyi"
+  },
+  {
+   "rank": 52,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT TURİZM AGENTLİYİ",
+   "contracts": 618,
+   "million_azn": 156.83,
+   "share_of_all_pct": 0.42,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 14.36,
+    "2021": 12.67,
+    "2022": 20.37,
+    "2023": 24.94,
+    "2024": 36.4,
+    "2025": 23.72,
+    "2026": 24.37
+   },
+   "types": {
+    "single": {
+     "contracts": 292,
+     "million_azn": 47.2,
+     "share_pct": 30.1
+    },
+    "quote": {
+     "contracts": 37,
+     "million_azn": 0.38,
+     "share_pct": 0.2
+    },
+    "open": {
+     "contracts": 248,
+     "million_azn": 89.43,
+     "share_pct": 57
+    },
+    "direct": {
+     "contracts": 25,
+     "million_azn": 0.71,
+     "share_pct": 0.5
+    },
+    "other": {
+     "contracts": 16,
+     "million_azn": 19.11,
+     "share_pct": 12.2
+    }
+   },
+   "distinct_legal_suppliers": 243,
+   "top_suppliers": [
+    {
+     "name": "Bakı Abadlıq Xidməti MMC",
+     "contracts": 1,
+     "million_azn": 6.63,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"MAX PRİNT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 6.58,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"MAX GROUP MS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 6.47,
+     "share_pct": 4.1
+    },
+    {
+     "name": "\"MAX PRİNT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 6.45,
+     "share_pct": 4.1
+    },
+    {
+     "name": "Bakı Media Mərkəzi Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 6.03,
+     "share_pct": 3.8
+    }
+   ],
+   "top5_share_pct": 20.5,
+   "natural_person_suppliers": {
+    "contracts": 12,
+    "million_azn": 0.36
+   },
+   "unclassified_suppliers": {
+    "contracts": 179,
+    "million_azn": 33.04
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-dovlet-turizm-agentli"
+  },
+  {
+   "rank": 53,
+   "name": "AZƏRBAYCAN RESPUBLIKASI SƏHİYYƏ NAZİRLİYİ",
+   "contracts": 194,
+   "million_azn": 150.73,
+   "share_of_all_pct": 0.41,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 10.43,
+    "2021": 38.25,
+    "2022": 55.76,
+    "2023": 34.82,
+    "2024": 4.32,
+    "2025": 3.66,
+    "2026": 3.49
+   },
+   "types": {
+    "quote": {
+     "contracts": 53,
+     "million_azn": 1.27,
+     "share_pct": 0.8
+    },
+    "open": {
+     "contracts": 73,
+     "million_azn": 141.2,
+     "share_pct": 93.7
+    },
+    "single": {
+     "contracts": 32,
+     "million_azn": 4.5,
+     "share_pct": 3
+    },
+    "direct": {
+     "contracts": 33,
+     "million_azn": 2.15,
+     "share_pct": 1.4
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 1.61,
+     "share_pct": 1.1
+    }
+   },
+   "distinct_legal_suppliers": 130,
+   "top_suppliers": [
+    {
+     "name": "Fərid-İnşaat firması",
+     "contracts": 1,
+     "million_azn": 40.81,
+     "share_pct": 27.1
+    },
+    {
+     "name": "Arash Medical Company Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 19.43,
+     "share_pct": 12.9
+    },
+    {
+     "name": "\"EL-SEYM İNŞAAT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 17.33,
+     "share_pct": 11.5
+    },
+    {
+     "name": "\"UNİ KO\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 12.3,
+     "share_pct": 8.2
+    },
+    {
+     "name": "\"AZMEDTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 9.27,
+     "share_pct": 6.2
+    }
+   ],
+   "top5_share_pct": 65.8,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.07
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 18.91
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-sehiyye-nazirliyi"
+  },
+  {
+   "rank": 54,
+   "name": "AZƏRBAYCAN RESPUBLİKASI FÖVQƏLADƏ HALLAR NAZİRLİYİNİN MADDİ TEXNİKİ-TƏCHİZAT İDARƏSİ",
+   "contracts": 193,
+   "million_azn": 150.72,
+   "share_of_all_pct": 0.41,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 26.31,
+    "2024": 88.11,
+    "2025": 17.83,
+    "2026": 18.47
+   },
+   "types": {
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 85,
+     "million_azn": 45.61,
+     "share_pct": 30.3
+    },
+    "single": {
+     "contracts": 89,
+     "million_azn": 94.6,
+     "share_pct": 62.8
+    },
+    "quote": {
+     "contracts": 10,
+     "million_azn": 0.42,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 10.09,
+     "share_pct": 6.7
+    }
+   },
+   "distinct_legal_suppliers": 115,
+   "top_suppliers": [
+    {
+     "name": "Bakı Gəmiqayırma Zavodu\" MMC",
+     "contracts": 1,
+     "million_azn": 63.91,
+     "share_pct": 42.4
+    },
+    {
+     "name": "\"QAFQAZNET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 10.75,
+     "share_pct": 7.1
+    },
+    {
+     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+     "contracts": 3,
+     "million_azn": 10.42,
+     "share_pct": 6.9
+    },
+    {
+     "name": "\"MYSUPPLİER İTHALAT İHRACAT TİCARET ANONİM\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+     "contracts": 1,
+     "million_azn": 9.2,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"GƏNCƏ AVTOMOBİL ZAVODU\" İSTEHSALAT BİRLİYİ",
+     "contracts": 1,
+     "million_azn": 7.18,
+     "share_pct": 4.8
+    }
+   ],
+   "top5_share_pct": 67.3,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.22
+   },
+   "unclassified_suppliers": {
+    "contracts": 6,
+    "million_azn": 6.18
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-fovqelade-hallar-nazirli"
+  },
+  {
+   "rank": 55,
+   "name": "Azərbaycan Respublikasının Dövlət Gömrük Komitəsi",
+   "contracts": 94,
+   "million_azn": 143.12,
+   "share_of_all_pct": 0.39,
+   "first_year": "2020",
+   "last_year": "2024",
+   "years": {
+    "2020": 42.35,
+    "2021": 19.3,
+    "2022": 4.94,
+    "2023": 2.09,
+    "2024": 74.43
+   },
+   "types": {
+    "single": {
+     "contracts": 68,
+     "million_azn": 127.22,
+     "share_pct": 88.9
+    },
+    "quote": {
+     "contracts": 12,
+     "million_azn": 0.28,
+     "share_pct": 0.2
+    },
+    "open": {
+     "contracts": 13,
+     "million_azn": 3.58,
+     "share_pct": 2.5
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 12.04,
+     "share_pct": 8.4
+    }
+   },
+   "distinct_legal_suppliers": 56,
+   "top_suppliers": [
+    {
+     "name": "\"B2B GROUP\" MMC",
+     "contracts": 1,
+     "million_azn": 12.04,
+     "share_pct": 8.4
+    },
+    {
+     "name": "ALFA-R ENGİNEERİNG MMC",
+     "contracts": 1,
+     "million_azn": 9.43,
+     "share_pct": 6.6
+    },
+    {
+     "name": "As İnşaat MMC",
+     "contracts": 1,
+     "million_azn": 9.2,
+     "share_pct": 6.4
+    },
+    {
+     "name": "\"As İnşaat\" MMC",
+     "contracts": 1,
+     "million_azn": 8,
+     "share_pct": 5.6
+    },
+    {
+     "name": "\"FF Construction\" MMC",
+     "contracts": 1,
+     "million_azn": 4.59,
+     "share_pct": 3.2
+    }
+   ],
+   "top5_share_pct": 30.2,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 15,
+    "million_azn": 90.74
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-dovlet-gomruk-komites"
+  },
+  {
+   "rank": 56,
+   "name": "FÖVQƏLADƏ HALLAR NAZİRLİYİ TİKİNTİDƏ TƏHLÜKƏSİZLİYƏ NƏZARƏT DÖVLƏT AGENTLİYİNİN TİKİLMƏKDƏ OLAN OBYEKTLƏRİN BİRLƏŞMİŞ MÜDRİYYƏTİ",
+   "contracts": 208,
+   "million_azn": 140.77,
+   "share_of_all_pct": 0.38,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 7.58,
+    "2022": 22.78,
+    "2023": 13.09,
+    "2024": 12.16,
+    "2025": 59.7,
+    "2026": 25.45
+   },
+   "types": {
+    "open": {
+     "contracts": 78,
+     "million_azn": 40.64,
+     "share_pct": 28.9
+    },
+    "single": {
+     "contracts": 81,
+     "million_azn": 92.04,
+     "share_pct": 65.4
+    },
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 2,
+     "million_azn": 0.09,
+     "share_pct": 0.1
+    },
+    "other": {
+     "contracts": 42,
+     "million_azn": 8,
+     "share_pct": 5.7
+    }
+   },
+   "distinct_legal_suppliers": 111,
+   "top_suppliers": [
+    {
+     "name": "\"Azəri Biznes\" MMC",
+     "contracts": 5,
+     "million_azn": 24.9,
+     "share_pct": 17.7
+    },
+    {
+     "name": "\"Agrega\" MMC",
+     "contracts": 2,
+     "million_azn": 18.83,
+     "share_pct": 13.4
+    },
+    {
+     "name": "\"TƏMƏL TİKİNTİ\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 17,
+     "million_azn": 6.78,
+     "share_pct": 4.8
+    },
+    {
+     "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 5.9,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"AZƏRİ BİZNES\"MMC",
+     "contracts": 1,
+     "million_azn": 5.24,
+     "share_pct": 3.7
+    }
+   ],
+   "top5_share_pct": 43.8,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 6,
+    "million_azn": 10.68
+   },
+   "corrected_scale_errors": {
+    "contracts": 2,
+    "million_azn_portal": 435,
+    "million_azn_corrected": 4.35
+   },
+   "unverified_large_contracts": 0,
+   "id": "fovqelade-hallar-nazirliyi-tikintide-tehlukesizl"
+  },
+  {
+   "rank": 57,
+   "name": "GƏNCƏ ŞƏHƏRİ İCRA HAKİMİYYƏTİ",
+   "contracts": 65,
+   "million_azn": 140.37,
+   "share_of_all_pct": 0.38,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 5.41,
+    "2021": 34.66,
+    "2022": 32.06,
+    "2023": 47.05,
+    "2024": 1.36,
+    "2025": 15.86,
+    "2026": 3.98
+   },
+   "types": {
+    "quote": {
+     "contracts": 18,
+     "million_azn": 0.37,
+     "share_pct": 0.3
+    },
+    "open": {
+     "contracts": 14,
+     "million_azn": 11.16,
+     "share_pct": 7.9
+    },
+    "single": {
+     "contracts": 30,
+     "million_azn": 102.04,
+     "share_pct": 72.7
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 26.81,
+     "share_pct": 19.1
+    }
+   },
+   "distinct_legal_suppliers": 46,
+   "top_suppliers": [
+    {
+     "name": "\"Rövşən Oğuz Qrup\"MMC",
+     "contracts": 5,
+     "million_azn": 48.75,
+     "share_pct": 34.7
+    },
+    {
+     "name": "\"Rövşən Oğuz Qrup\" MMC",
+     "contracts": 4,
+     "million_azn": 34.72,
+     "share_pct": 24.7
+    },
+    {
+     "name": "\"RÖVŞƏN OĞUZ QRUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
+     "contracts": 1,
+     "million_azn": 16.3,
+     "share_pct": 11.6
+    },
+    {
+     "name": "\"RÖVŞƏN OĞUZ QRUP\" MMC",
+     "contracts": 2,
+     "million_azn": 12.38,
+     "share_pct": 8.8
+    },
+    {
+     "name": "\"GƏNCƏ KÖRPÜ TİKİNTİ-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 9.49,
+     "share_pct": 6.8
+    }
+   ],
+   "top5_share_pct": 86.7,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.26
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "gence-seheri-icra-hakimiyyeti"
+  },
+  {
+   "rank": 58,
+   "name": "ORDUBAD RAYON İCRA HAKİMİYYƏTİ",
+   "contracts": 33,
+   "million_azn": 136.69,
+   "share_of_all_pct": 0.37,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 0.03,
+    "2024": 0.2,
+    "2025": 135.48,
+    "2026": 0.98
+   },
+   "types": {
+    "single": {
+     "contracts": 14,
+     "million_azn": 135.33,
+     "share_pct": 99
+    },
+    "quote": {
+     "contracts": 14,
+     "million_azn": 0.4,
+     "share_pct": 0.3
+    },
+    "open": {
+     "contracts": 5,
+     "million_azn": 0.96,
+     "share_pct": 0.7
+    }
+   },
+   "distinct_legal_suppliers": 26,
+   "top_suppliers": [
+    {
+     "name": "Naxçıvan Yol Təmir Tikinti İstismar MMC",
+     "contracts": 5,
+     "million_azn": 131.07,
+     "share_pct": 95.9
+    },
+    {
+     "name": "Naxçıvan Yol Təmir Tikinti İstismar",
+     "contracts": 1,
+     "million_azn": 2.77,
+     "share_pct": 2
+    },
+    {
+     "name": "\"Naxçıvan Yol Təmir Tikinti İstismar\" MMC",
+     "contracts": 1,
+     "million_azn": 1.25,
+     "share_pct": 0.9
+    },
+    {
+     "name": "\"VNM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0.27,
+     "share_pct": 0.2
+    },
+    {
+     "name": "″VNM İNŞAAT″ MƏHDUD MƏSULİYYƏTLİ",
+     "contracts": 1,
+     "million_azn": 0.27,
+     "share_pct": 0.2
+    }
+   ],
+   "top5_share_pct": 99.2,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 1,
+   "id": "ordubad-rayon-icra-hakimiyyeti"
+  },
+  {
+   "rank": 59,
+   "name": "\"AQROSERVİS\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 266,
+   "million_azn": 136.4,
+   "share_of_all_pct": 0.37,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.95,
+    "2021": 17.4,
+    "2022": 25.31,
+    "2023": 19.5,
+    "2024": 8.57,
+    "2025": 6.94,
+    "2026": 57.73
+   },
+   "types": {
+    "direct": {
+     "contracts": 38,
+     "million_azn": 0.04,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 72,
+     "million_azn": 24.99,
+     "share_pct": 18.3
+    },
+    "single": {
+     "contracts": 82,
+     "million_azn": 67.65,
+     "share_pct": 49.6
+    },
+    "quote": {
+     "contracts": 59,
+     "million_azn": 1.38,
+     "share_pct": 1
+    },
+    "other": {
+     "contracts": 15,
+     "million_azn": 42.34,
+     "share_pct": 31
+    }
+   },
+   "distinct_legal_suppliers": 173,
+   "top_suppliers": [
+    {
+     "name": "Caspian Event Organisers MMC",
+     "contracts": 3,
+     "million_azn": 36.28,
+     "share_pct": 26.6
+    },
+    {
+     "name": "\"AGROMOTORS AZƏRBAYCAN\" MMC",
+     "contracts": 1,
+     "million_azn": 16.76,
+     "share_pct": 12.3
+    },
+    {
+     "name": "\"GRAND MOTORS COMPANY\" QSC",
+     "contracts": 3,
+     "million_azn": 13.1,
+     "share_pct": 9.6
+    },
+    {
+     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+     "contracts": 3,
+     "million_azn": 12.05,
+     "share_pct": 8.8
+    },
+    {
+     "name": "Socarın \"Marketinq və İqtisadi Əməliyyatlar\" İdarəsi",
+     "contracts": 1,
+     "million_azn": 6.3,
+     "share_pct": 4.6
+    }
+   ],
+   "top5_share_pct": 61.9,
+   "natural_person_suppliers": {
+    "contracts": 15,
+    "million_azn": 1.31
+   },
+   "unclassified_suppliers": {
+    "contracts": 19,
+    "million_azn": 20.42
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "aqroservis"
+  },
+  {
+   "rank": 60,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA ƏMLAK MƏSƏLƏLƏRİ DÖVLƏT XİDMƏTİ",
+   "contracts": 137,
+   "million_azn": 135.39,
+   "share_of_all_pct": 0.37,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.41,
+    "2021": 0.4,
+    "2022": 4.44,
+    "2023": 10.72,
+    "2024": 15.7,
+    "2025": 20.21,
+    "2026": 83.5
+   },
+   "types": {
+    "quote": {
+     "contracts": 52,
+     "million_azn": 1.07,
+     "share_pct": 0.8
+    },
+    "direct": {
+     "contracts": 15,
+     "million_azn": 0.02,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 31,
+     "million_azn": 30.43,
+     "share_pct": 22.5
+    },
+    "single": {
+     "contracts": 37,
+     "million_azn": 99.93,
+     "share_pct": 73.8
+    },
+    "other": {
+     "contracts": 2,
+     "million_azn": 3.94,
+     "share_pct": 2.9
+    }
+   },
+   "distinct_legal_suppliers": 88,
+   "top_suppliers": [
+    {
+     "name": "GESCO ASC",
+     "contracts": 1,
+     "million_azn": 71.7,
+     "share_pct": 53
+    },
+    {
+     "name": "\"GESCO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 14.37,
+     "share_pct": 10.6
+    },
+    {
+     "name": "SMTS MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 12.28,
+     "share_pct": 9.1
+    },
+    {
+     "name": "\"GESCO\" ASC",
+     "contracts": 2,
+     "million_azn": 9.27,
+     "share_pct": 6.8
+    },
+    {
+     "name": "Azərbaycan Respublikasının İqtisadiyyat Nazirliyinin tabeliyində olan İnformasiya Texnologiyaları və Məlumat İdarəetmə Mərkəzi Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 7.2,
+     "share_pct": 5.3
+    }
+   ],
+   "top5_share_pct": 84.8,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.03
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 1.5
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-iqtisadiyyat-nazirliy-2"
+  },
+  {
+   "rank": 61,
+   "name": "\"İRİ ŞƏHƏRLƏRİN BİRLƏŞMİŞ SU TƏCHİZATI XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 285,
+   "million_azn": 135.18,
+   "share_of_all_pct": 0.37,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 19.05,
+    "2025": 64.46,
+    "2026": 51.66
+   },
+   "types": {
+    "open": {
+     "contracts": 156,
+     "million_azn": 80.54,
+     "share_pct": 59.6
+    },
+    "quote": {
+     "contracts": 55,
+     "million_azn": 1.76,
+     "share_pct": 1.3
+    },
+    "direct": {
+     "contracts": 23,
+     "million_azn": 0.04,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 51,
+     "million_azn": 52.83,
+     "share_pct": 39.1
+    }
+   },
+   "distinct_legal_suppliers": 208,
+   "top_suppliers": [
+    {
+     "name": "\"Gəncə Cihazqayırma Zavodu\" Açıq Səhmdar Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 15.95,
+     "share_pct": 11.8
+    },
+    {
+     "name": "\"Aqualink\" MMC",
+     "contracts": 1,
+     "million_azn": 11.99,
+     "share_pct": 8.9
+    },
+    {
+     "name": "\"Delta Telekom LTD\" MMM",
+     "contracts": 1,
+     "million_azn": 10.41,
+     "share_pct": 7.7
+    },
+    {
+     "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 8.74,
+     "share_pct": 6.5
+    },
+    {
+     "name": "\"AVROASİYA İNŞAAT KORPORASİYASI \"EVRASCON\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 5.2,
+     "share_pct": 3.8
+    }
+   ],
+   "top5_share_pct": 38.7,
+   "natural_person_suppliers": {
+    "contracts": 6,
+    "million_azn": 1.47
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 1.17
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "iri-seherlerin-birlesmis-su-techizati-xidmeti"
+  },
+  {
+   "rank": 62,
+   "name": "\"AZƏRİSTİLİKTƏCHİZAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 190,
+   "million_azn": 131.82,
+   "share_of_all_pct": 0.36,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.08,
+    "2021": 2.47,
+    "2022": 2.07,
+    "2023": 4,
+    "2024": 107.92,
+    "2025": 7.41,
+    "2026": 7.88
+   },
+   "types": {
+    "quote": {
+     "contracts": 26,
+     "million_azn": 0.54,
+     "share_pct": 0.4
+    },
+    "open": {
+     "contracts": 131,
+     "million_azn": 18.44,
+     "share_pct": 14
+    },
+    "single": {
+     "contracts": 30,
+     "million_azn": 111.91,
+     "share_pct": 84.9
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 0.93,
+     "share_pct": 0.7
+    }
+   },
+   "distinct_legal_suppliers": 128,
+   "top_suppliers": [
+    {
+     "name": "\"Makro 2000 Editim Teknolojileri İnşaat Taahhüt İç və Dış Ticaret Anonim Şirketi\"-nin Azarbaycan Respublikasındakı filialı",
+     "contracts": 1,
+     "million_azn": 91.56,
+     "share_pct": 69.5
+    },
+    {
+     "name": "\"EL-Rado\" MMC",
+     "contracts": 2,
+     "million_azn": 8.09,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"İdeal TM\" QSC",
+     "contracts": 1,
+     "million_azn": 4.39,
+     "share_pct": 3.3
+    },
+    {
+     "name": "\"AZKLİMATEX MÜHƏNDİSLİK\" MMC",
+     "contracts": 1,
+     "million_azn": 4.09,
+     "share_pct": 3.1
+    },
+    {
+     "name": "\"İDEAL TM\" QSC",
+     "contracts": 3,
+     "million_azn": 2.47,
+     "share_pct": 1.9
+    }
+   ],
+   "top5_share_pct": 83.9,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.15
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.13
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azeristiliktechizat"
+  },
+  {
+   "rank": 63,
+   "name": "TEXNOLOJİ İSTEHSALAT KOMPLEKTLƏŞDİRMƏ İDARƏSİ",
+   "contracts": 80,
+   "million_azn": 128.34,
+   "share_of_all_pct": 0.35,
+   "first_year": "2020",
+   "last_year": "2024",
+   "years": {
+    "2020": 44.95,
+    "2021": 32.71,
+    "2022": 28.92,
+    "2023": 21.68,
+    "2024": 0.08
+   },
+   "types": {
+    "quote": {
+     "contracts": 11,
+     "million_azn": 0.22,
+     "share_pct": 0.2
+    },
+    "open": {
+     "contracts": 56,
+     "million_azn": 104.19,
+     "share_pct": 81.2
+    },
+    "other": {
+     "contracts": 10,
+     "million_azn": 23.46,
+     "share_pct": 18.3
+    },
+    "single": {
+     "contracts": 3,
+     "million_azn": 0.48,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 60,
+   "top_suppliers": [
+    {
+     "name": "Kaskad hidro MMC",
+     "contracts": 2,
+     "million_azn": 19.69,
+     "share_pct": 15.3
+    },
+    {
+     "name": "Ramma MMC",
+     "contracts": 1,
+     "million_azn": 15.66,
+     "share_pct": 12.2
+    },
+    {
+     "name": "Kaskad-hidro MMC",
+     "contracts": 3,
+     "million_azn": 7.32,
+     "share_pct": 5.7
+    },
+    {
+     "name": "Grand Motors Company QSC",
+     "contracts": 2,
+     "million_azn": 7.26,
+     "share_pct": 5.7
+    },
+    {
+     "name": "\"Gəncə avtomobil Zavodu\" İB",
+     "contracts": 1,
+     "million_azn": 5.17,
+     "share_pct": 4
+    }
+   ],
+   "top5_share_pct": 42.9,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 16.72
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "texnoloji-istehsalat-komplektlesdirme-idaresi"
+  },
+  {
+   "rank": 64,
+   "name": "GƏNCƏ ŞƏHƏR MƏNZİL-KOMMUNAL TƏSƏRRÜFATI İSTEHSALAT BİRLİYİ",
+   "contracts": 88,
+   "million_azn": 118,
+   "share_of_all_pct": 0.32,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 38.25,
+    "2021": 17.29,
+    "2022": 7.04,
+    "2023": 16.49,
+    "2024": 14.97,
+    "2025": 11.34,
+    "2026": 12.63
+   },
+   "types": {
+    "single": {
+     "contracts": 2,
+     "million_azn": 0.96,
+     "share_pct": 0.8
+    },
+    "open": {
+     "contracts": 65,
+     "million_azn": 105.02,
+     "share_pct": 89
+    },
+    "quote": {
+     "contracts": 18,
+     "million_azn": 0.68,
+     "share_pct": 0.6
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 11.33,
+     "share_pct": 9.6
+    }
+   },
+   "distinct_legal_suppliers": 57,
+   "top_suppliers": [
+    {
+     "name": "\"GƏNCƏ KÖRPÜ TİKİNTİ-2\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 53.25,
+     "share_pct": 45.1
+    },
+    {
+     "name": "\"LK MACHINERY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 28.79,
+     "share_pct": 24.4
+    },
+    {
+     "name": "\"ƏRDAGI\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
+     "contracts": 2,
+     "million_azn": 7.15,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"İNTERKABEL\" FİRMASI",
+     "contracts": 4,
+     "million_azn": 6.42,
+     "share_pct": 5.4
+    },
+    {
+     "name": "\"ELVİ.M.M. SERVİCES GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 3.04,
+     "share_pct": 2.6
+    }
+   ],
+   "top5_share_pct": 83.6,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.06
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 19.13,
+    "million_azn_corrected": 0.19
+   },
+   "unverified_large_contracts": 0,
+   "id": "gence-seher-menzil-kommunal-teserrufati-istehsal"
+  },
+  {
+   "rank": 65,
+   "name": "\"PROTEZ-ORTOPEDİK İSTEHSALAT VƏ REABİLİTASİYA MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 80,
+   "million_azn": 117.77,
+   "share_of_all_pct": 0.32,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 1.28,
+    "2022": 20.68,
+    "2023": 11,
+    "2024": 41.66,
+    "2025": 7.64,
+    "2026": 35.51
+   },
+   "types": {
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 51,
+     "million_azn": 117.32,
+     "share_pct": 99.6
+    },
+    "quote": {
+     "contracts": 23,
+     "million_azn": 0.39,
+     "share_pct": 0.3
+    },
+    "single": {
+     "contracts": 1,
+     "million_azn": 0.06,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 45,
+   "top_suppliers": [
+    {
+     "name": "\"ZN TRADE\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 11,
+     "million_azn": 64.51,
+     "share_pct": 54.8
+    },
+    {
+     "name": "\"Prima Trading\" MMC",
+     "contracts": 1,
+     "million_azn": 16.72,
+     "share_pct": 14.2
+    },
+    {
+     "name": "\"ZN Trade\" MMC",
+     "contracts": 1,
+     "million_azn": 7.76,
+     "share_pct": 6.6
+    },
+    {
+     "name": "\"EXCELLENT TRADE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 3.92,
+     "share_pct": 3.3
+    },
+    {
+     "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 3.07,
+     "share_pct": 2.6
+    }
+   ],
+   "top5_share_pct": 81.5,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.1
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 13.24
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "protez-ortopedik-istehsalat-ve-reabilitasiya-mer"
+  },
+  {
+   "rank": 66,
+   "name": "AZƏRBAYCAN RESPUBLİKASI ƏDLİYYƏ NAZİRLİYİ",
+   "contracts": 405,
+   "million_azn": 112.48,
+   "share_of_all_pct": 0.3,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 35.73,
+    "2024": 42.51,
+    "2025": 21.11,
+    "2026": 13.14
+   },
+   "types": {
+    "single": {
+     "contracts": 251,
+     "million_azn": 37.14,
+     "share_pct": 33
+    },
+    "direct": {
+     "contracts": 18,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "open": {
+     "contracts": 78,
+     "million_azn": 73.92,
+     "share_pct": 65.7
+    },
+    "quote": {
+     "contracts": 58,
+     "million_azn": 1.41,
+     "share_pct": 1.3
+    }
+   },
+   "distinct_legal_suppliers": 159,
+   "top_suppliers": [
+    {
+     "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 27.34,
+     "share_pct": 24.3
+    },
+    {
+     "name": "\"EUROLİNE\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 21.65,
+     "share_pct": 19.2
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" QSC",
+     "contracts": 6,
+     "million_azn": 14.39,
+     "share_pct": 12.8
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 9.52,
+     "share_pct": 8.5
+    },
+    {
+     "name": "\"EVRODİZAYN\" QSC",
+     "contracts": 3,
+     "million_azn": 8.62,
+     "share_pct": 7.7
+    }
+   ],
+   "top5_share_pct": 72.5,
+   "natural_person_suppliers": {
+    "contracts": 117,
+    "million_azn": 5.11
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.1
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-edliyye-nazirliyi"
+  },
+  {
+   "rank": 67,
+   "name": "AZƏRBAYCAN RESPUBLİKASİ DÖVLƏT GÖMRÜK KOMİTƏSİ",
+   "contracts": 210,
+   "million_azn": 106.88,
+   "share_of_all_pct": 0.29,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 2.36,
+    "2025": 10.43,
+    "2026": 94.08
+   },
+   "types": {
+    "open": {
+     "contracts": 32,
+     "million_azn": 27.13,
+     "share_pct": 25.4
+    },
+    "direct": {
+     "contracts": 133,
+     "million_azn": 0.07,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 33,
+     "million_azn": 79.4,
+     "share_pct": 74.3
+    },
+    "quote": {
+     "contracts": 12,
+     "million_azn": 0.27,
+     "share_pct": 0.3
+    }
+   },
+   "distinct_legal_suppliers": 71,
+   "top_suppliers": [
+    {
+     "name": "\"AZDEV ENGİNEERİNG CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 12.75,
+     "share_pct": 11.9
+    },
+    {
+     "name": "Bilgə Qrup QSC",
+     "contracts": 1,
+     "million_azn": 10.1,
+     "share_pct": 9.4
+    },
+    {
+     "name": "B2B Group MMC",
+     "contracts": 1,
+     "million_azn": 3.07,
+     "share_pct": 2.9
+    },
+    {
+     "name": "\"TEYMUR COLLECTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 2.78,
+     "share_pct": 2.6
+    },
+    {
+     "name": "AVTOMATIKAAZ MMC",
+     "contracts": 1,
+     "million_azn": 2.42,
+     "share_pct": 2.3
+    }
+   ],
+   "top5_share_pct": 29.1,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 4,
+    "million_azn": 60.35
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 1.58,
+    "million_azn_corrected": 0.02
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi"
+  },
+  {
+   "rank": 68,
+   "name": "\"NAXÇIVAN YOL TƏCHİZAT\"MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 49,
+   "million_azn": 103.58,
+   "share_of_all_pct": 0.28,
+   "first_year": "2024",
+   "last_year": "2025",
+   "years": {
+    "2024": 4.71,
+    "2025": 98.87
+   },
+   "types": {
+    "single": {
+     "contracts": 16,
+     "million_azn": 16.66,
+     "share_pct": 16.1
+    },
+    "open": {
+     "contracts": 22,
+     "million_azn": 86.73,
+     "share_pct": 83.7
+    },
+    "quote": {
+     "contracts": 4,
+     "million_azn": 0.11,
+     "share_pct": 0.1
+    },
+    "direct": {
+     "contracts": 7,
+     "million_azn": 0.08,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 38,
+   "top_suppliers": [
+    {
+     "name": "\"ELTA DEVELOPMENT\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 45.67,
+     "share_pct": 44.1
+    },
+    {
+     "name": "\"POLAT YOL YAPI SANAYİ VE TİCARET ANONİM ŞİRKETİ\"NİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+     "contracts": 1,
+     "million_azn": 22.85,
+     "share_pct": 22.1
+    },
+    {
+     "name": "\"SOCAR PETROLEUM\" QSC",
+     "contracts": 1,
+     "million_azn": 13.7,
+     "share_pct": 13.2
+    },
+    {
+     "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 7.48,
+     "share_pct": 7.2
+    },
+    {
+     "name": "\"İMPROTEX TRUCKS AND BUSES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 6.95,
+     "share_pct": 6.7
+    }
+   ],
+   "top5_share_pct": 93.3,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.23
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "naxcivan-yol-techizat"
+  },
+  {
+   "rank": 69,
+   "name": "AZƏRBAYCAN RESPUBLİKASI ELM VƏ TƏHSİL NAZİRLİYİ",
+   "contracts": 473,
+   "million_azn": 97.18,
+   "share_of_all_pct": 0.26,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 1.92,
+    "2023": 1.52,
+    "2024": 37.86,
+    "2025": 27.01,
+    "2026": 28.88
+   },
+   "types": {
+    "direct": {
+     "contracts": 23,
+     "million_azn": 0.04,
+     "share_pct": 0
+    },
+    "single": {
+     "contracts": 366,
+     "million_azn": 53.31,
+     "share_pct": 54.9
+    },
+    "open": {
+     "contracts": 38,
+     "million_azn": 43.24,
+     "share_pct": 44.5
+    },
+    "quote": {
+     "contracts": 46,
+     "million_azn": 0.6,
+     "share_pct": 0.6
+    }
+   },
+   "distinct_legal_suppliers": 148,
+   "top_suppliers": [
+    {
+     "name": "\"ÇAŞIOĞLU ELM-İSTEHSALAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 13.21,
+     "share_pct": 13.6
+    },
+    {
+     "name": "\"TƏHSİL\" NƏŞRİYYAT POLİQRAFİYA MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 7.55,
+     "share_pct": 7.8
+    },
+    {
+     "name": "\"ŞƏRQ-QƏRB\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 6.98,
+     "share_pct": 7.2
+    },
+    {
+     "name": "\"Təhsildə İnnovativ Texnologiyalar Əlavə Təhsil Mərkəzi\" MMC",
+     "contracts": 4,
+     "million_azn": 6.26,
+     "share_pct": 6.4
+    },
+    {
+     "name": "\"Code\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 4.98,
+     "share_pct": 5.1
+    }
+   ],
+   "top5_share_pct": 40.1,
+   "natural_person_suppliers": {
+    "contracts": 235,
+    "million_azn": 0.83
+   },
+   "unclassified_suppliers": {
+    "contracts": 8,
+    "million_azn": 4.28
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi"
+  },
+  {
+   "rank": 70,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DİN DAXİLİ QOŞUNLAR BAŞ İDARƏSİ",
+   "contracts": 213,
+   "million_azn": 92.6,
+   "share_of_all_pct": 0.25,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 1.27,
+    "2021": 26.77,
+    "2022": 16.3,
+    "2023": 15.97,
+    "2024": 17.38,
+    "2025": 6.16,
+    "2026": 8.74
+   },
+   "types": {
+    "open": {
+     "contracts": 160,
+     "million_azn": 64.09,
+     "share_pct": 69.2
+    },
+    "direct": {
+     "contracts": 10,
+     "million_azn": 1.2,
+     "share_pct": 1.3
+    },
+    "quote": {
+     "contracts": 11,
+     "million_azn": 0.29,
+     "share_pct": 0.3
+    },
+    "single": {
+     "contracts": 26,
+     "million_azn": 4.74,
+     "share_pct": 5.1
+    },
+    "other": {
+     "contracts": 6,
+     "million_azn": 22.28,
+     "share_pct": 24.1
+    }
+   },
+   "distinct_legal_suppliers": 118,
+   "top_suppliers": [
+    {
+     "name": "\"Buta Tikiş\" MMC",
+     "contracts": 1,
+     "million_azn": 21.57,
+     "share_pct": 23.3
+    },
+    {
+     "name": "\"ESEN TEKSTİL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 16.31,
+     "share_pct": 17.6
+    },
+    {
+     "name": "\"TEXİNVEST\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 3.87,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"COOL VENT GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 3.24,
+     "share_pct": 3.5
+    },
+    {
+     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+     "contracts": 1,
+     "million_azn": 3.09,
+     "share_pct": 3.3
+    }
+   ],
+   "top5_share_pct": 51.9,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.01
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 5.88
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-din-daxili-qosunlar-bas"
+  },
+  {
+   "rank": 71,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ PREZİDENTİ YANINDA VƏTƏNDAŞLARA XİDMƏT VƏ SOSİAL İNNOVASİYALAR ÜZRƏ DÖVLƏT AGENTLİYİ",
+   "contracts": 273,
+   "million_azn": 92.56,
+   "share_of_all_pct": 0.25,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 17.47,
+    "2023": 11.46,
+    "2024": 17.46,
+    "2025": 19.63,
+    "2026": 26.54
+   },
+   "types": {
+    "open": {
+     "contracts": 181,
+     "million_azn": 84.87,
+     "share_pct": 91.7
+    },
+    "single": {
+     "contracts": 82,
+     "million_azn": 6.99,
+     "share_pct": 7.5
+    },
+    "quote": {
+     "contracts": 3,
+     "million_azn": 0.18,
+     "share_pct": 0.2
+    },
+    "direct": {
+     "contracts": 6,
+     "million_azn": 0.37,
+     "share_pct": 0.4
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.15,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 83,
+   "top_suppliers": [
+    {
+     "name": "\"TƏMİZLİYİN İNCİSİ\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 14,
+     "million_azn": 12.8,
+     "share_pct": 13.8
+    },
+    {
+     "name": "\"BEETECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 10.99,
+     "share_pct": 11.9
+    },
+    {
+     "name": "\"İNTELLEKT M.A\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 7,
+     "million_azn": 6.73,
+     "share_pct": 7.3
+    },
+    {
+     "name": "\"PARLAQ MƏKAN\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 27,
+     "million_azn": 5.26,
+     "share_pct": 5.7
+    },
+    {
+     "name": "\"NUR-E.A.\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 4.54,
+     "share_pct": 4.9
+    }
+   ],
+   "top5_share_pct": 43.6,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 10,
+    "million_azn": 0.62
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-prezidenti-yaninda-ve"
+  },
+  {
+   "rank": 72,
+   "name": "\"ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 29,
+   "million_azn": 90.28,
+   "share_of_all_pct": 0.24,
+   "first_year": "2022",
+   "last_year": "2024",
+   "years": {
+    "2022": 0.05,
+    "2023": 61.81,
+    "2024": 28.42
+   },
+   "types": {
+    "single": {
+     "contracts": 4,
+     "million_azn": 2,
+     "share_pct": 2.2
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 14.19,
+     "share_pct": 15.7
+    },
+    "open": {
+     "contracts": 16,
+     "million_azn": 73.9,
+     "share_pct": 81.9
+    },
+    "quote": {
+     "contracts": 8,
+     "million_azn": 0.18,
+     "share_pct": 0.2
+    }
+   },
+   "distinct_legal_suppliers": 23,
+   "top_suppliers": [
+    {
+     "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏT",
+     "contracts": 1,
+     "million_azn": 45.74,
+     "share_pct": 50.7
+    },
+    {
+     "name": "Crystal İnşaat ASC",
+     "contracts": 1,
+     "million_azn": 14.19,
+     "share_pct": 15.7
+    },
+    {
+     "name": "Protean Construction ASC",
+     "contracts": 1,
+     "million_azn": 11.5,
+     "share_pct": 12.7
+    },
+    {
+     "name": "\"19 SAYLI TİKİNTİ TƏMİR İDARƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 6.41,
+     "share_pct": 7.1
+    },
+    {
+     "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 3.71,
+     "share_pct": 4.1
+    }
+   ],
+   "top5_share_pct": 90.3,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.24
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa"
+  },
+  {
+   "rank": 73,
+   "name": "BAKI SAĞLAMLIQ MƏRKƏZİ PUBLİK HÜQUQİ ŞƏXS",
+   "contracts": 277,
+   "million_azn": 88.44,
+   "share_of_all_pct": 0.24,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 16.08,
+    "2021": 9.8,
+    "2022": 11.09,
+    "2023": 2.41,
+    "2024": 19.37,
+    "2025": 3.88,
+    "2026": 25.82
+   },
+   "types": {
+    "open": {
+     "contracts": 102,
+     "million_azn": 81.69,
+     "share_pct": 92.4
+    },
+    "direct": {
+     "contracts": 53,
+     "million_azn": 0.48,
+     "share_pct": 0.5
+    },
+    "single": {
+     "contracts": 20,
+     "million_azn": 4.24,
+     "share_pct": 4.8
+    },
+    "quote": {
+     "contracts": 101,
+     "million_azn": 1.55,
+     "share_pct": 1.8
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.49,
+     "share_pct": 0.5
+    }
+   },
+   "distinct_legal_suppliers": 169,
+   "top_suppliers": [
+    {
+     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 13,
+     "million_azn": 24.29,
+     "share_pct": 27.5
+    },
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 19.85,
+     "share_pct": 22.4
+    },
+    {
+     "name": "\"Azəri Med\" QSC",
+     "contracts": 3,
+     "million_azn": 16.62,
+     "share_pct": 18.8
+    },
+    {
+     "name": "\"AZƏRİ MED\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 7.62,
+     "share_pct": 8.6
+    },
+    {
+     "name": "\"AZƏRİ MED\" MMC",
+     "contracts": 2,
+     "million_azn": 7.35,
+     "share_pct": 8.3
+    }
+   ],
+   "top5_share_pct": 85.6,
+   "natural_person_suppliers": {
+    "contracts": 10,
+    "million_azn": 0.15
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.03
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "baki-saglamliq-merkezi-publik-huquqi-sexs"
+  },
+  {
+   "rank": 74,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT ŞƏHƏRSALMA VƏ ARXİTERTURA KOMİTƏSİ",
+   "contracts": 257,
+   "million_azn": 86.6,
+   "share_of_all_pct": 0.23,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 2.01,
+    "2021": 45.68,
+    "2022": 2.41,
+    "2023": 3.66,
+    "2024": 13.8,
+    "2025": 13.38,
+    "2026": 5.64
+   },
+   "types": {
+    "direct": {
+     "contracts": 35,
+     "million_azn": 0.44,
+     "share_pct": 0.5
+    },
+    "quote": {
+     "contracts": 85,
+     "million_azn": 1.07,
+     "share_pct": 1.2
+    },
+    "single": {
+     "contracts": 110,
+     "million_azn": 57.98,
+     "share_pct": 67
+    },
+    "open": {
+     "contracts": 22,
+     "million_azn": 6.46,
+     "share_pct": 7.5
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 20.65,
+     "share_pct": 23.8
+    }
+   },
+   "distinct_legal_suppliers": 137,
+   "top_suppliers": [
+    {
+     "name": "\"CONCO\" Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 7.07,
+     "share_pct": 8.2
+    },
+    {
+     "name": "\"RABİTƏİNŞAAT\" Açıq Səhmdar Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 6.89,
+     "share_pct": 8
+    },
+    {
+     "name": "\"Caspian Event Organisers\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 6.83,
+     "share_pct": 7.9
+    },
+    {
+     "name": "\"Azərdövlətlayihə\" Dövlət Baş Layihə İnstitutu",
+     "contracts": 12,
+     "million_azn": 6.42,
+     "share_pct": 7.4
+    },
+    {
+     "name": "\"AZ GRAFT CONSTRUCTION\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 5.63,
+     "share_pct": 6.5
+    }
+   ],
+   "top5_share_pct": 37.9,
+   "natural_person_suppliers": {
+    "contracts": 16,
+    "million_azn": 0.15
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 17.41
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-dovlet-sehersalma-ve-arx"
+  },
+  {
+   "rank": 75,
+   "name": "BAKI NƏQLİYYAT AGENTLİYİ PUBLİK HÜQUQİ ŞƏXS",
+   "contracts": 84,
+   "million_azn": 79.66,
+   "share_of_all_pct": 0.22,
+   "first_year": "2020",
+   "last_year": "2023",
+   "years": {
+    "2020": 34.88,
+    "2021": 26.39,
+    "2022": 15.64,
+    "2023": 2.76
+   },
+   "types": {
+    "single": {
+     "contracts": 1,
+     "million_azn": 0.05,
+     "share_pct": 0.1
+    },
+    "open": {
+     "contracts": 52,
+     "million_azn": 76.55,
+     "share_pct": 96.1
+    },
+    "quote": {
+     "contracts": 30,
+     "million_azn": 1.12,
+     "share_pct": 1.4
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 1.94,
+     "share_pct": 2.4
+    }
+   },
+   "distinct_legal_suppliers": 59,
+   "top_suppliers": [
+    {
+     "name": "\"MİNERA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 18.22,
+     "share_pct": 22.9
+    },
+    {
+     "name": "\"YOL XƏTT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 10.46,
+     "share_pct": 13.1
+    },
+    {
+     "name": "\"ARIS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 9,
+     "million_azn": 7.57,
+     "share_pct": 9.5
+    },
+    {
+     "name": "\"TECHMASTER\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 6.66,
+     "share_pct": 8.4
+    },
+    {
+     "name": "\"SİNAM\" MMC",
+     "contracts": 1,
+     "million_azn": 6.07,
+     "share_pct": 7.6
+    }
+   ],
+   "top5_share_pct": 61.5,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.04
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.2
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "baki-neqliyyat-agentliyi-publik-huquqi-sexs"
+  },
+  {
+   "rank": 76,
+   "name": "İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİNİN AKSİZLİ VƏ MARKALANMALI MALLARIN DÖVRİYYƏSİNƏ NƏZARƏT BAŞ İDARƏSİ",
+   "contracts": 3,
+   "million_azn": 78.67,
+   "share_of_all_pct": 0.21,
+   "first_year": "2021",
+   "last_year": "2025",
+   "years": {
+    "2021": 78.66,
+    "2024": 0,
+    "2025": 0
+   },
+   "types": {
+    "single": {
+     "contracts": 2,
+     "million_azn": 78.67,
+     "share_pct": 100
+    },
+    "quote": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 3,
+   "top_suppliers": [
+    {
+     "name": "\"TT Technologies\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 78.66,
+     "share_pct": 100
+    },
+    {
+     "name": "AZPETROL LTD MMC",
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    {
+     "name": "\"EKO AVTO\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   ],
+   "top5_share_pct": 100,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "iqtisadiyyat-nazirliyi-yaninda-dovlet-vergi-xidm"
+  },
+  {
+   "rank": 77,
+   "name": "Azərbaycan Respublikasının Kənd Təsərrüfatı Nazirliyi",
+   "contracts": 242,
+   "million_azn": 73.86,
+   "share_of_all_pct": 0.2,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 2.91,
+    "2021": 18.43,
+    "2022": 7.06,
+    "2023": 0.51,
+    "2024": 25.14,
+    "2025": 15.93,
+    "2026": 3.88
+   },
+   "types": {
+    "direct": {
+     "contracts": 28,
+     "million_azn": 0.45,
+     "share_pct": 0.6
+    },
+    "quote": {
+     "contracts": 31,
+     "million_azn": 0.91,
+     "share_pct": 1.2
+    },
+    "single": {
+     "contracts": 86,
+     "million_azn": 37.39,
+     "share_pct": 50.6
+    },
+    "open": {
+     "contracts": 87,
+     "million_azn": 31.3,
+     "share_pct": 42.4
+    },
+    "other": {
+     "contracts": 10,
+     "million_azn": 3.81,
+     "share_pct": 5.2
+    }
+   },
+   "distinct_legal_suppliers": 150,
+   "top_suppliers": [
+    {
+     "name": "\"MCKINSEY AND COMPANY (AZERBAIJAN), INC\" ŞİRKƏTİNİN AZƏRBAYCAN RESPUBLİKASINDAKI FİLİALI",
+     "contracts": 2,
+     "million_azn": 18,
+     "share_pct": 24.4
+    },
+    {
+     "name": "\"AS İNŞAAT\" MMC",
+     "contracts": 1,
+     "million_azn": 12.17,
+     "share_pct": 16.5
+    },
+    {
+     "name": "\"MODERN CONSTRUCTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 8.51,
+     "share_pct": 11.5
+    },
+    {
+     "name": "\"CASPEL\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 4.66,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"ESTET\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 4.38,
+     "share_pct": 5.9
+    }
+   ],
+   "top5_share_pct": 64.6,
+   "natural_person_suppliers": {
+    "contracts": 16,
+    "million_azn": 0.21
+   },
+   "unclassified_suppliers": {
+    "contracts": 6,
+    "million_azn": 0.42
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 15.42,
+    "million_azn_corrected": 0.15
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-kend-teserrufati-nazi-2"
+  },
+  {
+   "rank": 78,
+   "name": "AZƏRBAYCAN QİDA TƏHLÜKƏSİZLİYİ İNSTİTUTU PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 290,
+   "million_azn": 68.02,
+   "share_of_all_pct": 0.18,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 2.15,
+    "2021": 5.67,
+    "2022": 7.74,
+    "2023": 9.69,
+    "2024": 21,
+    "2025": 9.09,
+    "2026": 12.68
+   },
+   "types": {
+    "direct": {
+     "contracts": 22,
+     "million_azn": 0.36,
+     "share_pct": 0.5
+    },
+    "open": {
+     "contracts": 128,
+     "million_azn": 56.15,
+     "share_pct": 82.5
+    },
+    "single": {
+     "contracts": 88,
+     "million_azn": 5.51,
+     "share_pct": 8.1
+    },
+    "quote": {
+     "contracts": 45,
+     "million_azn": 1.45,
+     "share_pct": 2.1
+    },
+    "other": {
+     "contracts": 7,
+     "million_azn": 4.55,
+     "share_pct": 6.7
+    }
+   },
+   "distinct_legal_suppliers": 173,
+   "top_suppliers": [
+    {
+     "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 17,
+     "million_azn": 33.27,
+     "share_pct": 48.9
+    },
+    {
+     "name": "\"Avaz Group\" MMC",
+     "contracts": 2,
+     "million_azn": 4.23,
+     "share_pct": 6.2
+    },
+    {
+     "name": "\"UĞUR TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 2.84,
+     "share_pct": 4.2
+    },
+    {
+     "name": "\"SEM-AZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 1.89,
+     "share_pct": 2.8
+    },
+    {
+     "name": "\"PLASTPROF\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 1.53,
+     "share_pct": 2.2
+    }
+   ],
+   "top5_share_pct": 64.3,
+   "natural_person_suppliers": {
+    "contracts": 17,
+    "million_azn": 0.59
+   },
+   "unclassified_suppliers": {
+    "contracts": 12,
+    "million_azn": 0.42
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-qida-tehlukesizliyi-institutu"
+  },
+  {
+   "rank": 79,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİ TİBBİ XİDMƏT İDARƏSİNİN MƏRKƏZİ HOSPİTALI",
+   "contracts": 244,
+   "million_azn": 66.76,
+   "share_of_all_pct": 0.18,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.94,
+    "2021": 8.18,
+    "2022": 0.42,
+    "2024": 32.13,
+    "2025": 12.8,
+    "2026": 12.3
+   },
+   "types": {
+    "quote": {
+     "contracts": 20,
+     "million_azn": 0.46,
+     "share_pct": 0.7
+    },
+    "open": {
+     "contracts": 97,
+     "million_azn": 55.85,
+     "share_pct": 83.7
+    },
+    "single": {
+     "contracts": 119,
+     "million_azn": 4.47,
+     "share_pct": 6.7
+    },
+    "other": {
+     "contracts": 8,
+     "million_azn": 5.99,
+     "share_pct": 9
+    }
+   },
+   "distinct_legal_suppliers": 154,
+   "top_suppliers": [
+    {
+     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 29.08,
+     "share_pct": 43.6
+    },
+    {
+     "name": "Azərimed Qapalı Səhmdar Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 5.99,
+     "share_pct": 9
+    },
+    {
+     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 4.1,
+     "share_pct": 6.1
+    },
+    {
+     "name": "\"MEDSNAB\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 3.61,
+     "share_pct": 5.4
+    },
+    {
+     "name": "\"İMAGO CO\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 3.49,
+     "share_pct": 5.2
+    }
+   ],
+   "top5_share_pct": 69.3,
+   "natural_person_suppliers": {
+    "contracts": 6,
+    "million_azn": 0.07
+   },
+   "unclassified_suppliers": {
+    "contracts": 15,
+    "million_azn": 0.19
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t"
+  },
+  {
+   "rank": 80,
+   "name": "\"LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 70,
+   "million_azn": 66.74,
+   "share_of_all_pct": 0.18,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 9.55,
+    "2025": 9.42,
+    "2026": 47.78
+   },
+   "types": {
+    "quote": {
+     "contracts": 15,
+     "million_azn": 1.49,
+     "share_pct": 2.2
+    },
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0.09,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 41,
+     "million_azn": 19.58,
+     "share_pct": 29.3
+    },
+    "open": {
+     "contracts": 9,
+     "million_azn": 45.58,
+     "share_pct": 68.3
+    }
+   },
+   "distinct_legal_suppliers": 58,
+   "top_suppliers": [
+    {
+     "name": "\"HOVERS GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 41.27,
+     "share_pct": 61.8
+    },
+    {
+     "name": "Azərbaycan Respublikası Fövqəladə Hallar Nazirliyi Tikintidə Təhlükəsizliyə Nəzarət Dövlət Agentliyinin Azərinşaatlayihə DBLKTİ",
+     "contracts": 4,
+     "million_azn": 3.71,
+     "share_pct": 5.6
+    },
+    {
+     "name": "″GEOPROJECT″ MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.58,
+     "share_pct": 3.9
+    },
+    {
+     "name": "\"LUXOIL COMPANY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 2.56,
+     "share_pct": 3.8
+    },
+    {
+     "name": "\"Azin Construction\" MMC",
+     "contracts": 1,
+     "million_azn": 1.84,
+     "share_pct": 2.8
+    }
+   ],
+   "top5_share_pct": 77.8,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme"
+  },
+  {
+   "rank": 81,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ EKOLOGİYA VƏ TƏBİİ SƏRVƏTLƏR NAZİRLİYİ",
+   "contracts": 226,
+   "million_azn": 63.21,
+   "share_of_all_pct": 0.17,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.44,
+    "2021": 1.45,
+    "2022": 3.52,
+    "2023": 0.2,
+    "2024": 0.38,
+    "2025": 25.5,
+    "2026": 31.73
+   },
+   "types": {
+    "open": {
+     "contracts": 25,
+     "million_azn": 14.22,
+     "share_pct": 22.5
+    },
+    "direct": {
+     "contracts": 16,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 126,
+     "million_azn": 22.4,
+     "share_pct": 35.4
+    },
+    "single": {
+     "contracts": 59,
+     "million_azn": 26.59,
+     "share_pct": 42.1
+    }
+   },
+   "distinct_legal_suppliers": 142,
+   "top_suppliers": [
+    {
+     "name": "\"Gəncə Avtomobil Zavodu\" İstehsalat Birliyi",
+     "contracts": 3,
+     "million_azn": 45.48,
+     "share_pct": 72
+    },
+    {
+     "name": "\"MET-AK\" MMC",
+     "contracts": 1,
+     "million_azn": 9.03,
+     "share_pct": 14.3
+    },
+    {
+     "name": "\"GEO-SU GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 1.73,
+     "share_pct": 2.7
+    },
+    {
+     "name": "\"HYDRO-GEO ENVİRONNEMENT GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 1.42,
+     "share_pct": 2.2
+    },
+    {
+     "name": "İmprotex Trucks and Buses\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 1.08,
+     "share_pct": 1.7
+    }
+   ],
+   "top5_share_pct": 92.9,
+   "natural_person_suppliers": {
+    "contracts": 14,
+    "million_azn": 0.1
+   },
+   "unclassified_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.04
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-ekologiya-ve-tebii-se"
+  },
+  {
+   "rank": 82,
+   "name": "QOBUSTAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ QOBUSTAN ŞƏHƏRİ ÜZRƏ İCRA NÜMAYƏNDƏLİYİ",
+   "contracts": 39,
+   "million_azn": 62.98,
+   "share_of_all_pct": 0.17,
+   "first_year": "2020",
+   "last_year": "2025",
+   "years": {
+    "2020": 1.42,
+    "2021": 60.31,
+    "2022": 0.98,
+    "2023": 0.05,
+    "2024": 0.12,
+    "2025": 0.09
+   },
+   "types": {
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "quote": {
+     "contracts": 16,
+     "million_azn": 0.23,
+     "share_pct": 0.4
+    },
+    "single": {
+     "contracts": 4,
+     "million_azn": 0.04,
+     "share_pct": 0.1
+    },
+    "open": {
+     "contracts": 17,
+     "million_azn": 62.62,
+     "share_pct": 99.4
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.09,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 26,
+   "top_suppliers": [
+    {
+     "name": "\"AZTİMONT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 59.63,
+     "share_pct": 94.7
+    },
+    {
+     "name": "\"AZƏRTİKİNTİ-QURAŞDIRMA-SERVİS-23\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.6,
+     "share_pct": 1
+    },
+    {
+     "name": "OMAR NN GROUR MMC",
+     "contracts": 1,
+     "million_azn": 0.52,
+     "share_pct": 0.8
+    },
+    {
+     "name": "\"SS-İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 0.4,
+     "share_pct": 0.6
+    },
+    {
+     "name": "\"TİKİNTİ BƏRPA FİRMASI\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 0.39,
+     "share_pct": 0.6
+    }
+   ],
+   "top5_share_pct": 97.7,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus"
+  },
+  {
+   "rank": 83,
+   "name": "AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI",
+   "contracts": 380,
+   "million_azn": 62.62,
+   "share_of_all_pct": 0.17,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 21.31,
+    "2021": 6.37,
+    "2022": 8.17,
+    "2023": 4.29,
+    "2024": 7.03,
+    "2025": 7.54,
+    "2026": 7.9
+   },
+   "types": {
+    "single": {
+     "contracts": 105,
+     "million_azn": 7.46,
+     "share_pct": 11.9
+    },
+    "open": {
+     "contracts": 157,
+     "million_azn": 52.67,
+     "share_pct": 84.1
+    },
+    "quote": {
+     "contracts": 108,
+     "million_azn": 2.17,
+     "share_pct": 3.5
+    },
+    "direct": {
+     "contracts": 10,
+     "million_azn": 0.3,
+     "share_pct": 0.5
+    }
+   },
+   "distinct_legal_suppliers": 226,
+   "top_suppliers": [
+    {
+     "name": "\"GT SOLYUŞNZ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 16,
+     "million_azn": 7.33,
+     "share_pct": 11.7
+    },
+    {
+     "name": "\"SMARTIT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 8,
+     "million_azn": 7.12,
+     "share_pct": 11.4
+    },
+    {
+     "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 2.09,
+     "share_pct": 3.3
+    },
+    {
+     "name": "\"SİNAM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 2.05,
+     "share_pct": 3.3
+    },
+    {
+     "name": "\"BUZ TECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 1.99,
+     "share_pct": 3.2
+    }
+   ],
+   "top5_share_pct": 32.9,
+   "natural_person_suppliers": {
+    "contracts": 20,
+    "million_azn": 0.41
+   },
+   "unclassified_suppliers": {
+    "contracts": 11,
+    "million_azn": 16.17
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-merkezi-banki"
+  },
+  {
+   "rank": 84,
+   "name": "KÜRDƏMİR SUVARMA SİSTEMLƏRİ İDARƏSİ",
+   "contracts": 24,
+   "million_azn": 62.43,
+   "share_of_all_pct": 0.17,
+   "first_year": "2021",
+   "last_year": "2024",
+   "years": {
+    "2021": 1.06,
+    "2022": 59.69,
+    "2023": 1.33,
+    "2024": 0.34
+   },
+   "types": {
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0.05,
+     "share_pct": 0.1
+    },
+    "open": {
+     "contracts": 13,
+     "million_azn": 61.26,
+     "share_pct": 98.1
+    },
+    "quote": {
+     "contracts": 4,
+     "million_azn": 0.21,
+     "share_pct": 0.3
+    },
+    "single": {
+     "contracts": 6,
+     "million_azn": 0.91,
+     "share_pct": 1.5
+    }
+   },
+   "distinct_legal_suppliers": 18,
+   "top_suppliers": [
+    {
+     "name": "\"RİCON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 30.96,
+     "share_pct": 49.6
+    },
+    {
+     "name": "\"ART-PROJE\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 28.13,
+     "share_pct": 45.1
+    },
+    {
+     "name": "\"MNK TRADİNG\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 0.41,
+     "share_pct": 0.7
+    },
+    {
+     "name": "KÜRDƏMİR RAYON MELİOSERVİS İDARƏSİ",
+     "contracts": 2,
+     "million_azn": 0.4,
+     "share_pct": 0.6
+    },
+    {
+     "name": "\"KARVAN 86\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 0.3,
+     "share_pct": 0.5
+    }
+   ],
+   "top5_share_pct": 96.4,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.5
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "kurdemir-suvarma-sistemleri-idaresi"
+  },
+  {
+   "rank": 85,
+   "name": "\"BAKI TELEFON RABİTƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 119,
+   "million_azn": 61.28,
+   "share_of_all_pct": 0.17,
+   "first_year": "2020",
+   "last_year": "2025",
+   "years": {
+    "2020": 30.6,
+    "2021": 6.88,
+    "2024": 5.39,
+    "2025": 18.41
+   },
+   "types": {
+    "quote": {
+     "contracts": 26,
+     "million_azn": 0.57,
+     "share_pct": 0.9
+    },
+    "open": {
+     "contracts": 76,
+     "million_azn": 39.39,
+     "share_pct": 64.3
+    },
+    "single": {
+     "contracts": 17,
+     "million_azn": 21.32,
+     "share_pct": 34.8
+    }
+   },
+   "distinct_legal_suppliers": 85,
+   "top_suppliers": [
+    {
+     "name": "\"AZİNVEST İNŞAAT\" QSC",
+     "contracts": 1,
+     "million_azn": 11.75,
+     "share_pct": 19.2
+    },
+    {
+     "name": "R.İ.S.K. Elmi İstehsalat Şirkəti QSC",
+     "contracts": 1,
+     "million_azn": 10.25,
+     "share_pct": 16.7
+    },
+    {
+     "name": "\"AZƏRMAŞ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 4.88,
+     "share_pct": 8
+    },
+    {
+     "name": "\"BAKIENERJİTİKİNTİ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 4.13,
+     "share_pct": 6.7
+    },
+    {
+     "name": "\"HUAVEİ TECHNOLOGİES AZƏRBAYCAN\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 3.3,
+     "share_pct": 5.4
+    }
+   ],
+   "top5_share_pct": 56,
+   "natural_person_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.18
+   },
+   "unclassified_suppliers": {
+    "contracts": 7,
+    "million_azn": 11
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "baki-telefon-rabitesi"
+  },
+  {
+   "rank": 86,
+   "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİ MƏNZİL İSTİSMAR DEPARTAMENTİ",
+   "contracts": 208,
+   "million_azn": 55.07,
+   "share_of_all_pct": 0.15,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 4.16,
+    "2021": 4.6,
+    "2022": 4.49,
+    "2023": 8.94,
+    "2024": 16.15,
+    "2025": 8.7,
+    "2026": 8.05
+   },
+   "types": {
+    "open": {
+     "contracts": 148,
+     "million_azn": 50.53,
+     "share_pct": 91.7
+    },
+    "quote": {
+     "contracts": 34,
+     "million_azn": 1.16,
+     "share_pct": 2.1
+    },
+    "single": {
+     "contracts": 14,
+     "million_azn": 1.93,
+     "share_pct": 3.5
+    },
+    "other": {
+     "contracts": 12,
+     "million_azn": 1.45,
+     "share_pct": 2.6
+    }
+   },
+   "distinct_legal_suppliers": 113,
+   "top_suppliers": [
+    {
+     "name": "\"TUNEL-METRO İNŞAAT \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 5.67,
+     "share_pct": 10.3
+    },
+    {
+     "name": "\"HADİ İNŞAAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 4.36,
+     "share_pct": 7.9
+    },
+    {
+     "name": "\"AVTOYOLTIKINTISERVIS\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 3.49,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"KRAL TƏMİR TİKİNTİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 2.01,
+     "share_pct": 3.6
+    },
+    {
+     "name": "\"TURAN.İ.O\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 1.8,
+     "share_pct": 3.3
+    }
+   ],
+   "top5_share_pct": 31.5,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.02
+   },
+   "unclassified_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.07
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k"
+  },
+  {
+   "rank": 87,
+   "name": "SUMQAYIT ŞƏHƏR İCRA HAKİMİYYƏTİ",
+   "contracts": 134,
+   "million_azn": 54.76,
+   "share_of_all_pct": 0.15,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 6.98,
+    "2021": 4.61,
+    "2022": 11.62,
+    "2023": 3.27,
+    "2024": 11.68,
+    "2025": 8.54,
+    "2026": 8.06
+   },
+   "types": {
+    "open": {
+     "contracts": 69,
+     "million_azn": 37.12,
+     "share_pct": 67.8
+    },
+    "quote": {
+     "contracts": 31,
+     "million_azn": 0.39,
+     "share_pct": 0.7
+    },
+    "single": {
+     "contracts": 18,
+     "million_azn": 9.85,
+     "share_pct": 18
+    },
+    "direct": {
+     "contracts": 14,
+     "million_azn": 0.14,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 2,
+     "million_azn": 7.27,
+     "share_pct": 13.3
+    }
+   },
+   "distinct_legal_suppliers": 82,
+   "top_suppliers": [
+    {
+     "name": "\"AS-Təmir Tikinti\" MMC",
+     "contracts": 2,
+     "million_azn": 13.98,
+     "share_pct": 25.5
+    },
+    {
+     "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 6.93,
+     "share_pct": 12.7
+    },
+    {
+     "name": "\"MSDIS HOLDING\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 2.8,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"M-HOUSE CONSTRUCTİON\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 2.73,
+     "share_pct": 5
+    },
+    {
+     "name": "\"SAFARI\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 2.5,
+     "share_pct": 4.6
+    }
+   ],
+   "top5_share_pct": 52.8,
+   "natural_person_suppliers": {
+    "contracts": 4,
+    "million_azn": 0.23
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.01
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "sumqayit-seher-icra-hakimiyyeti"
+  },
+  {
+   "rank": 88,
+   "name": "\"AZTELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 142,
+   "million_azn": 50.27,
+   "share_of_all_pct": 0.14,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 6.75,
+    "2021": 3.55,
+    "2024": 18.08,
+    "2025": 21.73,
+    "2026": 0.16
+   },
+   "types": {
+    "open": {
+     "contracts": 75,
+     "million_azn": 26.5,
+     "share_pct": 52.7
+    },
+    "quote": {
+     "contracts": 34,
+     "million_azn": 0.88,
+     "share_pct": 1.8
+    },
+    "single": {
+     "contracts": 31,
+     "million_azn": 22.63,
+     "share_pct": 45
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0.26,
+     "share_pct": 0.5
+    }
+   },
+   "distinct_legal_suppliers": 103,
+   "top_suppliers": [
+    {
+     "name": "\"R.İ.S.K. Elmi İstehsalat Şirkəti\" QSC",
+     "contracts": 1,
+     "million_azn": 11.9,
+     "share_pct": 23.7
+    },
+    {
+     "name": "\"Hərbiləşdirilmiş Mühafizə İdarəsi\" MMC",
+     "contracts": 1,
+     "million_azn": 5.29,
+     "share_pct": 10.5
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 2.57,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"BUTA SUPPLY\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.42,
+     "share_pct": 4.8
+    },
+    {
+     "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 1.83,
+     "share_pct": 3.6
+    }
+   ],
+   "top5_share_pct": 47.8,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.53
+   },
+   "unclassified_suppliers": {
+    "contracts": 10,
+    "million_azn": 9.48
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "aztelekom"
+  },
+  {
+   "rank": 89,
+   "name": "\"AZƏRBAYCAN RESPUBLİKASININ KOSMİK AGENTLİYİ (AZƏRKOSMOS)\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 298,
+   "million_azn": 48.36,
+   "share_of_all_pct": 0.13,
+   "first_year": "2022",
+   "last_year": "2026",
+   "years": {
+    "2022": 3.01,
+    "2023": 11.82,
+    "2024": 10.88,
+    "2025": 21.01,
+    "2026": 1.64
+   },
+   "types": {
+    "single": {
+     "contracts": 197,
+     "million_azn": 24.33,
+     "share_pct": 50.3
+    },
+    "open": {
+     "contracts": 82,
+     "million_azn": 15.69,
+     "share_pct": 32.4
+    },
+    "quote": {
+     "contracts": 15,
+     "million_azn": 0.32,
+     "share_pct": 0.7
+    },
+    "direct": {
+     "contracts": 1,
+     "million_azn": 0.01,
+     "share_pct": 0
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 8.02,
+     "share_pct": 16.6
+    }
+   },
+   "distinct_legal_suppliers": 97,
+   "top_suppliers": [
+    {
+     "name": "\"PAŞA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 4.48,
+     "share_pct": 9.3
+    },
+    {
+     "name": "\"Matrixpro\" MMC",
+     "contracts": 2,
+     "million_azn": 3.05,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"QALA SIĞORTA\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.24,
+     "share_pct": 4.6
+    },
+    {
+     "name": "\"AZBA TRADİNG AND SERVİCES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 1.93,
+     "share_pct": 4
+    },
+    {
+     "name": "\"Evrodizayn\" QSC",
+     "contracts": 2,
+     "million_azn": 1.84,
+     "share_pct": 3.8
+    }
+   ],
+   "top5_share_pct": 28,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 0.18
+   },
+   "unclassified_suppliers": {
+    "contracts": 167,
+    "million_azn": 20.7
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasinin-kosmik-agentliyi-azer"
+  },
+  {
+   "rank": 90,
+   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
+   "contracts": 318,
+   "million_azn": 48.17,
+   "share_of_all_pct": 0.13,
+   "first_year": "2021",
+   "last_year": "2026",
+   "years": {
+    "2021": 7.58,
+    "2024": 6.72,
+    "2025": 8.12,
+    "2026": 25.75
+   },
+   "types": {
+    "open": {
+     "contracts": 79,
+     "million_azn": 10.91,
+     "share_pct": 22.6
+    },
+    "single": {
+     "contracts": 171,
+     "million_azn": 36.4,
+     "share_pct": 75.6
+    },
+    "quote": {
+     "contracts": 28,
+     "million_azn": 0.72,
+     "share_pct": 1.5
+    },
+    "direct": {
+     "contracts": 39,
+     "million_azn": 0.15,
+     "share_pct": 0.3
+    },
+    "other": {
+     "contracts": 1,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 220,
+   "top_suppliers": [
+    {
+     "name": "\"Meqaplus\" firması",
+     "contracts": 2,
+     "million_azn": 8.54,
+     "share_pct": 17.7
+    },
+    {
+     "name": "FF Construction MMC",
+     "contracts": 1,
+     "million_azn": 7.58,
+     "share_pct": 15.7
+    },
+    {
+     "name": "\"TVM İNŞAAT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 5.01,
+     "share_pct": 10.4
+    },
+    {
+     "name": "\"STOCK BAKU\" QSC",
+     "contracts": 2,
+     "million_azn": 1.69,
+     "share_pct": 3.5
+    },
+    {
+     "name": "\"STRİX\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 1.15,
+     "share_pct": 2.4
+    }
+   ],
+   "top5_share_pct": 49.8,
+   "natural_person_suppliers": {
+    "contracts": 26,
+    "million_azn": 0.49
+   },
+   "unclassified_suppliers": {
+    "contracts": 26,
+    "million_azn": 2.12
+   },
+   "corrected_scale_errors": {
+    "contracts": 2,
+    "million_azn_portal": 29.69,
+    "million_azn_corrected": 0.3
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesini"
+  },
+  {
+   "rank": 91,
+   "name": "FÖVQƏLADƏ HALLAR NAZİRLİYİNİN ƏSASLI TİKİNTİ İDARƏSİ",
+   "contracts": 70,
+   "million_azn": 47.61,
+   "share_of_all_pct": 0.13,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 2.74,
+    "2024": 20.16,
+    "2025": 11.6,
+    "2026": 13.11
+   },
+   "types": {
+    "open": {
+     "contracts": 44,
+     "million_azn": 36.4,
+     "share_pct": 76.5
+    },
+    "single": {
+     "contracts": 18,
+     "million_azn": 11.14,
+     "share_pct": 23.4
+    },
+    "quote": {
+     "contracts": 2,
+     "million_azn": 0.06,
+     "share_pct": 0.1
+    },
+    "direct": {
+     "contracts": 6,
+     "million_azn": 0.01,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 35,
+   "top_suppliers": [
+    {
+     "name": "\"LİTOSFER\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 11.31,
+     "share_pct": 23.7
+    },
+    {
+     "name": "\"AZƏRİ BİZNES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 6.68,
+     "share_pct": 14
+    },
+    {
+     "name": "\"FİM GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 6.11,
+     "share_pct": 12.8
+    },
+    {
+     "name": "\"Fim Group\" MMC",
+     "contracts": 3,
+     "million_azn": 5.25,
+     "share_pct": 11
+    },
+    {
+     "name": "\"Litosfer\"MMC",
+     "contracts": 2,
+     "million_azn": 4.28,
+     "share_pct": 9
+    }
+   ],
+   "top5_share_pct": 70.6,
+   "natural_person_suppliers": {
+    "contracts": 5,
+    "million_azn": 1
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "fovqelade-hallar-nazirliyinin-esasli-tikinti-ida"
+  },
+  {
+   "rank": 92,
+   "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ",
+   "contracts": 54,
+   "million_azn": 47.21,
+   "share_of_all_pct": 0.13,
+   "first_year": "2020",
+   "last_year": "2022",
+   "years": {
+    "2020": 26.83,
+    "2021": 12.34,
+    "2022": 8.05
+   },
+   "types": {
+    "open": {
+     "contracts": 34,
+     "million_azn": 47,
+     "share_pct": 99.5
+    },
+    "quote": {
+     "contracts": 20,
+     "million_azn": 0.21,
+     "share_pct": 0.5
+    }
+   },
+   "distinct_legal_suppliers": 30,
+   "top_suppliers": [
+    {
+     "name": "\"ÇAŞIOĞLU ELM-İSTEHSALAT\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 8,
+     "million_azn": 10.75,
+     "share_pct": 22.8
+    },
+    {
+     "name": "\"TAİS İKF\" MMC",
+     "contracts": 1,
+     "million_azn": 9.07,
+     "share_pct": 19.2
+    },
+    {
+     "name": "\"TƏHSİL\" NƏŞRİYYAT POLİQRAFİYA MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 8.26,
+     "share_pct": 17.5
+    },
+    {
+     "name": "\"ŞƏRQ-QƏRB\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 6,
+     "million_azn": 8.1,
+     "share_pct": 17.2
+    },
+    {
+     "name": "\"RADİUS\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 3.86,
+     "share_pct": 8.2
+    }
+   ],
+   "top5_share_pct": 84.8,
+   "natural_person_suppliers": {
+    "contracts": 1,
+    "million_azn": 0.01
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-tehsil-nazirliyi"
+  },
+  {
+   "rank": 93,
+   "name": "\"AQROLİZİNQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 15,
+   "million_azn": 46.77,
+   "share_of_all_pct": 0.13,
+   "first_year": "2020",
+   "last_year": "2020",
+   "years": {
+    "2020": 46.77
+   },
+   "types": {
+    "open": {
+     "contracts": 6,
+     "million_azn": 22.09,
+     "share_pct": 47.2
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 24.49,
+     "share_pct": 52.4
+    },
+    "quote": {
+     "contracts": 6,
+     "million_azn": 0.19,
+     "share_pct": 0.4
+    }
+   },
+   "distinct_legal_suppliers": 15,
+   "top_suppliers": [
+    {
+     "name": "\"AZFERT\" MMC",
+     "contracts": 1,
+     "million_azn": 21.55,
+     "share_pct": 46.1
+    },
+    {
+     "name": "\"AGRO TT\" MMC",
+     "contracts": 1,
+     "million_azn": 14.18,
+     "share_pct": 30.3
+    },
+    {
+     "name": "Gəncə Avtomobil Zavodu İB",
+     "contracts": 1,
+     "million_azn": 5.8,
+     "share_pct": 12.4
+    },
+    {
+     "name": "\"Ş.A.R. AQRO\" MMC",
+     "contracts": 1,
+     "million_azn": 4.51,
+     "share_pct": 9.6
+    },
+    {
+     "name": "\"CRM GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.15,
+     "share_pct": 0.3
+    }
+   ],
+   "top5_share_pct": 98.8,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "aqrolizinq"
+  },
+  {
+   "rank": 94,
+   "name": "\"RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 117,
+   "million_azn": 46.41,
+   "share_of_all_pct": 0.13,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 0.59,
+    "2024": 4.36,
+    "2025": 37.06,
+    "2026": 4.41
+   },
+   "types": {
+    "open": {
+     "contracts": 97,
+     "million_azn": 44.26,
+     "share_pct": 95.4
+    },
+    "quote": {
+     "contracts": 6,
+     "million_azn": 0.2,
+     "share_pct": 0.4
+    },
+    "single": {
+     "contracts": 9,
+     "million_azn": 1.94,
+     "share_pct": 4.2
+    },
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 78,
+   "top_suppliers": [
+    {
+     "name": "\"CASPİAN EXPERT GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 5,
+     "million_azn": 27.69,
+     "share_pct": 59.7
+    },
+    {
+     "name": "\"İMPORT SUPPLY COMPANY \" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 6,
+     "million_azn": 2.63,
+     "share_pct": 5.7
+    },
+    {
+     "name": "\"AZ-TEX-IMPORT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 4,
+     "million_azn": 2.35,
+     "share_pct": 5.1
+    },
+    {
+     "name": "\"AZ BATTERY\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 3,
+     "million_azn": 1.31,
+     "share_pct": 2.8
+    },
+    {
+     "name": "\"BEST VALVES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 1.02,
+     "share_pct": 2.2
+    }
+   ],
+   "top5_share_pct": 75.4,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.4
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 1,
+    "million_azn_portal": 96.01,
+    "million_azn_corrected": 0.96
+   },
+   "unverified_large_contracts": 0,
+   "id": "respublika-tecili-ve-texiresalinmaz-tibbi-yardim"
+  },
+  {
+   "rank": 95,
+   "name": "AZƏRBAYCAN RESPUBLİKASI BAŞ PROKURORLUĞU",
+   "contracts": 280,
+   "million_azn": 45.61,
+   "share_of_all_pct": 0.12,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 1.98,
+    "2021": 2.07,
+    "2022": 1.58,
+    "2023": 20.86,
+    "2024": 3.37,
+    "2025": 7.24,
+    "2026": 8.51
+   },
+   "types": {
+    "open": {
+     "contracts": 147,
+     "million_azn": 40,
+     "share_pct": 87.7
+    },
+    "quote": {
+     "contracts": 32,
+     "million_azn": 0.64,
+     "share_pct": 1.4
+    },
+    "direct": {
+     "contracts": 29,
+     "million_azn": 0.03,
+     "share_pct": 0.1
+    },
+    "single": {
+     "contracts": 62,
+     "million_azn": 3.39,
+     "share_pct": 7.4
+    },
+    "other": {
+     "contracts": 10,
+     "million_azn": 1.54,
+     "share_pct": 3.4
+    }
+   },
+   "distinct_legal_suppliers": 160,
+   "top_suppliers": [
+    {
+     "name": "\"AZƏRAQRARTİKİNTİ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 10.22,
+     "share_pct": 22.4
+    },
+    {
+     "name": "\"CRYSTAL İNŞAAT\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 7.72,
+     "share_pct": 16.9
+    },
+    {
+     "name": "\"BAKİNİTY DİSTRİBUTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 2.6,
+     "share_pct": 5.7
+    },
+    {
+     "name": "\"SAFARI\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 2,
+     "million_azn": 2.13,
+     "share_pct": 4.7
+    },
+    {
+     "name": "\"ATEK UNİFORM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.05,
+     "share_pct": 4.5
+    }
+   ],
+   "top5_share_pct": 54.2,
+   "natural_person_suppliers": {
+    "contracts": 29,
+    "million_azn": 0.53
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 0.07
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-bas-prokurorlugu"
+  },
+  {
+   "rank": 96,
+   "name": "\"AZƏRBAYCAN DƏMİR YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+   "contracts": 11,
+   "million_azn": 45.58,
+   "share_of_all_pct": 0.12,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 35.32,
+    "2024": 7.5,
+    "2026": 2.77
+   },
+   "types": {
+    "open": {
+     "contracts": 6,
+     "million_azn": 10.82,
+     "share_pct": 23.7
+    },
+    "single": {
+     "contracts": 2,
+     "million_azn": 8.62,
+     "share_pct": 18.9
+    },
+    "other": {
+     "contracts": 3,
+     "million_azn": 26.15,
+     "share_pct": 57.4
+    }
+   },
+   "distinct_legal_suppliers": 6,
+   "top_suppliers": [
+    {
+     "name": "\"SMARTIT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 4.31,
+     "share_pct": 9.4
+    },
+    {
+     "name": "\"BUZ TECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 1.73,
+     "share_pct": 3.8
+    },
+    {
+     "name": "\"PENT GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 1.65,
+     "share_pct": 3.6
+    },
+    {
+     "name": "\"B2B GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 1.13,
+     "share_pct": 2.5
+    },
+    {
+     "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 1.07,
+     "share_pct": 2.3
+    }
+   ],
+   "top5_share_pct": 21.7,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 5,
+    "million_azn": 34.77
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-demir-yollari"
+  },
+  {
+   "rank": 97,
+   "name": "\"AZƏRBAYCAN DÖVLƏT NEFT VƏ SƏNAYE UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 158,
+   "million_azn": 44.74,
+   "share_of_all_pct": 0.12,
+   "first_year": "2024",
+   "last_year": "2026",
+   "years": {
+    "2024": 2.85,
+    "2025": 11.55,
+    "2026": 30.34
+   },
+   "types": {
+    "single": {
+     "contracts": 66,
+     "million_azn": 3.39,
+     "share_pct": 7.6
+    },
+    "open": {
+     "contracts": 47,
+     "million_azn": 40.38,
+     "share_pct": 90.3
+    },
+    "quote": {
+     "contracts": 38,
+     "million_azn": 0.94,
+     "share_pct": 2.1
+    },
+    "direct": {
+     "contracts": 7,
+     "million_azn": 0.02,
+     "share_pct": 0.1
+    }
+   },
+   "distinct_legal_suppliers": 99,
+   "top_suppliers": [
+    {
+     "name": "\"KONEKS CONSTRUCTİON\" MMC",
+     "contracts": 1,
+     "million_azn": 22.86,
+     "share_pct": 51.1
+    },
+    {
+     "name": "\"ULTRA TECHNOLOGİES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 7.2,
+     "share_pct": 16.1
+    },
+    {
+     "name": "\"SİMPLEX\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 2.33,
+     "share_pct": 5.2
+    },
+    {
+     "name": "\"GESCO\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 1.31,
+     "share_pct": 2.9
+    },
+    {
+     "name": "\"AVAZ GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 1.07,
+     "share_pct": 2.4
+    }
+   ],
+   "top5_share_pct": 77.7,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.04
+   },
+   "unclassified_suppliers": {
+    "contracts": 29,
+    "million_azn": 1.06
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-dovlet-neft-ve-senaye-universiteti"
+  },
+  {
+   "rank": 98,
+   "name": "\"İNNOVASİYA VƏ RƏQƏMSAL İNKİŞAF AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
+   "contracts": 192,
+   "million_azn": 43.89,
+   "share_of_all_pct": 0.12,
+   "first_year": "2023",
+   "last_year": "2026",
+   "years": {
+    "2023": 0.59,
+    "2024": 20.85,
+    "2025": 14.12,
+    "2026": 8.33
+   },
+   "types": {
+    "open": {
+     "contracts": 65,
+     "million_azn": 23.34,
+     "share_pct": 53.2
+    },
+    "single": {
+     "contracts": 70,
+     "million_azn": 19.33,
+     "share_pct": 44
+    },
+    "quote": {
+     "contracts": 52,
+     "million_azn": 1.21,
+     "share_pct": 2.8
+    },
+    "direct": {
+     "contracts": 5,
+     "million_azn": 0.01,
+     "share_pct": 0
+    }
+   },
+   "distinct_legal_suppliers": 133,
+   "top_suppliers": [
+    {
+     "name": "\"BESTCOMP GROUP\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 5.92,
+     "share_pct": 13.5
+    },
+    {
+     "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 3.76,
+     "share_pct": 8.6
+    },
+    {
+     "name": "\"ELVİ.M.M. SERVİCES GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.76,
+     "share_pct": 6.3
+    },
+    {
+     "name": "\"SİNAM\" MMC",
+     "contracts": 1,
+     "million_azn": 2.56,
+     "share_pct": 5.8
+    },
+    {
+     "name": "\"SMARTIT\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 5,
+     "million_azn": 1.91,
+     "share_pct": 4.4
+    }
+   ],
+   "top5_share_pct": 38.5,
+   "natural_person_suppliers": {
+    "contracts": 8,
+    "million_azn": 1.2
+   },
+   "unclassified_suppliers": {
+    "contracts": 14,
+    "million_azn": 6.44
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "innovasiya-ve-reqemsal-inkisaf-agentliyi"
+  },
+  {
+   "rank": 99,
+   "name": "\"ASK ŞÜŞƏ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "contracts": 23,
+   "million_azn": 43.79,
+   "share_of_all_pct": 0.12,
+   "first_year": "2020",
+   "last_year": "2022",
+   "years": {
+    "2020": 0.5,
+    "2021": 43.24,
+    "2022": 0.05
+   },
+   "types": {
+    "quote": {
+     "contracts": 12,
+     "million_azn": 0.21,
+     "share_pct": 0.5
+    },
+    "open": {
+     "contracts": 7,
+     "million_azn": 2.87,
+     "share_pct": 6.5
+    },
+    "other": {
+     "contracts": 4,
+     "million_azn": 40.71,
+     "share_pct": 93
+    }
+   },
+   "distinct_legal_suppliers": 17,
+   "top_suppliers": [
+    {
+     "name": "\"AZCHEM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.49,
+     "share_pct": 5.7
+    },
+    {
+     "name": "EL PLASTİK 2 MMC",
+     "contracts": 1,
+     "million_azn": 0.32,
+     "share_pct": 0.7
+    },
+    {
+     "name": "\"JEMO\" Məhdud Məsuliyyətli Cəmiyyəti",
+     "contracts": 1,
+     "million_azn": 0.13,
+     "share_pct": 0.3
+    },
+    {
+     "name": "\"VOSTOK PROTECTİON\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.08,
+     "share_pct": 0.2
+    },
+    {
+     "name": "\"ELEKTROMAŞ-M\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 1,
+     "million_azn": 0.06,
+     "share_pct": 0.1
+    }
+   ],
+   "top5_share_pct": 7,
+   "natural_person_suppliers": {
+    "contracts": 3,
+    "million_azn": 0.29
+   },
+   "unclassified_suppliers": {
+    "contracts": 2,
+    "million_azn": 40.12
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "ask-suse"
+  },
+  {
+   "rank": 100,
+   "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏR MÜDİRİYYƏTİ",
+   "contracts": 87,
+   "million_azn": 43.17,
+   "share_of_all_pct": 0.12,
+   "first_year": "2020",
+   "last_year": "2026",
+   "years": {
+    "2020": 0.12,
+    "2021": 5.13,
+    "2022": 5.93,
+    "2023": 7.25,
+    "2024": 11.06,
+    "2025": 9.73,
+    "2026": 3.96
+   },
+   "types": {
+    "open": {
+     "contracts": 51,
+     "million_azn": 37.08,
+     "share_pct": 85.9
+    },
+    "single": {
+     "contracts": 20,
+     "million_azn": 2.54,
+     "share_pct": 5.9
+    },
+    "quote": {
+     "contracts": 8,
+     "million_azn": 0.16,
+     "share_pct": 0.4
+    },
+    "other": {
+     "contracts": 8,
+     "million_azn": 3.39,
+     "share_pct": 7.9
+    }
+   },
+   "distinct_legal_suppliers": 62,
+   "top_suppliers": [
+    {
+     "name": "\"İNTERKABEL\" FİRMASI",
+     "contracts": 5,
+     "million_azn": 13.99,
+     "share_pct": 32.4
+    },
+    {
+     "name": "\"RELİABLE OİL SERVİCES\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 3.61,
+     "share_pct": 8.4
+    },
+    {
+     "name": "\"Enerji Construction\" MMC",
+     "contracts": 1,
+     "million_azn": 2.1,
+     "share_pct": 4.9
+    },
+    {
+     "name": "\"Reliable Oil Services\" MMC",
+     "contracts": 1,
+     "million_azn": 2,
+     "share_pct": 4.6
+    },
+    {
+     "name": "\"NURTEL ELEKTRİK\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 1.9,
+     "share_pct": 4.4
+    }
+   ],
+   "top5_share_pct": 54.7,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0,
+   "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2"
+  }
+ ]
+}
