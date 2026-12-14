@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "d187f021",
+ "generated_from_commit": "8b8486ae",
  "files": [
   {
    "path": "/data/banking.json",
@@ -70,12 +70,19 @@
   },
   {
    "path": "/data/catalog.jsonld",
-   "bytes": 9695,
-   "sha256": "f9f3d568389dd979127548027bc2703fb7657b444da4ed0536be515b07c857e4",
+   "bytes": 11524,
+   "sha256": "6578aee36bf50abf154cc9b586a4f7cc4732fecd9f92dd6cc9794b9362cbeeaf",
    "first_published": "2026-12-06",
-   "last_changed": "2026-12-13",
-   "versions": 6,
+   "last_changed": "2026-12-15",
+   "versions": 7,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "8b8486ae",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/8b8486aeb282db51c3cb3ea49a939816dc3c6dd8",
+     "change": "Discoverability: buyers and companies in catalog.jsonld, llms.txt, llms-full.txt, openapi.json and the AI page",
+     "pr": 106
+    },
     {
      "date": "2026-12-13",
      "commit": "e2c56f93",
