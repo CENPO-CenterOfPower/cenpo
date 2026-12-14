@@ -2613,6 +2613,16 @@ AI_EP = [  # (path, {lang: what it is})
                                   "tr": "En büyük 100 vergi mükellefi (2025): sıra, ad, tutar, ada göre grup; Devlet Vergi Hizmeti'nin resmî listesi ve belgenin sha256'sı",
                                   "zh": "100 大纳税人（2025）：排名、名称、金额、按名称分组；国家税务局官方名单及文件的 sha256",
                                   "ru": "100 крупнейших налогоплательщиков (2025): место, название, сумма, группа по названию; официальный список налоговой службы и sha256 документа"}),
+    ("/data/buyers.json", {"az": "Dövlət alıcıları (etender.gov.az): 100 ən böyük alıcı, müqavilə sayı və məbləği, satınalma üsulu, ilk 5 təchizatçı, ofisin yeri; CenPo hesablaması (təxmin)",
+                           "en": "State buyers (etender.gov.az): the 100 largest, contracts and amount, procurement method, five largest suppliers, office place; CenPo calculation (estimate)",
+                           "tr": "Devlet alıcıları (etender.gov.az): en büyük 100, sözleşme sayısı ve tutarı, alım yöntemi, ilk 5 tedarikçi, ofis yeri; CenPo hesabı (tahmin)",
+                           "zh": "政府采购方（etender.gov.az）：最大的100家，合同数与金额、采购方式、前五大供应商、办公地点；CenPo 计算（估算）",
+                           "ru": "Госзаказчики (etender.gov.az): 100 крупнейших, число и сумма контрактов, способ закупки, пять крупнейших поставщиков, место офиса; расчёт CenPo (оценка)"}),
+    ("/data/companies.json", {"az": "Böyük şirket profilləri: ən böyük tender qalibləri və vergi ödəyiciləri; fəaliyyət, sayt, əlaqə şirkətin öz saytından (CenPo yoxlamayıb), tender məbləği təxmindir",
+                              "en": "Large-company profiles: biggest tender winners and taxpayers; activity, website and contacts from the company's own site (not verified by CenPo), tender amount is an estimate",
+                              "tr": "Büyük şirket profilleri: en büyük ihale kazananları ve vergi mükellefleri; faaliyet, site ve iletişim şirketin kendi sitesinden (CenPo doğrulamadı), ihale tutarı tahmindir",
+                              "zh": "大型企业档案：最大的中标企业和纳税人；业务、网站和联系方式来自企业自己的网站（CenPo 未核实），招标金额为估算",
+                              "ru": "Профили крупных компаний: крупнейшие победители тендеров и налогоплательщики; деятельность, сайт и контакты с сайта самой компании (CenPo не проверял), сумма тендеров — оценка"}),
     ("/data/industry.json", {"az": "10 sənaye parkı: yer, rezident sayı, fərman tarixi; rəsmi siyahı", "en": "10 industrial parks: place, residents, decree date; official list",
                              "tr": "10 sanayi parkı: yer, rezident sayısı, kararname tarihi; resmî liste", "zh": "10个工业园区：地点、入驻企业数、总统令日期；官方名单",
                              "ru": "10 индустриальных парков: место, число резидентов, дата указа; официальный список"}),
@@ -2821,6 +2831,10 @@ def write_openapi():
             "/data/cenpo-regions.csv": get("Economic regions (CSV)", "One row per economic region.", "text/csv"),
             "/data/invest.json": get("Infrastructure and investment figures", "Rail and metro annual totals, Karabakh reconstruction funding, FDI, ADB/World Bank/EBRD commitments; every item has value, unit, year or date, source URL and an official tag ('plan' marks a draft budget or plan).", "application/json"),
             "/data/top-taxpayers.json": get("100 largest taxpayers (2025)", "The State Tax Service's list: rank, name, tax receipts in million AZN, group by words in the name; no address, district or branch of activity exists in the source. Includes the source file URL and its sha256.", "application/json"),
+            "/data/buyers.json": get("State buyers in public procurement", "The 100 largest buyers on etender.gov.az: contracts, amount (CenPo estimate), amount by year, procurement method, five largest legal suppliers, office place. No tax numbers, no natural persons.", "application/json"),
+            "/data/buyers.csv": get("State buyers (CSV)", "One row per buyer of the 100 largest: rank, name, contracts, million AZN, share, office place.", "text/csv"),
+            "/data/companies.json": get("Large-company profiles", "About 130 large tender winners and taxpayers: activity, website and contacts from the company's own site (not verified by CenPo), tender and taxpayer rank. No tax numbers, no personal data.", "application/json"),
+            "/data/companies.csv": get("Large-company profiles (CSV)", "One row per company profile.", "text/csv"),
             "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
             "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
             "/data/laws.json": get("Key laws and documents", "Register of 23 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
@@ -2877,6 +2891,9 @@ def write_llms_full(fact_items):
     L += ["", f"## 100 largest taxpayers, {TAX['year']} (State Tax Service list, read {TAX['read_on']}; {SITE}{PATHS['en']['taxpayers']}; data {SITE}/data/top-taxpayers.json)"]
     for r in TAX["rows"]:
         L.append(f"- {r['rank']}. {r['name']}: {r['million_azn']:,.1f} million AZN [official; group by name: {r['group']}]")
+    L += ["", f"## 20 largest state buyers in public procurement (etender.gov.az public contracts through {BUY['meta']['collected_through']}; {SITE}{PATHS['en']['buyers']}; data {SITE}/data/buyers.json)"]
+    for r in BUY["buyers"][:20]:
+        L.append(f"- {r['rank']}. {r['name']}: {r['million_azn']:,.1f} million AZN in {r['contracts']} contracts, {r['share_of_all_pct']} % of all [CenPo estimate from the portal's public contract list; single source is a legal method, not an irregularity]")
     L += ["", f"## Industrial parks (official list of the Ministry of Economy, checked {LAY['checked']}; {SITE}{PATHS['en']['layers']}; data {SITE}/data/industry.json)"]
     for it in LAY["industry"]["items"]:
         L.append(f"- {PARK_NAMES[it['id']]['en']}: {lay_places(it, 'en')}; established {it['year']}; decree {it['decree']}" + (f"; residents {it['residents']} ({it['operating']} operating)" if it.get("residents") is not None else "")
@@ -2917,6 +2934,18 @@ def write_catalog():
                "description": TAXT["en"]["desc"].format(total=f"{TAX['total_million_azn']:,.1f}"), "url": SITE + PATHS["en"]["taxpayers"], "creator": {"@id": SITE + "/#org"},
                "isBasedOn": _taxpayers.FILE, "temporalCoverage": str(TAX["year"]), "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/top-taxpayers.json"}]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["buyers"] + "#dataset", "name": "State buyers in Azerbaijan's public procurement",
+               "description": "The 100 largest buyers on etender.gov.az (public contract list): contracts, amount, procurement method, largest legal suppliers and office place. "
+                              "Amounts are CenPo estimates; no tax numbers and no natural persons.",
+               "url": SITE + PATHS["en"]["buyers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "isBasedOn": "https://etender.gov.az",
+               "temporalCoverage": "2020/2026", "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/buyers.json"},
+                                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/buyers.csv"}]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["companies"] + "#dataset", "name": "Profiles of Azerbaijan's large tender winners and taxpayers",
+               "description": "About 130 companies: activity, website and contacts as published by the company itself (not verified by CenPo), rank among tender winners and taxpayers. No tax numbers, no personal data.",
+               "url": SITE + PATHS["en"]["companies"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/companies.json"},
+                                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/companies.csv"}]})
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
                "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
@@ -4199,6 +4228,8 @@ def write_llms(fact_items):
         "ADB, World Bank and EBRD commitments; official figures with source and date; also /az/investisiya/, /tr/yatirim/, /zh/investment/, /ru/investment/; data: /data/invest.json",
         f"- [100 largest taxpayers]({SITE}/en/taxpayers/): the State Tax Service's 2025 list (rank, name, receipts in million AZN, total {TAX['total_million_azn']:,.1f}), grouped by words in the name; "
         "no address or district exists in the source, so nothing is mapped; also /az/vergi-odeyicileri/, /tr/vergi-mukellefleri/, /zh/taxpayers/, /ru/taxpayers/; data: /data/top-taxpayers.json",
+        f"- [State buyers]({SITE}/en/buyers/): the 100 largest buyers on etender.gov.az (public contracts, 2020 onward): contracts, amount (CenPo estimate), procurement method, five largest legal suppliers, office place; one page per buyer; also /az/alicilar/, /tr/alicilar/, /zh/buyers/, /ru/buyers/; data: /data/buyers.json, /data/buyers.csv; MCP tool find_buyer",
+        f"- [Large-company profiles]({SITE}/en/companies/): about 130 large tender winners and taxpayers: activity, website and contacts from the company's own site (not verified by CenPo), ranks; also /az/sirketler/, /tr/sirketler/, /zh/companies/, /ru/companies/; data: /data/companies.json, /data/companies.csv; MCP tool find_company",
         f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
         "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
         f"- [Key laws and documents]({SITE}/en/laws/): register of 23 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
