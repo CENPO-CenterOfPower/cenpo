@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "6b615601",
+ "generated_from_commit": "665a16fc",
  "files": [
   {
    "path": "/data/banking.json",
@@ -253,12 +253,19 @@
   },
   {
    "path": "/data/companies.csv",
-   "bytes": 22456,
-   "sha256": "f8d75620e2f4916a12df95ddc12e4945479693bc30f26ae32e7c63fd972ef4dc",
+   "bytes": 23032,
+   "sha256": "ee4824edf1a812a2533d6db5c36a7659c0f40986461a264cdd179fba9caf72e8",
    "first_published": "2026-12-15",
-   "last_changed": "2026-12-15",
-   "versions": 2,
+   "last_changed": "2026-12-16",
+   "versions": 3,
    "history": [
+    {
+     "date": "2026-12-16",
+     "commit": "665a16fc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/665a16fc0e5d46b3e4729ec6588df96881e3932a",
+     "change": "Add 3 accepted tender-winner profiles (İMA Energy union, McKinsey branch, R.İ.S.K.)",
+     "pr": 112
+    },
     {
      "date": "2026-12-15",
      "commit": "6b615601",
@@ -277,12 +284,19 @@
   },
   {
    "path": "/data/companies.json",
-   "bytes": 115039,
-   "sha256": "332eff757e68f52096ec78250b981a78f567d45f18016219eb552ab565b8d682",
+   "bytes": 118222,
+   "sha256": "9afb4e8e6102e1fb0bc870512971d05bfab6fd6570c3380b870f48757472e63c",
    "first_published": "2026-12-15",
-   "last_changed": "2026-12-15",
-   "versions": 2,
+   "last_changed": "2026-12-16",
+   "versions": 3,
    "history": [
+    {
+     "date": "2026-12-16",
+     "commit": "665a16fc",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/665a16fc0e5d46b3e4729ec6588df96881e3932a",
+     "change": "Add 3 accepted tender-winner profiles (İMA Energy union, McKinsey branch, R.İ.S.K.)",
+     "pr": 112
+    },
     {
      "date": "2026-12-15",
      "commit": "6b615601",
