@@ -297,3 +297,9 @@ tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 .ladder li { counter-increment: step; position: relative; padding-left: 38px; margin-bottom: 10px; }
 .ladder li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font: 600 14px/26px var(--sans); text-align: center; }
 @media (max-width: 860px) { .door-cols { grid-template-columns: 1fr; } }
+
+/* indicators hub */
+.finder { width: min(100%, 520px); padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 16px var(--sans); }
+.finder:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.theme { scroll-margin-top: 80px; }
+.theme[hidden], .theme-items li[hidden] { display: none; }

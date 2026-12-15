@@ -82,3 +82,16 @@
     });
   });
 })();
+
+// Indicators hub: filter the topic lists as the reader types.
+(function () {
+  var box = document.querySelector("input[data-filter]");
+  if (!box) return;
+  var items = document.querySelectorAll("[data-q]"), themes = document.querySelectorAll(".theme"), none = document.getElementById("no-match");
+  box.addEventListener("input", function () {
+    var v = box.value.trim().toLowerCase(), any = false;
+    items.forEach(function (li) { li.hidden = !!v && li.getAttribute("data-q").indexOf(v) < 0; });
+    themes.forEach(function (s) { var show = !v || !!s.querySelector("[data-q]:not([hidden])"); s.hidden = !show; any = any || show; });
+    if (none) none.hidden = any;
+  });
+})();
