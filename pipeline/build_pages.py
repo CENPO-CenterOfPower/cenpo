@@ -4458,6 +4458,45 @@ JOIN3 = {
 }
 
 
+PANEL3 = {
+    "az": {"h": "Üzv olandan sonra səhifə necə görünəcək", "badge": "NÜMUNƏ",
+           "warn": "Giriş hələ açılmayıb. Bu kartlar üzv olduqdan sonrakı görünüşün nümunəsidir; adlar uydurmadır, rəqəmlər real deyil.",
+           "panels": [("inst", "Qurum paneli", "Nümunə qurum", [("Açıq məlumat dəstləri", "3 dərc olunub", "ok"), ("AI oxunaqlılığı", "yoxlanmayıb", "off"), ("Şirkət sorğuları", "bir kanal", "todo"), ("Əlaqə e-poçtu", "ümumi ünvan", "ok"), ("Cavab müddəti", "təyin edilməyib", "off")]),
+                      ("comp", "Şirkət paneli", "Nümunə MMC", [("Profil", "60% tamamlanıb", "todo"), ("Bu həftənin tenderləri", "e-poçtla gəlir", "ok"), ("Fəaliyyət sahəsi", "hamıya açıq", "ok"), ("Kataloq və layihələr", "bağlı", "off"), ("Gömrük, vergi, etender", "qoşulmayıb", "off"), ("Öz MCP-niz", "qurulur", "todo")]),
+                      ("ppl", "İnsan paneli", "Nümunə şəxs", [("Peşə alətləri", "seçilməyib", "off"), ("Həyat hadisəsi", "müəssisə açıram", "todo"), ("Yer", "yalnız mən görürəm", "off"), ("Şəxsi məlumat", "heç nə ictimai deyil", "ok"), ("Ailə büdcəsi", "hazırdır", "ok")])]},
+    "en": {"h": "What the page will look like after you join", "badge": "SAMPLE",
+           "warn": "Sign-in is not open yet. These cards are a sample of the view after joining; the names are invented and the figures are not real.",
+           "panels": [("inst", "Institution panel", "Sample institution", [("Open datasets", "3 published", "ok"), ("AI readability", "not checked", "off"), ("Company requests", "one channel", "todo"), ("Contact e-mail", "general address", "ok"), ("Response time", "not set", "off")]),
+                      ("comp", "Company panel", "Sample LLC", [("Profile", "60% complete", "todo"), ("This week's tenders", "arrive by e-mail", "ok"), ("Field of activity", "public", "ok"), ("Catalogue and projects", "private", "off"), ("Customs, tax, etender", "not connected", "off"), ("Your own MCP", "being built", "todo")]),
+                      ("ppl", "Personal panel", "Sample person", [("Profession tools", "none chosen", "off"), ("Life event", "opening a business", "todo"), ("Location", "only I can see it", "off"), ("Personal data", "nothing is public", "ok"), ("Family budget", "ready", "ok")])]},
+    "tr": {"h": "Üye olduktan sonra sayfa nasıl görünecek", "badge": "ÖRNEK",
+           "warn": "Giriş henüz açık değil. Bu kartlar üye olduktan sonraki görünümün örneğidir; adlar uydurmadır, rakamlar gerçek değildir.",
+           "panels": [("inst", "Kurum paneli", "Örnek kurum", [("Açık veri setleri", "3 yayımlandı", "ok"), ("Yapay zekâ okunabilirliği", "kontrol edilmedi", "off"), ("Şirket talepleri", "tek kanal", "todo"), ("İletişim e-postası", "genel adres", "ok"), ("Yanıt süresi", "belirlenmedi", "off")]),
+                      ("comp", "Şirket paneli", "Örnek Ltd.", [("Profil", "%60 tamamlandı", "todo"), ("Bu haftanın ihaleleri", "e-postayla gelir", "ok"), ("Faaliyet alanı", "herkese açık", "ok"), ("Katalog ve projeler", "kapalı", "off"), ("Gümrük, vergi, etender", "bağlı değil", "off"), ("Kendi MCP'niz", "kuruluyor", "todo")]),
+                      ("ppl", "Kişi paneli", "Örnek kişi", [("Meslek araçları", "seçilmedi", "off"), ("Yaşam olayı", "işletme açıyorum", "todo"), ("Yer", "yalnızca ben görürüm", "off"), ("Kişisel veri", "hiçbir şey herkese açık değil", "ok"), ("Aile bütçesi", "hazır", "ok")])]},
+    "zh": {"h": "加入后页面将是什么样子", "badge": "示例",
+           "warn": "登录尚未开放。这些卡片是加入后界面的示例；名称为虚构，数字并非真实。",
+           "panels": [("inst", "机构面板", "示例机构", [("开放数据集", "已发布 3 个", "ok"), ("AI 可读性", "未检查", "off"), ("企业请求", "一个渠道", "todo"), ("联系邮箱", "通用地址", "ok"), ("答复时限", "未设置", "off")]),
+                      ("comp", "企业面板", "示例有限公司", [("档案", "已完成 60%", "todo"), ("本周招标", "通过邮件送达", "ok"), ("经营领域", "公开", "ok"), ("目录和项目", "不公开", "off"), ("海关、税务、etender", "未连接", "off"), ("您自己的 MCP", "搭建中", "todo")]),
+                      ("ppl", "个人面板", "示例个人", [("职业工具", "未选择", "off"), ("生活事件", "开办企业", "todo"), ("所在地", "仅自己可见", "off"), ("个人数据", "均不公开", "ok"), ("家庭预算", "已可用", "ok")])]},
+    "ru": {"h": "Как будет выглядеть страница после вступления", "badge": "ПРИМЕР",
+           "warn": "Вход пока не открыт. Эти карточки — пример вида после вступления; названия вымышлены, цифры не настоящие.",
+           "panels": [("inst", "Панель организации", "Пример организации", [("Открытые наборы данных", "опубликовано 3", "ok"), ("Читаемость для ИИ", "не проверена", "off"), ("Запросы компаний", "один канал", "todo"), ("E-mail для связи", "общий адрес", "ok"), ("Срок ответа", "не задан", "off")]),
+                      ("comp", "Панель компании", "Пример ООО", [("Профиль", "заполнен на 60%", "todo"), ("Тендеры недели", "приходят на e-mail", "ok"), ("Сфера деятельности", "открыта всем", "ok"), ("Каталог и проекты", "закрыты", "off"), ("Таможня, налоги, etender", "не подключено", "off"), ("Ваш MCP", "строится", "todo")]),
+                      ("ppl", "Личная панель", "Пример человека", [("Профессиональные инструменты", "не выбраны", "off"), ("Жизненное событие", "открываю бизнес", "todo"), ("Место", "вижу только я", "off"), ("Личные данные", "ничего не публично", "ok"), ("Семейный бюджет", "готово", "ok")])]},
+}
+
+
+def panel_preview(lang):
+    d = PANEL3[lang]
+    cards = ""
+    for key, kind, name, rows in d["panels"]:
+        li = "".join(f'<li><span>{esc(a)}</span><b class="pill {st}">{esc(b)}</b></li>' for a, b, st in rows)
+        cards += (f'<article class="pv" data-door="{key}"><p class="pv-badge">{esc(d["badge"])}</p><h3>{esc(kind)}</h3>'
+                  f'<p class="pv-name">{esc(name)}</p><ul>{li}</ul></article>')
+    return f'<section id="preview"><h2>{esc(d["h"])}</h2><p class="dim">{esc(d["warn"])}</p><div class="pv-grid">{cards}</div></section>'
+
+
 def join_page(lang):
     t = JOINT[lang]
     d3 = JOIN3[lang]
@@ -4482,6 +4521,7 @@ def join_page(lang):
 {doors}
 <section id="ai"><h2>{esc(d3['ai_h'])}</h2><p>{esc(d3['ai_lede'])}</p>{ul(d3['ai']).replace('<ul>', '<ul class="src">')}</section>
 <section id="ladder"><h2>{esc(d3['ladder_h'])}</h2><ol class="src ladder">{ladder}</ol><p class="dim">{esc(d3['ladder_note'])}</p></section>
+{panel_preview(lang)}
 <section><h2>{esc(t['plan_h'])}</h2><ul class="src">{plan}</ul></section>
 <section id="register"><h2>{esc(t['reg_h'])}</h2><p>{esc(t['reg'])}</p><p><a class="btn" href="{esc(href)}">{esc(t['mail'])} →</a> <a class="btn btn-2" href="https://t.me/centerofpowerbot" rel="noopener">Telegram</a></p></section>
 <section id="login"><h2>{esc(t['login_h'])}</h2><p>{esc(t['login'])}</p></section>"""
