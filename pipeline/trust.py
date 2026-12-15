@@ -36,7 +36,7 @@ LEVELS = {
 LAYERS = {
     "b2g": {"status": "live", "az": "Dövlət qurumlarından alınmış data; əsasən biznes-dövlət münasibətləri üçün", "en": "Data taken from government bodies; mainly used for business-to-government dealings"},
     "b2b": {"status": "planned", "az": "Şirkətlərin özlərinin bəyan etdiyi və ya icazə verdiyi məlumat; etibarı bəyan qədərdir, rəsmi qeydlə yan-yana göstərilir", "en": "What companies declare or allow; as reliable as the declaration, shown beside the official record"},
-    "b2c": {"status": "planned", "az": "Fiziki şəxslər: şəxsi alətlər, ictimai profil yalnız könüllü və dar hallarda", "en": "Individuals: private tools, a public profile only in narrow voluntary cases"},
+    "b2c": {"status": "live", "az": "Fiziki şəxslər: rəsmi istehlak və ailə büdcəsi datası, şəxsi alətlər; ictimai profil yalnız könüllü və dar hallarda", "en": "Individuals: official household and consumption data and private tools; a public profile only in narrow voluntary cases"},
     "base": {"status": "live", "az": "Xəritə həndəsəsi və dəstək faylları", "en": "Map geometry and support files"},
     "meta": {"status": "live", "az": "CenPo-nun öz qeydləri", "en": "CenPo's own records"},
 }
@@ -56,6 +56,7 @@ DATASETS = {
     "laws.json": ("b2g", "official", "Register of links to official texts on e-qanun.az"),
     "top-taxpayers.json": ("b2g", "mixed", "State Tax Service list unchanged; the group of each row is a CenPo reading of the name"),
     "buyers.json": ("b2g", "estimate", "CenPo arithmetic on rows of the public contract list of etender.gov.az; natural-person suppliers are counted, never named; no tax numbers"),
+    "household.json": ("b2c", "mixed", "Household survey 2025 and the 2026 living minimum copied from DSK and press reports of the law; the average pension is from the State Social Protection Fund via a news report; CenPo adds labelled arithmetic (other receipts, spending per category)"),
     "companies.json": ("b2b", "mixed", "Ranks from two official lists (State Tax Service; etender.gov.az, CenPo arithmetic) beside what each company's own site says about itself, which CenPo has not checked"),
     "cities.json": ("base", "none", "City and district points for the map"),
     "states.json": ("base", "none", "Economic regions of the map"),

@@ -237,6 +237,24 @@
     }
    }
   },
+  "/data/household.json": {
+   "get": {
+    "summary": "Household budget and living minimum",
+    "description": "DSK household survey 2025: income and spending per person (country, urban, rural), income sources, spending structure; 2026 living minimum; average pension 2025. CenPo arithmetic is tagged estimate.",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/data/industry.json": {
    "get": {
     "summary": "Industrial parks",

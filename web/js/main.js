@@ -19,7 +19,7 @@ import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
 import { section, setSection, onSection, isSection, ORDER as SECTION_ORDER } from "./sections.js";
-import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, PAGES_COMPANIES, t, setLang, localizeData, localizeDocument } from "./i18n.js";
+import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, PAGES_COMPANIES, PAGES_HOUSEHOLD, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -1349,7 +1349,7 @@ async function main() {
     b2c: {
       kick: "B2C", head: "Şəxslər",
       text: "Fiziki şəxslər üçün şəxsi alətlər. Heç bir şəxsin yeri və məlumatı xəritədə ictimai göstərilmir, yalnız şəxs özü seçərsə.",
-      badge: "Şəxsi alətlər, ictimai deyil", status: "Hələ açılmayıb: üzvlük pilot mərhələdədir.",
+      badge: "Rəsmi rəqəmlər və şəxsi alətlər", status: "Açıqdır: ailə büdcəsi (DSK, 2025), yaşayış minimumu və şəxsi hesablama aləti: yazdığınız heç nə göndərilmir. Üzvlük pilot mərhələdədir.",
     },
   };
   function renderSectionPanel(id) {
@@ -1361,6 +1361,7 @@ async function main() {
     secPanel.append(el("p", "sp-kick", c.kick), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
     const actions = el("div", "sp-actions");
     if (id === "b2b") { const prof = el("a", "sp-main", t("Şirkət profilləri")); prof.href = PAGES_COMPANIES[LANG]; actions.append(prof); }
+    if (id === "b2c") { const hh = el("a", "sp-main", t("Ailə büdcəsi və hesablama aləti")); hh.href = PAGES_HOUSEHOLD[LANG]; actions.append(hh); }
     const reg = el("a", "sp-main", t("Qeydiyyat")); reg.href = PAGES_JOIN[LANG] + "#register";
     const login = el("a", null, t("Daxil ol")); login.href = PAGES_JOIN[LANG] + "#login";
     const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g"));

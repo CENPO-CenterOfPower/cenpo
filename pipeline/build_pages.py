@@ -70,6 +70,7 @@ BANK = _banking.build(UNITS)
 import taxpayers as _taxpayers  # noqa: E402  (the State Tax Service's list of the 100 largest taxpayers)
 import buyers as _buyers  # noqa: E402  (the 100 largest buyers of public contracts, etender.gov.az)
 import companies as _companies  # noqa: E402  (B2B profiles of tender winners and largest taxpayers that have an own site)
+import household as _household  # noqa: E402  (B2C: household survey 2025, living minimum 2026)
 import trust as _trust  # noqa: E402  (who says what: trust level and layer of every public data file)
 
 TAX = _taxpayers.build()
@@ -2623,6 +2624,11 @@ AI_EP = [  # (path, {lang: what it is})
                               "tr": "Büyük şirket profilleri: en büyük ihale kazananları ve vergi mükellefleri; faaliyet, site ve iletişim şirketin kendi sitesinden (CenPo doğrulamadı), ihale tutarı tahmindir",
                               "zh": "大型企业档案：最大的中标企业和纳税人；业务、网站和联系方式来自企业自己的网站（CenPo 未核实），招标金额为估算",
                               "ru": "Профили крупных компаний: крупнейшие победители тендеров и налогоплательщики; деятельность, сайт и контакты с сайта самой компании (CenPo не проверял), сумма тендеров — оценка"}),
+    ("/data/household.json", {"az": "Ailə büdcəsi (DSK, 2025): adambaşına gəlir və xərc, gəlir mənbələri, xərc strukturu; 2026 yaşayış minimumu; orta pensiya",
+                              "en": "Household budget (DSK, 2025): income and spending per person, income sources, spending structure; 2026 living minimum; average pension",
+                              "tr": "Hane bütçesi (DSK, 2025): kişi başına gelir ve harcama, gelir kaynakları, harcama yapısı; 2026 geçim düzeyi; ortalama emekli maaşı",
+                              "zh": "家庭预算（DSK，2025）：人均收入与支出、收入来源、支出结构；2026 年最低生活标准；平均养老金",
+                              "ru": "Семейный бюджет (ГКС, 2025): доход и расходы на человека, источники дохода, структура расходов; прожиточный минимум 2026; средняя пенсия"}),
     ("/data/industry.json", {"az": "10 sənaye parkı: yer, rezident sayı, fərman tarixi; rəsmi siyahı", "en": "10 industrial parks: place, residents, decree date; official list",
                              "tr": "10 sanayi parkı: yer, rezident sayısı, kararname tarihi; resmî liste", "zh": "10个工业园区：地点、入驻企业数、总统令日期；官方名单",
                              "ru": "10 индустриальных парков: место, число резидентов, дата указа; официальный список"}),
@@ -2835,6 +2841,7 @@ def write_openapi():
             "/data/buyers.csv": get("State buyers (CSV)", "One row per buyer of the 100 largest: rank, name, contracts, million AZN, share, office place.", "text/csv"),
             "/data/companies.json": get("Large-company profiles", "About 130 large tender winners and taxpayers: activity, website and contacts from the company's own site (not verified by CenPo), tender and taxpayer rank. No tax numbers, no personal data.", "application/json"),
             "/data/companies.csv": get("Large-company profiles (CSV)", "One row per company profile.", "text/csv"),
+            "/data/household.json": get("Household budget and living minimum", "DSK household survey 2025: income and spending per person (country, urban, rural), income sources, spending structure; 2026 living minimum; average pension 2025. CenPo arithmetic is tagged estimate.", "application/json"),
             "/data/industry.json": get("Industrial parks", "The 10 industrial parks of the Ministry of Economy's list: place, established, residents, area, decree date, official tag.", "application/json"),
             "/data/education.json": get("Higher-education institutions", "42 civilian higher-education institutions from the Ministry of Science and Education's lists: name, city, subordination, address, official tag. Per-institution student numbers are not official data and are not included.", "application/json"),
             "/data/laws.json": get("Key laws and documents", "Register of 23 key laws and documents (links to the official texts on e-qanun.az, not copies): number, adoption date, status checked on the official page.", "application/json"),
@@ -2946,6 +2953,11 @@ def write_catalog():
                "url": SITE + PATHS["en"]["companies"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/companies.json"},
                                 {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/companies.csv"}]})
+    ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["household"] + "#dataset", "name": "Household budget in Azerbaijan, 2025",
+               "description": "DSK household survey 2025: monthly income and spending per person, income sources, spending structure; the 2026 living minimum and the 2025 average pension.",
+               "url": SITE + PATHS["en"]["household"], "license": lic, "creator": {"@id": SITE + "/#org"}, "isBasedOn": _household.BULLETIN,
+               "temporalCoverage": "2025", "spatialCoverage": "Azerbaijan",
+               "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/household.json"}]})
     ds.append({"@type": "Dataset", "@id": SITE + PATHS["en"]["layers"] + "#dataset", "name": "Industrial parks and higher-education institutions of Azerbaijan",
                "description": LAYT["en"]["desc"], "url": SITE + PATHS["en"]["layers"], "license": lic, "creator": {"@id": SITE + "/#org"}, "spatialCoverage": "Azerbaijan",
                "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/" + f} for f in ("industry.json", "education.json")]})
@@ -3844,6 +3856,207 @@ def write_csvs():
           r.get("tax", {}).get("rank", ""), r.get("tax", {}).get("million_azn", "")] for r in CO["companies"]])
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# B2C: household budget page (DSK household survey 2025, 2026 living minimum) with a private, in-browser calculator
+HH = _household.build((NATION["nation"].get("econ") or {}).get("income_pc"))
+HH_SLUG = {"az": "aile-budcesi", "en": "household-budget", "tr": "hane-butcesi", "zh": "household-budget", "ru": "household-budget"}
+for _l in LANGS:
+    PATHS[_l]["household"] = f"/{_l}/{HH_SLUG[_l]}/"
+
+HHT = {
+    "az": {"nav": "Ailə büdcəsi", "kicker": "B2C", "h1": "Ailə büdcəsi: bir nəfər ayda nə qədər gəlir əldə edir və nəyə xərcləyir",
+           "title": "Ailə büdcəsi: adambaşına gəlir və xərc, 2025 · CenPo",
+           "desc": "DSK-nın ev təsərrüfatları tədqiqatı (2025): adambaşına aylıq gəlir {inc} AZN, istehlak xərci {sp} AZN; gəlir mənbələri, xərc strukturu, 2026-cı il yaşayış minimumu və şəxsi hesablama aləti.",
+           "lede": "Dövlət Statistika Komitəsinin 2025-ci il ev təsərrüfatları tədqiqatı: bir nəfərin ayda nə qədər gəlir əldə etdiyi, nəyə xərclədiyi, şəhər və kənd fərqi. Aşağıdakı hesablama aləti sizin rəqəmlərinizi bu göstəricilərlə müqayisə edir; daxil etdiyiniz heç nə göndərilmir.",
+           "read": "Mənbə oxundu: {d}.",
+           "cards": [("Adambaşına gəlir", "ayda, 2025; 2024: {p} AZN"), ("Adambaşına istehlak xərci", "ayda, 2025; 2024: {p} AZN"), ("Yaşayış minimumu", "ayda, 2026, orta hesabla"), ("Orta pensiya", "ayda, 2025, əmək pensiyaçıları")],
+           "src_h": "Gəlir mənbələri (adambaşına, AZN, ayda, 2025)", "src_th": ["Mənbə", "Ölkə üzrə", "Şəhər", "Kənd"],
+           "src": {"wages": "Muzdlu iş", "self": "Özünüməşğulluq (kənd təsərrüfatı daxil)", "property": "Mülkiyyət", "transfers": "Cari transfertlər", "pensions": "o cümlədən pensiyalar", "other": "Digər daxilolmalar (fərq)", "total": "Cəmi gəlir"},
+           "src_note": "«Digər daxilolmalar» CenPo-nun hesabıdır: cəmi gəlirdən sadalanan dörd mənbənin çıxılması. Pensiyalar transfertlərin bir hissəsidir.",
+           "str_h": "Xərclər nəyə gedir (istehlak xərclərinin tərkibi, %)", "str_th": ["Xərc qrupu", "Ölkə üzrə", "Şəhər", "Kənd", "Orta hesabla, AZN/ay"],
+           "cats": {"food": "Qida", "tobacco": "Tütün məmulatları", "clothing": "Paltar və ayaqqabı", "utilities": "Su, elektrik, qaz və yanacaq", "household": "Ev əşyaları, məişət texnikası, gündəlik qulluq", "health": "Səhiyyə xidmətləri", "transport": "Nəqliyyat xidmətləri", "comm": "Rabitə", "recreation": "İstirahət və mədəniyyət", "education": "Təhsil", "restaurants": "Mehmanxana, kafe və restoranlar", "other": "Digər mal və xidmətlər"},
+           "str_note": "Son sütun CenPo-nun hesabıdır (ölkə üzrə pay × adambaşına istehlak xərci). DSK cədvəlində illik başlıq göstərilməyib; cədvəl 2025-ci il bülletenindədir.",
+           "lm_h": "Yaşayış minimumu, 2026 (AZN, ayda)", "lm_th": ["Qrup", "AZN"], "lm": {"average": "Orta hesabla", "working_age": "İşləyən yaşda olanlar", "pensioners": "Pensiyaçılar", "children": "Uşaqlar"},
+           "lm_note": "«2026-cı il üçün yaşayış minimumu haqqında» qanun, 1 yanvar 2026-dan qüvvədədir (AZƏRTAC, Trend). Aylıq olması qəbul edilib: rəsmi qəzet mətni ilə yoxlanmalıdır.",
+           "calc_h": "Şəxsi hesablama (məlumat göndərilmir)", "calc_note": "Hesablama yalnız bu səhifədə, brauzerinizdə işləyir. Yazdığınız heç nə CenPo-ya və ya başqa yerə göndərilmir, saxlanmır.",
+           "c_income": "Ailənin aylıq gəliri, AZN", "c_size": "Ailə üzvlərinin sayı", "c_wage": "Aylıq maaşım (vergidən əvvəl), AZN", "c_unit": "Yaşadığım şəhər və ya rayon",
+           "r_pp": "Adambaşına {v} AZN: ölkə üzrə orta gəlirin {a} %-i, yaşayış minimumunun (300 AZN) {m} %-i.",
+           "r_wage": "Maaşınız {u} üzrə orta aylıq əmək haqqının ({w} AZN) {r} %-i, ölkə ortasının ({n} AZN) {rn} %-idir.",
+           "r_price": "DSK-ya görə {u} üzrə 2025-ci ildə qiymətlər əvvəlki ilə nisbətən {p} % artıb.", "r_page": "Şəhər və ya rayon səhifəsi",
+           "r_empty": "Rəqəmləri daxil edin.",
+           "why_h": "Niyə iki fərqli «adambaşına gəlir» var?", "why": "Şəhər və rayon səhifələrindəki «adambaşına gəlir» (milli orta: {pc} AZN, CenPo hesabı) DSK-nın əhali gəlirləri balansının əhaliyə bölünməsidir və daha genişdir. Bu səhifədəki rəqəm ev təsərrüfatlarının sorğusundan götürülmüş nağd gəlirdir ({inc} AZN). Bunlar müxtəlif ölçülərdir, bir-biri ilə müqayisə olunmur.",
+           "method_h": "Mənbələr və metod", "method": ["Ev təsərrüfatları: {bul}, cədvəl 3, 30 və 32. Seçmə: hər rübdə 10 510 ev təsərrüfatı (DSK).", "Yaşayış minimumu: {law} və {law2}.", "Orta pensiya: {pen} (Dövlət Sosial Müdafiə Fondu).", "Məlumat faylı: {json}. «Təxmin» işarəsi CenPo-nun hesabını göstərir."]},
+    "en": {"nav": "Household budget", "kicker": "B2C", "h1": "Household budget: what one person earns and spends in a month",
+           "title": "Household budget: income and spending per person, 2025 · CenPo",
+           "desc": "DSK household survey (2025): monthly income per person {inc} AZN, consumer spending {sp} AZN; income sources, spending structure, the 2026 living minimum and a private calculator.",
+           "lede": "The State Statistical Committee's 2025 household survey: what one person receives in a month, what they spend it on, and how towns and villages differ. The calculator below compares your own figures with these; nothing you type leaves your browser.",
+           "read": "Source read on {d}.",
+           "cards": [("Income per person", "per month, 2025; 2024: {p} AZN"), ("Consumer spending per person", "per month, 2025; 2024: {p} AZN"), ("Living minimum", "per month, 2026, average"), ("Average pension", "per month, 2025, labour pensioners")],
+           "src_h": "Income sources (per person, AZN per month, 2025)", "src_th": ["Source", "Country", "Urban", "Rural"],
+           "src": {"wages": "Wages (paid work)", "self": "Self-employment (farming included)", "property": "Property", "transfers": "Current transfers", "pensions": "of which pensions", "other": "Other receipts (difference)", "total": "Total income"},
+           "src_note": "'Other receipts' is a CenPo calculation: total income minus the four listed sources. Pensions are part of transfers.",
+           "str_h": "Where the money goes (structure of consumer spending, %)", "str_th": ["Spending group", "Country", "Urban", "Rural", "Average, AZN/month"],
+           "cats": {"food": "Food", "tobacco": "Tobacco", "clothing": "Clothing and footwear", "utilities": "Water, electricity, gas and fuel", "household": "Household goods, appliances, daily home care", "health": "Health services", "transport": "Transport services", "comm": "Communications", "recreation": "Recreation and culture", "education": "Education", "restaurants": "Hotels, cafés and restaurants", "other": "Other goods and services"},
+           "str_note": "The last column is a CenPo calculation (country share × spending per person). The DSK table gives no year in its heading; it is in the 2025 bulletin.",
+           "lm_h": "Living minimum, 2026 (AZN per month)", "lm_th": ["Group", "AZN"], "lm": {"average": "Average", "working_age": "Working age", "pensioners": "Pensioners", "children": "Children"},
+           "lm_note": "From the law 'On the Subsistence Minimum for 2026', in force from 1 January 2026 (AZERTAC, Trend). Monthly is assumed: check against the official gazette text.",
+           "calc_h": "Personal calculator (nothing is sent)", "calc_note": "The calculation runs only on this page, in your browser. Nothing you type is sent to CenPo or anywhere else, and nothing is stored.",
+           "c_income": "Household income per month, AZN", "c_size": "People in the household", "c_wage": "My monthly wage (before tax), AZN", "c_unit": "City or district where I live",
+           "r_pp": "{v} AZN per person: {a} % of the country's average income and {m} % of the living minimum (300 AZN).",
+           "r_wage": "Your wage is {r} % of the average monthly wage in {u} ({w} AZN) and {rn} % of the national average ({n} AZN).",
+           "r_price": "According to DSK, prices in {u} rose {p} % in 2025 over the year before.", "r_page": "City or district page",
+           "r_empty": "Enter your figures.",
+           "why_h": "Why are there two different 'income per person' figures?", "why": "'Income per person' on the city and district pages (national average {pc} AZN, a CenPo calculation) divides DSK's population income balance by the population and is broader. The figure on this page is cash income from the household survey ({inc} AZN). They measure different things and should not be compared.",
+           "method_h": "Sources and method", "method": ["Households: {bul}, tables 3, 30 and 32. Sample: 10,510 households per quarter (DSK).", "Living minimum: {law} and {law2}.", "Average pension: {pen} (State Social Protection Fund).", "Data file: {json}. The 'estimate' tag marks a CenPo calculation."]},
+    "tr": {"nav": "Hane bütçesi", "kicker": "B2C", "h1": "Hane bütçesi: bir kişi ayda ne kadar kazanıyor ve neye harcıyor",
+           "title": "Hane bütçesi: kişi başına gelir ve harcama, 2025 · CenPo",
+           "desc": "DSK hane halkı araştırması (2025): kişi başına aylık gelir {inc} AZN, tüketim harcaması {sp} AZN; gelir kaynakları, harcama yapısı, 2026 asgari geçim düzeyi ve kişisel hesaplama aracı.",
+           "lede": "Devlet İstatistik Komitesi'nin 2025 hane halkı araştırması: bir kişinin ayda ne kadar gelir elde ettiği, neye harcadığı, şehir ve köy farkı. Aşağıdaki araç kendi rakamlarınızı bunlarla karşılaştırır; yazdığınız hiçbir şey tarayıcınızdan çıkmaz.",
+           "read": "Kaynak okundu: {d}.",
+           "cards": [("Kişi başına gelir", "aylık, 2025; 2024: {p} AZN"), ("Kişi başına tüketim harcaması", "aylık, 2025; 2024: {p} AZN"), ("Asgari geçim düzeyi", "aylık, 2026, ortalama"), ("Ortalama emekli maaşı", "aylık, 2025, emek emeklileri")],
+           "src_h": "Gelir kaynakları (kişi başına, AZN, aylık, 2025)", "src_th": ["Kaynak", "Ülke", "Kent", "Kır"],
+           "src": {"wages": "Ücret (ücretli iş)", "self": "Kendi hesabına çalışma (tarım dahil)", "property": "Mülkiyet", "transfers": "Cari transferler", "pensions": "bunun içinde emekli maaşları", "other": "Diğer girişler (fark)", "total": "Toplam gelir"},
+           "src_note": "'Diğer girişler' CenPo hesabıdır: toplam gelirden sayılan dört kaynağın çıkarılması. Emekli maaşları transferlerin bir parçasıdır.",
+           "str_h": "Para nereye gidiyor (tüketim harcamasının yapısı, %)", "str_th": ["Harcama grubu", "Ülke", "Kent", "Kır", "Ortalama, AZN/ay"],
+           "cats": {"food": "Gıda", "tobacco": "Tütün ürünleri", "clothing": "Giyim ve ayakkabı", "utilities": "Su, elektrik, gaz ve yakıt", "household": "Ev eşyaları, cihazlar, günlük ev bakımı", "health": "Sağlık hizmetleri", "transport": "Ulaştırma hizmetleri", "comm": "İletişim", "recreation": "Dinlenme ve kültür", "education": "Eğitim", "restaurants": "Otel, kafe ve restoranlar", "other": "Diğer mal ve hizmetler"},
+           "str_note": "Son sütun CenPo hesabıdır (ülke payı × kişi başına tüketim harcaması). DSK tablosunun başlığında yıl yazmaz; tablo 2025 bülteninde yer alır.",
+           "lm_h": "Asgari geçim düzeyi, 2026 (AZN, aylık)", "lm_th": ["Grup", "AZN"], "lm": {"average": "Ortalama", "working_age": "Çalışma çağındakiler", "pensioners": "Emekliler", "children": "Çocuklar"},
+           "lm_note": "'2026 yılı için geçim düzeyi hakkında' kanundan, 1 Ocak 2026'dan geçerli (AZERTAC, Trend). Aylık olduğu varsayıldı: resmî gazete metniyle doğrulanmalı.",
+           "calc_h": "Kişisel hesaplama (hiçbir şey gönderilmez)", "calc_note": "Hesaplama yalnızca bu sayfada, tarayıcınızda çalışır. Yazdığınız hiçbir şey CenPo'ya veya başka bir yere gönderilmez, saklanmaz.",
+           "c_income": "Hanenin aylık geliri, AZN", "c_size": "Hanedeki kişi sayısı", "c_wage": "Aylık maaşım (vergi öncesi), AZN", "c_unit": "Yaşadığım şehir veya ilçe",
+           "r_pp": "Kişi başına {v} AZN: ülke ortalama gelirinin %{a}'i, geçim düzeyinin (300 AZN) %{m}'i.",
+           "r_wage": "Maaşınız {u} ortalama aylık ücretinin ({w} AZN) %{r}'i, ülke ortalamasının ({n} AZN) %{rn}'i.",
+           "r_price": "DSK'ya göre {u} için 2025'te fiyatlar bir önceki yıla göre %{p} arttı.", "r_page": "Şehir veya ilçe sayfası",
+           "r_empty": "Rakamlarınızı girin.",
+           "why_h": "Neden iki farklı 'kişi başına gelir' var?", "why": "Şehir ve ilçe sayfalarındaki 'kişi başına gelir' (ülke ortalaması {pc} AZN, CenPo hesabı) DSK'nın nüfus gelir bilançosunun nüfusa bölünmesidir ve daha kapsamlıdır. Bu sayfadaki rakam hane halkı anketinden alınan nakit gelirdir ({inc} AZN). Farklı şeyleri ölçerler, birbiriyle karşılaştırılmaz.",
+           "method_h": "Kaynaklar ve yöntem", "method": ["Haneler: {bul}, tablo 3, 30 ve 32. Örneklem: her çeyrek 10 510 hane (DSK).", "Geçim düzeyi: {law} ve {law2}.", "Ortalama emekli maaşı: {pen} (Devlet Sosyal Koruma Fonu).", "Veri dosyası: {json}. 'Tahmin' işareti CenPo hesabını gösterir."]},
+    "zh": {"nav": "家庭预算", "kicker": "B2C", "h1": "家庭预算：一个人每月收入多少、花在哪里",
+           "title": "家庭预算：人均收入与支出，2025 · CenPo",
+           "desc": "DSK 家庭调查（2025）：人均月收入 {inc} AZN，消费支出 {sp} AZN；收入来源、支出结构、2026 年最低生活标准和本地个人计算器。",
+           "lede": "国家统计委员会 2025 年家庭调查：一个人每月收入多少、花在哪里，城乡有何差别。下方计算器把你自己的数字与这些指标比较；你输入的任何内容都不会离开你的浏览器。",
+           "read": "来源读取于 {d}。",
+           "cards": [("人均收入", "每月，2025；2024：{p} AZN"), ("人均消费支出", "每月，2025；2024：{p} AZN"), ("最低生活标准", "每月，2026，平均"), ("平均养老金", "每月，2025，劳动养老金领取者")],
+           "src_h": "收入来源（人均，AZN／月，2025）", "src_th": ["来源", "全国", "城市", "农村"],
+           "src": {"wages": "工资（受雇工作）", "self": "自营（含农业）", "property": "财产", "transfers": "经常转移", "pensions": "其中养老金", "other": "其他收入（差额）", "total": "总收入"},
+           "src_note": "“其他收入”为 CenPo 计算：总收入减去所列四项来源。养老金是转移收入的一部分。",
+           "str_h": "钱花在哪里（消费支出结构，%）", "str_th": ["支出类别", "全国", "城市", "农村", "平均，AZN／月"],
+           "cats": {"food": "食品", "tobacco": "烟草", "clothing": "服装和鞋类", "utilities": "水、电、燃气和燃料", "household": "家居用品、家电和日常家务", "health": "医疗服务", "transport": "交通服务", "comm": "通信", "recreation": "休闲与文化", "education": "教育", "restaurants": "住宿和餐饮", "other": "其他商品和服务"},
+           "str_note": "最后一列为 CenPo 计算（全国占比 × 人均消费支出）。DSK 表格标题未注明年份；该表载于 2025 年公报。",
+           "lm_h": "最低生活标准，2026（AZN／月）", "lm_th": ["群体", "AZN"], "lm": {"average": "平均", "working_age": "劳动年龄人口", "pensioners": "养老金领取者", "children": "儿童"},
+           "lm_note": "来自《2026 年最低生活标准法》，自 2026 年 1 月 1 日起生效（AZERTAC、Trend）。按每月计，请以官方公报文本核对。",
+           "calc_h": "个人计算器（不会发送任何数据）", "calc_note": "计算只在本页、在你的浏览器中进行。你输入的任何内容都不会发送给 CenPo 或其他任何地方，也不会被保存。",
+           "c_income": "家庭月收入，AZN", "c_size": "家庭人数", "c_wage": "我的月工资（税前），AZN", "c_unit": "我居住的城市或区",
+           "r_pp": "人均 {v} AZN：为全国平均收入的 {a}%，最低生活标准（300 AZN）的 {m}%。",
+           "r_wage": "你的工资为 {u} 平均月工资（{w} AZN）的 {r}%，全国平均（{n} AZN）的 {rn}%。",
+           "r_price": "据 DSK，{u} 2025 年物价比上年上涨 {p}%。", "r_page": "城市或区页面",
+           "r_empty": "请输入数字。",
+           "why_h": "为什么有两个不同的“人均收入”？", "why": "城市和区页面上的“人均收入”（全国平均 {pc} AZN，CenPo 计算）是 DSK 居民收入平衡表除以人口，范围更广。本页数字是家庭调查中的现金收入（{inc} AZN）。两者衡量的内容不同，不应相互比较。",
+           "method_h": "来源与方法", "method": ["家庭：{bul}，表 3、30 和 32。样本：每季度 10 510 个家庭（DSK）。", "最低生活标准：{law} 和 {law2}。", "平均养老金：{pen}（国家社会保障基金）。", "数据文件：{json}。“估算”标记表示 CenPo 的计算。"]},
+    "ru": {"nav": "Семейный бюджет", "kicker": "B2C", "h1": "Семейный бюджет: сколько человек получает и на что тратит в месяц",
+           "title": "Семейный бюджет: доход и расходы на человека, 2025 · CenPo",
+           "desc": "Обследование домохозяйств ГКС (2025): доход на человека {inc} AZN в месяц, потребительские расходы {sp} AZN; источники дохода, структура расходов, прожиточный минимум 2026 года и личный калькулятор.",
+           "lede": "Обследование домохозяйств Государственного комитета по статистике за 2025 год: сколько человек получает в месяц, на что тратит, чем отличаются город и село. Калькулятор ниже сравнивает ваши цифры с этими показателями; ничего из введённого не покидает ваш браузер.",
+           "read": "Источник прочитан: {d}.",
+           "cards": [("Доход на человека", "в месяц, 2025; 2024: {p} AZN"), ("Потребительские расходы на человека", "в месяц, 2025; 2024: {p} AZN"), ("Прожиточный минимум", "в месяц, 2026, в среднем"), ("Средняя пенсия", "в месяц, 2025, трудовые пенсионеры")],
+           "src_h": "Источники дохода (на человека, AZN в месяц, 2025)", "src_th": ["Источник", "Страна", "Город", "Село"],
+           "src": {"wages": "Заработная плата", "self": "Самозанятость (включая сельское хозяйство)", "property": "Собственность", "transfers": "Текущие трансферты", "pensions": "в том числе пенсии", "other": "Прочие поступления (разница)", "total": "Доход, всего"},
+           "src_note": "«Прочие поступления» — расчёт CenPo: общий доход минус четыре перечисленных источника. Пенсии входят в трансферты.",
+           "str_h": "На что уходят деньги (структура потребительских расходов, %)", "str_th": ["Группа расходов", "Страна", "Город", "Село", "В среднем, AZN/мес."],
+           "cats": {"food": "Продукты питания", "tobacco": "Табачные изделия", "clothing": "Одежда и обувь", "utilities": "Вода, электричество, газ и топливо", "household": "Товары для дома, бытовая техника, уход за домом", "health": "Услуги здравоохранения", "transport": "Транспортные услуги", "comm": "Связь", "recreation": "Отдых и культура", "education": "Образование", "restaurants": "Гостиницы, кафе и рестораны", "other": "Прочие товары и услуги"},
+           "str_note": "Последний столбец — расчёт CenPo (доля по стране × расходы на человека). В заголовке таблицы ГКС год не указан; таблица находится в бюллетене за 2025 год.",
+           "lm_h": "Прожиточный минимум, 2026 (AZN в месяц)", "lm_th": ["Группа", "AZN"], "lm": {"average": "В среднем", "working_age": "Трудоспособные", "pensioners": "Пенсионеры", "children": "Дети"},
+           "lm_note": "Из закона «О прожиточном минимуме на 2026 год», действует с 1 января 2026 года (AZERTAC, Trend). Месячная величина — допущение: сверьте с текстом в официальном издании.",
+           "calc_h": "Личный калькулятор (ничего не отправляется)", "calc_note": "Расчёт идёт только на этой странице, в вашем браузере. Введённое не отправляется ни в CenPo, ни куда-либо ещё и не сохраняется.",
+           "c_income": "Доход семьи в месяц, AZN", "c_size": "Человек в семье", "c_wage": "Моя зарплата в месяц (до налога), AZN", "c_unit": "Город или район, где я живу",
+           "r_pp": "{v} AZN на человека: {a} % среднего дохода по стране и {m} % прожиточного минимума (300 AZN).",
+           "r_wage": "Ваша зарплата — {r} % средней месячной зарплаты в {u} ({w} AZN) и {rn} % среднего по стране ({n} AZN).",
+           "r_price": "По данным ГКС, цены в {u} в 2025 году выросли на {p} % к предыдущему году.", "r_page": "Страница города или района",
+           "r_empty": "Введите цифры.",
+           "why_h": "Почему два разных «дохода на человека»?", "why": "«Доход на человека» на страницах городов и районов (средний по стране {pc} AZN, расчёт CenPo) — это баланс денежных доходов населения ГКС, делённый на население, он шире. Цифра на этой странице — денежный доход по обследованию домохозяйств ({inc} AZN). Это разные показатели, их не сравнивают.",
+           "method_h": "Источники и метод", "method": ["Домохозяйства: {bul}, таблицы 3, 30 и 32. Выборка: 10 510 домохозяйств в квартал (ГКС).", "Прожиточный минимум: {law} и {law2}.", "Средняя пенсия: {pen} (Государственный фонд социальной защиты).", "Файл данных: {json}. Пометка «Оценка» означает расчёт CenPo."]},
+}
+
+HH_JS = """(function(){var d=JSON.parse(document.getElementById('hh-units').textContent),T=JSON.parse(document.getElementById('hh-text').textContent),L=document.documentElement.lang||'az';
+var $=function(i){return document.getElementById(i)},fm=function(x,n){return x.toLocaleString(L,{maximumFractionDigits:n==null?0:n,minimumFractionDigits:n==null?0:n})},sel=$('hh-unit');
+d.u.forEach(function(u,i){var o=document.createElement('option');o.value=i;o.textContent=u.n;sel.appendChild(o)});
+function run(){var out=$('hh-out');out.replaceChildren();var add=function(s,href,txt){var p=document.createElement('p');p.textContent=s;if(href){p.append(' ');var a=document.createElement('a');a.href=href;a.textContent=txt;p.append(a)}out.append(p)};
+var inc=parseFloat($('hh-income').value),n=parseInt($('hh-size').value,10),w=parseFloat($('hh-wage').value),ui=sel.value,any=false;
+if(inc>0&&n>0){any=true;var pp=inc/n;add(T.pp.replace('{v}',fm(pp,1)).replace('{a}',fm(pp/d.inc*100,0)).replace('{m}',fm(pp/d.lm*100,0)))}
+if(w>0&&ui!==''){var u=d.u[ui];if(u.w){any=true;add(T.wage.replace('{r}',fm(w/u.w*100,0)).replace('{u}',u.n).replace('{w}',fm(u.w,0)).replace('{n}',fm(d.nw,0)).replace('{rn}',fm(w/d.nw*100,0)))}
+if(u.p!=null){any=true;add(T.price.replace('{u}',u.n).replace('{p}',fm(u.p,1)),u.h,T.page)}}
+if(!any)add(T.empty)}
+['hh-income','hh-size','hh-wage','hh-unit'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});run()})();"""
+
+
+def _hh_ths(heads):
+    return "".join(('<th scope="col">' if i == 0 else '<th class="n" scope="col">') + esc(h) + "</th>" for i, h in enumerate(heads))
+
+
+def household_page(lang):
+    t = HHT[lang]
+    alts = {l: PATHS[l]["household"] for l in LANGS}
+    inc, sp = HH["income_per_person_month"], HH["spend_per_person_month"]
+    pc = HH.get("population_income_per_person_estimate_unit_pages")
+    fmt = lambda x, d=2: num(x, lang, d)
+    vals = [fmt(inc["country"]), fmt(sp["country"]), fmt(HH["living_minimum_2026"]["average"], 0), fmt(HH["average_pension_2025"]["azn"], 0)]
+    dets = [t["cards"][0][1].format(p=fmt(inc["country_2024"])), t["cards"][1][1].format(p=fmt(sp["country_2024"])), t["cards"][2][1], t["cards"][3][1]]
+    cards = "".join(f'<div class="card"><div class="l">{esc(c[0])}</div><div class="v">{v}</div><div class="d">{esc(dd)}</div></div>' for c, v, dd in zip(t["cards"], vals, dets))
+    S = HH["income_sources_per_person_month"]
+    def srow(key, cells, cls=""):
+        return f'<tr{cls}><td>{esc(t["src"][key])}</td>' + "".join(f'<td class="n">{fmt(c)}</td>' for c in cells) + "</tr>"
+    srows = "".join(srow(k, [S[k][a] for a in _household.AREAS]) for k in ("wages", "self", "property", "transfers", "pensions"))
+    other = HH["income_other_estimate"]
+    srows += f'<tr><td>{esc(t["src"]["other"])} {tag("estimate", lang)}</td>' + "".join(f'<td class="n">{fmt(other[a])}</td>' for a in _household.AREAS) + "</tr>"
+    srows += srow("total", [inc[a] for a in _household.AREAS], ' class="tot"')
+    st = HH["spend_structure_pct"]
+    pcat = HH["spend_per_person_by_category_estimate"]
+    strows = "".join(
+        f'<tr><td>{esc(t["cats"][k])}</td>' + "".join(f'<td class="n" data-v="{st[k][a]}">{fmt(st[k][a], 1)}</td>' for a in _household.AREAS)
+        + f'<td class="n" data-v="{pcat[k]}">{fmt(pcat[k], 1)}</td></tr>' for k in _household.STRUCTURE)
+    bars = "".join(f'<div class="hbar" style="--w:{st[k]["country"]}%"><span>{esc(t["cats"][k])}</span><i></i><b>{fmt(st[k]["country"], 1)}</b></div>' for k in sorted(_household.STRUCTURE, key=lambda x: -st[x]["country"]))
+    lm = HH["living_minimum_2026"]
+    lmrows = "".join(f'<tr><td>{esc(t["lm"][k])}</td><td class="n">{fmt(lm[k], 0)}</td></tr>' for k in ("average", "working_age", "pensioners", "children"))
+    link = lambda u, label: f'<a href="{u}" rel="noopener">{esc(label)}</a>'
+    method = "".join(f"<li>{m.format(bul=link(_household.BULLETIN, 'stat.gov.az'), law=link(_household.LAW, 'AZERTAC'), law2=link(_household.LAW2, 'Trend'), pen=link(_household.PENSION, 'report.az'), json='<a href=\"/data/household.json\"><code>/data/household.json</code></a>')}</li>" for m in t["method"])
+    units = []
+    for u in UNITS:
+        w = e(u, "wage")
+        pr = PRICES["units"].get(u["code"])
+        units.append({"n": uname(u, lang), "w": w, "p": (round(pr[0] - 100, 1) if pr else None), "h": unit_path(u["code"], lang)})
+    units.sort(key=lambda x: x["n"].casefold())
+    data = {"u": units, "inc": inc["country"], "lm": lm["average"], "nw": float((NATION["nation"].get("econ") or {}).get("wage") or 1103.2)}
+    tx = {"pp": t["r_pp"], "wage": t["r_wage"], "price": t["r_price"], "page": t["r_page"], "empty": t["r_empty"]}
+    dumps = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    calc = f"""<section class="calc" aria-labelledby="hh-h"><h2 id="hh-h">{esc(t['calc_h'])}</h2><p class="dim">{esc(t['calc_note'])}</p>
+<div class="calc-grid"><label>{esc(t['c_income'])}<input id="hh-income" type="number" inputmode="decimal" min="0" step="10"></label>
+<label>{esc(t['c_size'])}<input id="hh-size" type="number" inputmode="numeric" min="1" max="20" step="1" value="1"></label>
+<label>{esc(t['c_wage'])}<input id="hh-wage" type="number" inputmode="decimal" min="0" step="10"></label>
+<label>{esc(t['c_unit'])}<select id="hh-unit"><option value=""></option></select></label></div>
+<div id="hh-out" class="calc-out" aria-live="polite"></div>
+<script type="application/json" id="hh-units">{dumps(data)}</script><script type="application/json" id="hh-text">{dumps(tx)}</script><script>{HH_JS}</script></section>"""
+    body = f"""<header class="hero"><p class="kicker">{esc(t['kicker'])}</p><h1>{esc(t['h1'])}</h1>
+<p class="lede">{esc(t['lede'])}</p><p class="dim">{tag("official", lang)} {esc(t['read'].format(d=date_l('.'.join(reversed(_household.READ_ON.split('-'))), lang)))}</p></header>
+<div class="cards cards4">{cards}</div>
+{calc}
+<section><h2>{esc(t['src_h'])}</h2><div class="tbl"><table><thead><tr>{_hh_ths(t['src_th'])}</tr></thead><tbody>{srows}</tbody></table></div><p class="dim">{esc(t['src_note'])}</p></section>
+<section><h2>{esc(t['str_h'])}</h2><div class="hbars">{bars}</div><div class="tbl"><table class="sortable"><thead><tr>{_hh_ths(t['str_th'])}</tr></thead><tbody>{strows}</tbody></table></div><p class="dim">{esc(t['str_note'])}</p></section>
+<section><h2>{esc(t['lm_h'])}</h2><div class="tbl"><table><thead><tr><th scope="col">{esc(t['lm_th'][0])}</th><th class="n" scope="col">{esc(t['lm_th'][1])}</th></tr></thead><tbody>{lmrows}</tbody></table></div><p class="dim">{esc(t['lm_note'])}</p></section>
+<section><h2>{esc(t['why_h'])}</h2><p>{esc(t['why'].format(pc=fmt(pc, 0) if pc else '–', inc=fmt(inc['country'])))}</p></section>
+<section><h2>{esc(t['method_h'])}</h2><ul class="src">{method}</ul></section>"""
+    desc = t["desc"].format(inc=fmt(inc["country"]), sp=fmt(sp["country"]))
+    jsonld = {"@context": "https://schema.org", "@type": "Dataset", "name": t["h1"], "description": desc, "url": SITE + alts[lang], "inLanguage": HREFLANG[lang],
+              "isAccessibleForFree": True, "isBasedOn": _household.BULLETIN, "creator": {"@type": "Organization", "name": "CenPo", "url": SITE + "/"},
+              "temporalCoverage": str(_household.YEAR), "spatialCoverage": "Azerbaijan",
+              "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE + "/data/household.json"}]}
+    write(alts, lang, page(lang, alts, t["title"], desc, body, jsonld=jsonld, crumbs=[("CenPo", PATHS[lang]["index"]), (t["nav"], None)]))
+
+
+def write_household():
+    for lang in LANGS:
+        household_page(lang)
+    (DATA / "household.json").write_text(json.dumps(HH, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def write_buyers_json():
     (DATA / "buyers.json").write_text(json.dumps(BUY, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -4230,6 +4443,7 @@ def write_llms(fact_items):
         "no address or district exists in the source, so nothing is mapped; also /az/vergi-odeyicileri/, /tr/vergi-mukellefleri/, /zh/taxpayers/, /ru/taxpayers/; data: /data/top-taxpayers.json",
         f"- [State buyers]({SITE}/en/buyers/): the 100 largest buyers on etender.gov.az (public contracts, 2020 onward): contracts, amount (CenPo estimate), procurement method, five largest legal suppliers, office place; one page per buyer; also /az/alicilar/, /tr/alicilar/, /zh/buyers/, /ru/buyers/; data: /data/buyers.json, /data/buyers.csv; MCP tool find_buyer",
         f"- [Large-company profiles]({SITE}/en/companies/): about 130 large tender winners and taxpayers: activity, website and contacts from the company's own site (not verified by CenPo), ranks; also /az/sirketler/, /tr/sirketler/, /zh/companies/, /ru/companies/; data: /data/companies.json, /data/companies.csv; MCP tool find_company",
+        f"- [Household budget (B2C)]({SITE}/en/household-budget/): DSK household survey 2025: income and spending per person, income sources, spending structure, urban and rural; 2026 living minimum; a calculator that runs in the browser and sends nothing; also /az/aile-budcesi/, /tr/hane-butcesi/, /zh/household-budget/, /ru/household-budget/; data: /data/household.json",
         f"- [Industry and education map]({SITE}/en/industry-and-education/): 10 industrial parks and 42 civilian higher-education institutions on official boundaries, "
         "two views; city or district level; also /az/senaye-ve-tehsil/, /tr/sanayi-ve-egitim/, /zh/industry-and-education/, /ru/industry-and-education/; data: /data/industry.json, /data/education.json",
         f"- [Key laws and documents]({SITE}/en/laws/): register of 23 key laws with number, date, status and a link to the official text on e-qanun.az (links, not copies); "
@@ -4302,6 +4516,7 @@ def main():
     write_tax_json()
     write_co_json()
     write_buyers_json()
+    write_household()
     write_csvs()
     (DATA / "banking.json").write_text(json.dumps(BANK, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (DATA / "msme.json").write_text(json.dumps(MSME, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
