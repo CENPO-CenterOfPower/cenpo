@@ -267,6 +267,7 @@ PATHS = {
     "ru": {"index": "/ru/", "region": "/ru/region/{}/", "rank": "/ru/ranking/{}/", "facts": "/ru/facts/",
            "data": "/ru/data/"},
 }
+STATS_SLUG = {"az": "gostericiler", "en": "indicators", "tr": "gostergeler", "zh": "indicators", "ru": "indicators"}  # topic hub
 JOIN_SLUG = {"az": "qosul", "en": "join", "tr": "katil", "zh": "join", "ru": "join"}  # membership page the map board links to
 TAX_SLUG = {"az": "vergi-odeyicileri", "en": "taxpayers", "tr": "vergi-mukellefleri", "zh": "taxpayers", "ru": "taxpayers"}  # 100 largest taxpayers
 CO_SLUG = {"az": "sirketler", "en": "companies", "tr": "sirketler", "zh": "companies", "ru": "companies"}  # B2B company profiles
@@ -285,6 +286,7 @@ for lang in LANGS:
     PATHS[lang]["taxpayers"] = f"/{lang}/{TAX_SLUG[lang]}/"
     PATHS[lang]["companies"] = f"/{lang}/{CO_SLUG[lang]}/"
     PATHS[lang]["join"] = f"/{lang}/{JOIN_SLUG[lang]}/"
+    PATHS[lang]["stats"] = f"/{lang}/{STATS_SLUG[lang]}/"
     PATHS[lang]["layers"] = f"/{lang}/{LAY_SLUG[lang]}/"
     PATHS[lang]["laws"] = f"/{lang}/{LAWSLUG[lang]}/"
 for lang in LANGS:
@@ -816,7 +818,7 @@ def nav(lang, alts):
     return f"""<header class="top"><div class="wrap">
   <a class="brand" href="{map_href(lang)}" aria-label="CenPo: {esc(t['map'])}"><img src="/img/cenpo-lockup-dark.svg" alt="CenPo" width="112" height="28"><span class="brand-sep" aria-hidden="true"></span><span class="brand-text">{esc(NAME[lang])}</span></a>
   <nav aria-label="CenPo">
-    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['layers']}">{NAV_SHORT['layers'][lang]}</a><a href="{p['rank'].format(IND_BY['population']['slug'][lang])}">{t['ranks']}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
+    <a href="{map_href(lang)}">{t['map']}</a><a href="{p['index']}">{t['units']}</a><a href="{p['maps']}">{MAPT[lang]['nav']}</a><a href="{p['quakes']}">{QT[lang]['nav']}</a><a href="{p['layers']}">{NAV_SHORT['layers'][lang]}</a><a href="{p['stats']}">{STATS_NAV[lang]}</a><a href="{p['facts']}">{t['facts']}</a><a href="{p['data']}">{t['data']}</a>
     {lang_links(lang, alts)}
   </nav></div></header>"""
 
@@ -1757,6 +1759,7 @@ def index_page(lang, fact_items):
 <h1>{h1}</h1>
 <p class="lede">{esc(intro)}</p>
 <p><a class="btn" href="{map_href(lang)}">{t['open_map']} →</a> <a class="btn btn-2" href="{PATHS[lang]['data']}">{t['data']}</a></p></header>
+{stats_chips(lang)}
 {national_cards(lang)}
 {maps_chips(lang)}
 {quakes_teaser(lang)}
@@ -3308,7 +3311,7 @@ def write_tax_json():
 # renumbered. What a company says about itself (activity, contacts) is copied from its own site and kept apart from the state figures.
 CO_UNIT = {"az": "mln ₼", "en": "million AZN", "tr": "milyon manat", "zh": "百万马纳特", "ru": "млн манатов"}
 COT = {
-    "az": {"nav": "Şirkət profilləri", "kicker": "B2B", "h1": "Tender qalibləri və ən böyük vergi ödəyiciləri: şirkət profilləri",
+    "az": {"nav": "Şirkət profilləri", "kicker": "Şirkətlər", "h1": "Tender qalibləri və ən böyük vergi ödəyiciləri: şirkət profilləri",
            "title": "Şirkət profilləri: tender qalibləri və ən böyük vergi ödəyiciləri · CenPo",
            "desc": "{n} şirkətin profili: etender.gov.az-da ən böyük müqavilələrin qalibləri və 2025-ci ilin 100 ən böyük vergi ödəyicisi; fəaliyyət sahəsi, sayt və əlaqə şirkətin öz saytından, sıra rəsmi siyahılardan.",
            "lede": "İki rəsmi siyahı yan-yana: dövlət müqavilələrində ən çox məbləğ qazanan şirkətlər və 2025-ci ildə ən çox vergi ödəyən şirkətlər. Yalnız öz açıq saytı tapılan şirkətlərin profili göstərilir. Vergi sırası rəsmi siyahıdan, tender sırası 2024–2026 üzrə CenPo hesabından, fəaliyyət və əlaqə isə şirkətin öz saytından götürülüb; CenPo onu yoxlamayıb.",
@@ -3330,7 +3333,7 @@ COT = {
                       "Bu, keyfiyyət reytinqi deyil; şərh və proqnoz yoxdur. Eyni data açıq fayl kimi: {json}."],
            "join": "Şirkətiniz burada varsa və məlumatını özünüz idarə etmək istəyirsinizsə, üzvlük səhifəsinə baxın.", "join_a": "Güc mərkəzinə qoşul",
            "teaser": "Tender qalibləri və ən böyük vergi ödəyiciləri: sıra, fəaliyyət və əlaqə, şirkətin öz saytından.", "open": "Profillərə bax →"},
-    "en": {"nav": "Company profiles", "kicker": "B2B", "h1": "Tender winners and largest taxpayers: company profiles",
+    "en": {"nav": "Company profiles", "kicker": "Companies", "h1": "Tender winners and largest taxpayers: company profiles",
            "title": "Company profiles: tender winners and largest taxpayers · CenPo",
            "desc": "{n} company profiles: the winners of the largest contracts on etender.gov.az and the 100 largest taxpayers of 2025; activity, site and contacts from the company's own site, ranks from the official lists.",
            "lede": "Two official lists side by side: the companies that won the most in public contracts and the companies that paid the most tax in 2025. A company is profiled only when its own open site was found. The tax rank comes from the official list and the tender rank is CenPo's calculation for 2024–2026; activity and contacts are copied from the company's own site and CenPo has not checked them.",
@@ -3352,7 +3355,7 @@ COT = {
                       "This is not a quality ranking; no commentary and no forecasts. The same data as an open file: {json}."],
            "join": "If your company is listed here and you want to manage its data yourself, see the membership page.", "join_a": "Join the centre of power",
            "teaser": "Tender winners and the largest taxpayers: rank, activity and contacts, from each company's own site.", "open": "See the profiles →"},
-    "tr": {"nav": "Şirket profilleri", "kicker": "B2B", "h1": "İhale kazananları ve en büyük vergi mükellefleri: şirket profilleri",
+    "tr": {"nav": "Şirket profilleri", "kicker": "Şirketler", "h1": "İhale kazananları ve en büyük vergi mükellefleri: şirket profilleri",
            "title": "Şirket profilleri: ihale kazananları ve en büyük vergi mükellefleri · CenPo",
            "desc": "{n} şirket profili: etender.gov.az'da en büyük sözleşmeleri kazananlar ve 2025'in en büyük 100 vergi mükellefi; faaliyet, site ve iletişim şirketin kendi sitesinden, sıra resmî listelerden.",
            "lede": "İki resmî liste yan yana: kamu sözleşmelerinde en çok tutar kazanan şirketler ve 2025'te en çok vergi ödeyen şirketler. Yalnızca kendi açık sitesi bulunan şirketlerin profili gösterilir. Vergi sırası resmî listeden, ihale sırası 2024–2026 için CenPo hesabından, faaliyet ve iletişim bilgisi şirketin kendi sitesinden alınmıştır; CenPo bunları denetlememiştir.",
@@ -3374,7 +3377,7 @@ COT = {
                       "Bu bir kalite sıralaması değildir; yorum ve tahmin yoktur. Aynı veri açık dosya olarak: {json}."],
            "join": "Şirketiniz burada yer alıyorsa ve verisini kendiniz yönetmek istiyorsanız üyelik sayfasına bakın.", "join_a": "Güç merkezine katıl",
            "teaser": "İhale kazananları ve en büyük vergi mükellefleri: sıra, faaliyet ve iletişim, şirketin kendi sitesinden.", "open": "Profillere bak →"},
-    "zh": {"nav": "企业档案", "kicker": "B2B", "h1": "中标企业与最大纳税人：企业档案",
+    "zh": {"nav": "企业档案", "kicker": "企业", "h1": "中标企业与最大纳税人：企业档案",
            "title": "企业档案：中标企业与最大纳税人 · CenPo",
            "desc": "{n} 家企业档案：etender.gov.az 上最大合同的中标企业和 2025 年 100 大纳税人；业务、网站和联系方式来自企业自己的网站，排名来自官方名单。",
            "lede": "两份官方名单并列：公共合同中中标金额最多的企业，以及 2025 年纳税最多的企业。只有找到自己公开网站的企业才有档案。纳税排名来自官方名单，中标排名为 CenPo 对 2024–2026 年的计算；业务和联系方式摘自企业自己的网站，CenPo 未核实。",
@@ -3396,7 +3399,7 @@ COT = {
                       "这不是质量排名；没有评论和预测。同样的数据以开放文件提供：{json}。"],
            "join": "如果您的企业在此列出，并希望自己管理数据，请查看会员页面。", "join_a": "加入力量中心",
            "teaser": "中标企业与最大纳税人：排名、业务和联系方式，来自企业自己的网站。", "open": "查看档案 →"},
-    "ru": {"nav": "Профили компаний", "kicker": "B2B", "h1": "Победители тендеров и крупнейшие налогоплательщики: профили компаний",
+    "ru": {"nav": "Профили компаний", "kicker": "Компании", "h1": "Победители тендеров и крупнейшие налогоплательщики: профили компаний",
            "title": "Профили компаний: победители тендеров и крупнейшие налогоплательщики · CenPo",
            "desc": "{n} профилей компаний: победители крупнейших контрактов на etender.gov.az и 100 крупнейших налогоплательщиков 2025 года; деятельность, сайт и контакты с собственного сайта компании, места из официальных списков.",
            "lede": "Два официальных списка рядом: компании, выигравшие больше всего в государственных контрактах, и компании, заплатившие больше всех налогов в 2025 году. Профиль показан, только если найден собственный открытый сайт компании. Место по налогам взято из официального списка, место по тендерам — расчёт CenPo за 2024–2026; деятельность и контакты скопированы с собственного сайта компании, CenPo их не проверял.",
@@ -3872,7 +3875,7 @@ for _l in LANGS:
     PATHS[_l]["household"] = f"/{_l}/{HH_SLUG[_l]}/"
 
 HHT = {
-    "az": {"nav": "Ailə büdcəsi", "kicker": "B2C", "h1": "Ailə büdcəsi: bir nəfər ayda nə qədər gəlir əldə edir və nəyə xərcləyir",
+    "az": {"nav": "Ailə büdcəsi", "kicker": "İnsanlar", "h1": "Ailə büdcəsi: bir nəfər ayda nə qədər gəlir əldə edir və nəyə xərcləyir",
            "title": "Ailə büdcəsi: adambaşına gəlir və xərc, 2025 · CenPo",
            "desc": "DSK-nın ev təsərrüfatları tədqiqatı (2025): adambaşına aylıq gəlir {inc} AZN, istehlak xərci {sp} AZN; gəlir mənbələri, xərc strukturu, 2026-cı il yaşayış minimumu və şəxsi hesablama aləti.",
            "lede": "Dövlət Statistika Komitəsinin 2025-ci il ev təsərrüfatları tədqiqatı: bir nəfərin ayda nə qədər gəlir əldə etdiyi, nəyə xərclədiyi, şəhər və kənd fərqi. Aşağıdakı hesablama aləti sizin rəqəmlərinizi bu göstəricilərlə müqayisə edir; daxil etdiyiniz heç nə göndərilmir.",
@@ -3894,7 +3897,7 @@ HHT = {
            "r_empty": "Rəqəmləri daxil edin.",
            "why_h": "Niyə iki fərqli «adambaşına gəlir» var?", "why": "Şəhər və rayon səhifələrindəki «adambaşına gəlir» (milli orta: {pc} AZN, CenPo hesabı) DSK-nın əhali gəlirləri balansının əhaliyə bölünməsidir və daha genişdir. Bu səhifədəki rəqəm ev təsərrüfatlarının sorğusundan götürülmüş nağd gəlirdir ({inc} AZN). Bunlar müxtəlif ölçülərdir, bir-biri ilə müqayisə olunmur.",
            "method_h": "Mənbələr və metod", "method": ["Ev təsərrüfatları: {bul}, cədvəl 3, 30 və 32. Seçmə: hər rübdə 10 510 ev təsərrüfatı (DSK).", "Yaşayış minimumu: {law} və {law2}.", "Orta pensiya: {pen} (Dövlət Sosial Müdafiə Fondu).", "Məlumat faylı: {json}. «Təxmin» işarəsi CenPo-nun hesabını göstərir."]},
-    "en": {"nav": "Household budget", "kicker": "B2C", "h1": "Household budget: what one person earns and spends in a month",
+    "en": {"nav": "Household budget", "kicker": "People", "h1": "Household budget: what one person earns and spends in a month",
            "title": "Household budget: income and spending per person, 2025 · CenPo",
            "desc": "DSK household survey (2025): monthly income per person {inc} AZN, consumer spending {sp} AZN; income sources, spending structure, the 2026 living minimum and a private calculator.",
            "lede": "The State Statistical Committee's 2025 household survey: what one person receives in a month, what they spend it on, and how towns and villages differ. The calculator below compares your own figures with these; nothing you type leaves your browser.",
@@ -3916,7 +3919,7 @@ HHT = {
            "r_empty": "Enter your figures.",
            "why_h": "Why are there two different 'income per person' figures?", "why": "'Income per person' on the city and district pages (national average {pc} AZN, a CenPo calculation) divides DSK's population income balance by the population and is broader. The figure on this page is cash income from the household survey ({inc} AZN). They measure different things and should not be compared.",
            "method_h": "Sources and method", "method": ["Households: {bul}, tables 3, 30 and 32. Sample: 10,510 households per quarter (DSK).", "Living minimum: {law} and {law2}.", "Average pension: {pen} (State Social Protection Fund).", "Data file: {json}. The 'estimate' tag marks a CenPo calculation."]},
-    "tr": {"nav": "Hane bütçesi", "kicker": "B2C", "h1": "Hane bütçesi: bir kişi ayda ne kadar kazanıyor ve neye harcıyor",
+    "tr": {"nav": "Hane bütçesi", "kicker": "İnsanlar", "h1": "Hane bütçesi: bir kişi ayda ne kadar kazanıyor ve neye harcıyor",
            "title": "Hane bütçesi: kişi başına gelir ve harcama, 2025 · CenPo",
            "desc": "DSK hane halkı araştırması (2025): kişi başına aylık gelir {inc} AZN, tüketim harcaması {sp} AZN; gelir kaynakları, harcama yapısı, 2026 asgari geçim düzeyi ve kişisel hesaplama aracı.",
            "lede": "Devlet İstatistik Komitesi'nin 2025 hane halkı araştırması: bir kişinin ayda ne kadar gelir elde ettiği, neye harcadığı, şehir ve köy farkı. Aşağıdaki araç kendi rakamlarınızı bunlarla karşılaştırır; yazdığınız hiçbir şey tarayıcınızdan çıkmaz.",
@@ -3938,7 +3941,7 @@ HHT = {
            "r_empty": "Rakamlarınızı girin.",
            "why_h": "Neden iki farklı 'kişi başına gelir' var?", "why": "Şehir ve ilçe sayfalarındaki 'kişi başına gelir' (ülke ortalaması {pc} AZN, CenPo hesabı) DSK'nın nüfus gelir bilançosunun nüfusa bölünmesidir ve daha kapsamlıdır. Bu sayfadaki rakam hane halkı anketinden alınan nakit gelirdir ({inc} AZN). Farklı şeyleri ölçerler, birbiriyle karşılaştırılmaz.",
            "method_h": "Kaynaklar ve yöntem", "method": ["Haneler: {bul}, tablo 3, 30 ve 32. Örneklem: her çeyrek 10 510 hane (DSK).", "Geçim düzeyi: {law} ve {law2}.", "Ortalama emekli maaşı: {pen} (Devlet Sosyal Koruma Fonu).", "Veri dosyası: {json}. 'Tahmin' işareti CenPo hesabını gösterir."]},
-    "zh": {"nav": "家庭预算", "kicker": "B2C", "h1": "家庭预算：一个人每月收入多少、花在哪里",
+    "zh": {"nav": "家庭预算", "kicker": "个人", "h1": "家庭预算：一个人每月收入多少、花在哪里",
            "title": "家庭预算：人均收入与支出，2025 · CenPo",
            "desc": "DSK 家庭调查（2025）：人均月收入 {inc} AZN，消费支出 {sp} AZN；收入来源、支出结构、2026 年最低生活标准和本地个人计算器。",
            "lede": "国家统计委员会 2025 年家庭调查：一个人每月收入多少、花在哪里，城乡有何差别。下方计算器把你自己的数字与这些指标比较；你输入的任何内容都不会离开你的浏览器。",
@@ -3960,7 +3963,7 @@ HHT = {
            "r_empty": "请输入数字。",
            "why_h": "为什么有两个不同的“人均收入”？", "why": "城市和区页面上的“人均收入”（全国平均 {pc} AZN，CenPo 计算）是 DSK 居民收入平衡表除以人口，范围更广。本页数字是家庭调查中的现金收入（{inc} AZN）。两者衡量的内容不同，不应相互比较。",
            "method_h": "来源与方法", "method": ["家庭：{bul}，表 3、30 和 32。样本：每季度 10 510 个家庭（DSK）。", "最低生活标准：{law} 和 {law2}。", "平均养老金：{pen}（国家社会保障基金）。", "数据文件：{json}。“估算”标记表示 CenPo 的计算。"]},
-    "ru": {"nav": "Семейный бюджет", "kicker": "B2C", "h1": "Семейный бюджет: сколько человек получает и на что тратит в месяц",
+    "ru": {"nav": "Семейный бюджет", "kicker": "Люди", "h1": "Семейный бюджет: сколько человек получает и на что тратит в месяц",
            "title": "Семейный бюджет: доход и расходы на человека, 2025 · CenPo",
            "desc": "Обследование домохозяйств ГКС (2025): доход на человека {inc} AZN в месяц, потребительские расходы {sp} AZN; источники дохода, структура расходов, прожиточный минимум 2026 года и личный калькулятор.",
            "lede": "Обследование домохозяйств Государственного комитета по статистике за 2025 год: сколько человек получает в месяц, на что тратит, чем отличаются город и село. Калькулятор ниже сравнивает ваши цифры с этими показателями; ничего из введённого не покидает ваш браузер.",
@@ -4073,6 +4076,120 @@ def write_buyers_json():
 # Join page (/az/qosul/, /en/join/ …): where the map's "Güc mərkəzinə qoşul" board leads. Membership is not open yet: the page says so,
 # lists the rules that are planned (and that the final terms will be published when membership opens), and gives a contact. It has no
 # form and keeps nothing; "Qeydiyyat" and "Daxil ol" on the board are anchors on this page until accounts exist.
+STATS_NAV = {"az": "Göstəricilər", "en": "Indicators", "tr": "Göstergeler", "zh": "指标", "ru": "Показатели"}
+STATS_T = {
+    "az": {"title": "Göstəricilər: Azərbaycan haqqında rəsmi rəqəmləri mövzu üzrə tapın · CenPo",
+           "desc": "Əhali, gəlir, investisiya, şirkətlər, dövlət satınalması, qanunlar: CenPo-dakı bütün rəsmi göstəricilər mövzu üzrə, hər birinin səhifəsi və mənbəsi ilə.",
+           "h1": "Göstəricilər", "lede": "Axtardığınız rəqəm hansı mövzudadır? Aşağıda CenPo-dakı hər göstərici bir yerdə: səhifəsinə keçin, sıralamaya baxın və ya datanı yükləyin. Hər rəqəm mənbəsi ilə verilir.",
+           "ph": "Axtar: əmək haqqı, tender, əhali…", "none": "Heç nə tapılmadı. Başqa söz yazın.", "find": "Nəyi axtarırsınız?",
+           "dl": "Bütün rəqəmlər CSV və JSON kimi, həmçinin AI agentlər üçün MCP ilə də var:", "dl_a": "Açıq data və MCP"},
+    "en": {"title": "Indicators: find Azerbaijan's official figures by topic · CenPo",
+           "desc": "Population, income, investment, companies, public procurement, laws: every official indicator on CenPo by topic, each with its page and source.",
+           "h1": "Indicators", "lede": "Which topic is your figure in? Every indicator on CenPo is listed below: open its page, see the ranking or download the data. Each figure carries its source.",
+           "ph": "Search: wages, tender, population…", "none": "Nothing found. Try another word.", "find": "What are you looking for?",
+           "dl": "All figures are also available as CSV and JSON, and through MCP for AI agents:", "dl_a": "Open data and MCP"},
+    "tr": {"title": "Göstergeler: Azerbaycan'ın resmî rakamlarını konuya göre bulun · CenPo",
+           "desc": "Nüfus, gelir, yatırım, şirketler, kamu alımları, yasalar: CenPo'daki tüm resmî göstergeler konuya göre, her birinin sayfası ve kaynağıyla.",
+           "h1": "Göstergeler", "lede": "Aradığınız rakam hangi konuda? CenPo'daki her gösterge aşağıda: sayfasına gidin, sıralamaya bakın veya veriyi indirin. Her rakam kaynağıyla verilir.",
+           "ph": "Ara: ücret, ihale, nüfus…", "none": "Hiçbir şey bulunamadı. Başka bir kelime deneyin.", "find": "Ne arıyorsunuz?",
+           "dl": "Tüm rakamlar CSV ve JSON olarak, ayrıca yapay zekâ ajanları için MCP ile de mevcut:", "dl_a": "Açık veri ve MCP"},
+    "zh": {"title": "指标：按主题查找阿塞拜疆的官方数据 · CenPo",
+           "desc": "人口、收入、投资、企业、政府采购、法律：CenPo 上的所有官方指标按主题列出，附页面和来源。",
+           "h1": "指标", "lede": "您要找的数字属于哪个主题？CenPo 的每个指标都列在下面：打开页面、查看排名或下载数据。每个数字都附有来源。",
+           "ph": "搜索：工资、招标、人口…", "none": "没有找到。请换个词试试。", "find": "您在找什么？",
+           "dl": "所有数据也提供 CSV 和 JSON 下载，并可通过 MCP 供 AI 代理使用：", "dl_a": "开放数据与 MCP"},
+    "ru": {"title": "Показатели: официальные цифры Азербайджана по темам · CenPo",
+           "desc": "Население, доходы, инвестиции, компании, госзакупки, законы: все официальные показатели CenPo по темам, у каждого своя страница и источник.",
+           "h1": "Показатели", "lede": "К какой теме относится нужная вам цифра? Все показатели CenPo ниже: откройте страницу, посмотрите рейтинг или скачайте данные. У каждой цифры есть источник.",
+           "ph": "Поиск: зарплаты, тендер, население…", "none": "Ничего не найдено. Попробуйте другое слово.", "find": "Что вы ищете?",
+           "dl": "Все цифры доступны в CSV и JSON, а также через MCP для ИИ-агентов:", "dl_a": "Открытые данные и MCP"},
+}
+# (id, {lang: (title, one line)}, [("rank", indicator key) | ("page", PATHS key)])
+STATS_THEMES = [
+    ("population", {"az": ("Əhali və ərazi", "Əhalinin sayı, sıxlığı, 2019-dan dəyişikliyi; şəhər, rayon və iqtisadi rayonlar."),
+                    "en": ("Population and territory", "Population, density, change since 2019; cities, districts and economic regions."),
+                    "tr": ("Nüfus ve alan", "Nüfus, yoğunluk, 2019'dan değişim; şehirler, rayonlar ve ekonomik bölgeler."),
+                    "zh": ("人口与面积", "人口、密度、2019 年以来的变化；城市、区和经济区。"),
+                    "ru": ("Население и территория", "Численность, плотность, изменение с 2019 года; города, районы и экономические районы.")},
+     [("rank", "population"), ("rank", "density"), ("rank", "change"), ("page", "index"), ("page", "maps")]),
+    ("income", {"az": ("Əmək haqqı və gəlir", "Orta əmək haqqı, işsizlik, adambaşına gəlir və ailə büdcəsi."),
+                "en": ("Wages and income", "Average wage, unemployment, income per person and the family budget."),
+                "tr": ("Ücret ve gelir", "Ortalama ücret, işsizlik, kişi başına gelir ve aile bütçesi."),
+                "zh": ("工资与收入", "平均工资、失业率、人均收入和家庭预算。"),
+                "ru": ("Зарплаты и доходы", "Средняя зарплата, безработица, доход на человека и семейный бюджет.")},
+     [("rank", "wage"), ("rank", "unemployment"), ("rank", "income_pc"), ("page", "household")]),
+    ("economy", {"az": ("İqtisadiyyat və investisiya", "Pərakəndə ticarət, əsas kapitala investisiya, dəmir yolu, Qarabağın bərpası."),
+                 "en": ("Economy and investment", "Retail trade, fixed-capital investment, railways, the rebuilding of Karabakh."),
+                 "tr": ("Ekonomi ve yatırım", "Perakende ticaret, sabit sermaye yatırımı, demiryolu, Karabağ'ın yeniden inşası."),
+                 "zh": ("经济与投资", "零售贸易、固定资本投资、铁路、卡拉巴赫重建。"),
+                 "ru": ("Экономика и инвестиции", "Розничная торговля, инвестиции в основной капитал, железные дороги, восстановление Карабаха.")},
+     [("rank", "trade_pc"), ("rank", "investment_pc"), ("page", "invest")]),
+    ("business", {"az": ("Şirkətlər və sənaye", "Ən böyük vergi ödəyiciləri, tender qalibləri, sənaye parkları və ali məktəblər."),
+                  "en": ("Companies and industry", "The largest taxpayers, tender winners, industrial parks and universities."),
+                  "tr": ("Şirketler ve sanayi", "En büyük vergi mükellefleri, ihale kazananları, sanayi parkları ve üniversiteler."),
+                  "zh": ("企业与产业", "最大纳税人、中标企业、工业园区和高校。"),
+                  "ru": ("Компании и промышленность", "Крупнейшие налогоплательщики, победители тендеров, промышленные парки и вузы.")},
+     [("page", "taxpayers"), ("page", "companies"), ("page", "layers")]),
+    ("procurement", {"az": ("Dövlət satınalması", "etender.gov.az-ın açıq müqavilələri: alıcılar, satınalma üsulları, qalib şirkətlər."),
+                     "en": ("Public procurement", "Open contracts of etender.gov.az: buyers, procurement methods, winning companies."),
+                     "tr": ("Kamu alımları", "etender.gov.az'ın açık sözleşmeleri: alıcılar, alım yöntemleri, kazanan şirketler."),
+                     "zh": ("政府采购", "etender.gov.az 的公开合同：采购方、采购方式、中标企业。"),
+                     "ru": ("Госзакупки", "Открытые контракты etender.gov.az: заказчики, способы закупки, компании-победители.")},
+     [("page", "buyers"), ("page", "companies")]),
+    ("law", {"az": ("Qanunlar, zəlzələlər, faktlar", "Əsas qanunlar, canlı zəlzələ xəritəsi və maraqlı rəqəmlər."),
+             "en": ("Laws, earthquakes, facts", "Key laws, the live earthquake map and notable figures."),
+             "tr": ("Yasalar, depremler, bilgiler", "Temel yasalar, canlı deprem haritası ve dikkat çeken rakamlar."),
+             "zh": ("法律、地震、数据亮点", "主要法律、实时地震地图和值得关注的数字。"),
+             "ru": ("Законы, землетрясения, факты", "Основные законы, карта землетрясений в реальном времени и интересные цифры.")},
+     [("page", "laws"), ("page", "quakes"), ("page", "facts")]),
+    ("machines", {"az": ("Data, süni intellekt, üzvlük", "CSV və JSON yükləmələri, AI agentlər üçün MCP və üç qapılı üzvlük planı."),
+                  "en": ("Data, AI, membership", "CSV and JSON downloads, MCP for AI agents and the three-door membership plan."),
+                  "tr": ("Veri, yapay zekâ, üyelik", "CSV ve JSON indirmeleri, yapay zekâ ajanları için MCP ve üç kapılı üyelik planı."),
+                  "zh": ("数据、AI、会员", "CSV 和 JSON 下载、面向 AI 代理的 MCP，以及三扇门会员计划。"),
+                  "ru": ("Данные, ИИ, членство", "Загрузки CSV и JSON, MCP для ИИ-агентов и план членства «три двери».")},
+     [("page", "data"), ("page", "ai"), ("page", "join")]),
+]
+
+
+def _stats_label(kind, key, lang):
+    if kind == "rank":
+        return IND_BY[key]["label"][lang], PATHS[lang]["rank"].format(IND_BY[key]["slug"][lang])
+    lab = {"index": lambda: T[lang]["units"], "maps": lambda: MAPT[lang]["nav"], "quakes": lambda: QT[lang]["nav"],
+           "layers": lambda: NAV_SHORT["layers"][lang], "invest": lambda: INVT[lang]["nav"], "taxpayers": lambda: TAXT[lang]["nav"],
+           "companies": lambda: COT[lang]["nav"], "buyers": lambda: BUYT[lang]["nav"], "household": lambda: HHT[lang]["nav"],
+           "laws": lambda: LAWT[lang]["nav"], "ai": lambda: AIT[lang]["nav"], "data": lambda: T[lang]["data"],
+           "facts": lambda: T[lang]["facts"], "join": lambda: JOINT[lang]["nav"]}[key]()
+    return lab, PATHS[lang][key]
+
+
+def stats_chips(lang):
+    """A 'what are you looking for' row for the home page: one chip per topic, linking to the hub."""
+    st = STATS_T[lang]
+    li = "".join(f'<li><a href="{PATHS[lang]["stats"]}#{tid}">{esc(names[lang][0])}</a></li>' for tid, names, _ in STATS_THEMES)
+    return f'<section><h2><a href="{PATHS[lang]["stats"]}">{esc(st["find"])}</a></h2><ul class="chips">{li}</ul></section>'
+
+
+def stats_page(lang):
+    st = STATS_T[lang]
+    alts = {l: PATHS[l]["stats"] for l in LANGS}
+    secs = []
+    for tid, names, items in STATS_THEMES:
+        title, line = names[lang]
+        lis = []
+        for kind, key in items:
+            lab, href = _stats_label(kind, key, lang)
+            q = f"{lab} {title} {line}".lower()
+            lis.append(f'<li data-q="{esc(q)}"><a href="{href}">{esc(lab)}</a></li>')
+        secs.append(f'<section class="theme" id="{tid}"><h2>{esc(title)}</h2><p class="dim">{esc(line)}</p><ul class="chips theme-items">{"".join(lis)}</ul></section>')
+    body = f"""<header class="hero"><p class="kicker">CenPo</p><h1>{esc(st['h1'])}</h1><p class="lede">{esc(st['lede'])}</p>
+<p><input type="search" class="finder" data-filter aria-label="{esc(st['find'])}" placeholder="{esc(st['ph'])}"></p></header>
+{"".join(secs)}
+<p class="dim" id="no-match" hidden>{esc(st['none'])}</p>
+<section><p>{esc(st['dl'])} <a href="{PATHS[lang]['data']}">{esc(st['dl_a'])}</a></p></section>"""
+    crumbs = [("CenPo", PATHS[lang]["index"]), (st["h1"], None)]
+    write(alts, lang, page(lang, alts, st["title"], st["desc"], body, crumbs=crumbs))
+
+
 JOINT = {
     "az": {"nav": "Güc mərkəzinə qoşul", "kicker": "Üzvlük", "h1": "Güc mərkəzinə qoşul",
            "title": "Güc mərkəzinə qoşul: qurum, şirkət və insanlar üçün üzvlük · CenPo",
@@ -4723,6 +4840,7 @@ def main():
                 import shutil
                 shutil.rmtree(_d)
         join_page(lang)
+        stats_page(lang)
         if lay_ready():
             layers_page(lang)
         laws_page(lang)
