@@ -1,0 +1,149 @@
+{
+ "year": 2025,
+ "read_on": "2026-12-15",
+ "income_per_person_month": {
+  "country": 388.93,
+  "urban": 404.74,
+  "rural": 370.04,
+  "country_2024": 359.21
+ },
+ "spend_per_person_month": {
+  "country": 384.43,
+  "urban": 398.04,
+  "rural": 368.16,
+  "country_2024": 363.52
+ },
+ "income_sources_per_person_month": {
+  "wages": {
+   "country": 146.21,
+   "urban": 184.57,
+   "rural": 100.36
+  },
+  "self": {
+   "country": 126.16,
+   "urban": 98.26,
+   "rural": 159.5
+  },
+  "property": {
+   "country": 1.39,
+   "urban": 1.78,
+   "rural": 0.93
+  },
+  "transfers": {
+   "country": 80.97,
+   "urban": 84.53,
+   "rural": 76.72
+  },
+  "pensions": {
+   "country": 68.6,
+   "urban": 74.76,
+   "rural": 61.23
+  }
+ },
+ "income_other_estimate": {
+  "country": 34.2,
+  "urban": 35.6,
+  "rural": 32.53
+ },
+ "spend_structure_pct": {
+  "food": {
+   "country": 42.9,
+   "urban": 42.5,
+   "rural": 43.4
+  },
+  "tobacco": {
+   "country": 2.0,
+   "urban": 2.0,
+   "rural": 2.0
+  },
+  "clothing": {
+   "country": 5.8,
+   "urban": 5.7,
+   "rural": 5.9
+  },
+  "utilities": {
+   "country": 7.7,
+   "urban": 7.6,
+   "rural": 7.9
+  },
+  "household": {
+   "country": 7.4,
+   "urban": 7.4,
+   "rural": 7.5
+  },
+  "health": {
+   "country": 5.2,
+   "urban": 5.3,
+   "rural": 5.1
+  },
+  "transport": {
+   "country": 7.0,
+   "urban": 6.9,
+   "rural": 7.1
+  },
+  "comm": {
+   "country": 3.4,
+   "urban": 3.7,
+   "rural": 3.1
+  },
+  "recreation": {
+   "country": 4.2,
+   "urban": 4.3,
+   "rural": 4.0
+  },
+  "education": {
+   "country": 1.7,
+   "urban": 1.8,
+   "rural": 1.4
+  },
+  "restaurants": {
+   "country": 7.3,
+   "urban": 7.3,
+   "rural": 7.3
+  },
+  "other": {
+   "country": 5.4,
+   "urban": 5.5,
+   "rural": 5.3
+  }
+ },
+ "spend_per_person_by_category_estimate": {
+  "food": 164.9,
+  "tobacco": 7.7,
+  "clothing": 22.3,
+  "utilities": 29.6,
+  "household": 28.4,
+  "health": 20.0,
+  "transport": 26.9,
+  "comm": 13.1,
+  "recreation": 16.1,
+  "education": 6.5,
+  "restaurants": 28.1,
+  "other": 20.8
+ },
+ "living_minimum_2026": {
+  "average": 300,
+  "working_age": 317,
+  "pensioners": 245,
+  "children": 260
+ },
+ "average_pension_2025": {
+  "azn": 543,
+  "pensioners": 1098651,
+  "note": "labour pensioners; State Social Protection Fund"
+ },
+ "population_income_per_person_estimate_unit_pages": 730.1,
+ "tags": {
+  "official": "income, spending, structure, living minimum, pension: copied from the sources",
+  "estimate": "income_other_estimate, spend_per_person_by_category_estimate: CenPo calculations"
+ },
+ "sources": {
+  "bulletin": "https://www.stat.gov.az/source/budget_households/az/bul/Bulleten_2025_IL.pdf",
+  "living_minimum": [
+   "https://azertag.az/ru/xeber/zakon_azerbaidzhanskoi_respubliki__o_prozhitochnom_minimume_v_azerbaidzhanskoi_respublike_na_2026_god-3944339",
+   "https://www.trend.az/azerbaijan/society/4137323.html"
+  ],
+  "pension": "https://report.az/en/finance/sspf-average-monthly-pension-in-azerbaijan-rises-to-azn543"
+ },
+ "note": "Household survey, 10,510 households per quarter (DSK). Income is cash income per person; it is not the 'population income' used on city and district pages."
+}

@@ -44,9 +44,9 @@
    "en": "What companies declare or allow; as reliable as the declaration, shown beside the official record"
   },
   "b2c": {
-   "status": "planned",
-   "az": "Fiziki şəxslər: şəxsi alətlər, ictimai profil yalnız könüllü və dar hallarda",
-   "en": "Individuals: private tools, a public profile only in narrow voluntary cases"
+   "status": "live",
+   "az": "Fiziki şəxslər: rəsmi istehlak və ailə büdcəsi datası, şəxsi alətlər; ictimai profil yalnız könüllü və dar hallarda",
+   "en": "Individuals: official household and consumption data and private tools; a public profile only in narrow voluntary cases"
   },
   "base": {
    "status": "live",
@@ -95,6 +95,12 @@
    "layer": "b2g",
    "trust": "official",
    "basis": "Official lists of the Ministry of Science and Education"
+  },
+  {
+   "file": "household.json",
+   "layer": "b2c",
+   "trust": "mixed",
+   "basis": "Household survey 2025 and the 2026 living minimum copied from DSK and press reports of the law; the average pension is from the State Social Protection Fund via a news report; CenPo adds labelled arithmetic (other receipts, spending per category)"
   },
   {
    "file": "industry.json",

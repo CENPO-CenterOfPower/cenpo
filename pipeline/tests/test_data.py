@@ -270,7 +270,7 @@ def test_trust_registry():
     for d in reg["datasets"]:
         assert d["layer"] in trust.LAYERS and d["trust"] in trust.LEVELS and d["basis"]
     assert {"official", "mixed", "declared", "verified", "person"} <= set(reg["levels"])
-    assert reg["layers"]["b2b"]["status"] == "planned" and reg["layers"]["b2c"]["status"] == "planned"
+    assert reg["layers"]["b2b"]["status"] == "planned" and reg["layers"]["b2c"]["status"] == "live"
     tax = json.loads((D / "top-taxpayers.json").read_text(encoding="utf-8"))
     assert (tax["layer"], tax["trust"]) == ("b2g", "mixed")
 
@@ -291,3 +291,16 @@ def test_buyer_suppliers_link_to_real_profiles_and_never_repeat():
             assert cid in ids, (b["id"], "unknown profile", cid)
             linked += 1
     assert linked > 50
+
+
+def test_household_data_is_consistent_and_page_private():
+    """B2C: structure shares add up, derived figures are tagged, the calculator sends nothing and the page names its sources."""
+    h = json.loads((D / "household.json").read_text(encoding="utf-8"))
+    for a in ("country", "urban", "rural"):
+        assert abs(sum(v[a] for v in h["spend_structure_pct"].values()) - 100) < 0.11
+        assert 0 < h["income_other_estimate"][a] < 60
+    assert h["income_per_person_month"]["country"] > h["spend_per_person_month"]["country"] > h["living_minimum_2026"]["average"]
+    assert "estimate" in h["tags"] and h["sources"]["bulletin"].startswith("https://www.stat.gov.az/")
+    page = (ROOT / "web" / "en" / "household-budget" / "index.html").read_text(encoding="utf-8")
+    assert "fetch(" not in page and "XMLHttpRequest" not in page and "sendBeacon" not in page and "localStorage" not in page
+    assert "Nothing you type is sent" in page
