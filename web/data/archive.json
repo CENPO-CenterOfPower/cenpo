@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "1b1c6077",
+ "generated_from_commit": "6b615601",
  "files": [
   {
    "path": "/data/banking.json",
@@ -22,12 +22,19 @@
   },
   {
    "path": "/data/buyers.csv",
-   "bytes": 16383,
-   "sha256": "f62083bd3fdb2bc373d020f58df2d695cafad7461c64b0938a581dcfd2dd7165",
+   "bytes": 16513,
+   "sha256": "fc23194ea45d4c8d2df5f7de3cae5d14103d845b14238f7c7c164030eaed6f15",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 2,
+   "versions": 3,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "6b615601",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/6b615601bee6b71a7a39f2382625bf27c393bd18",
+     "change": "Tender data narrowed to 2024-2026: winners re-ranked with per-year columns, buyers recalculated, 10 profiles archived",
+     "pr": 110
+    },
     {
      "date": "2026-12-15",
      "commit": "1b1c6077",
@@ -46,12 +53,19 @@
   },
   {
    "path": "/data/buyers.json",
-   "bytes": 216446,
-   "sha256": "58180f18edc7454f64025d56371fb88270c3850113b2b2f26eccfd897b0faaef",
+   "bytes": 202891,
+   "sha256": "3aafc31aab921510ef13ac6549c334d9c35b5b03fa9feb60e3b56c9fad0ecefb",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 4,
+   "versions": 5,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "6b615601",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/6b615601bee6b71a7a39f2382625bf27c393bd18",
+     "change": "Tender data narrowed to 2024-2026: winners re-ranked with per-year columns, buyers recalculated, 10 profiles archived",
+     "pr": 110
+    },
     {
      "date": "2026-12-15",
      "commit": "1b1c6077",
@@ -85,11 +99,18 @@
   {
    "path": "/data/catalog.jsonld",
    "bytes": 12350,
-   "sha256": "694bb2121c5186e8ba53cf2701c8dcf78160dadbe109e4eadbc4f3cfbe03a81b",
+   "sha256": "9e53102e6463bd53132f55fece57ffa93e55135a19d0c28e4b2c17e751439fbc",
    "first_published": "2026-12-06",
    "last_changed": "2026-12-15",
-   "versions": 8,
+   "versions": 9,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "6b615601",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/6b615601bee6b71a7a39f2382625bf27c393bd18",
+     "change": "Tender data narrowed to 2024-2026: winners re-ranked with per-year columns, buyers recalculated, 10 profiles archived",
+     "pr": 110
+    },
     {
      "date": "2026-12-15",
      "commit": "62f5e970",
@@ -232,12 +253,19 @@
   },
   {
    "path": "/data/companies.csv",
-   "bytes": 23157,
-   "sha256": "a37e9ff9d170ab1c99e78cd0d1327a137b57d878bda3fc12727cf3e55fc3bdda",
+   "bytes": 22456,
+   "sha256": "f8d75620e2f4916a12df95ddc12e4945479693bc30f26ae32e7c63fd972ef4dc",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 1,
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "6b615601",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/6b615601bee6b71a7a39f2382625bf27c393bd18",
+     "change": "Tender data narrowed to 2024-2026: winners re-ranked with per-year columns, buyers recalculated, 10 profiles archived",
+     "pr": 110
+    },
     {
      "date": "2026-12-15",
      "commit": "d187f021",
@@ -249,12 +277,19 @@
   },
   {
    "path": "/data/companies.json",
-   "bytes": 111893,
-   "sha256": "0bcb1a822f1f0620fc2503b4cf212f699dec6b65f3a0b6841fc1b2a81a3ce393",
+   "bytes": 115039,
+   "sha256": "332eff757e68f52096ec78250b981a78f567d45f18016219eb552ab565b8d682",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 1,
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "6b615601",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/6b615601bee6b71a7a39f2382625bf27c393bd18",
+     "change": "Tender data narrowed to 2024-2026: winners re-ranked with per-year columns, buyers recalculated, 10 profiles archived",
+     "pr": 110
+    },
     {
      "date": "2026-12-15",
      "commit": "9ab9f860",
