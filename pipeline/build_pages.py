@@ -4509,6 +4509,13 @@ def main():
         buyers_page(lang)
         for _b in BUY["buyers"]:
             buyer_page(lang, _b)
+        # a buyer that left the top 100 must not keep an old page with old figures
+        _bd = ROOT / "web" / lang / BUY_SLUG[lang]
+        _keep = {_b["id"] for _b in BUY["buyers"]}
+        for _d in _bd.iterdir() if _bd.is_dir() else ():
+            if _d.is_dir() and _d.name not in _keep:
+                import shutil
+                shutil.rmtree(_d)
         join_page(lang)
         if lay_ready():
             layers_page(lang)
