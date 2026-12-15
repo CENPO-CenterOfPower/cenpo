@@ -1342,12 +1342,12 @@ async function main() {
   const secPanel = document.getElementById("section-panel");
   const SEC_TEXT = {
     b2b: {
-      kick: "B2B", head: "Şirkətlər",
+      kick: "Şirkətlərə rahat çıxış", head: "Şirkətlər", plan: "#companies",
       text: "Şirkətlərin özlərinin bəyan etdiyi məlumat: fəaliyyət sahəsi, layihələr, kataloq. Etibarı bəyan qədərdir və rəsmi qeydlə yan-yana göstəriləcək, rəsmi rəqəmlərlə toplanmayacaq.",
       badge: "Bəyan olunub, CenPo yoxlamayıb", status: "Açıqdır: tender qalibləri və ən böyük vergi ödəyiciləri, öz saytlarındakı məlumatla. Üzvlük pilot mərhələdədir.",
     },
     b2c: {
-      kick: "B2C", head: "Şəxslər",
+      kick: "İnsanlara rahat çıxış", head: "İnsanlar", plan: "#people",
       text: "Fiziki şəxslər üçün şəxsi alətlər. Heç bir şəxsin yeri və məlumatı xəritədə ictimai göstərilmir, yalnız şəxs özü seçərsə.",
       badge: "Rəsmi rəqəmlər və şəxsi alətlər", status: "Açıqdır: ailə büdcəsi (DSK, 2025), yaşayış minimumu və şəxsi hesablama aləti: yazdığınız heç nə göndərilmir. Üzvlük pilot mərhələdədir.",
     },
@@ -1358,14 +1358,15 @@ async function main() {
     secPanel.replaceChildren();
     if (!c) return;
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    secPanel.append(el("p", "sp-kick", c.kick), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
+    secPanel.append(el("p", "sp-kick", t(c.kick)), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
     const actions = el("div", "sp-actions");
     if (id === "b2b") { const prof = el("a", "sp-main", t("Şirkət profilləri")); prof.href = PAGES_COMPANIES[LANG]; actions.append(prof); }
     if (id === "b2c") { const hh = el("a", "sp-main", t("Ailə büdcəsi və hesablama aləti")); hh.href = PAGES_HOUSEHOLD[LANG]; actions.append(hh); }
+    const plan = el("a", null, t("Bu qapı üçün planlar")); plan.href = PAGES_JOIN[LANG] + c.plan;
     const reg = el("a", "sp-main", t("Qeydiyyat")); reg.href = PAGES_JOIN[LANG] + "#register";
     const login = el("a", null, t("Daxil ol")); login.href = PAGES_JOIN[LANG] + "#login";
     const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g"));
-    actions.append(reg, login, back);
+    actions.append(reg, plan, login, back);
     secPanel.append(actions);
   }
   let lensBeforeSection = null;
@@ -1388,7 +1389,7 @@ async function main() {
     }
     renderSectionPanel(sec.id);
     cache.key = null; invalidateHighlight(); requestDraw();
-    announce(sec.id === "b2g" ? t("B2G: dövlət qurumlarının rəsmi datası") : t(SEC_TEXT[sec.id].head));
+    announce(sec.id === "b2g" ? t("Dövlət portallarına rahat çıxış: dövlət qurumlarının rəsmi datası") : t(SEC_TEXT[sec.id].kick));
     url.schedule();
   });
   tabsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-section]"); if (b) setSection(b.dataset.section); });
