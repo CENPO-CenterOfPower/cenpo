@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "62f5e970",
+ "generated_from_commit": "1b1c6077",
  "files": [
   {
    "path": "/data/banking.json",
@@ -22,12 +22,19 @@
   },
   {
    "path": "/data/buyers.csv",
-   "bytes": 16366,
-   "sha256": "0937877e1ddeb0acade63b69e294133b01cb6abc5f2636c490fb9e920d878a45",
+   "bytes": 16383,
+   "sha256": "f62083bd3fdb2bc373d020f58df2d695cafad7461c64b0938a581dcfd2dd7165",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 1,
+   "versions": 2,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "1b1c6077",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b1c6077768f85db99f70f5b21ddb3729cad5a15",
+     "change": "Buyers recalculated on the complete announcement archive (24,424 announcements): total 36,887.12 mln AZN, 84 of 100 buyers placed by address",
+     "pr": 109
+    },
     {
      "date": "2026-12-15",
      "commit": "d187f021",
@@ -39,12 +46,19 @@
   },
   {
    "path": "/data/buyers.json",
-   "bytes": 216129,
-   "sha256": "f252246996a4c43d2422857f6d0b1aebabf6e845808741220fe9a456ad603edc",
+   "bytes": 216446,
+   "sha256": "58180f18edc7454f64025d56371fb88270c3850113b2b2f26eccfd897b0faaef",
    "first_published": "2026-12-15",
    "last_changed": "2026-12-15",
-   "versions": 3,
+   "versions": 4,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "1b1c6077",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/1b1c6077768f85db99f70f5b21ddb3729cad5a15",
+     "change": "Buyers recalculated on the complete announcement archive (24,424 announcements): total 36,887.12 mln AZN, 84 of 100 buyers placed by address",
+     "pr": 109
+    },
     {
      "date": "2026-12-15",
      "commit": "4b4937b1",
