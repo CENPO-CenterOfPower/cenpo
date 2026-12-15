@@ -3393,6 +3393,113 @@
     "rank": 100,
     "million_azn": 12.6
    }
+  },
+  {
+   "id": "conkago-ima-energy-birliyi",
+   "name": "\"Conkago j.s.a\" filialı və \"İMA Energy\" MMC müvəqqəti birliyi",
+   "confidence": "probable",
+   "site": "http://imaenergy.az",
+   "activity": "Birliyin üzvü İMA Energy 2008-ci ildən mexaniki-elektrik (MEP) podratçısıdır: layihələndirmə, elektrik quraşdırma, yarımstansiya və ötürücü xətlər",
+   "phone": "+994 12 505 48 30",
+   "email": "info@imaenergy.az",
+   "address": null,
+   "founded": null,
+   "note": "Tenderdə iştirak edən təşkilat hüquqi şəxs yaratmadan qurulmuş müvəqqəti birlikdir. Sayt və əlaqə yalnız birliyin üzvü İMA Energy-yə aiddir, birliyin özünə yox, ona görə 'ehtimal'.",
+   "sources": [],
+   "tender": {
+    "rank": 13,
+    "million_azn": 242.07,
+    "contracts": 2,
+    "first_year": "2024",
+    "last_year": "2025",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 1,
+    "years": {
+     "2024": {
+      "million_azn": 6.67,
+      "contracts": 1
+     },
+     "2025": {
+      "million_azn": 235.4,
+      "contracts": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "mckinsey-and-company-azerbaijan",
+   "name": "\"McKinsey and Company (Azerbaijan), Inc\" şirkətinin Azərbaycan filialı",
+   "confidence": "probable",
+   "site": "https://www.mckinsey.com",
+   "activity": "İdarəetmə məsləhətçiliyi",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt qlobal McKinsey saytıdır; Bakı filialı üçün ayrıca səhifə, telefon və ümumi e-poçt yoxdur, ona görə 'ehtimal'.",
+   "sources": [],
+   "tender": {
+    "rank": 96,
+    "million_azn": 43.05,
+    "contracts": 8,
+    "first_year": "2024",
+    "last_year": "2026",
+    "single_source_share_pct": 95.8,
+    "open_tender_share_pct": 4.2,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 18.62,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 17.6,
+      "contracts": 2
+     },
+     "2026": {
+      "million_azn": 6.84,
+      "contracts": 3
+     }
+    }
+   }
+  },
+  {
+   "id": "risk-elmi-istehsalat-sirketi",
+   "name": "\"R.İ.S.K. Elmi İstehsalat Şirkəti\" QSC",
+   "confidence": "probable",
+   "site": "https://risk.az",
+   "activity": "İT məsləhətçiliyi, sistem inteqrasiyası, İT outsorsinq, proqram təminatı və GIS xidmətləri",
+   "phone": "(+994) 12 497 37 37",
+   "email": null,
+   "address": "Rəşid Behbudov küç. 59, Bakı, AZ1022",
+   "founded": "1993",
+   "note": "Sayt 'R.I.S.K. Company' adı ilə yazılıb, QSC hüquqi forması saytda göstərilməyib, ona görə 'ehtimal'. Saytda ümumi e-poçt yoxdur, yalnız əlaqə forması var.",
+   "sources": [],
+   "tender": {
+    "rank": 99,
+    "million_azn": 41.38,
+    "contracts": 61,
+    "first_year": "2024",
+    "last_year": "2026",
+    "single_source_share_pct": 66.6,
+    "open_tender_share_pct": 33.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 8.68,
+      "contracts": 20
+     },
+     "2025": {
+      "million_azn": 27.56,
+      "contracts": 20
+     },
+     "2026": {
+      "million_azn": 5.14,
+      "contracts": 21
+     }
+    }
+   }
   }
  ],
  "tender_scope": "2024-2026",
