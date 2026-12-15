@@ -1,7 +1,7 @@
 {
  "about": "When each CenPo data file was first published and every time it changed. Each change links to the exact commit; the file as it was that day can be fetched from the repository at that commit.",
  "repository": "https://github.com/CENPO-CenterOfPower/cenpo",
- "generated_from_commit": "8b8486ae",
+ "generated_from_commit": "62f5e970",
  "files": [
   {
    "path": "/data/banking.json",
@@ -70,12 +70,19 @@
   },
   {
    "path": "/data/catalog.jsonld",
-   "bytes": 11524,
-   "sha256": "6578aee36bf50abf154cc9b586a4f7cc4732fecd9f92dd6cc9794b9362cbeeaf",
+   "bytes": 12350,
+   "sha256": "694bb2121c5186e8ba53cf2701c8dcf78160dadbe109e4eadbc4f3cfbe03a81b",
    "first_published": "2026-12-06",
    "last_changed": "2026-12-15",
-   "versions": 7,
+   "versions": 8,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "62f5e970",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/62f5e970f449b8bc0ee4675fc0aa6f6847255b81",
+     "change": "B2C: household budget page (DSK 2025 survey, 2026 living minimum), private in-browser calculator, map panel link",
+     "pr": 108
+    },
     {
      "date": "2026-12-15",
      "commit": "8b8486ae",
@@ -257,6 +264,23 @@
      "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/b0bbab19faced8ff97f5daeadb90ee445234f8d5",
      "change": "Industry and education map: 10 industrial parks and 42 civilian universities, two views, open data",
      "pr": 19
+    }
+   ]
+  },
+  {
+   "path": "/data/household.json",
+   "bytes": 3096,
+   "sha256": "867d42f4f1dc5b30f51a36dbf5b9a676275aa827281650bdadcaeb5ae28b4525",
+   "first_published": "2026-12-15",
+   "last_changed": "2026-12-15",
+   "versions": 1,
+   "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "62f5e970",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/62f5e970f449b8bc0ee4675fc0aa6f6847255b81",
+     "change": "B2C: household budget page (DSK 2025 survey, 2026 living minimum), private in-browser calculator, map panel link",
+     "pr": 108
     }
    ]
   },
@@ -924,12 +948,19 @@
   },
   {
    "path": "/data/trust.json",
-   "bytes": 5757,
-   "sha256": "6b45610f51041b4ffa24671820d8047a82a934c8ed0c7638068484c3dd820432",
+   "bytes": 6182,
+   "sha256": "85622c41ca629002137713f1962fa8169ae915aa32431d437d45e156e4eed6ae",
    "first_published": "2026-12-14",
    "last_changed": "2026-12-15",
-   "versions": 3,
+   "versions": 4,
    "history": [
+    {
+     "date": "2026-12-15",
+     "commit": "62f5e970",
+     "url": "https://github.com/CENPO-CenterOfPower/cenpo/commit/62f5e970f449b8bc0ee4675fc0aa6f6847255b81",
+     "change": "B2C: household budget page (DSK 2025 survey, 2026 living minimum), private in-browser calculator, map panel link",
+     "pr": 108
+    },
     {
      "date": "2026-12-15",
      "commit": "53f2faee",
