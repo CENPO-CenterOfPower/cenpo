@@ -18,7 +18,7 @@ const INSTRUCTIONS =
   "population income, retail trade and fixed-capital investment totals (2025). Values tagged 'estimate' are CenPo calculations " +
   "(per-person figures, relief); everything else is DSK's official figure. Cite the source and CenPo page given in each result. " +
   "Start with search_places or get_place; use rank for top/bottom lists and list_indicators for definitions. " +
-  "Public procurement (etender.gov.az, contracts 2020 onward): find_buyer gives a state buyer's contracts, procurement-method split and largest legal suppliers; find_company gives a profile of one of ~130 large companies (largest tender winners and taxpayers). " +
+  "Public procurement (etender.gov.az, contracts 2024 onward): find_buyer gives a state buyer's contracts, procurement-method split and largest legal suppliers; find_company gives a profile of one of ~130 large companies (largest tender winners and taxpayers). " +
   "Their amounts are CenPo calculations from the portal's public contract list (tagged estimate): probable scale errors are corrected, single contracts of 1 bn AZN or more are left out of totals, natural persons are never named.";
 
 const CORS = {
@@ -211,7 +211,7 @@ const TOOLS = [
   {
     name: "find_buyer",
     title: "State buyer in public procurement",
-    description: "A state buyer from the 100 largest on etender.gov.az (public contracts, 2020 and later): total contracts and amount, share of all procurement, amount by year, split by procurement method " +
+    description: "A state buyer from the 100 largest on etender.gov.az (public contracts, 2024 and later): total contracts and amount, share of all procurement, amount by year, split by procurement method " +
       "(open tender, direct, single source, quotation), the five largest legal suppliers and the place of the buyer's office. Search by name (Azerbaijani or English fragment, e.g. 'Təhsil Nazirliyi', 'Azərsu') or by id. " +
       "Without a query it lists the top buyers. Amounts are CenPo estimates from the portal's public contract list, not official totals. Natural-person suppliers are counted, never named.",
     inputSchema: { type: "object", properties: {
@@ -223,7 +223,7 @@ const TOOLS = [
   {
     name: "find_company",
     title: "Company profile (large tender winners and taxpayers)",
-    description: "Public profile of one of about 130 large Azerbaijani companies: the largest public-tender winners (etender.gov.az, 2020 and later) and the largest taxpayers in the official list. " +
+    description: "Public profile of one of about 130 large Azerbaijani companies: the largest public-tender winners (etender.gov.az, 2024 and later) and the largest taxpayers in the official list. " +
       "Gives activity, website, phone and email as the company itself publishes them (not verified by CenPo), rank among tender winners and among taxpayers, and tender totals (CenPo estimate). " +
       "Search by name fragment. A confidence of 'probable' means the website matches the name only loosely. Never contains personal data or tax numbers.",
     inputSchema: { type: "object", properties: {
