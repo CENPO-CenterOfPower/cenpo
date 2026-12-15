@@ -7,6 +7,10 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "azeraluminium": {
+  "basis": "address",
+  "place": "Bakı"
+ },
  "azerbaycan-demir-yollari": {
   "basis": "address",
   "place": "Bakı"
@@ -20,10 +24,6 @@
   "place": "Bakı"
  },
  "azerbaycan-respublikasi-dovlet-gomruk-komitesi": {
-  "basis": "address",
-  "place": "Bakı"
- },
- "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -87,6 +87,10 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "azerbaycan-respublikasinin-dovlet-gomruk-komites": {
+  "basis": "address",
+  "place": "Bakı"
+ },
  "azerbaycan-respublikasinin-dovlet-turizm-agentli": {
   "basis": "address",
   "place": "Bakı"
@@ -144,6 +148,10 @@
   "place": "Bakı"
  },
  "azeristiliktechizat": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "azersu": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -275,6 +283,10 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar": {
+  "basis": "address",
+  "place": "Ağdam"
+ },
  "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus": {
   "basis": "name",
   "place": "Qobustan"
@@ -291,6 +303,14 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa": {
+  "basis": "address",
+  "place": "Zəngilan"
+ },
+ "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa": {
+  "basis": "address",
+  "place": "Ağcabədi"
+ },
  "sosial-xidmetler-agentliyi": {
   "basis": "address",
   "place": "Bakı"
@@ -302,6 +322,10 @@
  "susa-seheri-dovlet-qorugu-idaresi": {
   "basis": "name",
   "place": "Şuşa"
+ },
+ "tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt": {
+  "basis": "address",
+  "place": "Bakı"
  },
  "tikilmekde-olan-obyektlerin-mudiriyyeti": {
   "basis": "address",

@@ -3,8 +3,8 @@
   "collected_through": "2026-12-13",
   "rows_used": 103292,
   "buyers_total": 3953,
-  "total_million_azn": 36907.34,
-  "flagged_corrected": 101
+  "total_million_azn": 36887.12,
+  "flagged_corrected": 107
  },
  "buyers": [
   {
@@ -509,9 +509,9 @@
    "rank": 6,
    "id": "mecburi-kockunlerin-sosial-inkisaf-fondu",
    "name": "MƏCBURİ KÖÇKÜNLƏRİN SOSİAL İNKİŞAF FONDU",
-   "contracts": 213,
-   "million_azn": 948.61,
-   "share_of_all_pct": 2.57,
+   "contracts": 214,
+   "million_azn": 962.12,
+   "share_of_all_pct": 2.61,
    "first_year": "2020",
    "last_year": "2026",
    "years": {
@@ -519,20 +519,20 @@
     "2021": 43.35,
     "2022": 1.81,
     "2023": 232.71,
-    "2024": 245.67,
+    "2024": 259.18,
     "2025": 129.7,
     "2026": 15.09
    },
    "types": {
     "open": {
-     "contracts": 101,
-     "million_azn": 455.57,
-     "share_pct": 48
+     "contracts": 102,
+     "million_azn": 469.08,
+     "share_pct": 48.8
     },
     "single": {
      "contracts": 67,
      "million_azn": 490.52,
-     "share_pct": 51.7
+     "share_pct": 51
     },
     "quote": {
      "contracts": 32,
@@ -556,34 +556,34 @@
      "name": "\"Bakı Abadlıq Xidməti\" ММC",
      "contracts": 5,
      "million_azn": 192.99,
-     "share_pct": 20.3
+     "share_pct": 20.1
     },
     {
      "name": "\"AMAZONE\" Məhdud Məsuliyyətli Cəmiyyəti",
      "contracts": 4,
      "million_azn": 122.07,
-     "share_pct": 12.9
+     "share_pct": 12.7
     },
     {
      "name": "\"Diadem\" MMC",
      "contracts": 2,
      "million_azn": 113.26,
-     "share_pct": 11.9
+     "share_pct": 11.8
     },
     {
      "name": "\"MİNERA\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-     "contracts": 9,
-     "million_azn": 53.15,
-     "share_pct": 5.6
+     "contracts": 10,
+     "million_azn": 66.66,
+     "share_pct": 6.9
     },
     {
      "name": "\"TUNEL-METRO İNŞAAT \" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
      "contracts": 11,
      "million_azn": 48.44,
-     "share_pct": 5.1
+     "share_pct": 5
     }
    ],
-   "top5_share_pct": 55.9,
+   "top5_share_pct": 56.5,
    "natural_person_suppliers": {
     "contracts": 10,
     "million_azn": 0.13
@@ -593,9 +593,9 @@
     "million_azn": 70.26
    },
    "corrected_scale_errors": {
-    "contracts": 0,
-    "million_azn_portal": 0,
-    "million_azn_corrected": 0
+    "contracts": 1,
+    "million_azn_portal": 1350.7,
+    "million_azn_corrected": 13.51
    },
    "unverified_large_contracts": 1,
    "office": {
@@ -886,7 +886,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 2
+   "unverified_large_contracts": 2,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 10,
@@ -1088,7 +1092,7 @@
    "name": "\"AZƏRSU\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 344,
    "million_azn": 721.26,
-   "share_of_all_pct": 1.95,
+   "share_of_all_pct": 1.96,
    "first_year": "2020",
    "last_year": "2024",
    "years": {
@@ -1171,7 +1175,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 13,
@@ -1258,7 +1266,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 14,
@@ -1763,7 +1775,7 @@
    "name": "\"AZƏRBAYCAN RESPUBLİKASI İQTİSADİYYAT NAZİRLİYİNİN TİKİNTİ-TƏCHİZAT BİRLİYİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 590,
    "million_azn": 418.77,
-   "share_of_all_pct": 1.13,
+   "share_of_all_pct": 1.14,
    "first_year": "2022",
    "last_year": "2026",
    "years": {
@@ -2897,7 +2909,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Ağdam"
+   }
   },
   {
    "rank": 31,
@@ -3295,7 +3311,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 1
+   "unverified_large_contracts": 1,
+   "office": {
+    "basis": "address",
+    "place": "Ağcabədi"
+   }
   },
   {
    "rank": 35,
@@ -4059,7 +4079,7 @@
    "name": "AZƏRBAYCAN RESPUBLİKASI MÜDAFİƏ NAZİRLİYİ",
    "contracts": 259,
    "million_azn": 182.65,
-   "share_of_all_pct": 0.49,
+   "share_of_all_pct": 0.5,
    "first_year": "2021",
    "last_year": "2026",
    "years": {
@@ -4892,7 +4912,7 @@
    "name": "AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT TURİZM AGENTLİYİ",
    "contracts": 618,
    "million_azn": 156.83,
-   "share_of_all_pct": 0.42,
+   "share_of_all_pct": 0.43,
    "first_year": "2020",
    "last_year": "2026",
    "years": {
@@ -5269,7 +5289,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Bakı"
+   }
   },
   {
    "rank": 56,
@@ -6867,7 +6891,11 @@
     "million_azn_portal": 0,
     "million_azn_corrected": 0
    },
-   "unverified_large_contracts": 0
+   "unverified_large_contracts": 0,
+   "office": {
+    "basis": "address",
+    "place": "Zəngilan"
+   }
   },
   {
    "rank": 73,
@@ -7421,100 +7449,6 @@
   },
   {
    "rank": 79,
-   "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t",
-   "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİ TİBBİ XİDMƏT İDARƏSİNİN MƏRKƏZİ HOSPİTALI",
-   "contracts": 244,
-   "million_azn": 66.76,
-   "share_of_all_pct": 0.18,
-   "first_year": "2020",
-   "last_year": "2026",
-   "years": {
-    "2020": 0.94,
-    "2021": 8.18,
-    "2022": 0.42,
-    "2024": 32.13,
-    "2025": 12.8,
-    "2026": 12.3
-   },
-   "types": {
-    "quote": {
-     "contracts": 20,
-     "million_azn": 0.46,
-     "share_pct": 0.7
-    },
-    "open": {
-     "contracts": 97,
-     "million_azn": 55.85,
-     "share_pct": 83.7
-    },
-    "single": {
-     "contracts": 119,
-     "million_azn": 4.47,
-     "share_pct": 6.7
-    },
-    "other": {
-     "contracts": 8,
-     "million_azn": 5.99,
-     "share_pct": 9
-    }
-   },
-   "distinct_legal_suppliers": 112,
-   "top_suppliers": [
-    {
-     "name": "\"AZƏRİ MED\" QAPALI SƏHMDAR CƏMİYYƏTİ",
-     "contracts": 24,
-     "million_azn": 37.71,
-     "share_pct": 56.5,
-     "company_id": "azeri-med"
-    },
-    {
-     "name": "\"MEDSNAB\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 3,
-     "million_azn": 4.37,
-     "share_pct": 6.5
-    },
-    {
-     "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 8,
-     "million_azn": 4.1,
-     "share_pct": 6.1,
-     "company_id": "solamedical"
-    },
-    {
-     "name": "\"İMAGO CO\" Məhdud Məsuliyyətli Cəmiyyəti",
-     "contracts": 5,
-     "million_azn": 4.05,
-     "share_pct": 6.1
-    },
-    {
-     "name": "\"PAŞA-K\" FİRMASI",
-     "contracts": 7,
-     "million_azn": 3.96,
-     "share_pct": 5.9
-    }
-   ],
-   "top5_share_pct": 81.2,
-   "natural_person_suppliers": {
-    "contracts": 6,
-    "million_azn": 0.07
-   },
-   "unclassified_suppliers": {
-    "contracts": 15,
-    "million_azn": 0.19
-   },
-   "corrected_scale_errors": {
-    "contracts": 0,
-    "million_azn_portal": 0,
-    "million_azn_corrected": 0
-   },
-   "unverified_large_contracts": 0,
-   "office": {
-    "basis": "address",
-    "place": "Bakı"
-   }
-  },
-  {
-   "rank": 80,
    "id": "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme",
    "name": "\"LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 70,
@@ -7618,7 +7552,7 @@
    }
   },
   {
-   "rank": 81,
+   "rank": 80,
    "id": "azerbaycan-respublikasinin-ekologiya-ve-tebii-se",
    "name": "AZƏRBAYCAN RESPUBLİKASININ EKOLOGİYA VƏ TƏBİİ SƏRVƏTLƏR NAZİRLİYİ",
    "contracts": 226,
@@ -7712,7 +7646,7 @@
    }
   },
   {
-   "rank": 82,
+   "rank": 81,
    "id": "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus",
    "name": "QOBUSTAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ QOBUSTAN ŞƏHƏRİ ÜZRƏ İCRA NÜMAYƏNDƏLİYİ",
    "contracts": 39,
@@ -7810,7 +7744,7 @@
    }
   },
   {
-   "rank": 83,
+   "rank": 82,
    "id": "azerbaycan-respublikasinin-merkezi-banki",
    "name": "AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI",
    "contracts": 380,
@@ -7903,7 +7837,7 @@
    }
   },
   {
-   "rank": 84,
+   "rank": 83,
    "id": "kurdemir-suvarma-sistemleri-idaresi",
    "name": "KÜRDƏMİR SUVARMA SİSTEMLƏRİ İDARƏSİ",
    "contracts": 24,
@@ -7994,7 +7928,7 @@
    }
   },
   {
-   "rank": 85,
+   "rank": 84,
    "id": "baki-telefon-rabitesi",
    "name": "\"BAKI TELEFON RABİTƏSİ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 119,
@@ -8080,7 +8014,7 @@
    }
   },
   {
-   "rank": 86,
+   "rank": 85,
    "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k",
    "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİ MƏNZİL İSTİSMAR DEPARTAMENTİ",
    "contracts": 208,
@@ -8173,7 +8107,7 @@
    }
   },
   {
-   "rank": 87,
+   "rank": 86,
    "id": "sumqayit-seher-icra-hakimiyyeti",
    "name": "SUMQAYIT ŞƏHƏR İCRA HAKİMİYYƏTİ",
    "contracts": 134,
@@ -8272,7 +8206,7 @@
    }
   },
   {
-   "rank": 88,
+   "rank": 87,
    "id": "aztelekom",
    "name": "\"AZTELEKOM\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 142,
@@ -8365,7 +8299,7 @@
    "unverified_large_contracts": 0
   },
   {
-   "rank": 89,
+   "rank": 88,
    "id": "azerbaycan-respublikasinin-kosmik-agentliyi-azer",
    "name": "\"AZƏRBAYCAN RESPUBLİKASININ KOSMİK AGENTLİYİ (AZƏRKOSMOS)\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 298,
@@ -8461,7 +8395,7 @@
    }
   },
   {
-   "rank": 90,
+   "rank": 89,
    "id": "azerbaycan-respublikasi-dovlet-gomruk-komitesini",
    "name": "AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN \"AZƏRTERMİNALKOMPLEKS\" BİRLİYİ",
    "contracts": 318,
@@ -8553,7 +8487,7 @@
    "unverified_large_contracts": 0
   },
   {
-   "rank": 91,
+   "rank": 90,
    "id": "fovqelade-hallar-nazirliyinin-esasli-tikinti-ida",
    "name": "FÖVQƏLADƏ HALLAR NAZİRLİYİNİN ƏSASLI TİKİNTİ İDARƏSİ",
    "contracts": 70,
@@ -8645,7 +8579,7 @@
    }
   },
   {
-   "rank": 92,
+   "rank": 91,
    "id": "azerbaycan-respublikasi-tehsil-nazirliyi",
    "name": "AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ",
    "contracts": 54,
@@ -8721,7 +8655,7 @@
    "unverified_large_contracts": 0
   },
   {
-   "rank": 93,
+   "rank": 92,
    "id": "aqrolizinq",
    "name": "\"AQROLİZİNQ\" AÇIQ SƏHMDAR CƏMİYYƏTİ",
    "contracts": 15,
@@ -8800,7 +8734,7 @@
    "unverified_large_contracts": 0
   },
   {
-   "rank": 94,
+   "rank": 93,
    "id": "respublika-tecili-ve-texiresalinmaz-tibbi-yardim",
    "name": "\"RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 117,
@@ -8892,7 +8826,7 @@
    }
   },
   {
-   "rank": 95,
+   "rank": 94,
    "id": "azerbaycan-respublikasi-bas-prokurorlugu",
    "name": "AZƏRBAYCAN RESPUBLİKASI BAŞ PROKURORLUĞU",
    "contracts": 280,
@@ -8991,7 +8925,7 @@
    }
   },
   {
-   "rank": 96,
+   "rank": 95,
    "id": "azerbaycan-demir-yollari",
    "name": "\"AZƏRBAYCAN DƏMİR YOLLARI\" QAPALI SƏHMDAR CƏMİYYƏTİ",
    "contracts": 11,
@@ -9076,7 +9010,7 @@
    }
   },
   {
-   "rank": 97,
+   "rank": 96,
    "id": "azerbaycan-dovlet-neft-ve-senaye-universiteti",
    "name": "\"AZƏRBAYCAN DÖVLƏT NEFT VƏ SƏNAYE UNİVERSİTETİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 158,
@@ -9167,7 +9101,7 @@
    }
   },
   {
-   "rank": 98,
+   "rank": 97,
    "id": "innovasiya-ve-reqemsal-inkisaf-agentliyi",
    "name": "\"İNNOVASİYA VƏ RƏQƏMSAL İNKİŞAF AGENTLİYİ\" PUBLİK HÜQUQİ ŞƏXSİ",
    "contracts": 192,
@@ -9258,7 +9192,7 @@
    }
   },
   {
-   "rank": 99,
+   "rank": 98,
    "id": "ask-suse",
    "name": "\"ASK ŞÜŞƏ\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
    "contracts": 23,
@@ -9338,7 +9272,7 @@
    "unverified_large_contracts": 0
   },
   {
-   "rank": 100,
+   "rank": 99,
    "id": "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2",
    "name": "AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏR MÜDİRİYYƏTİ",
    "contracts": 87,
@@ -9429,29 +9363,116 @@
     "basis": "address",
     "place": "Bakı"
    }
+  },
+  {
+   "rank": 100,
+   "id": "azerbaycan-respublikasinin-edliyye-nazirliyi",
+   "name": "Azərbaycan Respublikasının Ədliyyə Nazirliyi",
+   "contracts": 123,
+   "million_azn": 42.82,
+   "share_of_all_pct": 0.12,
+   "first_year": "2020",
+   "last_year": "2023",
+   "years": {
+    "2020": 11.97,
+    "2021": 12.41,
+    "2022": 18.34,
+    "2023": 0.11
+   },
+   "types": {
+    "open": {
+     "contracts": 75,
+     "million_azn": 38.92,
+     "share_pct": 90.9
+    },
+    "single": {
+     "contracts": 12,
+     "million_azn": 2.72,
+     "share_pct": 6.3
+    },
+    "quote": {
+     "contracts": 31,
+     "million_azn": 0.6,
+     "share_pct": 1.4
+    },
+    "other": {
+     "contracts": 5,
+     "million_azn": 0.59,
+     "share_pct": 1.4
+    }
+   },
+   "distinct_legal_suppliers": 41,
+   "top_suppliers": [
+    {
+     "name": "\"EVRODİZAYN\" QAPALI SƏHMDAR CƏMİYYƏTİ",
+     "contracts": 3,
+     "million_azn": 18.56,
+     "share_pct": 43.4
+    },
+    {
+     "name": "\"BESTCOMP GROUP\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 4,
+     "million_azn": 6.87,
+     "share_pct": 16.1,
+     "company_id": "bestcomp-group"
+    },
+    {
+     "name": "\"İNFİNİTECH\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 11,
+     "million_azn": 4.59,
+     "share_pct": 10.7
+    },
+    {
+     "name": "\"İDRAK TEXNOLOJİ TRANSFER\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+     "contracts": 2,
+     "million_azn": 2.03,
+     "share_pct": 4.7
+    },
+    {
+     "name": "Delta Telekom Ltd MMM",
+     "contracts": 6,
+     "million_azn": 1.73,
+     "share_pct": 4
+    }
+   ],
+   "top5_share_pct": 78.9,
+   "natural_person_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "unclassified_suppliers": {
+    "contracts": 0,
+    "million_azn": 0
+   },
+   "corrected_scale_errors": {
+    "contracts": 0,
+    "million_azn_portal": 0,
+    "million_azn_corrected": 0
+   },
+   "unverified_large_contracts": 0
   }
  ],
  "by_place": [
   {
    "place": "Bakı",
-   "buyers": 64,
-   "contracts": 16521,
-   "million_azn": 22576.76,
-   "share_pct": 71.4
+   "buyers": 67,
+   "contracts": 17318,
+   "million_azn": 24802.28,
+   "share_pct": 78.4
   },
   {
    "place": "Ağdam",
-   "buyers": 1,
-   "contracts": 274,
-   "million_azn": 1650.31,
-   "share_pct": 5.2
+   "buyers": 2,
+   "contracts": 323,
+   "million_azn": 1919.72,
+   "share_pct": 6.1
   },
   {
    "place": "Zəngilan",
-   "buyers": 1,
-   "contracts": 163,
-   "million_azn": 585.93,
-   "share_pct": 1.9
+   "buyers": 2,
+   "contracts": 192,
+   "million_azn": 676.21,
+   "share_pct": 2.1
   },
   {
    "place": "Naxçıvan",
@@ -9459,6 +9480,13 @@
    "contracts": 100,
    "million_azn": 473.18,
    "share_pct": 1.5
+  },
+  {
+   "place": "Ağcabədi",
+   "buyers": 2,
+   "contracts": 83,
+   "million_azn": 318.75,
+   "share_pct": 1.0
   },
   {
    "place": "Gəncə",
@@ -9496,13 +9524,6 @@
    "share_pct": 0.4
   },
   {
-   "place": "Ağcabədi",
-   "buyers": 1,
-   "contracts": 70,
-   "million_azn": 66.74,
-   "share_pct": 0.2
-  },
-  {
    "place": "Qobustan",
    "buyers": 1,
    "contracts": 39,
@@ -9525,9 +9546,9 @@
   }
  ],
  "unplaced": {
-  "buyers": 22,
-  "million_azn": 5025.44,
-  "share_pct": 15.9
+  "buyers": 16,
+  "million_azn": 2177.79,
+  "share_pct": 6.9
  },
  "served": {
   "Ağdam": [
@@ -9689,6 +9710,6 @@
    }
   ]
  },
- "top100_million_azn": 31638.13,
+ "top100_million_azn": 31627.7,
  "top100_share_pct": 85.7
 }
