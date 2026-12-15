@@ -1,0 +1,253 @@
+{
+ "note": "Profiles researched earlier but outside the 2024-2026 top 150 tender winners and not on the tax list; not published. Kept so the research is not lost.",
+ "companies": [
+  {
+   "id": "azeri-mining-group",
+   "name": "\"AZERİ MİNİNG GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "probable",
+   "site": "https://azerimininggroup.com/",
+   "activity": null,
+   "phone": null,
+   "email": "office@azerimininggroup.com",
+   "address": "8 Noyabr pr. 15, Azure Biznes Mərkəzi, Bakı",
+   "founded": null,
+   "note": "Saytda hüquqi forma və fəaliyyət təsviri yoxdur; telefon nömrəsi saytda iki fərqli yazılıb, ona görə yazılmadı; xəritə etiketi başqa bina (\"Crystal Plaza\") göstərir.",
+   "sources": [
+    "https://azerimininggroup.com/Home/ContactUs.html"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 34,
+    "million_azn": 168.24,
+    "contracts": 5,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0.1,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "star-mining",
+   "name": "\"Star Mining\" MMC",
+   "confidence": "confirmed",
+   "site": "https://www.starmining.az/",
+   "activity": "Mədən hasilatı, partlayış işləri, daşıma və geoloji kəşfiyyat xidmətləri",
+   "phone": "+994 12 505 93 40",
+   "email": null,
+   "address": "Neftçi Qurban küç. 29, Bayıl Plaza 2/3-cü mərtəbə, Bakı AZ1003",
+   "founded": null,
+   "note": "Sayt \"Star Mining\" LLC yazır; 2016-dan mədən sənayesində fəaliyyət göstərdiyini bildirir.",
+   "sources": [
+    "https://www.starmining.az/en/about-us/"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 41,
+    "million_azn": 151.31,
+    "contracts": 2,
+    "first_year": "2020",
+    "last_year": "2022",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "sabran-d",
+   "name": "\"ŞABRAN-D\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
+   "confidence": "confirmed",
+   "site": "https://suvarma.az/",
+   "activity": "Intensiv suvarma sistemlərinin layihələndirilməsi və quraşdırılması, materiallar; HUNTER, NETAFIM, JAIN, POELSAN, ACARMAKSAN və KARBIR markalarının Azərbaycanda rəsmi distribyutoru",
+   "phone": "+994 55 223 53 06",
+   "email": "office@suvarma.az",
+   "address": "Novxanı qəsəbəsi, Heydər Əliyev küç. 20, Bakı (satış mərkəzi üçün saytda başqa küçə də yazılıb)",
+   "founded": 2004,
+   "note": "Sayt \"SHABRAN-D\" MMC yazır.",
+   "sources": [
+    "https://suvarma.az/haqqimizda/"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 44,
+    "million_azn": 142.26,
+    "contracts": 45,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "cengiz-insaat-senaye-ve-ticaret-a-s",
+   "name": "\"CENGİZ\" İNŞAAT SƏNAYE VƏ TİCARƏT A.Ş",
+   "confidence": "probable",
+   "site": "https://www.cengiz-insaat.com.tr/",
+   "activity": "Hava limanları, magistral yollar, dəmir yolları, metro, bəndlər, elektrik stansiyaları və limanların tikintisi; nəqliyyat və enerji infrastrukturu. Türkiyə mənşəli şirkətdir, Azərbaycandan Xorvatiyaya qədər layihələri var",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt \"Cengiz İnşaat\" adını yazır, hüquqi forma səhifədə göstərilməyib; şirkət Türkiyə mənşəlidir.",
+   "sources": [
+    "https://www.cengiz-insaat.com.tr/hakkimizda/?lang=en"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 53,
+    "million_azn": 128.21,
+    "contracts": 1,
+    "first_year": "2022",
+    "last_year": "2022",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 0,
+    "unverified_large": 1
+   }
+  },
+  {
+   "id": "rovsen-oguz-qrup",
+   "name": "\"Rövşən Oğuz Qrup\"MMC",
+   "confidence": "probable",
+   "site": "http://www.rovshan.com/",
+   "activity": "Tikinti (saytın başlığına görə tikinti, kommunikasiya və dizayn sahələri)",
+   "phone": null,
+   "email": null,
+   "address": null,
+   "founded": null,
+   "note": "Sayt yönləndirmə dövrəsinə düşdüyü üçün oxunmadı; ad \"Rövşən Oğuz Qrup MMC\" ilə uyğundur.",
+   "sources": [],
+   "_old_tender_2020_2026": {
+    "rank": 67,
+    "million_azn": 112.33,
+    "contracts": 13,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 85.5,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "maqro-construction-mmc-nin-azerbaycan-re",
+   "name": "\"Maqro Construction\" MMC-nin  Azərbaycan Respublikasındakı Filialı",
+   "confidence": "probable",
+   "site": "https://maqro.az/",
+   "activity": "Yaşayış kompleksləri, otellər, restoranlar, mağaza və ofislərin tikintisi; təmir, dekor və yaşıllaşdırma (MAQRO Group-un tikinti şirkəti)",
+   "phone": "+994 12 526 36 97",
+   "email": null,
+   "address": "Chinar Plaza, H. Əliyev pr. 152, 13-cü mərtəbə, Bakı AZ1029",
+   "founded": null,
+   "note": "Tenderdə xarici şirkətin Azərbaycan filialı kimi göstərilib; saytda hüquqi forma yoxdur.",
+   "sources": [
+    "https://maqro.az/en/construction"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 83,
+    "million_azn": 96.86,
+    "contracts": 4,
+    "first_year": "2022",
+    "last_year": "2024",
+    "single_source_share_pct": 2.3,
+    "open_tender_share_pct": 4.5,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "solamedical",
+   "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://solamedical.az/",
+   "activity": "Tibbi avadanlıq, sərf materialları, laborator məhsulları və dərmanların distribyutoru; texniki servis. Müştəriləri özəl və dövlət xəstəxanaları və ixtisaslaşmış aptekləridir",
+   "phone": "+994 55 300 76 44",
+   "email": null,
+   "address": "Məmməd Araz küç. 18, Bakı",
+   "founded": 2019,
+   "note": "Sayt \"Solamedical LLC\" yazır.",
+   "sources": [
+    "https://solamedical.az/"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 87,
+    "million_azn": 90.27,
+    "contracts": 125,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 78.6,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "conco",
+   "name": "CONCO QSC",
+   "confidence": "confirmed",
+   "site": "https://conco.az/",
+   "activity": "Tikinti, təmir və bərpa, texniki nəzarət, layihələndirmə (interyer dizayn və mühəndislik); məktəblər, səhiyyə obyektləri, yaşayış binaları və tarixi abidələrin bərpası",
+   "phone": "+994 12 465 73 07",
+   "email": null,
+   "address": "Səməd Vurğun küç. 81A, Nəsimi rayonu, Bakı",
+   "founded": 2015,
+   "note": "Sayt \"CONCO\" QSC yazır; 2015 qeydiyyat ilidir.",
+   "sources": [
+    "https://conco.az/"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 88,
+    "million_azn": 90.16,
+    "contracts": 14,
+    "first_year": "2020",
+    "last_year": "2025",
+    "single_source_share_pct": 10,
+    "open_tender_share_pct": 27.9,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "ebsco-publishing-inc",
+   "name": "EBSCO Publishing, Inc",
+   "confidence": "confirmed",
+   "site": "https://www.ebsco.com",
+   "activity": "ABŞ mənşəli xarici təchizatçı: elmi tədqiqat bazaları, elektron jurnal və kitab abunəliklərinin idarəsi, kitabxana texnologiyaları, klinik qərar alətləri. Universitetlərə, xəstəxanalara, şirkətlərə, dövlət qurumlarına və kitabxanalara xidmət göstərir.",
+   "phone": null,
+   "email": null,
+   "address": "Ipswich, Massachusetts, ABŞ",
+   "founded": null,
+   "note": "Saytda hüquqi ad \"EBSCO Information Services, Inc.\" (EBSCO Publishing adı keçmiş addır). Valideyn EBSCO Industries 1944-də başlayıb, EBSCO Publishing 1987-də alınıb. Azərbaycanda yerli şirkət deyil, xarici təchizatçı kimi qalib olub.",
+   "sources": [
+    "https://about.ebsco.com/about/mission"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 91,
+    "million_azn": 84.75,
+    "contracts": 105,
+    "first_year": "2020",
+    "last_year": "2026",
+    "single_source_share_pct": 80.7,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  },
+  {
+   "id": "tt-technologies",
+   "name": "\"TT Technologies\" Məhdud Məsuliyyətli Cəmiyyəti",
+   "confidence": "confirmed",
+   "site": "https://www.tttechnologies.az/",
+   "activity": "Azərbaycanda texnoloji həllər; əsas məhsulu \"Track and Trace\" - aksizli məhsulların istehsalçıdan istehlakçıya izlənməsi üçün onlayn portal",
+   "phone": "+994 51 277 54 89",
+   "email": "office@tttechnologies.az",
+   "address": "İzmir küç. 23 (İzmir Plaza), Bakı",
+   "founded": null,
+   "note": "Sayt \"TT Technologies LLC\" yazır.",
+   "sources": [
+    "https://www.tttechnologies.az/about"
+   ],
+   "_old_tender_2020_2026": {
+    "rank": 97,
+    "million_azn": 78.66,
+    "contracts": 1,
+    "first_year": "2021",
+    "last_year": "2021",
+    "single_source_share_pct": 100,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0
+   }
+  }
+ ]
+}

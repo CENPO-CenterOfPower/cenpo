@@ -1,10 +1,10 @@
 {
  "collected_on": "2026-12-15",
  "counts": {
-  "profiles": 133,
-  "confirmed": 77,
-  "probable": 56,
-  "tender": 65,
+  "profiles": 123,
+  "confirmed": 71,
+  "probable": 52,
+  "tender": 55,
   "tax": 77,
   "both": 9
  },
@@ -23,13 +23,27 @@
    "sources": [],
    "tender": {
     "rank": 1,
-    "million_azn": 941.3,
-    "contracts": 12,
-    "first_year": "2021",
+    "million_azn": 600.08,
+    "contracts": 7,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 63.8,
+    "single_source_share_pct": 100,
     "open_tender_share_pct": 0,
-    "unverified_large": 3
+    "unverified_large": 2,
+    "years": {
+     "2024": {
+      "million_azn": 362.58,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 233.26,
+      "contracts": 3
+     },
+     "2026": {
+      "million_azn": 4.24,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -45,14 +59,28 @@
    "note": "Saytın alt qeydi 'AZERI MED CJSC' (QSC-nin ingilis qarşılığı).",
    "sources": [],
    "tender": {
-    "rank": 2,
-    "million_azn": 728.28,
-    "contracts": 227,
-    "first_year": "2020",
+    "rank": 3,
+    "million_azn": 551.55,
+    "contracts": 176,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 3,
-    "open_tender_share_pct": 78.5,
-    "unverified_large": 0
+    "single_source_share_pct": 3.3,
+    "open_tender_share_pct": 96.7,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 80.01,
+      "contracts": 62
+     },
+     "2025": {
+      "million_azn": 223.77,
+      "contracts": 64
+     },
+     "2026": {
+      "million_azn": 247.77,
+      "contracts": 50
+     }
+    }
    },
    "tax": {
     "rank": 68,
@@ -72,14 +100,28 @@
    "note": "Saytın alt qeydi 'Avromed Company QSC'.",
    "sources": [],
    "tender": {
-    "rank": 3,
-    "million_azn": 580.73,
-    "contracts": 75,
-    "first_year": "2020",
+    "rank": 6,
+    "million_azn": 344.35,
+    "contracts": 48,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 2,
-    "open_tender_share_pct": 75.8,
-    "unverified_large": 0
+    "single_source_share_pct": 3.3,
+    "open_tender_share_pct": 96.7,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 126.96,
+      "contracts": 23
+     },
+     "2025": {
+      "million_azn": 120.94,
+      "contracts": 16
+     },
+     "2026": {
+      "million_azn": 96.45,
+      "contracts": 9
+     }
+    }
    },
    "tax": {
     "rank": 53,
@@ -99,14 +141,28 @@
    "note": "Saytın alt qeydi 'Simplex QSC'.",
    "sources": [],
    "tender": {
-    "rank": 4,
-    "million_azn": 577.09,
-    "contracts": 79,
-    "first_year": "2020",
+    "rank": 45,
+    "million_azn": 103.84,
+    "contracts": 37,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 2.7,
-    "open_tender_share_pct": 82.9,
-    "unverified_large": 2
+    "single_source_share_pct": 13.6,
+    "open_tender_share_pct": 86.4,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 33.59,
+      "contracts": 6
+     },
+     "2025": {
+      "million_azn": 53.27,
+      "contracts": 16
+     },
+     "2026": {
+      "million_azn": 16.98,
+      "contracts": 15
+     }
+    }
    }
   },
   {
@@ -122,14 +178,24 @@
    "note": "Saytda 700+ işçi, 3 zavod göstərilir; təsis ili saytda ziddiyyətlidir (2003 və 2012), ona görə yazılmır.",
    "sources": [],
    "tender": {
-    "rank": 5,
+    "rank": 2,
     "million_azn": 558.11,
     "contracts": 2,
     "first_year": "2025",
     "last_year": "2026",
     "single_source_share_pct": 100,
     "open_tender_share_pct": 0,
-    "unverified_large": 1
+    "unverified_large": 1,
+    "years": {
+     "2025": {
+      "million_azn": 557.87,
+      "contracts": 1
+     },
+     "2026": {
+      "million_azn": 0.24,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -145,14 +211,28 @@
    "note": "Sayt 'KBT.AZ' adlanır, tam ad və MMC saytda yazılmayıb; saytda '1997-ci ildən' yazılıb.",
    "sources": [],
    "tender": {
-    "rank": 7,
-    "million_azn": 417.81,
-    "contracts": 31,
-    "first_year": "2020",
+    "rank": 16,
+    "million_azn": 227.03,
+    "contracts": 16,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 6.2,
-    "open_tender_share_pct": 43.6,
-    "unverified_large": 1
+    "single_source_share_pct": 11.3,
+    "open_tender_share_pct": 80.2,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 159.17,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 56.39,
+      "contracts": 9
+     },
+     "2026": {
+      "million_azn": 11.48,
+      "contracts": 4
+     }
+    }
    },
    "tax": {
     "rank": 56,
@@ -172,14 +252,28 @@
    "note": "Fəaliyyətə 2014-cü ildən başlayıb (saytda 9 oktyabr 2014); hüquqi forma (MMC) saytda yazılmayıb.",
    "sources": [],
    "tender": {
-    "rank": 10,
-    "million_azn": 402.79,
-    "contracts": 153,
-    "first_year": "2020",
+    "rank": 11,
+    "million_azn": 244.48,
+    "contracts": 112,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 1.9,
-    "open_tender_share_pct": 66.9,
-    "unverified_large": 0
+    "single_source_share_pct": 3.1,
+    "open_tender_share_pct": 96.9,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 80.12,
+      "contracts": 36
+     },
+     "2025": {
+      "million_azn": 97.21,
+      "contracts": 42
+     },
+     "2026": {
+      "million_azn": 67.14,
+      "contracts": 34
+     }
+    }
    },
    "tax": {
     "rank": 52,
@@ -201,14 +295,24 @@
     "https://eurolineqsc.com/about/"
    ],
    "tender": {
-    "rank": 11,
-    "million_azn": 390.81,
-    "contracts": 18,
-    "first_year": "2020",
+    "rank": 7,
+    "million_azn": 300.74,
+    "contracts": 9,
+    "first_year": "2024",
     "last_year": "2025",
-    "single_source_share_pct": 58.7,
-    "open_tender_share_pct": 27.3,
-    "unverified_large": 1
+    "single_source_share_pct": 71.8,
+    "open_tender_share_pct": 28.2,
+    "unverified_large": 1,
+    "years": {
+     "2024": {
+      "million_azn": 60.03,
+      "contracts": 6
+     },
+     "2025": {
+      "million_azn": 240.71,
+      "contracts": 3
+     }
+    }
    }
   },
   {
@@ -226,14 +330,28 @@
     "https://bestcomp.net/contacts"
    ],
    "tender": {
-    "rank": 14,
-    "million_azn": 319.6,
-    "contracts": 123,
-    "first_year": "2020",
+    "rank": 19,
+    "million_azn": 204.67,
+    "contracts": 84,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 11.5,
-    "open_tender_share_pct": 57.9,
-    "unverified_large": 0
+    "single_source_share_pct": 16.5,
+    "open_tender_share_pct": 83.5,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 95.71,
+      "contracts": 36
+     },
+     "2025": {
+      "million_azn": 60.4,
+      "contracts": 33
+     },
+     "2026": {
+      "million_azn": 48.57,
+      "contracts": 15
+     }
+    }
    },
    "tax": {
     "rank": 78,
@@ -255,14 +373,20 @@
     "https://garabagh-et.az/About"
    ],
    "tender": {
-    "rank": 15,
+    "rank": 8,
     "million_azn": 297.05,
     "contracts": 2,
     "first_year": "2025",
     "last_year": "2025",
     "single_source_share_pct": 100,
     "open_tender_share_pct": 0,
-    "unverified_large": 1
+    "unverified_large": 1,
+    "years": {
+     "2025": {
+      "million_azn": 297.05,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -280,14 +404,28 @@
     "https://www.hoversgroup.com/en"
    ],
    "tender": {
-    "rank": 16,
-    "million_azn": 294.81,
-    "contracts": 27,
-    "first_year": "2020",
+    "rank": 15,
+    "million_azn": 233.7,
+    "contracts": 21,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 5,
-    "open_tender_share_pct": 74.7,
-    "unverified_large": 0
+    "single_source_share_pct": 5.7,
+    "open_tender_share_pct": 94.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 26.25,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 107.23,
+      "contracts": 10
+     },
+     "2026": {
+      "million_azn": 100.22,
+      "contracts": 9
+     }
+    }
    }
   },
   {
@@ -305,14 +443,28 @@
     "https://ttshinshaat.az/en/home-page/"
    ],
    "tender": {
-    "rank": 17,
-    "million_azn": 289.99,
-    "contracts": 15,
-    "first_year": "2022",
+    "rank": 18,
+    "million_azn": 214.53,
+    "contracts": 10,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 29.6,
-    "open_tender_share_pct": 44.4,
-    "unverified_large": 0
+    "single_source_share_pct": 40,
+    "open_tender_share_pct": 60,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 48.6,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 98.71,
+      "contracts": 3
+     },
+     "2026": {
+      "million_azn": 67.22,
+      "contracts": 4
+     }
+    }
    }
   },
   {
@@ -330,14 +482,28 @@
     "https://protean.az/en/about-us/"
    ],
    "tender": {
-    "rank": 18,
-    "million_azn": 288.29,
-    "contracts": 23,
-    "first_year": "2020",
+    "rank": 21,
+    "million_azn": 186.43,
+    "contracts": 13,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 16.5,
-    "open_tender_share_pct": 44.2,
-    "unverified_large": 0
+    "single_source_share_pct": 25.5,
+    "open_tender_share_pct": 74.5,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 53.33,
+      "contracts": 4
+     },
+     "2025": {
+      "million_azn": 88.11,
+      "contracts": 6
+     },
+     "2026": {
+      "million_azn": 44.99,
+      "contracts": 3
+     }
+    }
    }
   },
   {
@@ -355,14 +521,28 @@
     "https://tvmconstruction.az/en/"
    ],
    "tender": {
-    "rank": 19,
-    "million_azn": 282.81,
-    "contracts": 13,
-    "first_year": "2020",
+    "rank": 27,
+    "million_azn": 136.63,
+    "contracts": 7,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 1.8,
-    "open_tender_share_pct": 48.2,
-    "unverified_large": 1
+    "single_source_share_pct": 3.7,
+    "open_tender_share_pct": 96.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 122.99,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 4.85,
+      "contracts": 3
+     },
+     "2026": {
+      "million_azn": 8.78,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -381,14 +561,28 @@
     "https://medsol.az/en/aboutus/"
    ],
    "tender": {
-    "rank": 20,
-    "million_azn": 274.14,
-    "contracts": 184,
-    "first_year": "2021",
+    "rank": 10,
+    "million_azn": 247.2,
+    "contracts": 87,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
-    "open_tender_share_pct": 93.8,
-    "unverified_large": 1
+    "open_tender_share_pct": 99.9,
+    "unverified_large": 1,
+    "years": {
+     "2024": {
+      "million_azn": 56.12,
+      "contracts": 33
+     },
+     "2025": {
+      "million_azn": 168.43,
+      "contracts": 32
+     },
+     "2026": {
+      "million_azn": 22.65,
+      "contracts": 22
+     }
+    }
    }
   },
   {
@@ -406,14 +600,28 @@
     "https://bridgegroup.az/en/gig"
    ],
    "tender": {
-    "rank": 22,
-    "million_azn": 267.82,
-    "contracts": 10,
-    "first_year": "2023",
+    "rank": 125,
+    "million_azn": 31.39,
+    "contracts": 8,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 8.6,
-    "open_tender_share_pct": 1.8,
-    "unverified_large": 2
+    "single_source_share_pct": 73,
+    "open_tender_share_pct": 15.4,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 27.2,
+      "contracts": 4
+     },
+     "2025": {
+      "million_azn": 3.61,
+      "contracts": 2
+     },
+     "2026": {
+      "million_azn": 0.57,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -432,14 +640,28 @@
     "https://evrascon.com/en/who-we-are/our-history/"
    ],
    "tender": {
-    "rank": 23,
-    "million_azn": 262.48,
-    "contracts": 19,
-    "first_year": "2020",
+    "rank": 17,
+    "million_azn": 219.3,
+    "contracts": 15,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 81.2,
-    "open_tender_share_pct": 16.1,
-    "unverified_large": 1
+    "single_source_share_pct": 97.1,
+    "open_tender_share_pct": 2.9,
+    "unverified_large": 1,
+    "years": {
+     "2024": {
+      "million_azn": 6.35,
+      "contracts": 1
+     },
+     "2025": {
+      "million_azn": 193.09,
+      "contracts": 2
+     },
+     "2026": {
+      "million_azn": 19.87,
+      "contracts": 12
+     }
+    }
    },
    "tax": {
     "rank": 35,
@@ -461,14 +683,28 @@
     "https://www.electroind.az/en/contact/"
    ],
    "tender": {
-    "rank": 24,
-    "million_azn": 247.71,
-    "contracts": 10,
-    "first_year": "2022",
+    "rank": 12,
+    "million_azn": 244.41,
+    "contracts": 9,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
-    "open_tender_share_pct": 76.9,
-    "unverified_large": 0
+    "open_tender_share_pct": 78,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 40.91,
+      "contracts": 1
+     },
+     "2025": {
+      "million_azn": 81.43,
+      "contracts": 3
+     },
+     "2026": {
+      "million_azn": 122.07,
+      "contracts": 5
+     }
+    }
    }
   },
   {
@@ -486,14 +722,24 @@
     "https://www.amalgroup.az/en/menus/1"
    ],
    "tender": {
-    "rank": 27,
-    "million_azn": 207.93,
-    "contracts": 15,
-    "first_year": "2020",
+    "rank": 30,
+    "million_azn": 130.56,
+    "contracts": 6,
+    "first_year": "2024",
     "last_year": "2025",
-    "single_source_share_pct": 14.9,
-    "open_tender_share_pct": 24.9,
-    "unverified_large": 0
+    "single_source_share_pct": 23.8,
+    "open_tender_share_pct": 76.2,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 48.45,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 82.11,
+      "contracts": 4
+     }
+    }
    }
   },
   {
@@ -509,14 +755,28 @@
    "note": "Sayt mövcuddur və ad uyğundur, amma robot qaydalarına görə səhifələri oxumaq mümkün olmadı; təfərrüat yoxdur.",
    "sources": [],
    "tender": {
-    "rank": 28,
-    "million_azn": 198.9,
-    "contracts": 19,
-    "first_year": "2021",
+    "rank": 29,
+    "million_azn": 131.42,
+    "contracts": 11,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 22.9,
-    "open_tender_share_pct": 54.3,
-    "unverified_large": 0
+    "single_source_share_pct": 34.7,
+    "open_tender_share_pct": 65.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 38.49,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 85.78,
+      "contracts": 7
+     },
+     "2026": {
+      "million_azn": 7.15,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -534,14 +794,24 @@
     "https://ensol.az/en/who-we-are/"
    ],
    "tender": {
-    "rank": 30,
+    "rank": 20,
     "million_azn": 196.85,
     "contracts": 8,
     "first_year": "2024",
     "last_year": "2025",
     "single_source_share_pct": 95.3,
     "open_tender_share_pct": 4.7,
-    "unverified_large": 1
+    "unverified_large": 1,
+    "years": {
+     "2024": {
+      "million_azn": 8.85,
+      "contracts": 4
+     },
+     "2025": {
+      "million_azn": 188,
+      "contracts": 4
+     }
+    }
    },
    "tax": {
     "rank": 96,
@@ -563,14 +833,28 @@
     "https://www.caspel.com/"
    ],
    "tender": {
-    "rank": 31,
-    "million_azn": 184.95,
-    "contracts": 332,
-    "first_year": "2020",
+    "rank": 41,
+    "million_azn": 117.46,
+    "contracts": 196,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 28.1,
-    "open_tender_share_pct": 69.8,
-    "unverified_large": 0
+    "single_source_share_pct": 21.7,
+    "open_tender_share_pct": 77.4,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 68.18,
+      "contracts": 75
+     },
+     "2025": {
+      "million_azn": 28.55,
+      "contracts": 68
+     },
+     "2026": {
+      "million_azn": 20.73,
+      "contracts": 53
+     }
+    }
    }
   },
   {
@@ -588,14 +872,24 @@
     "https://imaenergy.az/about-us"
    ],
    "tender": {
-    "rank": 32,
-    "million_azn": 183.26,
-    "contracts": 9,
-    "first_year": "2023",
+    "rank": 90,
+    "million_azn": 48.52,
+    "contracts": 6,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 2.2,
-    "open_tender_share_pct": 24.3,
-    "unverified_large": 0
+    "single_source_share_pct": 8.3,
+    "open_tender_share_pct": 91.7,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 20.25,
+      "contracts": 5
+     },
+     "2026": {
+      "million_azn": 28.27,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -613,39 +907,28 @@
     "https://19tti.az/en/"
    ],
    "tender": {
-    "rank": 33,
-    "million_azn": 170.39,
-    "contracts": 20,
-    "first_year": "2020",
+    "rank": 49,
+    "million_azn": 91.53,
+    "contracts": 7,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
-    "open_tender_share_pct": 52.9,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "azeri-mining-group",
-   "name": "\"AZERİ MİNİNG GROUP\" Məhdud Məsuliyyətli Cəmiyyəti",
-   "confidence": "probable",
-   "site": "https://azerimininggroup.com/",
-   "activity": null,
-   "phone": null,
-   "email": "office@azerimininggroup.com",
-   "address": "8 Noyabr pr. 15, Azure Biznes Mərkəzi, Bakı",
-   "founded": null,
-   "note": "Saytda hüquqi forma və fəaliyyət təsviri yoxdur; telefon nömrəsi saytda iki fərqli yazılıb, ona görə yazılmadı; xəritə etiketi başqa bina (\"Crystal Plaza\") göstərir.",
-   "sources": [
-    "https://azerimininggroup.com/Home/ContactUs.html"
-   ],
-   "tender": {
-    "rank": 34,
-    "million_azn": 168.24,
-    "contracts": 5,
-    "first_year": "2020",
-    "last_year": "2026",
-    "single_source_share_pct": 0,
-    "open_tender_share_pct": 0.1,
-    "unverified_large": 1
+    "open_tender_share_pct": 100,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 57.94,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 1.05,
+      "contracts": 1
+     },
+     "2026": {
+      "million_azn": 32.55,
+      "contracts": 3
+     }
+    }
    }
   },
   {
@@ -663,14 +946,28 @@
     "https://stp-btech.az/lang/en/about-us/who-we-are"
    ],
    "tender": {
-    "rank": 35,
+    "rank": 22,
     "million_azn": 164.93,
     "contracts": 9,
     "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 60.3,
     "open_tender_share_pct": 39.7,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 20.59,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 77.31,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 67.02,
+      "contracts": 3
+     }
+    }
    }
   },
   {
@@ -688,14 +985,28 @@
     "https://esen.az/en/about-us/"
    ],
    "tender": {
-    "rank": 36,
-    "million_azn": 161.33,
-    "contracts": 22,
-    "first_year": "2023",
+    "rank": 34,
+    "million_azn": 123.39,
+    "contracts": 16,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0.2,
-    "open_tender_share_pct": 80,
-    "unverified_large": 0
+    "open_tender_share_pct": 99.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 46.4,
+      "contracts": 6
+     },
+     "2025": {
+      "million_azn": 41.26,
+      "contracts": 6
+     },
+     "2026": {
+      "million_azn": 35.74,
+      "contracts": 4
+     }
+    }
    }
   },
   {
@@ -713,39 +1024,28 @@
     "https://gesco.az/en/page/431/sirket_haqqinda"
    ],
    "tender": {
-    "rank": 38,
-    "million_azn": 153.94,
-    "contracts": 236,
-    "first_year": "2020",
+    "rank": 36,
+    "million_azn": 121.45,
+    "contracts": 89,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 53,
-    "open_tender_share_pct": 39.2,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "star-mining",
-   "name": "\"Star Mining\" MMC",
-   "confidence": "confirmed",
-   "site": "https://www.starmining.az/",
-   "activity": "Mədən hasilatı, partlayış işləri, daşıma və geoloji kəşfiyyat xidmətləri",
-   "phone": "+994 12 505 93 40",
-   "email": null,
-   "address": "Neftçi Qurban küç. 29, Bayıl Plaza 2/3-cü mərtəbə, Bakı AZ1003",
-   "founded": null,
-   "note": "Sayt \"Star Mining\" LLC yazır; 2016-dan mədən sənayesində fəaliyyət göstərdiyini bildirir.",
-   "sources": [
-    "https://www.starmining.az/en/about-us/"
-   ],
-   "tender": {
-    "rank": 41,
-    "million_azn": 151.31,
-    "contracts": 2,
-    "first_year": "2020",
-    "last_year": "2022",
-    "single_source_share_pct": 0,
-    "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "single_source_share_pct": 67,
+    "open_tender_share_pct": 32.9,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 19.87,
+      "contracts": 29
+     },
+     "2025": {
+      "million_azn": 16.39,
+      "contracts": 34
+     },
+     "2026": {
+      "million_azn": 85.2,
+      "contracts": 26
+     }
+    }
    }
   },
   {
@@ -763,39 +1063,28 @@
     "https://www.unico.az/contact-us/"
    ],
    "tender": {
-    "rank": 43,
-    "million_azn": 145,
-    "contracts": 10,
-    "first_year": "2020",
+    "rank": 39,
+    "million_azn": 118.73,
+    "contracts": 5,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 49.3,
-    "open_tender_share_pct": 42.1,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "sabran-d",
-   "name": "\"ŞABRAN-D\" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",
-   "confidence": "confirmed",
-   "site": "https://suvarma.az/",
-   "activity": "Intensiv suvarma sistemlərinin layihələndirilməsi və quraşdırılması, materiallar; HUNTER, NETAFIM, JAIN, POELSAN, ACARMAKSAN və KARBIR markalarının Azərbaycanda rəsmi distribyutoru",
-   "phone": "+994 55 223 53 06",
-   "email": "office@suvarma.az",
-   "address": "Novxanı qəsəbəsi, Heydər Əliyev küç. 20, Bakı (satış mərkəzi üçün saytda başqa küçə də yazılıb)",
-   "founded": 2004,
-   "note": "Sayt \"SHABRAN-D\" MMC yazır.",
-   "sources": [
-    "https://suvarma.az/haqqimizda/"
-   ],
-   "tender": {
-    "rank": 44,
-    "million_azn": 142.26,
-    "contracts": 45,
-    "first_year": "2020",
-    "last_year": "2026",
-    "single_source_share_pct": 0,
-    "open_tender_share_pct": 100,
-    "unverified_large": 0
+    "single_source_share_pct": 59,
+    "open_tender_share_pct": 41,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 89.47,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 27.93,
+      "contracts": 2
+     },
+     "2026": {
+      "million_azn": 1.33,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -813,14 +1102,28 @@
     "https://hunergroup.az/en/contact-2/"
    ],
    "tender": {
-    "rank": 45,
-    "million_azn": 140.79,
-    "contracts": 9,
-    "first_year": "2020",
+    "rank": 78,
+    "million_azn": 57.08,
+    "contracts": 3,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 6,
-    "open_tender_share_pct": 18.7,
-    "unverified_large": 0
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 30.82,
+      "contracts": 1
+     },
+     "2025": {
+      "million_azn": 3.19,
+      "contracts": 1
+     },
+     "2026": {
+      "million_azn": 23.07,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -838,14 +1141,28 @@
     "https://gmco.az/en/about"
    ],
    "tender": {
-    "rank": 46,
-    "million_azn": 140.02,
-    "contracts": 19,
-    "first_year": "2020",
+    "rank": 53,
+    "million_azn": 81.93,
+    "contracts": 10,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 16.5,
-    "open_tender_share_pct": 54.7,
-    "unverified_large": 0
+    "single_source_share_pct": 18.3,
+    "open_tender_share_pct": 81.7,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 23.01,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 52.59,
+      "contracts": 7
+     },
+     "2026": {
+      "million_azn": 6.33,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -863,14 +1180,28 @@
     "https://harmonygroup.az/en/about-us/"
    ],
    "tender": {
-    "rank": 47,
-    "million_azn": 139.27,
-    "contracts": 213,
-    "first_year": "2020",
+    "rank": 33,
+    "million_azn": 125.07,
+    "contracts": 61,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 3.7,
-    "open_tender_share_pct": 89.9,
-    "unverified_large": 0
+    "single_source_share_pct": 4.2,
+    "open_tender_share_pct": 95.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 34.48,
+      "contracts": 16
+     },
+     "2025": {
+      "million_azn": 9.37,
+      "contracts": 22
+     },
+     "2026": {
+      "million_azn": 81.22,
+      "contracts": 23
+     }
+    }
    }
   },
   {
@@ -888,14 +1219,28 @@
     "https://crystalgroup.az/en/crystal-insaat/"
    ],
    "tender": {
-    "rank": 48,
-    "million_azn": 135.02,
-    "contracts": 18,
-    "first_year": "2023",
+    "rank": 32,
+    "million_azn": 127.41,
+    "contracts": 17,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 10.9,
-    "open_tender_share_pct": 78.6,
-    "unverified_large": 0
+    "single_source_share_pct": 11.6,
+    "open_tender_share_pct": 77.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 15.19,
+      "contracts": 4
+     },
+     "2025": {
+      "million_azn": 48.24,
+      "contracts": 9
+     },
+     "2026": {
+      "million_azn": 63.98,
+      "contracts": 4
+     }
+    }
    }
   },
   {
@@ -911,39 +1256,28 @@
    "note": "Sayt açılmadı (xəta), məlumat axtarış nəticəsinin başlığından; ad və \"LLC\" forması uyğundur.",
    "sources": [],
    "tender": {
-    "rank": 51,
-    "million_azn": 132.99,
-    "contracts": 108,
-    "first_year": "2020",
+    "rank": 56,
+    "million_azn": 80.02,
+    "contracts": 89,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 7.9,
-    "open_tender_share_pct": 76.2,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "cengiz-insaat-senaye-ve-ticaret-a-s",
-   "name": "\"CENGİZ\" İNŞAAT SƏNAYE VƏ TİCARƏT A.Ş",
-   "confidence": "probable",
-   "site": "https://www.cengiz-insaat.com.tr/",
-   "activity": "Hava limanları, magistral yollar, dəmir yolları, metro, bəndlər, elektrik stansiyaları və limanların tikintisi; nəqliyyat və enerji infrastrukturu. Türkiyə mənşəli şirkətdir, Azərbaycandan Xorvatiyaya qədər layihələri var",
-   "phone": null,
-   "email": null,
-   "address": null,
-   "founded": null,
-   "note": "Sayt \"Cengiz İnşaat\" adını yazır, hüquqi forma səhifədə göstərilməyib; şirkət Türkiyə mənşəlidir.",
-   "sources": [
-    "https://www.cengiz-insaat.com.tr/hakkimizda/?lang=en"
-   ],
-   "tender": {
-    "rank": 53,
-    "million_azn": 128.21,
-    "contracts": 1,
-    "first_year": "2022",
-    "last_year": "2022",
-    "single_source_share_pct": 0,
-    "open_tender_share_pct": 0,
-    "unverified_large": 1
+    "single_source_share_pct": 13.2,
+    "open_tender_share_pct": 86.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 27.6,
+      "contracts": 12
+     },
+     "2025": {
+      "million_azn": 50.25,
+      "contracts": 22
+     },
+     "2026": {
+      "million_azn": 2.17,
+      "contracts": 55
+     }
+    }
    }
   },
   {
@@ -961,14 +1295,24 @@
     "https://dilerinshaat.az/about-us?hl=en"
    ],
    "tender": {
-    "rank": 55,
-    "million_azn": 121.83,
-    "contracts": 13,
-    "first_year": "2020",
+    "rank": 37,
+    "million_azn": 121.03,
+    "contracts": 9,
+    "first_year": "2025",
     "last_year": "2026",
     "single_source_share_pct": 0,
     "open_tender_share_pct": 100,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2025": {
+      "million_azn": 48,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 73.04,
+      "contracts": 5
+     }
+    }
    }
   },
   {
@@ -984,14 +1328,28 @@
    "note": "Sayt mövcuddur, amma robot qaydalarına görə səhifələri oxumaq mümkün olmadı; təfərrüat yoxdur.",
    "sources": [],
    "tender": {
-    "rank": 57,
-    "million_azn": 120.32,
-    "contracts": 134,
-    "first_year": "2020",
+    "rank": 59,
+    "million_azn": 78.87,
+    "contracts": 109,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0.2,
-    "open_tender_share_pct": 48.8,
-    "unverified_large": 0
+    "open_tender_share_pct": 99.2,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 22.91,
+      "contracts": 22
+     },
+     "2025": {
+      "million_azn": 25.94,
+      "contracts": 43
+     },
+     "2026": {
+      "million_azn": 30.02,
+      "contracts": 44
+     }
+    }
    },
    "tax": {
     "rank": 26,
@@ -1013,14 +1371,28 @@
     "https://www.arash.az/en/contacts"
    ],
    "tender": {
-    "rank": 58,
-    "million_azn": 120,
-    "contracts": 227,
-    "first_year": "2020",
+    "rank": 87,
+    "million_azn": 51.22,
+    "contracts": 119,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 0.6,
-    "open_tender_share_pct": 60.7,
-    "unverified_large": 0
+    "single_source_share_pct": 1.3,
+    "open_tender_share_pct": 98.4,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 35.92,
+      "contracts": 36
+     },
+     "2025": {
+      "million_azn": 7.7,
+      "contracts": 45
+     },
+     "2026": {
+      "million_azn": 7.59,
+      "contracts": 38
+     }
+    }
    }
   },
   {
@@ -1038,14 +1410,28 @@
     "https://cybernet.az/az/about-company"
    ],
    "tender": {
-    "rank": 59,
-    "million_azn": 119.01,
-    "contracts": 40,
-    "first_year": "2020",
+    "rank": 67,
+    "million_azn": 69.33,
+    "contracts": 25,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 29.7,
-    "open_tender_share_pct": 70.3,
-    "unverified_large": 0
+    "single_source_share_pct": 11.2,
+    "open_tender_share_pct": 88.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 22.37,
+      "contracts": 8
+     },
+     "2025": {
+      "million_azn": 17.26,
+      "contracts": 7
+     },
+     "2026": {
+      "million_azn": 29.71,
+      "contracts": 10
+     }
+    }
    }
   },
   {
@@ -1063,14 +1449,24 @@
     "https://caspianenergy.club/en/uzvler/252-ricon-llc.html"
    ],
    "tender": {
-    "rank": 62,
-    "million_azn": 118.05,
-    "contracts": 55,
-    "first_year": "2021",
+    "rank": 97,
+    "million_azn": 42.9,
+    "contracts": 13,
+    "first_year": "2024",
     "last_year": "2025",
-    "single_source_share_pct": 4.7,
-    "open_tender_share_pct": 87,
-    "unverified_large": 0
+    "single_source_share_pct": 4.2,
+    "open_tender_share_pct": 95.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 38.62,
+      "contracts": 11
+     },
+     "2025": {
+      "million_azn": 4.28,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -1088,14 +1484,28 @@
     "https://azfarmed.com/"
    ],
    "tender": {
-    "rank": 63,
-    "million_azn": 117.84,
-    "contracts": 12,
-    "first_year": "2023",
+    "rank": 47,
+    "million_azn": 94.35,
+    "contracts": 9,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
-    "open_tender_share_pct": 80.1,
-    "unverified_large": 0
+    "open_tender_share_pct": 100,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 30.28,
+      "contracts": 5
+     },
+     "2025": {
+      "million_azn": 32.89,
+      "contracts": 3
+     },
+     "2026": {
+      "million_azn": 31.17,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -1113,37 +1523,28 @@
     "https://www.b2bgroup.az/en/about-us/"
    ],
    "tender": {
-    "rank": 66,
-    "million_azn": 113.55,
-    "contracts": 260,
-    "first_year": "2020",
+    "rank": 58,
+    "million_azn": 78.92,
+    "contracts": 147,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 3.7,
-    "open_tender_share_pct": 81.9,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "rovsen-oguz-qrup",
-   "name": "\"Rövşən Oğuz Qrup\"MMC",
-   "confidence": "probable",
-   "site": "http://www.rovshan.com/",
-   "activity": "Tikinti (saytın başlığına görə tikinti, kommunikasiya və dizayn sahələri)",
-   "phone": null,
-   "email": null,
-   "address": null,
-   "founded": null,
-   "note": "Sayt yönləndirmə dövrəsinə düşdüyü üçün oxunmadı; ad \"Rövşən Oğuz Qrup MMC\" ilə uyğundur.",
-   "sources": [],
-   "tender": {
-    "rank": 67,
-    "million_azn": 112.33,
-    "contracts": 13,
-    "first_year": "2020",
-    "last_year": "2025",
-    "single_source_share_pct": 85.5,
-    "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "single_source_share_pct": 4.5,
+    "open_tender_share_pct": 79.3,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 30.46,
+      "contracts": 56
+     },
+     "2025": {
+      "million_azn": 25.91,
+      "contracts": 52
+     },
+     "2026": {
+      "million_azn": 22.55,
+      "contracts": 39
+     }
+    }
    }
   },
   {
@@ -1161,14 +1562,28 @@
     "https://www.smts.az/en/"
    ],
    "tender": {
-    "rank": 68,
-    "million_azn": 111.7,
-    "contracts": 7,
-    "first_year": "2023",
+    "rank": 43,
+    "million_azn": 107.92,
+    "contracts": 6,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0.3,
     "open_tender_share_pct": 99.7,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 0.29,
+      "contracts": 1
+     },
+     "2025": {
+      "million_azn": 103.44,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 4.2,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -1186,14 +1601,28 @@
     "https://www.tais-ikf.az/contact"
    ],
    "tender": {
-    "rank": 71,
-    "million_azn": 109.05,
-    "contracts": 30,
-    "first_year": "2020",
+    "rank": 114,
+    "million_azn": 33.64,
+    "contracts": 8,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 0.4,
-    "open_tender_share_pct": 49.6,
-    "unverified_large": 0
+    "single_source_share_pct": 0,
+    "open_tender_share_pct": 100,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 4.19,
+      "contracts": 2
+     },
+     "2025": {
+      "million_azn": 17.43,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 12.02,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -1211,14 +1640,28 @@
     "https://abb-bank.az/"
    ],
    "tender": {
-    "rank": 75,
-    "million_azn": 105.05,
-    "contracts": 121,
-    "first_year": "2020",
+    "rank": 66,
+    "million_azn": 69.53,
+    "contracts": 111,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 23.2,
-    "open_tender_share_pct": 22.4,
-    "unverified_large": 0
+    "single_source_share_pct": 35.1,
+    "open_tender_share_pct": 63.1,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 21.08,
+      "contracts": 62
+     },
+     "2025": {
+      "million_azn": 23.04,
+      "contracts": 29
+     },
+     "2026": {
+      "million_azn": 25.42,
+      "contracts": 20
+     }
+    }
    }
   },
   {
@@ -1236,14 +1679,28 @@
     "https://feridfirmasi.az/"
    ],
    "tender": {
-    "rank": 76,
-    "million_azn": 101.7,
-    "contracts": 19,
-    "first_year": "2023",
+    "rank": 48,
+    "million_azn": 93.4,
+    "contracts": 17,
+    "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
-    "open_tender_share_pct": 89.1,
-    "unverified_large": 0
+    "open_tender_share_pct": 95,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 35.71,
+      "contracts": 6
+     },
+     "2025": {
+      "million_azn": 21.05,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 36.64,
+      "contracts": 7
+     }
+    }
    }
   },
   {
@@ -1259,14 +1716,24 @@
    "note": "Sayt yönləndirmə səbəbindən oxunmadı; məlumat axtarış nəticələrindən, ad \"ArchiCO MMC\" ilə uyğundur.",
    "sources": [],
    "tender": {
-    "rank": 77,
-    "million_azn": 100.97,
-    "contracts": 9,
-    "first_year": "2022",
+    "rank": 88,
+    "million_azn": 51,
+    "contracts": 6,
+    "first_year": "2025",
     "last_year": "2026",
-    "single_source_share_pct": 46,
-    "open_tender_share_pct": 4.5,
-    "unverified_large": 0
+    "single_source_share_pct": 91.1,
+    "open_tender_share_pct": 8.9,
+    "unverified_large": 0,
+    "years": {
+     "2025": {
+      "million_azn": 50.98,
+      "contracts": 5
+     },
+     "2026": {
+      "million_azn": 0.03,
+      "contracts": 1
+     }
+    }
    }
   },
   {
@@ -1284,14 +1751,28 @@
     "https://ganjaauto.az/az/contact"
    ],
    "tender": {
-    "rank": 78,
-    "million_azn": 100.61,
-    "contracts": 26,
-    "first_year": "2020",
+    "rank": 69,
+    "million_azn": 67.82,
+    "contracts": 13,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 50.4,
-    "open_tender_share_pct": 0.7,
-    "unverified_large": 0
+    "single_source_share_pct": 67.3,
+    "open_tender_share_pct": 1.1,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 8.19,
+      "contracts": 5
+     },
+     "2025": {
+      "million_azn": 30.99,
+      "contracts": 6
+     },
+     "2026": {
+      "million_azn": 28.64,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -1309,14 +1790,20 @@
     "https://makro2000.com.tr/hakkimizda"
    ],
    "tender": {
-    "rank": 79,
-    "million_azn": 100.44,
-    "contracts": 8,
-    "first_year": "2020",
+    "rank": 46,
+    "million_azn": 96.15,
+    "contracts": 4,
+    "first_year": "2024",
     "last_year": "2024",
-    "single_source_share_pct": 91.2,
-    "open_tender_share_pct": 5.9,
-    "unverified_large": 0
+    "single_source_share_pct": 95.2,
+    "open_tender_share_pct": 4.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 96.15,
+      "contracts": 4
+     }
+    }
    }
   },
   {
@@ -1332,14 +1819,28 @@
    "note": "Sayt mövcuddur və ad uyğundur, amma robot qaydalarına görə səhifələr oxunmadı.",
    "sources": [],
    "tender": {
-    "rank": 81,
-    "million_azn": 98.7,
-    "contracts": 75,
-    "first_year": "2020",
+    "rank": 65,
+    "million_azn": 71.68,
+    "contracts": 30,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 0.3,
-    "open_tender_share_pct": 75.8,
-    "unverified_large": 0
+    "single_source_share_pct": 0.4,
+    "open_tender_share_pct": 99.6,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 20.77,
+      "contracts": 6
+     },
+     "2025": {
+      "million_azn": 37.27,
+      "contracts": 13
+     },
+     "2026": {
+      "million_azn": 13.65,
+      "contracts": 11
+     }
+    }
    }
   },
   {
@@ -1355,39 +1856,28 @@
    "note": "Saytın başlığı \"Gəncə Körpü Tikinti-2\" ASC yazır; səhifələr robot qaydalarına görə oxunmadı.",
    "sources": [],
    "tender": {
-    "rank": 82,
-    "million_azn": 97.91,
-    "contracts": 25,
-    "first_year": "2021",
+    "rank": 71,
+    "million_azn": 64.83,
+    "contracts": 16,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 3.1,
-    "open_tender_share_pct": 76.6,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "maqro-construction-mmc-nin-azerbaycan-re",
-   "name": "\"Maqro Construction\" MMC-nin  Azərbaycan Respublikasındakı Filialı",
-   "confidence": "probable",
-   "site": "https://maqro.az/",
-   "activity": "Yaşayış kompleksləri, otellər, restoranlar, mağaza və ofislərin tikintisi; təmir, dekor və yaşıllaşdırma (MAQRO Group-un tikinti şirkəti)",
-   "phone": "+994 12 526 36 97",
-   "email": null,
-   "address": "Chinar Plaza, H. Əliyev pr. 152, 13-cü mərtəbə, Bakı AZ1029",
-   "founded": null,
-   "note": "Tenderdə xarici şirkətin Azərbaycan filialı kimi göstərilib; saytda hüquqi forma yoxdur.",
-   "sources": [
-    "https://maqro.az/en/construction"
-   ],
-   "tender": {
-    "rank": 83,
-    "million_azn": 96.86,
-    "contracts": 4,
-    "first_year": "2022",
-    "last_year": "2024",
-    "single_source_share_pct": 2.3,
-    "open_tender_share_pct": 4.5,
-    "unverified_large": 0
+    "single_source_share_pct": 4.8,
+    "open_tender_share_pct": 95.2,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 10.93,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 12.74,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 41.16,
+      "contracts": 9
+     }
+    }
    }
   },
   {
@@ -1405,14 +1895,20 @@
     "https://bakushipyard.com/about-us/"
    ],
    "tender": {
-    "rank": 84,
-    "million_azn": 93.4,
-    "contracts": 2,
-    "first_year": "2023",
+    "rank": 73,
+    "million_azn": 63.91,
+    "contracts": 1,
+    "first_year": "2024",
     "last_year": "2024",
     "single_source_share_pct": 100,
     "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 63.91,
+      "contracts": 1
+     }
+    }
    },
    "tax": {
     "rank": 72,
@@ -1434,14 +1930,28 @@
     "https://azinvest.co.az/az/pages/haqqimizda"
    ],
    "tender": {
-    "rank": 85,
-    "million_azn": 93.08,
-    "contracts": 14,
-    "first_year": "2020",
+    "rank": 70,
+    "million_azn": 65.29,
+    "contracts": 10,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 63.9,
-    "open_tender_share_pct": 12.9,
-    "unverified_large": 0
+    "single_source_share_pct": 91,
+    "open_tender_share_pct": 0,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 10.11,
+      "contracts": 4
+     },
+     "2025": {
+      "million_azn": 34.03,
+      "contracts": 4
+     },
+     "2026": {
+      "million_azn": 21.15,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -1459,64 +1969,24 @@
     "https://aztimont.az/"
    ],
    "tender": {
-    "rank": 86,
-    "million_azn": 91.87,
-    "contracts": 24,
-    "first_year": "2020",
+    "rank": 145,
+    "million_azn": 26.32,
+    "contracts": 7,
+    "first_year": "2024",
     "last_year": "2025",
-    "single_source_share_pct": 0.9,
-    "open_tender_share_pct": 98.7,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "solamedical",
-   "name": "\"SOLAMEDICAL\" Məhdud Məsuliyyətli Cəmiyyəti",
-   "confidence": "confirmed",
-   "site": "https://solamedical.az/",
-   "activity": "Tibbi avadanlıq, sərf materialları, laborator məhsulları və dərmanların distribyutoru; texniki servis. Müştəriləri özəl və dövlət xəstəxanaları və ixtisaslaşmış aptekləridir",
-   "phone": "+994 55 300 76 44",
-   "email": null,
-   "address": "Məmməd Araz küç. 18, Bakı",
-   "founded": 2019,
-   "note": "Sayt \"Solamedical LLC\" yazır.",
-   "sources": [
-    "https://solamedical.az/"
-   ],
-   "tender": {
-    "rank": 87,
-    "million_azn": 90.27,
-    "contracts": 125,
-    "first_year": "2020",
-    "last_year": "2026",
-    "single_source_share_pct": 0,
-    "open_tender_share_pct": 78.6,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "conco",
-   "name": "CONCO QSC",
-   "confidence": "confirmed",
-   "site": "https://conco.az/",
-   "activity": "Tikinti, təmir və bərpa, texniki nəzarət, layihələndirmə (interyer dizayn və mühəndislik); məktəblər, səhiyyə obyektləri, yaşayış binaları və tarixi abidələrin bərpası",
-   "phone": "+994 12 465 73 07",
-   "email": null,
-   "address": "Səməd Vurğun küç. 81A, Nəsimi rayonu, Bakı",
-   "founded": 2015,
-   "note": "Sayt \"CONCO\" QSC yazır; 2015 qeydiyyat ilidir.",
-   "sources": [
-    "https://conco.az/"
-   ],
-   "tender": {
-    "rank": 88,
-    "million_azn": 90.16,
-    "contracts": 14,
-    "first_year": "2020",
-    "last_year": "2025",
-    "single_source_share_pct": 10,
-    "open_tender_share_pct": 27.9,
-    "unverified_large": 0
+    "single_source_share_pct": 3.3,
+    "open_tender_share_pct": 96.7,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 24.89,
+      "contracts": 5
+     },
+     "2025": {
+      "million_azn": 1.44,
+      "contracts": 2
+     }
+    }
    }
   },
   {
@@ -1535,38 +2005,27 @@
    ],
    "tender": {
     "rank": 89,
-    "million_azn": 86.62,
-    "contracts": 66,
-    "first_year": "2020",
+    "million_azn": 50.19,
+    "contracts": 37,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 0.7,
-    "open_tender_share_pct": 65.2,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "ebsco-publishing-inc",
-   "name": "EBSCO Publishing, Inc",
-   "confidence": "confirmed",
-   "site": "https://www.ebsco.com",
-   "activity": "ABŞ mənşəli xarici təchizatçı: elmi tədqiqat bazaları, elektron jurnal və kitab abunəliklərinin idarəsi, kitabxana texnologiyaları, klinik qərar alətləri. Universitetlərə, xəstəxanalara, şirkətlərə, dövlət qurumlarına və kitabxanalara xidmət göstərir.",
-   "phone": null,
-   "email": null,
-   "address": "Ipswich, Massachusetts, ABŞ",
-   "founded": null,
-   "note": "Saytda hüquqi ad \"EBSCO Information Services, Inc.\" (EBSCO Publishing adı keçmiş addır). Valideyn EBSCO Industries 1944-də başlayıb, EBSCO Publishing 1987-də alınıb. Azərbaycanda yerli şirkət deyil, xarici təchizatçı kimi qalib olub.",
-   "sources": [
-    "https://about.ebsco.com/about/mission"
-   ],
-   "tender": {
-    "rank": 91,
-    "million_azn": 84.75,
-    "contracts": 105,
-    "first_year": "2020",
-    "last_year": "2026",
-    "single_source_share_pct": 80.7,
-    "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "single_source_share_pct": 0.9,
+    "open_tender_share_pct": 98.8,
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 17.2,
+      "contracts": 9
+     },
+     "2025": {
+      "million_azn": 16.35,
+      "contracts": 13
+     },
+     "2026": {
+      "million_azn": 16.64,
+      "contracts": 15
+     }
+    }
    }
   },
   {
@@ -1584,14 +2043,28 @@
     "https://interfood.az/en/about-company"
    ],
    "tender": {
-    "rank": 92,
-    "million_azn": 82.1,
-    "contracts": 74,
-    "first_year": "2020",
+    "rank": 62,
+    "million_azn": 77.07,
+    "contracts": 62,
+    "first_year": "2024",
     "last_year": "2026",
-    "single_source_share_pct": 99,
+    "single_source_share_pct": 99.7,
     "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 6.95,
+      "contracts": 17
+     },
+     "2025": {
+      "million_azn": 29.26,
+      "contracts": 18
+     },
+     "2026": {
+      "million_azn": 40.86,
+      "contracts": 27
+     }
+    }
    }
   },
   {
@@ -1607,39 +2080,28 @@
    "note": "Sayt açılmadı; məlumat axtarış nəticələrindən, ad \"BCC Group\" ilə uyğundur.",
    "sources": [],
    "tender": {
-    "rank": 96,
+    "rank": 57,
     "million_azn": 79.69,
     "contracts": 5,
     "first_year": "2024",
     "last_year": "2026",
     "single_source_share_pct": 0,
     "open_tender_share_pct": 100,
-    "unverified_large": 0
-   }
-  },
-  {
-   "id": "tt-technologies",
-   "name": "\"TT Technologies\" Məhdud Məsuliyyətli Cəmiyyəti",
-   "confidence": "confirmed",
-   "site": "https://www.tttechnologies.az/",
-   "activity": "Azərbaycanda texnoloji həllər; əsas məhsulu \"Track and Trace\" - aksizli məhsulların istehsalçıdan istehlakçıya izlənməsi üçün onlayn portal",
-   "phone": "+994 51 277 54 89",
-   "email": "office@tttechnologies.az",
-   "address": "İzmir küç. 23 (İzmir Plaza), Bakı",
-   "founded": null,
-   "note": "Sayt \"TT Technologies LLC\" yazır.",
-   "sources": [
-    "https://www.tttechnologies.az/about"
-   ],
-   "tender": {
-    "rank": 97,
-    "million_azn": 78.66,
-    "contracts": 1,
-    "first_year": "2021",
-    "last_year": "2021",
-    "single_source_share_pct": 100,
-    "open_tender_share_pct": 0,
-    "unverified_large": 0
+    "unverified_large": 0,
+    "years": {
+     "2024": {
+      "million_azn": 38.21,
+      "contracts": 3
+     },
+     "2025": {
+      "million_azn": 0.66,
+      "contracts": 1
+     },
+     "2026": {
+      "million_azn": 40.83,
+      "contracts": 1
+     }
+    }
    }
   },
   {

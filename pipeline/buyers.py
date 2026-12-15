@@ -1,7 +1,7 @@
-"""The 100 largest buyers of public contracts on etender.gov.az (by contract amount, 2020 to 12 December 2026).
+"""The 100 largest buyers of public contracts on etender.gov.az (by contract amount, 2024 to 12 December 2026).
 
 pipeline/etender_buyers.json is the aggregate that CenPo's collector script produced from the portal's public contract list
-(120 915 rows read on 13.12.2026; stats/build-buyers.mjs). This module checks it and shapes it for the pages. Rules the pages repeat:
+(the portal's public contract list read on 13.12.2026 and filtered to 2024-2026; stats/build-buyers.mjs). This module checks it and shapes it for the pages. Rules the pages repeat:
 AZN contracts only; incomplete rows and zero or negative amounts left out; single contracts of 1 bn AZN and above kept out; contracts
 whose amount is 30-100.5 times the estimate of their own announcement (a probable qepik/manat recording error) are counted at one
 hundredth ("CenPo's calculation", never an official figure); natural-person suppliers are counted, never named, and no tax number

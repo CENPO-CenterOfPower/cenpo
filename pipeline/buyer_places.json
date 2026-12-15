@@ -7,11 +7,7 @@
   "basis": "address",
   "place": "Bakı"
  },
- "azeraluminium": {
-  "basis": "address",
-  "place": "Bakı"
- },
- "azerbaycan-demir-yollari": {
+ "azerbaycan-dovlet-iqtisad-universiteti-publik-hu": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -19,11 +15,15 @@
   "basis": "address",
   "place": "Bakı"
  },
- "azerbaycan-respublikasi-bas-prokurorlugu": {
+ "azerbaycan-respublikasi-dovlet-ehtiyatlari-agent": {
   "basis": "address",
   "place": "Bakı"
  },
  "azerbaycan-respublikasi-dovlet-gomruk-komitesi": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "azerbaycan-respublikasi-dovlet-gomruk-komitesi-t": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -40,10 +40,6 @@
   "place": "Bakı"
  },
  "azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi": {
-  "basis": "address",
-  "place": "Bakı"
- },
- "azerbaycan-respublikasi-emek-ve-ehalinin-sosial": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -64,14 +60,6 @@
   "place": "Bakı"
  },
  "azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2": {
-  "basis": "address",
-  "place": "Bakı"
- },
- "azerbaycan-respublikasi-sabran-rayon-icra-hakimi": {
-  "basis": "name",
-  "place": "Şabran"
- },
- "azerbaycan-respublikasi-sehiyye-nazirliyi": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -99,6 +87,10 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "azerbaycan-respublikasinin-energetika-nazirliyi": {
+  "basis": "address",
+  "place": "Bakı"
+ },
  "azerbaycan-respublikasinin-ipoteka-ve-kredit-zem": {
   "basis": "address",
   "place": "Bakı"
@@ -119,7 +111,15 @@
   "basis": "address",
   "place": "Bakı"
  },
+ "azerbaycan-respublikasinin-kicik-ve-orta-biznesi": {
+  "basis": "address",
+  "place": "Bakı"
+ },
  "azerbaycan-respublikasinin-kosmik-agentliyi-azer": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "azerbaycan-respublikasinin-maliyye-nazirliyi": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -128,6 +128,14 @@
   "place": "Bakı"
  },
  "azerbaycan-respublikasinin-minatemizleme-agentli": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "azerbaycan-respublikasinin-seferberlik-ve-herbi": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "azerbaycan-respublikasinin-strateji-obyektlerin": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -151,9 +159,9 @@
   "basis": "address",
   "place": "Bakı"
  },
- "azersu": {
+ "azerxalca-aciq-sehmdar-cemiyyeti": {
   "basis": "address",
-  "place": "Bakı"
+  "place": "Sumqayıt"
  },
  "baki-dovlet-universiteti": {
   "basis": "name",
@@ -161,10 +169,6 @@
  },
  "baki-metropoliteni": {
   "basis": "address",
-  "place": "Bakı"
- },
- "baki-neqliyyat-agentliyi-publik-huquqi-sexs": {
-  "basis": "name",
   "place": "Bakı"
  },
  "baki-saglamliq-merkezi-publik-huquqi-sexs": {
@@ -187,6 +191,10 @@
   "basis": "address",
   "place": "Zəngilan"
  },
+ "ciraqqala-sabran-dovlet-tarix-medeniyyet-qorugu": {
+  "basis": "address",
+  "place": "Şabran"
+ },
  "daskesen-demir-filiz": {
   "basis": "address",
   "place": "Bakı"
@@ -200,6 +208,10 @@
   "place": "Bakı"
  },
  "dovlet-mesgulluq-agentliyi": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "dovlet-tibbi-sosial-ekspertiza-ve-reabilitasiya": {
   "basis": "address",
   "place": "Bakı"
  },
@@ -223,14 +235,6 @@
   "basis": "name",
   "place": "Gəncə"
  },
- "gence-seheri-icra-hakimiyyeti": {
-  "basis": "name",
-  "place": "Gəncə"
- },
- "icbari-tibbi-sigorta-uzre-dovlet-agentliyi-publi": {
-  "basis": "address",
-  "place": "Bakı"
- },
  "innovasiya-ve-reqemsal-inkisaf-agentliyi": {
   "basis": "address",
   "place": "Bakı"
@@ -239,21 +243,9 @@
   "basis": "address",
   "place": "Bakı"
  },
- "iqtisadi-zonalarin-inkisafi-agentliyi": {
-  "basis": "address",
-  "place": "Bakı"
- },
- "iqtisadiyyat-nazirliyi-yaninda-dovlet-vergi-xidm": {
-  "basis": "address",
-  "place": "Bakı"
- },
  "iri-seherlerin-birlesmis-su-techizati-xidmeti": {
   "basis": "address",
   "place": "Bakı"
- },
- "kurdemir-suvarma-sistemleri-idaresi": {
-  "basis": "name",
-  "place": "Kürdəmir"
  },
  "lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme": {
   "basis": "address",
@@ -271,6 +263,10 @@
   "basis": "name",
   "place": "Naxçıvan"
  },
+ "naxcivan-muxtar-respublikasi-dovlet-su-ehtiyatla": {
+  "basis": "name",
+  "place": "Naxçıvan"
+ },
  "naxcivan-yol-techizat": {
   "basis": "address",
   "place": "Naxçıvan"
@@ -283,21 +279,29 @@
   "basis": "address",
   "place": "Bakı"
  },
- "qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar": {
+ "qarabag-universiteti-publik-huquqi-sexsi": {
   "basis": "address",
-  "place": "Ağdam"
+  "place": "Xankəndi"
  },
- "qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus": {
+ "qazax-suvarma-sistemleri-idaresi": {
   "basis": "name",
-  "place": "Qobustan"
+  "place": "Qazax"
  },
  "regional-su-meliorasiya-xidmeti": {
+  "basis": "address",
+  "place": "Bakı"
+ },
+ "reqemsal-sehiyye-merkezi-publik-huquqi-sexsi": {
   "basis": "address",
   "place": "Bakı"
  },
  "respublika-tecili-ve-texiresalinmaz-tibbi-yardim": {
   "basis": "address",
   "place": "Bakı"
+ },
+ "sehiyye-muessiselerinin-teminati-merkezi-publik": {
+  "basis": "address",
+  "place": "Naxçıvan"
  },
  "sehiyyenin-teminat-merkezi": {
   "basis": "address",
@@ -306,10 +310,6 @@
  "serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa": {
   "basis": "address",
   "place": "Zəngilan"
- },
- "serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa": {
-  "basis": "address",
-  "place": "Ağcabədi"
  },
  "sosial-xidmetler-agentliyi": {
   "basis": "address",
@@ -323,7 +323,7 @@
   "basis": "name",
   "place": "Şuşa"
  },
- "tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt": {
+ "tehsilin-inkisafi-fondu-publik-huquqi-sexsi": {
   "basis": "address",
   "place": "Bakı"
  },

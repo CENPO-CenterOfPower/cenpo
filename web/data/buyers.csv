@@ -1,101 +1,101 @@
 ﻿rank,id,name,contracts,million_azn,share_of_all_pct,top5_share_pct,first_year,last_year,office_place,office_basis
-1,tikilmekde-olan-obyektlerin-mudiriyyeti,"""TİKİLMƏKDƏ OLAN OBYEKTLƏRİN MÜDİRİYYƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",192,2611.61,7.08,59,2024,2026,Bakı,address
-2,azerbaycan-respublikasi-tehsil-nazirliyinin-tese,AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİNİN TƏSƏRRÜFAT HESABLI ƏSASLI TİKİNTİ VƏ TƏCHİZAT İDARƏSİ,500,2395.53,6.49,46.5,2020,2026,Bakı,address
-3,azerenerji,"""AZƏRENERJİ"" AÇIQ TİPLİ SƏHMDAR CƏMİYYƏTİ",140,1918.2,5.2,74.5,2020,2026,Bakı,address
-4,agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki,"AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",274,1650.31,4.47,51.3,2024,2026,Ağdam,address
-5,innovasiya-ve-techizat-merkezi,"""İNNOVASİYA VƏ TƏCHİZAT MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",424,1405.23,3.81,68.7,2020,2026,Bakı,address
-6,mecburi-kockunlerin-sosial-inkisaf-fondu,MƏCBURİ KÖÇKÜNLƏRİN SOSİAL İNKİŞAF FONDU,214,962.12,2.61,56.5,2020,2026,Bakı,address
-7,mida,"""MİDA"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",270,901.88,2.44,46.1,2020,2026,Bakı,address
-8,icbari-tibbi-sigorta-uzre-dovlet-agentliyi-publi,"""İCBARİ TİBBİ SIĞORTA ÜZRƏ DÖVLƏT AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXS",525,866.01,2.35,51.5,2020,2026,Bakı,address
-9,tikilmekde-olan-meliorasiya-ve-irriqasiya-obyekt,TİKİLMƏKDƏ OLAN MELIORASİYA VƏ İRRİQASİYA OBYEKTLƏRİNİN BİRLƏŞMİŞ MÜDİRİYYƏTİ,119,793.92,2.15,66.5,2021,2024,Bakı,address
-10,azerisiq,"""AZƏRİŞIQ"" AÇIQ SƏHMDAR CƏMİYYƏTİ",168,765.98,2.08,54.4,2020,2026,Bakı,address
-11,azerbaycan-respublikasinin-ipoteka-ve-kredit-zem,AZƏRBAYCAN RESPUBLİKASININ İPOTEKA VƏ KREDİT ZƏMANƏT FONDU,155,750.46,2.03,34.3,2020,2026,Bakı,address
-12,azersu,"""AZƏRSU"" AÇIQ SƏHMDAR CƏMİYYƏTİ",344,721.26,1.96,52.9,2020,2024,Bakı,address
-13,azeraluminium,"""AZƏRALÜMİNİUM"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",483,620.47,1.68,5.9,2020,2024,Bakı,address
-14,cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa,"""CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",163,585.93,1.59,56.6,2024,2026,Zəngilan,address
-15,baki-seher-esasli-tikinti-ve-temir,"""BAKI ŞƏHƏR ƏSASLI TİKİNTİ VƏ TƏMİR"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",96,561.81,1.52,60.4,2020,2026,Bakı,name
-16,dovlet-mesgulluq-agentliyi,"""DÖVLƏT MƏŞĞULLUQ AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",294,551.32,1.49,87.6,2020,2026,Bakı,address
-17,azergold,"""AZERGOLD"" QAPALI SƏHMDAR CƏMİYYƏTİ",339,520.08,1.41,68.4,2020,2026,Bakı,address
-18,baki-metropoliteni,"""Bakı Metropoliteni"" Qapalı Səhmdar Cəmiyyəti",602,452.29,1.23,31.3,2020,2026,Bakı,address
-19,azerbaycan-respublikasi-iqtisadiyyat-nazirliyini,"""AZƏRBAYCAN RESPUBLİKASI İQTİSADİYYAT NAZİRLİYİNİN TİKİNTİ-TƏCHİZAT BİRLİYİ"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",590,418.77,1.14,45.1,2022,2026,Bakı,address
-20,milli-onkologiya-merkezi,MİLLİ ONKOLOGİYA MƏRKƏZİ,130,413.09,1.12,98,2020,2026,,
-21,iqtisadi-zonalarin-inkisafi-agentliyi,"""İQTİSADİ ZONALARIN İNKİŞAFI AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",169,393.31,1.07,97.2,2022,2026,Bakı,address
-22,naxcivan-mr-tehsil-nazirliyi,NAXÇIVAN MR TƏHSİL NAZİRLİYİ,51,369.6,1,99.3,2023,2026,Naxçıvan,name
-23,azerbaycan-respublikasi-gencler-ve-idman-nazirli,AZƏRBAYCAN RESPUBLİKASI GƏNCLƏR VƏ İDMAN NAZİRLİYİ,295,353.52,0.96,77.3,2020,2026,Bakı,address
-24,din-nin-maddi-texniki-teminat-bas-idaresi,DİN-nin Maddi -Texniki Təminat Baş İdarəsi,101,334.4,0.91,72.6,2020,2026,Bakı,address
-25,azerbaycan-yerustu-neqliyyat-agentliyi,"""AZƏRBAYCAN YERÜSTÜ NƏQLİYYAT AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",221,319.62,0.87,84.3,2022,2026,Bakı,address
-26,bakubus,"""BAKUBUS"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",58,313.73,0.85,63,2020,2026,Bakı,address
-27,senaye-techizat-servis,"""SƏNAYE TƏCHİZAT SERVİS"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",17,307.02,0.83,2,2020,2026,,
-28,azerbaycan-respublikasinin-minatemizleme-agentli,"""AZƏRBAYCAN RESPUBLİKASININ MİNATƏMİZLƏMƏ AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",477,291.07,0.79,46.8,2021,2026,Bakı,address
-29,dovlet-sosial-mudafie-fondu,"""DÖVLƏT SOSİAL MÜDAFİƏ FONDU"" PUBLİK HÜQUQİ ŞƏXSİ",262,288.35,0.78,79.5,2020,2026,,
-30,qarabag-iqtisadi-rayonunda-berpa-tikinti-ve-idar,"QARABAĞ İQTİSADİ RAYONUNDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",49,269.41,0.73,88.1,2022,2024,Ağdam,address
-31,azerbaycan-respublikasi-dovlet-serhed-xidmeti,AZƏRBAYCAN RESPUBLİKASI DÖVLƏT SƏRHƏD XİDMƏTİ,653,265.98,0.72,35.3,2020,2026,Bakı,address
-32,xankendi-seherinde-agdere-ve-xocali-rayonlarinda,"""XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",207,253.32,0.69,39.1,2024,2026,Xankəndi,address
-33,azerbaycan-respublikasinin-iqtisadiyyat-nazirliy,AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİ,408,252.64,0.68,67.9,2020,2026,Bakı,address
-34,serqi-zengezur-iqtisadi-rayonunda-2-sayli-berpa,"""ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 2 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",13,252.01,0.68,99.9,2023,2024,Ağcabədi,address
-35,sehiyyenin-teminat-merkezi,"""SƏHİYYƏNİN TƏMİNAT MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",110,246.68,0.67,70.6,2023,2026,Bakı,address
-36,azerbaycan-respublikasi-sehiyye-nazirliyinin-tik,AZƏRBAYCAN RESPUBLİKASI SƏHİYYƏ NAZİRLİYİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏRİNİN MÜDİRİYYƏTİ,38,243.25,0.66,97.2,2021,2026,Bakı,address
-37,baki-dovlet-universiteti,"""BAKI DÖVLƏT UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXSİ",176,240.2,0.65,89.1,2022,2026,Bakı,name
-38,susa-seheri-dovlet-qorugu-idaresi,"""ŞUŞA ŞƏHƏRİ DÖVLƏT QORUĞU İDARƏSİ"" PUBLİK HÜQUQİ ŞƏXSİ",121,229.03,0.62,83.9,2021,2026,Şuşa,name
-39,azerbaycan-respublikasinin-kend-teserrufati-nazi,AZƏRBAYCAN RESPUBLİKASININ KƏND TƏSƏRRÜFATI NAZİRLİYİ YANINDA AQRAR XİDMƏTLƏR AGENTLİYİ,272,207.67,0.56,63.7,2020,2026,Bakı,address
-40,azerbaycan-respublikasi-sabran-rayon-icra-hakimi,AZƏRBAYCAN RESPUBLİKASI ŞABRAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ ŞABRAN ŞƏHƏRİ ÜZRƏ NÜMAYƏNDƏSİ,64,202.19,0.55,98.9,2020,2025,Şabran,name
-41,azerbaycan-respublikasi-tehsil-nazirliyi-nezdind,AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ NƏZDİNDƏ TƏHSİL SİSTEMİNİN İNFORMASİYALAŞDIRILMASI İDARƏSİ,182,191.55,0.52,84.3,2020,2026,Bakı,address
-42,regional-su-meliorasiya-xidmeti,"""REGİONAL SU MELİORASİYA XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",362,188.77,0.51,40.7,2024,2026,Bakı,address
-43,azerbaycan-respublikasi-mudafie-nazirliyi,AZƏRBAYCAN RESPUBLİKASI MÜDAFİƏ NAZİRLİYİ,259,182.65,0.5,25.5,2021,2026,,
-44,daskesen-demir-filiz,""" DAŞKƏSƏN DƏMİR FİLİZ "" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",249,176.5,0.48,87.1,2021,2026,Bakı,address
-45,dayaniqli-ve-operativ-sosial-teminat-agentliyi,"""DAYANIQLI VƏ OPERATİV SOSİAL TƏMİNAT AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",320,175.33,0.48,45.3,2020,2026,Bakı,address
-46,erazi-tikinti-planlasdirma-merkezi,ƏRAZİ TİKİNTİ-PLANLAŞDIRMA MƏRKƏZİ,279,172.72,0.47,38.5,2020,2026,Bakı,address
-47,esasli-tikinti-ve-techizat,"""ƏSASLI TİKİNTİ VƏ TƏCHİZAT"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",554,164.98,0.45,52.1,2023,2026,Bakı,address
-48,azerbaycan-respublikasi-emek-ve-ehalinin-sosial,AZƏRBAYCAN RESPUBLİKASI ƏMƏK VƏ ƏHALİNİN SOSİAL MÜDAFİƏSİ NAZİRLİYİ,299,164.92,0.45,65.5,2020,2026,Bakı,address
-49,milli-hematologiya-ve-transfuziologiya-merkezi,"""MİLLİ HEMATOLOGİYA VƏ TRANSFUZİOLOGİYA MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",135,163.16,0.44,97.8,2020,2026,,
-50,azerbaycan-meliorasiya-ve-su-teserrufati-aciq-se,Azərbaycan Meliorasiya və Su Təsərrüfatı Açıq Səhmdar Cəmiyyətinin Tikilməkdə olan meliorasiya və irriqasiya obyektlərinin birləşmiş müdiriyyəti,31,162.97,0.44,73.7,2020,2020,,
-51,sosial-xidmetler-agentliyi,"""SOSİAL XİDMƏTLƏR AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",278,158.45,0.43,47.5,2020,2026,Bakı,address
-52,azerbaycan-respublikasinin-dovlet-turizm-agentli,AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT TURİZM AGENTLİYİ,618,156.83,0.43,25.5,2020,2026,Bakı,address
-53,azerbaycan-respublikasi-sehiyye-nazirliyi,AZƏRBAYCAN RESPUBLIKASI SƏHİYYƏ NAZİRLİYİ,194,150.73,0.41,72.5,2020,2026,Bakı,address
-54,azerbaycan-respublikasi-fovqelade-hallar-nazirli,AZƏRBAYCAN RESPUBLİKASI FÖVQƏLADƏ HALLAR NAZİRLİYİNİN MADDİ TEXNİKİ-TƏCHİZAT İDARƏSİ,193,150.72,0.41,71.1,2023,2026,Bakı,address
-55,azerbaycan-respublikasinin-dovlet-gomruk-komites,Azərbaycan Respublikasının Dövlət Gömrük Komitəsi,94,143.12,0.39,41.3,2020,2024,Bakı,address
-56,fovqelade-hallar-nazirliyi-tikintide-tehlukesizl,FÖVQƏLADƏ HALLAR NAZİRLİYİ TİKİNTİDƏ TƏHLÜKƏSİZLİYƏ NƏZARƏT DÖVLƏT AGENTLİYİNİN TİKİLMƏKDƏ OLAN OBYEKTLƏRİN BİRLƏŞMİŞ MÜDRİYYƏTİ,208,140.77,0.38,55.4,2021,2026,Bakı,address
-57,gence-seheri-icra-hakimiyyeti,GƏNCƏ ŞƏHƏRİ İCRA HAKİMİYYƏTİ,65,140.37,0.38,97.1,2020,2026,Gəncə,name
-58,ordubad-rayon-icra-hakimiyyeti,ORDUBAD RAYON İCRA HAKİMİYYƏTİ,33,136.69,0.37,99.6,2023,2026,Ordubad,name
-59,aqroservis,"""AQROSERVİS"" AÇIQ SƏHMDAR CƏMİYYƏTİ",266,136.4,0.37,64.9,2020,2026,Bakı,address
-60,azerbaycan-respublikasinin-iqtisadiyyat-nazirliy-2,AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA ƏMLAK MƏSƏLƏLƏRİ DÖVLƏT XİDMƏTİ,137,135.39,0.37,96.5,2020,2026,Bakı,address
-61,iri-seherlerin-birlesmis-su-techizati-xidmeti,"""İRİ ŞƏHƏRLƏRİN BİRLƏŞMİŞ SU TƏCHİZATI XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",285,135.18,0.37,40,2024,2026,Bakı,address
-62,azeristiliktechizat,"""AZƏRİSTİLİKTƏCHİZAT"" AÇIQ SƏHMDAR CƏMİYYƏTİ",190,131.82,0.36,87.8,2020,2026,Bakı,address
-63,texnoloji-istehsalat-komplektlesdirme-idaresi,TEXNOLOJİ İSTEHSALAT KOMPLEKTLƏŞDİRMƏ İDARƏSİ,80,128.34,0.35,64.3,2020,2024,,
-64,gence-seher-menzil-kommunal-teserrufati-istehsal,GƏNCƏ ŞƏHƏR MƏNZİL-KOMMUNAL TƏSƏRRÜFATI İSTEHSALAT BİRLİYİ,88,118,0.32,83.8,2020,2026,Gəncə,name
-65,protez-ortopedik-istehsalat-ve-reabilitasiya-mer,"""PROTEZ-ORTOPEDİK İSTEHSALAT VƏ REABİLİTASİYA MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",80,117.77,0.32,84.3,2021,2026,Bakı,address
-66,azerbaycan-respublikasi-edliyye-nazirliyi,AZƏRBAYCAN RESPUBLİKASI ƏDLİYYƏ NAZİRLİYİ,405,112.48,0.3,74.7,2023,2026,Bakı,address
-67,azerbaycan-respublikasi-dovlet-gomruk-komitesi,AZƏRBAYCAN RESPUBLİKASİ DÖVLƏT GÖMRÜK KOMİTƏSİ,210,106.88,0.29,30.6,2024,2026,Bakı,address
-68,naxcivan-yol-techizat,"""NAXÇIVAN YOL TƏCHİZAT""MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",49,103.58,0.28,93.7,2024,2025,Naxçıvan,address
-69,azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi,AZƏRBAYCAN RESPUBLİKASI ELM VƏ TƏHSİL NAZİRLİYİ,473,97.18,0.26,51,2022,2026,Bakı,address
-70,azerbaycan-respublikasi-din-daxili-qosunlar-bas,AZƏRBAYCAN RESPUBLİKASI DİN DAXİLİ QOŞUNLAR BAŞ İDARƏSİ,213,92.6,0.25,56.1,2020,2026,,
-71,azerbaycan-respublikasinin-prezidenti-yaninda-ve,AZƏRBAYCAN RESPUBLİKASININ PREZİDENTİ YANINDA VƏTƏNDAŞLARA XİDMƏT VƏ SOSİAL İNNOVASİYALAR ÜZRƏ DÖVLƏT AGENTLİYİ,273,92.56,0.25,48.7,2022,2026,,
-72,serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa,"""ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",29,90.28,0.24,92.6,2022,2024,Zəngilan,address
-73,baki-saglamliq-merkezi-publik-huquqi-sexs,BAKI SAĞLAMLIQ MƏRKƏZİ PUBLİK HÜQUQİ ŞƏXS,277,88.44,0.24,92.6,2020,2026,Bakı,name
-74,azerbaycan-respublikasi-dovlet-sehersalma-ve-arx,AZƏRBAYCAN RESPUBLİKASI DÖVLƏT ŞƏHƏRSALMA VƏ ARXİTERTURA KOMİTƏSİ,257,86.6,0.23,46.2,2020,2026,Bakı,address
-75,baki-neqliyyat-agentliyi-publik-huquqi-sexs,BAKI NƏQLİYYAT AGENTLİYİ PUBLİK HÜQUQİ ŞƏXS,84,79.66,0.22,68.5,2020,2023,Bakı,name
-76,iqtisadiyyat-nazirliyi-yaninda-dovlet-vergi-xidm,İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİNİN AKSİZLİ VƏ MARKALANMALI MALLARIN DÖVRİYYƏSİNƏ NƏZARƏT BAŞ İDARƏSİ,3,78.67,0.21,100,2021,2025,Bakı,address
-77,azerbaycan-respublikasinin-kend-teserrufati-nazi-2,Azərbaycan Respublikasının Kənd Təsərrüfatı Nazirliyi,242,73.86,0.2,66.7,2020,2026,Bakı,address
-78,azerbaycan-qida-tehlukesizliyi-institutu,AZƏRBAYCAN QİDA TƏHLÜKƏSİZLİYİ İNSTİTUTU PUBLİK HÜQUQİ ŞƏXSİ,290,68.02,0.18,67,2020,2026,,
-79,lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme,"""LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",70,66.74,0.18,83.4,2024,2026,Ağcabədi,address
-80,azerbaycan-respublikasinin-ekologiya-ve-tebii-se,AZƏRBAYCAN RESPUBLİKASININ EKOLOGİYA VƏ TƏBİİ SƏRVƏTLƏR NAZİRLİYİ,226,63.21,0.17,92.9,2020,2026,Bakı,address
-81,qobustan-rayon-icra-hakimiyyeti-bascisinin-qobus,QOBUSTAN RAYON İCRA HAKİMİYYƏTİ BAŞÇISININ QOBUSTAN ŞƏHƏRİ ÜZRƏ İCRA NÜMAYƏNDƏLİYİ,39,62.98,0.17,98.2,2020,2025,Qobustan,name
-82,azerbaycan-respublikasinin-merkezi-banki,AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI,380,62.62,0.17,34.5,2020,2026,Bakı,address
-83,kurdemir-suvarma-sistemleri-idaresi,KÜRDƏMİR SUVARMA SİSTEMLƏRİ İDARƏSİ,24,62.43,0.17,97.1,2021,2024,Kürdəmir,name
-84,baki-telefon-rabitesi,"""BAKI TELEFON RABİTƏSİ"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",119,61.28,0.17,63.7,2020,2025,Bakı,name
-85,azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k,AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİ MƏNZİL İSTİSMAR DEPARTAMENTİ,208,55.07,0.15,33.9,2020,2026,Bakı,address
-86,sumqayit-seher-icra-hakimiyyeti,SUMQAYIT ŞƏHƏR İCRA HAKİMİYYƏTİ,134,54.76,0.15,53.7,2020,2026,Sumqayıt,name
-87,aztelekom,"""AZTELEKOM"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",142,50.27,0.14,48.2,2020,2026,,
-88,azerbaycan-respublikasinin-kosmik-agentliyi-azer,"""AZƏRBAYCAN RESPUBLİKASININ KOSMİK AGENTLİYİ (AZƏRKOSMOS)"" PUBLİK HÜQUQİ ŞƏXSİ",298,48.36,0.13,30,2022,2026,Bakı,address
-89,azerbaycan-respublikasi-dovlet-gomruk-komitesini,"AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN ""AZƏRTERMİNALKOMPLEKS"" BİRLİYİ",318,48.17,0.13,52.1,2021,2026,,
-90,fovqelade-hallar-nazirliyinin-esasli-tikinti-ida,FÖVQƏLADƏ HALLAR NAZİRLİYİNİN ƏSASLI TİKİNTİ İDARƏSİ,70,47.61,0.13,82.1,2023,2026,Bakı,address
-91,azerbaycan-respublikasi-tehsil-nazirliyi,AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ,54,47.21,0.13,92.8,2020,2022,,
-92,aqrolizinq,"""AQROLİZİNQ"" AÇIQ SƏHMDAR CƏMİYYƏTİ",15,46.77,0.13,98.8,2020,2020,,
-93,respublika-tecili-ve-texiresalinmaz-tibbi-yardim,"""RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",117,46.41,0.13,76.7,2023,2026,Bakı,address
-94,azerbaycan-respublikasi-bas-prokurorlugu,AZƏRBAYCAN RESPUBLİKASI BAŞ PROKURORLUĞU,280,45.61,0.12,54.9,2020,2026,Bakı,address
-95,azerbaycan-demir-yollari,"""AZƏRBAYCAN DƏMİR YOLLARI"" QAPALI SƏHMDAR CƏMİYYƏTİ",11,45.58,0.12,21.7,2023,2026,Bakı,address
-96,azerbaycan-dovlet-neft-ve-senaye-universiteti,"""AZƏRBAYCAN DÖVLƏT NEFT VƏ SƏNAYE UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXSİ",158,44.74,0.12,77.7,2024,2026,Bakı,address
-97,innovasiya-ve-reqemsal-inkisaf-agentliyi,"""İNNOVASİYA VƏ RƏQƏMSAL İNKİŞAF AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",192,43.89,0.12,40.4,2023,2026,Bakı,address
-98,ask-suse,"""ASK ŞÜŞƏ"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",23,43.79,0.12,7,2020,2022,,
-99,azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2,AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏR MÜDİRİYYƏTİ,87,43.17,0.12,58.8,2020,2026,Bakı,address
-100,azerbaycan-respublikasinin-edliyye-nazirliyi,Azərbaycan Respublikasının Ədliyyə Nazirliyi,123,42.82,0.12,78.9,2020,2023,,
+1,tikilmekde-olan-obyektlerin-mudiriyyeti,"""TİKİLMƏKDƏ OLAN OBYEKTLƏRİN MÜDİRİYYƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",192,2611.61,11.87,59,2024,2026,Bakı,address
+2,azerenerji,"""AZƏRENERJİ"" AÇIQ TİPLİ SƏHMDAR CƏMİYYƏTİ",79,1865.88,8.48,76.6,2024,2026,Bakı,address
+3,agdam-fuzuli-ve-xocavend-rayonlarinda-berpa-tiki,"AĞDAM, FÜZULİ VƏ XOCAVƏND RAYONLARINDA BƏRPA,TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ PUBLİK HÜQUQİ ŞƏXSİ",274,1650.31,7.5,51.3,2024,2026,Ağdam,address
+4,innovasiya-ve-techizat-merkezi,"""İNNOVASİYA VƏ TƏCHİZAT MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",345,1218.33,5.54,71.3,2024,2026,Bakı,address
+5,azerbaycan-respublikasi-tehsil-nazirliyinin-tese,AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİNİN TƏSƏRRÜFAT HESABLI ƏSASLI TİKİNTİ VƏ TƏCHİZAT İDARƏSİ,230,1036.8,4.71,44.8,2024,2026,Bakı,address
+6,azerbaycan-respublikasinin-ipoteka-ve-kredit-zem,AZƏRBAYCAN RESPUBLİKASININ İPOTEKA VƏ KREDİT ZƏMANƏT FONDU,96,743.54,3.38,34.5,2024,2026,Bakı,address
+7,cebrayil-qubadli-ve-zengilan-rayonlarinda-berpa,"""CƏBRAYIL, QUBADLI VƏ ZƏNGİLAN RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",163,585.93,2.66,56.6,2024,2026,Zəngilan,address
+8,azerisiq,"""AZƏRİŞIQ"" AÇIQ SƏHMDAR CƏMİYYƏTİ",66,444.68,2.02,66.3,2024,2026,Bakı,address
+9,mecburi-kockunlerin-sosial-inkisaf-fondu,MƏCBURİ KÖÇKÜNLƏRİN SOSİAL İNKİŞAF FONDU,102,403.97,1.84,64.7,2024,2026,Bakı,address
+10,naxcivan-mr-tehsil-nazirliyi,NAXÇIVAN MR TƏHSİL NAZİRLİYİ,48,368.91,1.68,99.5,2024,2026,Naxçıvan,name
+11,azerbaycan-respublikasi-iqtisadiyyat-nazirliyini,"""AZƏRBAYCAN RESPUBLİKASI İQTİSADİYYAT NAZİRLİYİNİN TİKİNTİ-TƏCHİZAT BİRLİYİ"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",474,351.54,1.6,42.9,2024,2026,Bakı,address
+12,azerbaycan-respublikasi-gencler-ve-idman-nazirli,AZƏRBAYCAN RESPUBLİKASI GƏNCLƏR VƏ İDMAN NAZİRLİYİ,244,322.18,1.46,78.2,2024,2026,Bakı,address
+13,azerbaycan-yerustu-neqliyyat-agentliyi,"""AZƏRBAYCAN YERÜSTÜ NƏQLİYYAT AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",208,297.11,1.35,85.1,2024,2026,Bakı,address
+14,bakubus,"""BAKUBUS"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",18,293.86,1.34,67.3,2024,2026,Bakı,address
+15,milli-onkologiya-merkezi,MİLLİ ONKOLOGİYA MƏRKƏZİ,78,291.93,1.33,97.8,2024,2026,,
+16,dovlet-mesgulluq-agentliyi,"""DÖVLƏT MƏŞĞULLUQ AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",139,291.21,1.32,94.4,2024,2026,Bakı,address
+17,xankendi-seherinde-agdere-ve-xocali-rayonlarinda,"""XANKƏNDİ ŞƏHƏRİNDƏ, AĞDƏRƏ VƏ XOCALI RAYONLARINDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",207,253.32,1.15,39.1,2024,2026,Xankəndi,address
+18,azerbaycan-respublikasi-sehiyye-nazirliyinin-tik,AZƏRBAYCAN RESPUBLİKASI SƏHİYYƏ NAZİRLİYİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏRİNİN MÜDİRİYYƏTİ,35,243.25,1.11,97.2,2024,2026,Bakı,address
+19,azerbaycan-respublikasinin-minatemizleme-agentli,"""AZƏRBAYCAN RESPUBLİKASININ MİNATƏMİZLƏMƏ AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",322,232.66,1.06,58.5,2024,2026,Bakı,address
+20,baki-seher-esasli-tikinti-ve-temir,"""BAKI ŞƏHƏR ƏSASLI TİKİNTİ VƏ TƏMİR"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",12,226.4,1.03,98,2026,2026,Bakı,name
+21,din-nin-maddi-texniki-teminat-bas-idaresi,DİN-nin Maddi -Texniki Təminat Baş İdarəsi,50,217.99,0.99,84.4,2024,2026,Bakı,address
+22,sehiyyenin-teminat-merkezi,"""SƏHİYYƏNİN TƏMİNAT MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",94,210.78,0.96,76.8,2024,2026,Bakı,address
+23,baki-dovlet-universiteti,"""BAKI DÖVLƏT UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXSİ",131,206.76,0.94,94.6,2024,2026,Bakı,name
+24,regional-su-meliorasiya-xidmeti,"""REGİONAL SU MELİORASİYA XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",362,188.77,0.86,40.7,2024,2026,Bakı,address
+25,azerbaycan-respublikasi-mudafie-nazirliyi,AZƏRBAYCAN RESPUBLİKASI MÜDAFİƏ NAZİRLİYİ,258,182.6,0.83,25.5,2024,2026,,
+26,dovlet-sosial-mudafie-fondu,"""DÖVLƏT SOSİAL MÜDAFİƏ FONDU"" PUBLİK HÜQUQİ ŞƏXSİ",108,170.02,0.77,88,2024,2026,,
+27,mida,"""MİDA"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",66,164.72,0.75,66.6,2024,2026,Bakı,address
+28,azerbaycan-respublikasi-dovlet-serhed-xidmeti,AZƏRBAYCAN RESPUBLİKASI DÖVLƏT SƏRHƏD XİDMƏTİ,354,162.56,0.74,43.4,2024,2026,Bakı,address
+29,susa-seheri-dovlet-qorugu-idaresi,"""ŞUŞA ŞƏHƏRİ DÖVLƏT QORUĞU İDARƏSİ"" PUBLİK HÜQUQİ ŞƏXSİ",90,157.39,0.72,91.8,2024,2026,Şuşa,name
+30,esasli-tikinti-ve-techizat,"""ƏSASLI TİKİNTİ VƏ TƏCHİZAT"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",536,157.24,0.71,54.6,2024,2026,Bakı,address
+31,azerbaycan-respublikasinin-iqtisadiyyat-nazirliy,AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA DÖVLƏT VERGİ XİDMƏTİ,221,137.4,0.62,79.6,2024,2026,Bakı,address
+32,ordubad-rayon-icra-hakimiyyeti,ORDUBAD RAYON İCRA HAKİMİYYƏTİ,32,136.66,0.62,99.7,2024,2026,Ordubad,name
+33,iri-seherlerin-birlesmis-su-techizati-xidmeti,"""İRİ ŞƏHƏRLƏRİN BİRLƏŞMİŞ SU TƏCHİZATI XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",285,135.18,0.61,40.3,2024,2026,Bakı,address
+34,baki-metropoliteni,"""Bakı Metropoliteni"" Qapalı Səhmdar Cəmiyyəti",173,133.75,0.61,39.7,2024,2026,Bakı,address
+35,azerbaycan-respublikasi-tehsil-nazirliyi-nezdind,AZƏRBAYCAN RESPUBLİKASI TƏHSİL NAZİRLİYİ NƏZDİNDƏ TƏHSİL SİSTEMİNİN İNFORMASİYALAŞDIRILMASI İDARƏSİ,119,126.85,0.58,88.9,2024,2026,Bakı,address
+36,azerbaycan-respublikasi-fovqelade-hallar-nazirli,AZƏRBAYCAN RESPUBLİKASI FÖVQƏLADƏ HALLAR NAZİRLİYİNİN MADDİ TEXNİKİ-TƏCHİZAT İDARƏSİ,155,124.41,0.57,77.1,2024,2026,Bakı,address
+37,azeristiliktechizat,"""AZƏRİSTİLİKTƏCHİZAT"" AÇIQ SƏHMDAR CƏMİYYƏTİ",122,123.21,0.56,93.5,2024,2026,Bakı,address
+38,sosial-xidmetler-agentliyi,"""SOSİAL XİDMƏTLƏR AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",150,120.33,0.55,58.1,2024,2026,Bakı,address
+39,milli-hematologiya-ve-transfuziologiya-merkezi,"""MİLLİ HEMATOLOGİYA VƏ TRANSFUZİOLOGİYA MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",85,120.24,0.55,99.3,2024,2026,,
+40,azerbaycan-respublikasinin-iqtisadiyyat-nazirliy-2,AZƏRBAYCAN RESPUBLİKASININ İQTİSADİYYAT NAZİRLİYİ YANINDA ƏMLAK MƏSƏLƏLƏRİ DÖVLƏT XİDMƏTİ,90,119.42,0.54,97.5,2024,2026,Bakı,address
+41,dayaniqli-ve-operativ-sosial-teminat-agentliyi,"""DAYANIQLI VƏ OPERATİV SOSİAL TƏMİNAT AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",167,112.76,0.51,51.7,2024,2026,Bakı,address
+42,azerbaycan-respublikasi-dovlet-gomruk-komitesi,AZƏRBAYCAN RESPUBLİKASİ DÖVLƏT GÖMRÜK KOMİTƏSİ,210,106.88,0.49,30.6,2024,2026,Bakı,address
+43,naxcivan-yol-techizat,"""NAXÇIVAN YOL TƏCHİZAT""MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",49,103.58,0.47,93.7,2024,2025,Naxçıvan,address
+44,fovqelade-hallar-nazirliyi-tikintide-tehlukesizl,FÖVQƏLADƏ HALLAR NAZİRLİYİ TİKİNTİDƏ TƏHLÜKƏSİZLİYƏ NƏZARƏT DÖVLƏT AGENTLİYİNİN TİKİLMƏKDƏ OLAN OBYEKTLƏRİN BİRLƏŞMİŞ MÜDRİYYƏTİ,124,97.32,0.44,56.7,2024,2026,Bakı,address
+45,azerbaycan-respublikasi-elm-ve-tehsil-nazirliyi,AZƏRBAYCAN RESPUBLİKASI ELM VƏ TƏHSİL NAZİRLİYİ,450,93.75,0.43,52,2024,2026,Bakı,address
+46,protez-ortopedik-istehsalat-ve-reabilitasiya-mer,"""PROTEZ-ORTOPEDİK İSTEHSALAT VƏ REABİLİTASİYA MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",47,84.82,0.39,99.4,2024,2026,Bakı,address
+47,azerbaycan-respublikasinin-dovlet-turizm-agentli,AZƏRBAYCAN RESPUBLİKASININ DÖVLƏT TURİZM AGENTLİYİ,486,84.49,0.38,23.5,2024,2026,Bakı,address
+48,azerbaycan-respublikasi-edliyye-nazirliyi,AZƏRBAYCAN RESPUBLİKASI ƏDLİYYƏ NAZİRLİYİ,366,76.76,0.35,74.2,2024,2026,Bakı,address
+49,azerbaycan-respublikasinin-dovlet-gomruk-komites,Azərbaycan Respublikasının Dövlət Gömrük Komitəsi,34,74.43,0.34,39.8,2024,2024,Bakı,address
+50,aqroservis,"""AQROSERVİS"" AÇIQ SƏHMDAR CƏMİYYƏTİ",178,73.24,0.33,64.9,2024,2026,Bakı,address
+51,lacin-rayonunda-berpa-tikinti-ve-idareetme-xidme,"""LAÇIN RAYONUNDA BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",70,66.74,0.3,83.4,2024,2026,Ağcabədi,address
+52,azerbaycan-respublikasinin-prezidenti-yaninda-ve,AZƏRBAYCAN RESPUBLİKASININ PREZİDENTİ YANINDA VƏTƏNDAŞLARA XİDMƏT VƏ SOSİAL İNNOVASİYALAR ÜZRƏ DÖVLƏT AGENTLİYİ,175,63.63,0.29,62,2024,2026,,
+53,azerbaycan-respublikasinin-ekologiya-ve-tebii-se,AZƏRBAYCAN RESPUBLİKASININ EKOLOGİYA VƏ TƏBİİ SƏRVƏTLƏR NAZİRLİYİ,131,57.6,0.26,97.9,2024,2026,Bakı,address
+54,azerbaycan-respublikasinin-kend-teserrufati-nazi,AZƏRBAYCAN RESPUBLİKASININ KƏND TƏSƏRRÜFATI NAZİRLİYİ YANINDA AQRAR XİDMƏTLƏR AGENTLİYİ,197,50.93,0.23,39.2,2024,2026,Bakı,address
+55,baki-saglamliq-merkezi-publik-huquqi-sexs,BAKI SAĞLAMLIQ MƏRKƏZİ PUBLİK HÜQUQİ ŞƏXS,145,49.07,0.22,94.7,2024,2026,Bakı,name
+56,erazi-tikinti-planlasdirma-merkezi,ƏRAZİ TİKİNTİ-PLANLAŞDIRMA MƏRKƏZİ,99,47.08,0.21,35.9,2024,2026,Bakı,address
+57,respublika-tecili-ve-texiresalinmaz-tibbi-yardim,"""RESPUBLİKA TƏCİLİ VƏ TƏXİRƏSALINMAZ TİBBİ YARDIM MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",114,45.82,0.21,77.2,2024,2026,Bakı,address
+58,azerbaycan-respublikasinin-kend-teserrufati-nazi-2,Azərbaycan Respublikasının Kənd Təsərrüfatı Nazirliyi,161,44.94,0.2,80,2024,2026,Bakı,address
+59,fovqelade-hallar-nazirliyinin-esasli-tikinti-ida,FÖVQƏLADƏ HALLAR NAZİRLİYİNİN ƏSASLI TİKİNTİ İDARƏSİ,50,44.87,0.2,86.6,2024,2026,Bakı,address
+60,azerbaycan-dovlet-neft-ve-senaye-universiteti,"""AZƏRBAYCAN DÖVLƏT NEFT VƏ SƏNAYE UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXSİ",158,44.74,0.2,77.7,2024,2026,Bakı,address
+61,innovasiya-ve-reqemsal-inkisaf-agentliyi,"""İNNOVASİYA VƏ RƏQƏMSAL İNKİŞAF AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",183,43.3,0.2,40.9,2024,2026,Bakı,address
+62,azerbaycan-qida-tehlukesizliyi-institutu,AZƏRBAYCAN QİDA TƏHLÜKƏSİZLİYİ İNSTİTUTU PUBLİK HÜQUQİ ŞƏXSİ,195,42.77,0.19,68.6,2024,2026,,
+63,azerbaycan-respublikasi-dovlet-gomruk-komitesini,"AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİNİN ""AZƏRTERMİNALKOMPLEKS"" BİRLİYİ",317,40.6,0.18,46.3,2024,2026,,
+64,aztelekom,"""AZTELEKOM"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",98,39.97,0.18,58.9,2024,2026,,
+65,gence-seher-menzil-kommunal-teserrufati-istehsal,GƏNCƏ ŞƏHƏR MƏNZİL-KOMMUNAL TƏSƏRRÜFATI İSTEHSALAT BİRLİYİ,45,38.93,0.18,85.3,2024,2026,Gəncə,name
+66,azerbaycan-respublikasinin-kicik-ve-orta-biznesi,AZƏRBAYCAN RESPUBLİKASININ KİÇİK VƏ ORTA BİZNESİN İNKİŞAFI AGENTLİYİ PUBLİK HÜQUQİ ŞƏXS,158,35.86,0.16,78.5,2024,2026,Bakı,address
+67,azerbaycan-respublikasinin-daxili-isler-nazirliy,AZƏRBAYCAN RESPUBLİKASININ DAXİLİ İŞLƏR NAZİRLİYİNİN BAŞ İNFORMASİYA KOMMUNUKASİYA İDARƏSİ,9,33.72,0.15,100,2024,2026,,
+68,azerbaycan-respublikasinin-kosmik-agentliyi-azer,"""AZƏRBAYCAN RESPUBLİKASININ KOSMİK AGENTLİYİ (AZƏRKOSMOS)"" PUBLİK HÜQUQİ ŞƏXSİ",243,33.53,0.15,32.3,2024,2026,Bakı,address
+69,azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k,AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİ MƏNZİL İSTİSMAR DEPARTAMENTİ,96,32.89,0.15,47.2,2024,2026,Bakı,address
+70,azerbaycan-respublikasi-dovlet-sehersalma-ve-arx,AZƏRBAYCAN RESPUBLİKASI DÖVLƏT ŞƏHƏRSALMA VƏ ARXİTERTURA KOMİTƏSİ,177,32.83,0.15,44.2,2024,2026,Bakı,address
+71,azerbaycan-respublikasi-din-daxili-qosunlar-bas,AZƏRBAYCAN RESPUBLİKASI DİN DAXİLİ QOŞUNLAR BAŞ İDARƏSİ,114,32.28,0.15,56.9,2024,2026,,
+72,azerbaycan-respublikasi-dovlet-gomruk-komitesi-t,AZƏRBAYCAN RESPUBLİKASI DÖVLƏT GÖMRÜK KOMİTƏSİ TİBBİ XİDMƏT İDARƏSİNİN MƏRKƏZİ HOSPİTALI,139,32.22,0.15,66.1,2024,2026,Bakı,address
+73,radio-televiziya-yayimi-ve-peyk-rabitesi-istehsa,RADİO TELEVİZİYA YAYIMI VƏ PEYK RABİTƏSİ İSTEHSALAT BİRLİYİ,83,31.79,0.14,76.5,2024,2025,,
+74,su-meliorasiya-xidmeti-publik-huquqi-sexsi,"""SU MELİORASİYA XİDMƏTİ""PUBLİK HÜQUQİ ŞƏXSİ",25,31,0.14,96.4,2024,2025,,
+75,azergold,"""AZERGOLD"" QAPALI SƏHMDAR CƏMİYYƏTİ",5,30.96,0.14,100,2025,2026,Bakı,address
+76,yeni-klinika-publik-huquqi-sexsi,"""YENİ KLİNİKA"" PUBLİK HÜQUQİ ŞƏXSİ",132,30.72,0.14,63.5,2024,2026,,
+77,sehiyye-muessiselerinin-teminati-merkezi-publik,"""SƏHİYYƏ MÜƏSSİSƏLƏRİNİN TƏMİNATI MƏRKƏZİ""PUBLİK HÜQUQİ ŞƏXSİ",30,30.38,0.14,85.2,2024,2025,Naxçıvan,address
+78,azerxalca-aciq-sehmdar-cemiyyeti,"""AZƏRXALÇA"" AÇIQ SƏHMDAR CƏMİYYƏTİ",134,30.24,0.14,82.5,2024,2026,Sumqayıt,address
+79,tehsilin-inkisafi-fondu-publik-huquqi-sexsi,"""TƏHSİLİN İNKİŞAFI FONDU"" PUBLİK HÜQUQİ ŞƏXSİ",61,30.06,0.14,90.5,2024,2026,Bakı,address
+80,azerbaycan-tibb-universitetinin-tedris-cerrahiyy,AZƏRBAYCAN TİBB UNİVERSİTETİNİN TƏDRİS CƏRRAHİYYƏ KLİNİKASI,107,29.64,0.13,91.1,2024,2026,,
+81,qazax-suvarma-sistemleri-idaresi,QAZAX SUVARMA SİSTEMLƏRİ İDARƏSİ,6,29.63,0.13,100,2024,2024,Qazax,name
+82,azerbaycan-respublikasinin-kino-agentliyi-publik,"""AZƏRBAYCAN RESPUBLİKASININ KİNO AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",152,28.49,0.13,42.7,2024,2026,,
+83,serqi-zengezur-iqtisadi-rayonunda-1-sayli-berpa,"""ŞƏRQİ ZƏNGƏZUR İQTİSADİ RAYONUNDA 1 SAYLI BƏRPA, TİKİNTİ VƏ İDARƏETMƏ XİDMƏTİ"" PUBLİK HÜQUQİ ŞƏXSİ",7,28.42,0.13,99.1,2024,2024,Zəngilan,address
+84,azerbaycan-respublikasi-fovqalade-hallar-nazirli,AZƏRBAYCAN RESPUBLİKASI FÖVQALADƏ HALLAR NAZİRLİYİNİN AVİASİYA DƏSTƏSİ,22,28.34,0.13,16.4,2024,2026,,
+85,sumqayit-seher-icra-hakimiyyeti,SUMQAYIT ŞƏHƏR İCRA HAKİMİYYƏTİ,83,28.28,0.13,56.5,2024,2026,Sumqayıt,name
+86,azerbaycan-respublikasinin-maliyye-nazirliyi,AZƏRBAYCAN RESPUBLİKASİNİN MALİYYƏ NAZİRLİYİ,214,28.13,0.13,34.6,2024,2026,Bakı,address
+87,azerbaycan-dovlet-iqtisad-universiteti-publik-hu,"""AZƏRBAYCAN DÖVLƏT İQTİSAD UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXS",204,26.69,0.12,68.8,2024,2026,Bakı,address
+88,azerbaycan-respublikasinin-seferberlik-ve-herbi,AZƏRBAYCAN RESPUBLİKASININ SƏFƏRBƏRLİK VƏ HƏRBİ XİDMƏTƏ ÇAĞIRIŞ ÜZRƏ DÖVLƏT XİDMƏTİ,128,25.99,0.12,54.7,2024,2026,Bakı,address
+89,naxcivan-muxtar-respublikasi-dovlet-su-ehtiyatla,NAXÇIVAN MUXTAR RESPUBLİKASI DÖVLƏT SU EHTİYATLARI AGENTLİYİ,9,25.85,0.12,100,2024,2025,Naxçıvan,name
+90,azerbaycan-respublikasi-dovlet-ehtiyatlari-agent,"""AZƏRBAYCAN RESPUBLİKASI DÖVLƏT EHTİYATLARI AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",223,25.71,0.12,53.7,2024,2026,Bakı,address
+91,dovlet-tibbi-sosial-ekspertiza-ve-reabilitasiya,"""DÖVLƏT TİBBİ-SOSİAL EKSPERTİZA VƏ REABİLİTASİYA AGENTLİYİ"" PUBLİK HÜQUQİ ŞƏXSİ",106,25.68,0.12,27.8,2024,2026,Bakı,address
+92,azerbaycan-respublikasi-qacqinlarin-ve-mecburi-k-2,AZƏRBAYCAN RESPUBLİKASI QAÇQINLARIN VƏ MƏCBURİ KÖÇKÜNLƏRİN İŞLƏRİ ÜZRƏ DÖVLƏT KOMİTƏSİNİN TİKİLMƏKDƏ OLAN MÜƏSSİSƏLƏR MÜDİRİYYƏTİ,48,24.75,0.11,68.5,2024,2026,Bakı,address
+93,baki-telefon-rabitesi,"""BAKI TELEFON RABİTƏSİ"" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",48,23.81,0.11,89.1,2024,2025,Bakı,name
+94,reqemsal-sehiyye-merkezi-publik-huquqi-sexsi,"""RƏQƏMSAL SƏHİYYƏ MƏRKƏZİ"" PUBLİK HÜQUQİ ŞƏXSİ",32,23.12,0.11,11.6,2025,2026,Bakı,address
+95,qarabag-universiteti-publik-huquqi-sexsi,"""QARABAĞ UNİVERSİTETİ"" PUBLİK HÜQUQİ ŞƏXSİ",48,23.03,0.1,93.2,2024,2026,Xankəndi,address
+96,azerbaycan-respublikasinin-merkezi-banki,AZƏRBAYCAN RESPUBLİKASININ MƏRKƏZİ BANKI,253,22.47,0.1,42.4,2024,2026,Bakı,address
+97,daskesen-demir-filiz,""" DAŞKƏSƏN DƏMİR FİLİZ "" MƏHDUD MƏSULİYYƏTLİ CƏMİYYƏTİ",158,22.42,0.1,50.8,2024,2026,Bakı,address
+98,azerbaycan-respublikasinin-strateji-obyektlerin,AZƏRBAYCAN RESPUBLİKASININ STRATEJİ OBYEKTLƏRİN MÜHAFİZƏSİ DÖVLƏT AGENTLİYİ,80,22.11,0.1,79.5,2024,2026,Bakı,address
+99,ciraqqala-sabran-dovlet-tarix-medeniyyet-qorugu,"""ÇIRAQQALA-ŞABRAN"" DÖVLƏT TARİX-MƏDƏNİYYƏT QORUĞU",35,22.08,0.1,100,2024,2026,Şabran,address
+100,azerbaycan-respublikasinin-energetika-nazirliyi,AZƏRBAYCAN RESPUBLİKASININ ENERGETİKA NAZİRLİYİ,239,21.96,0.1,65.2,2024,2026,Bakı,address
