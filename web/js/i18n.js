@@ -24,6 +24,7 @@ export const PAGES_LAYERS = { az: "/az/senaye-ve-tehsil/", en: "/en/industry-and
 /** The membership page the map's "join" board links to. */
 export const PAGES_JOIN = { az: "/az/qosul/", en: "/en/join/", tr: "/tr/katil/", zh: "/zh/join/", ru: "/ru/join/" };
 export const PAGES_COMPANIES = { az: "/az/sirketler/", en: "/en/companies/", tr: "/tr/sirketler/", zh: "/zh/companies/", ru: "/ru/companies/" };
+export const PAGES_STATS = { az: "/az/gostericiler/", en: "/en/indicators/", tr: "/tr/gostergeler/", zh: "/zh/indicators/", ru: "/ru/indicators/" };
 export const PAGES_HOUSEHOLD = { az: "/az/aile-budcesi/", en: "/en/household-budget/", tr: "/tr/hane-butcesi/", zh: "/zh/household-budget/", ru: "/ru/household-budget/" };
 const KEY = "cenpo.lang";
 const AUTO = "cenpo.lang.auto";
