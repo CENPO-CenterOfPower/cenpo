@@ -19,7 +19,7 @@ import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
 import { section, setSection, onSection, isSection, ORDER as SECTION_ORDER } from "./sections.js";
-import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, PAGES_COMPANIES, PAGES_HOUSEHOLD, t, setLang, localizeData, localizeDocument } from "./i18n.js";
+import { LANG, LANGS, LANG_LABEL, LANG_NAME, HTML_LANG, PAGES_INDEX, PAGES_LAYERS, PAGES_JOIN, PAGES_COMPANIES, PAGES_HOUSEHOLD, PAGES_STATS, t, setLang, localizeData, localizeDocument } from "./i18n.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -744,7 +744,6 @@ async function main() {
   if (pagesBtn) pagesBtn.href = PAGES_INDEX[LANG];
   const layersBtn = document.getElementById("btn-layers");
   if (layersBtn) layersBtn.href = PAGES_LAYERS[LANG];
-  for (const a of document.querySelectorAll("#join-board a[data-join]")) a.href = PAGES_JOIN[LANG] + "#" + a.dataset.join;
   initLangMenu(document.getElementById("btn-lang"), document.getElementById("lang-pop"), () => url.flush?.());
 
   const search = initSearch({
@@ -1336,11 +1335,16 @@ async function main() {
   window.__app = app;
 
   // --- sections: B2G / B2B / B2C --------------------------------------------------------------------------------------
-  // The three sections share one relief and differ in accent colour (lines, glow, layers). B2B and B2C hold no data yet, so
-  // their card says so and points to membership; nothing there can be mistaken for an official figure.
+  // The three sections share one relief and one card, and differ in accent colour (lines, glow, layers). B2B and B2C hold no
+  // official data, so their card says so; nothing there can be mistaken for an official figure.
   const tabsEl = document.getElementById("section-tabs");
   const secPanel = document.getElementById("section-panel");
   const SEC_TEXT = {
+    b2g: {
+      kick: "Dövlət portallarına rahat çıxış", head: "Dövlət", plan: "#institutions",
+      text: "Dövlət qurumlarının rəsmi datası: şəhər və rayonlar üzrə DSK göstəriciləri, dövlət alıcıları. Hər rəqəm mənbəsi ilə göstərilir.",
+      badge: "Rəsmi məlumat, mənbəsi ilə", status: "Açıqdır: 75 şəhər və rayon, reytinqlər və tender alıcıları. Üzvlük pilot mərhələdədir.",
+    },
     b2b: {
       kick: "Şirkətlərə rahat çıxış", head: "Şirkətlər", plan: "#companies",
       text: "Şirkətlərin özlərinin bəyan etdiyi məlumat: fəaliyyət sahəsi, layihələr, kataloq. Etibarı bəyan qədərdir və rəsmi qeydlə yan-yana göstəriləcək, rəsmi rəqəmlərlə toplanmayacaq.",
@@ -1358,15 +1362,16 @@ async function main() {
     secPanel.replaceChildren();
     if (!c) return;
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    secPanel.append(el("p", "sp-kick", t(c.kick)), el("p", "sp-head", t(c.head)), el("p", "sp-text", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
+    secPanel.append(el("p", "sp-kick", t(c.kick)), el("p", "sp-head", t(c.head)), el("p", "sp-text sp-desc", t(c.text)), el("span", "sp-badge", t(c.badge)), el("p", "sp-text", t(c.status)));
     const actions = el("div", "sp-actions");
+    if (id === "b2g") { const ind = el("a", "sp-main", t("Göstəricilər")); ind.href = PAGES_STATS[LANG]; actions.append(ind); }
     if (id === "b2b") { const prof = el("a", "sp-main", t("Şirkət profilləri")); prof.href = PAGES_COMPANIES[LANG]; actions.append(prof); }
     if (id === "b2c") { const hh = el("a", "sp-main", t("Ailə büdcəsi və hesablama aləti")); hh.href = PAGES_HOUSEHOLD[LANG]; actions.append(hh); }
     const plan = el("a", null, t("Bu qapı üçün planlar")); plan.href = PAGES_JOIN[LANG] + c.plan;
     const reg = el("a", "sp-main", t("Qeydiyyat")); reg.href = PAGES_JOIN[LANG] + "#register";
     const login = el("a", null, t("Daxil ol")); login.href = PAGES_JOIN[LANG] + "#login";
-    const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g"));
-    actions.append(reg, plan, login, back);
+    actions.append(reg, plan, login);
+    if (id !== "b2g") { const back = el("button", null, t("Rəsmi rəqəmlərə qayıt")); back.type = "button"; back.addEventListener("click", () => setSection("b2g")); actions.append(back); }
     secPanel.append(actions);
   }
   let lensBeforeSection = null;
@@ -1404,6 +1409,8 @@ async function main() {
   url.register("section", { get: () => (section().id === "b2g" ? null : section().id), set: (v) => setSection(isSection(v) ? v : "b2g") });
 
   // --- go --------------------------------------------------------------------------------------------------------
+  document.documentElement.dataset.section = section().id;
+  renderSectionPanel(section().id);
   renderTopbar(nation);
   resize();
   setLens(null);
