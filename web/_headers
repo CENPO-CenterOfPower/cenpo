@@ -8,12 +8,13 @@
 /data/*
   Access-Control-Allow-Origin: *
 
-# App code and data: no file names with hashes, so a short cache plus background refresh. Repeat visits start without waiting
-# on the network; a new release shows up within about ten minutes.
+# App code and data: no file names with hashes, so a short cache. Code (js, css) has no background-refresh window: an old
+# main.js served for a day beside a new index.html showed new interface text in the page's source language (Azerbaijani) in
+# the other languages, because the old dictionary did not know the new strings. After ten minutes the browser asks again.
 /js/*
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=600
 /css/*
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=600
 /data/*
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
 
